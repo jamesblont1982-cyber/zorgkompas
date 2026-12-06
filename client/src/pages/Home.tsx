@@ -1,9 +1,8 @@
 import { ArrowUpRight, ChevronRight, Compass, ShieldCheck } from "lucide-react";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { robotsDirectives } from "@shared/indexing";
 import { Footer, Header } from "../components/site/Shell";
-import { OpeningIntro } from "../components/site/OpeningIntro";
 import { useRouteFocus } from "../components/site/useRouteFocus";
 import { VacancyCards } from "../components/site/Vacancies";
 import { HomeRenewal } from "../components/site/HomeRenewal";
@@ -396,16 +395,7 @@ export default function Home() {
   const [location] = useLocation();
   const path = pages[location] ? location : "/404";
   const page = pages[path];
-  const [showOpeningIntro, setShowOpeningIntro] = useState(
-    () => location === "/"
-  );
-  const completeOpeningIntro = useCallback(() => {
-    setShowOpeningIntro(false);
-  }, []);
   useRouteFocus(path);
-  useEffect(() => {
-    if (path !== "/") setShowOpeningIntro(false);
-  }, [path]);
   useEffect(() => {
     document.title = page.title;
     const set = (selector: string, value: string) =>
@@ -442,9 +432,6 @@ export default function Home() {
   }, [path, page]);
   return (
     <div className="site-shell">
-      {path === "/" && showOpeningIntro && (
-        <OpeningIntro onComplete={completeOpeningIntro} />
-      )}
       <Header />
       <AccessibilityTools path={path} />
       {path === "/" ? (
