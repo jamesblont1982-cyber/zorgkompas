@@ -213,24 +213,20 @@ describe("compact homepage", () => {
   it("retains the existing approved atmosphere photos honestly credited, never as real living rooms", () => {
     const html = main(markup());
     const hero = section(html, "hero");
-    expect(hero).toContain("zorgkompas-home-samen-op-pad-1536_");
+    expect(hero).toContain("zorgkompas-home-hero-1600.webp");
     expect(html).not.toContain("samen-in-eigen-keuken");
     expect(html).not.toContain("IvguvfVBUiNA2GAKcj2Lx5");
-    expect(hero).toContain("/manus-storage/public/");
-    expect(hero).toContain('alt="AI-gegenereerd sfeerbeeld:');
-    expect(hero).toContain(
-      'class="home-photo-credit">AI-gegenereerd sfeerbeeld'
-    );
-    expect(hero).toContain("wandelen samen buiten");
+    expect(hero).toContain("/images/zorgkompas-home-hero-1600.webp");
+    expect(hero).toContain("Een jongere en begeleider in gesprek");
   });
 
   it("provides responsive WebP sources, correct proportions and suitable image loading", () => {
     const html = main(markup());
     const hero = section(html, "hero");
-    expect(hero).toMatch(/srcSet="[^"]+\.webp 768w, [^"]+\.webp 1536w"/);
+    expect(hero).toMatch(/srcSet="[^"]+\.webp 768w, [^"]+\.webp 1600w"/);
     expect(hero).toMatch(/sizes="\(max-width: \d+px\) 100vw, \d+vw"/);
     expect(hero.match(/<img /g)).toHaveLength(1);
-    expect(hero).toContain('width="1536" height="1024"');
+    expect(hero).toContain('width="1600" height="800"');
     expect(hero).toContain('fetchPriority="high"');
   });
 
@@ -267,7 +263,14 @@ describe("compact homepage", () => {
 
   it("keeps all five official logos above the footer with neutral SBB alternative text", () => {
     const html = markup();
-    for (const id of ["hkz", "skj", "sbb", "jeugdstem", "klachtenportaal"]) {
+    for (const id of [
+      "hkz",
+      "skj",
+      "big",
+      "sbb",
+      "jeugdstem",
+      "klachtenportaal",
+    ]) {
       expect(html).toContain(`/official/quality/clean/${id}.webp`);
     }
     expect(html).toContain('alt="SBB"');

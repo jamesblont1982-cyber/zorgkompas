@@ -161,9 +161,9 @@ describe("approved light footer variant B", () => {
     expect(html).toContain('src="/official/quality/clean/skj.webp"');
     expect(html).toContain("SKJ-geregistreerde medewerkers");
     expect(html).toContain('href="https://www.bigregister.nl/"');
+    expect(html).toContain('src="/official/quality/clean/big.webp"');
     expect(html).toContain("BIG-register");
     expect(html).toContain("GZ-psycholoog (BIG-geregistreerd)");
-    expect(html).toContain("officiële tekstverwijzing");
     expect(html).toContain('src="/official/quality/clean/jeugdstem.webp"');
     expect(html).toContain("088 555 1000");
     expect(html).toContain('href="https://jeugdstem.nl/"');

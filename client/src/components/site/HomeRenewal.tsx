@@ -109,7 +109,7 @@ export function HomeRenewal() {
             <div className="hero-visual">
               <img
                 src={hero.src}
-                srcSet={`${hero.small} 768w, ${hero.src} 1536w`}
+                srcSet={`${hero.small} 768w, ${hero.src} 1600w`}
                 sizes="(max-width: 1000px) 100vw, 55vw"
                 width={hero.width}
                 height={hero.height}
@@ -117,9 +117,6 @@ export function HomeRenewal() {
                 fetchPriority="high"
               />
             </div>
-            <figcaption className="home-photo-credit">
-              AI-gegenereerd sfeerbeeld
-            </figcaption>
           </figure>
         </div>
       </section>

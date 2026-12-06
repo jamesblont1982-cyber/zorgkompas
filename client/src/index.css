@@ -1798,38 +1798,9 @@ main:focus {
   object-position: center;
   mix-blend-mode: multiply;
 }
-.quality-official-ref {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1px;
-  width: 100%;
-  height: 100%;
-  padding: 6px 8px;
-  border: 1px solid #bcd6d0;
-  border-radius: 6px;
-  background: #ffffff;
-  color: var(--navy);
-}
-.quality-official-ref svg {
-  color: var(--teal-dark, #1d7a74);
-  width: 15px;
-  height: 15px;
-  margin-bottom: 1px;
-}
-.quality-official-ref strong {
-  font-family: var(--head);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-.quality-official-ref span {
-  font-size: 10px;
-  font-weight: 500;
-  color: #466170;
-  line-height: 1.25;
+.quality-big .quality-image img {
+  mix-blend-mode: normal;
+  border-radius: 4px;
 }
 .quality-name {
   font-family: var(--head);

@@ -28,12 +28,11 @@ export const homepageCopy = {
 
 export const homePhotos = {
   walking: {
-    src: "/manus-storage/public/zorgkompas-home-samen-op-pad-1536_fc4ff125.webp",
-    small:
-      "/manus-storage/public/zorgkompas-home-samen-op-pad-768_363752e1.webp",
-    width: 1536,
-    height: 1024,
-    alt: "AI-gegenereerd sfeerbeeld: een jongere en begeleider wandelen samen buiten",
+    src: "/images/zorgkompas-home-hero-1600.webp",
+    small: "/images/zorgkompas-home-hero-768.webp",
+    width: 1600,
+    height: 800,
+    alt: "Een jongere en begeleider in gesprek op de bank in een warme, huiselijke omgeving",
   },
   support: {
     src: "/manus-storage/public/zorgkompas-home-samen-zelfstandiger-1536_36486dec.webp",

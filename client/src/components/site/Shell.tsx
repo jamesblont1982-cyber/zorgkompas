@@ -5,7 +5,6 @@ import {
   Mail,
   MessageCircle,
   Menu,
-  ShieldCheck,
   X,
 } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
@@ -354,19 +353,7 @@ export function Header() {
   );
 }
 
-type QualityLogoItem = {
-  id: string;
-  name: string;
-  label: string;
-  href: string;
-  alt?: string;
-  officialRef?: {
-    title: string;
-    subtitle: string;
-  };
-};
-
-const qualityLogos: readonly QualityLogoItem[] = [
+const qualityLogos = [
   {
     id: "skj",
     name: "SKJ",
@@ -378,11 +365,8 @@ const qualityLogos: readonly QualityLogoItem[] = [
     id: "big",
     name: "BIG-register",
     label: "GZ-psycholoog (BIG-geregistreerd)",
+    alt: "BIG-register",
     href: "https://www.bigregister.nl/",
-    officialRef: {
-      title: "BIG-register",
-      subtitle: "Wet BIG · CIBG",
-    },
   },
   {
     id: "jeugdstem",
@@ -412,7 +396,7 @@ const qualityLogos: readonly QualityLogoItem[] = [
     alt: "Klachtenportaal Zorg",
     href: "https://klachtenportaalzorg.nl/",
   },
-];
+] as const;
 
 export function QualitySection() {
   return (
@@ -447,19 +431,11 @@ export function QualitySection() {
               aria-label={`${logo.name} — externe website openen`}
             >
               <div className="quality-image">
-                {logo.officialRef ? (
-                  <div className="quality-official-ref">
-                    <ShieldCheck size={20} aria-hidden="true" />
-                    <strong>{logo.officialRef.title}</strong>
-                    <span>{logo.officialRef.subtitle}</span>
-                  </div>
-                ) : (
-                  <img
-                    src={`/official/quality/clean/${logo.id}.webp`}
-                    alt={logo.alt}
-                    loading="lazy"
-                  />
-                )}
+                <img
+                  src={`/official/quality/clean/${logo.id}.webp`}
+                  alt={logo.alt}
+                  loading="lazy"
+                />
               </div>
               <span className="quality-name">{logo.name}</span>
               <span className="quality-label">{logo.label}</span>
@@ -475,9 +451,7 @@ export function QualitySection() {
           Binnen Zorgkompas Groep zijn een BIG-geregistreerde GZ-psycholoog en
           SKJ-geregistreerde medewerkers betrokken. BIG- en SKJ-registraties
           zijn persoonsgebonden en gelden voor de betreffende professional, niet
-          voor de organisatie als geheel. Voor het BIG-register tonen wij een
-          officiële tekstverwijzing (het Rijksoverheidslogo is voorbehouden aan
-          de overheid). Jeugdstem is de onafhankelijke organisatie van
+          voor de organisatie als geheel. Jeugdstem is de onafhankelijke organisatie van
           vertrouwenspersonen in de jeugdhulp (gratis via 088 555 1000). De
           getoonde logo’s zijn op zichzelf geen verklaring van certificering of
           aansluiting. Ook registratie en erkenning van Zorgkompas Groep worden
