@@ -358,13 +358,15 @@ export const qualityContent = {
       },
       {
         title: "VOG en passende deskundigheid",
-        text: "Vraag welke VOG-eisen, opleiding en deskundigheid bij de betrokken werkzaamheden horen en hoe ontwikkeling en reflectie worden ondersteund. Een SKJ-registratie is persoonsgebonden, niet een certificering van de organisatie; de vereiste registratie hangt af van de taken.",
+        text: "Binnen Zorgkompas Groep zijn een BIG-geregistreerde GZ-psycholoog en SKJ-geregistreerde medewerkers betrokken. Vraag gerust welke VOG-eisen, opleiding en deskundigheid bij de betrokken werkzaamheden horen. Een SKJ-registratie is persoonsgebonden, niet een certificering van de organisatie; de vereiste registratie hangt af van de taken en ook de BIG-registratie geldt voor de betreffende professional.",
       },
       {
         title: "Tevredenheid en verbeteren",
         text: "Jouw ervaring helpt om te zien wat werkt en wat beter kan. Bespreek hoe feedback wordt verzameld, wie verbeterpunten oppakt en hoe je terughoort wat is aangepast. Er worden hier geen tevredenheidscijfers of vaste meetcyclus gepubliceerd.",
       },
     ],
+    bigLabel: "Officiële uitleg over het BIG-register",
+    bigHref: "https://www.bigregister.nl/",
     skjLabel: "Uitleg over het SKJ-register",
     skjHref: "https://skjeugd.nl/professionals/",
   },
@@ -380,7 +382,7 @@ export const qualityContent = {
       },
       {
         title: "JeugdStem bij jeugdhulp",
-        text: "Jongeren en ouders kunnen rechtstreeks bij JeugdStem terecht voor gratis, onafhankelijke informatie, advies en ondersteuning bij vragen over rechten en klachten in de jeugdhulp. Daarvoor is geen toestemming van Zorgkompas nodig.",
+        text: "Jongeren, ouders en pleegouders kunnen rechtstreeks bij JeugdStem terecht voor gratis, onafhankelijke informatie, advies en ondersteuning bij vragen over rechten en klachten in de jeugdhulp (telefoon 088 555 1000 of via jeugdstem.nl). Daarvoor is geen toestemming van Zorgkompas nodig.",
         href: "https://jeugdstem.nl/",
         label: "Naar JeugdStem",
       },
@@ -416,7 +418,7 @@ function searchableText(value: unknown): string[] {
   if (Array.isArray(value)) return value.flatMap(searchableText);
   if (value && typeof value === "object") {
     return Object.entries(value).flatMap(([key, text]) =>
-      ["id", "href", "subject", "body", "skjHref"].includes(key)
+      ["id", "href", "subject", "body", "skjHref", "bigHref"].includes(key)
         ? []
         : searchableText(text)
     );

@@ -5,6 +5,7 @@ import {
   Mail,
   MessageCircle,
   Menu,
+  ShieldCheck,
   X,
 } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
@@ -353,7 +354,43 @@ export function Header() {
   );
 }
 
-const qualityLogos = [
+type QualityLogoItem = {
+  id: string;
+  name: string;
+  label: string;
+  href: string;
+  alt?: string;
+  officialRef?: {
+    title: string;
+    subtitle: string;
+  };
+};
+
+const qualityLogos: readonly QualityLogoItem[] = [
+  {
+    id: "skj",
+    name: "SKJ",
+    label: "SKJ-geregistreerde medewerkers",
+    alt: "SKJ Kwaliteitsregister Jeugd",
+    href: "https://skjeugd.nl/",
+  },
+  {
+    id: "big",
+    name: "BIG-register",
+    label: "GZ-psycholoog (BIG-geregistreerd)",
+    href: "https://www.bigregister.nl/",
+    officialRef: {
+      title: "BIG-register",
+      subtitle: "Wet BIG · CIBG",
+    },
+  },
+  {
+    id: "jeugdstem",
+    name: "Jeugdstem",
+    label: "Onafhankelijke vertrouwenspersonen (088 555 1000)",
+    alt: "JeugdStem vertrouwenspersonen",
+    href: "https://jeugdstem.nl/",
+  },
   {
     id: "hkz",
     name: "HKZ",
@@ -362,25 +399,11 @@ const qualityLogos = [
     href: "https://www.hkz.nl/",
   },
   {
-    id: "skj",
-    name: "SKJ",
-    label: "Beroepsregister jeugd",
-    alt: "SKJ Kwaliteitsregister Jeugd",
-    href: "https://skjeugd.nl/",
-  },
-  {
     id: "sbb",
     name: "SBB",
     label: "Leren in de praktijk",
     alt: "SBB",
     href: "https://www.s-bb.nl/",
-  },
-  {
-    id: "jeugdstem",
-    name: "JeugdStem",
-    label: "Vertrouwenspersonen",
-    alt: "JeugdStem vertrouwenspersonen",
-    href: "https://jeugdstem.nl/",
   },
   {
     id: "klachtenportaal",
@@ -398,12 +421,20 @@ export function QualitySection() {
         <div className="quality-heading">
           <div>
             <span className="eyebrow">Vertrouwen & duidelijkheid</span>
-            <h2 id="quality-heading">Kwaliteit & ondersteuning</h2>
+            <h2 id="quality-heading">
+              Deskundigheid, registratie & ondersteuning
+            </h2>
           </div>
-          <Link href="/kwaliteit" className="text-link">
-            Zo werken we aan kwaliteit{" "}
-            <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
+          <div className="quality-heading-links">
+            <Link href="/ons-team" className="text-link">
+              Ons team & registraties{" "}
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+            <Link href="/kwaliteit" className="text-link">
+              Zo werken we aan kwaliteit{" "}
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
         <div className="quality-grid">
           {qualityLogos.map(logo => (
@@ -416,11 +447,19 @@ export function QualitySection() {
               aria-label={`${logo.name} — externe website openen`}
             >
               <div className="quality-image">
-                <img
-                  src={`/official/quality/clean/${logo.id}.webp`}
-                  alt={logo.alt}
-                  loading="lazy"
-                />
+                {logo.officialRef ? (
+                  <div className="quality-official-ref">
+                    <ShieldCheck size={20} aria-hidden="true" />
+                    <strong>{logo.officialRef.title}</strong>
+                    <span>{logo.officialRef.subtitle}</span>
+                  </div>
+                ) : (
+                  <img
+                    src={`/official/quality/clean/${logo.id}.webp`}
+                    alt={logo.alt}
+                    loading="lazy"
+                  />
+                )}
               </div>
               <span className="quality-name">{logo.name}</span>
               <span className="quality-label">{logo.label}</span>
@@ -433,10 +472,16 @@ export function QualitySection() {
           ))}
         </div>
         <p className="quality-note">
-          Informatie over externe organisaties en registers. De getoonde logo’s
-          zijn op zichzelf geen verklaring van certificering of aansluiting. Ook
-          registratie en erkenning van Zorgkompas Groep worden hiermee niet
-          aangetoond.
+          Binnen Zorgkompas Groep zijn een BIG-geregistreerde GZ-psycholoog en
+          SKJ-geregistreerde medewerkers betrokken. BIG- en SKJ-registraties
+          zijn persoonsgebonden en gelden voor de betreffende professional, niet
+          voor de organisatie als geheel. Voor het BIG-register tonen wij een
+          officiële tekstverwijzing (het Rijksoverheidslogo is voorbehouden aan
+          de overheid). Jeugdstem is de onafhankelijke organisatie van
+          vertrouwenspersonen in de jeugdhulp (gratis via 088 555 1000). De
+          getoonde logo’s zijn op zichzelf geen verklaring van certificering of
+          aansluiting. Ook registratie en erkenning van Zorgkompas Groep worden
+          hiermee niet aangetoond.
         </p>
       </div>
     </section>
@@ -572,7 +617,7 @@ export function Footer() {
               </span>
               <nav aria-label="Juridische informatie">
                 <Link href="/privacy">Privacyverklaring</Link>
-                <Link href="/klachten">Klachten</Link>
+                <Link href="/klachten">Klachtenregeling</Link>
                 <Link href="/toegankelijkheid">Toegankelijkheid</Link>
               </nav>
             </div>

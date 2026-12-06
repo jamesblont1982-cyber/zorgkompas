@@ -791,7 +791,7 @@ export const pages: Record<string, Page> = {
     topics: [
       {
         title: "Deskundigheid en kwaliteitsafspraken",
-        text: "SKJ is het beroepsregister voor professionals in de jeugdsector. Een registratie is persoonsgebonden en geen certificering van een zorgorganisatie. Welke registratie nodig is, hangt af van de werkzaamheden.",
+        text: "Binnen Zorgkompas Groep zijn een BIG-geregistreerde GZ-psycholoog en SKJ-geregistreerde medewerkers betrokken. Zowel het BIG-register als SKJ zijn persoonsgebonden beroepsregistraties, geen certificering van de organisatie als geheel.",
         href: "https://skjeugd.nl/professionals/",
         label: "Over het SKJ-register",
       },
@@ -803,7 +803,7 @@ export const pages: Record<string, Page> = {
       },
       {
         title: "Onafhankelijke steun",
-        text: "JeugdStem biedt jongeren en ouders gratis, onafhankelijke informatie, advies en ondersteuning bij vragen of klachten over jeugdhulp.",
+        text: "JeugdStem biedt jongeren, ouders en pleegouders gratis, onafhankelijke informatie, advies en ondersteuning bij vragen of klachten over jeugdhulp (telefoon 088 555 1000 en chat via jeugdstem.nl).",
         href: "https://jeugdstem.nl/",
         label: "Naar JeugdStem",
       },
@@ -837,7 +837,7 @@ export const pages: Record<string, Page> = {
       "Wat mag u sturen, waarvoor worden gegevens gebruikt en waar stelt u een privacyvraag? Een eerste vraag vraagt niet om een volledig dossier. Deel alleen wat nodig is en bespreek vooraf hoe gevoelige informatie veilig wordt uitgewisseld.",
     bodyTitle: "Wie is verantwoordelijk en hoe bereikt u ons?",
     paragraphs: [
-      "Zorgkompas Groep is verantwoordelijk voor de verwerking van persoonsgegevens die bij de zorg en het contact met ons horen. U bereikt ons via info@zorgkompasgroep.nl of +31 6 14262385. Het bezoekadres is Dorpsstraat 86, 6909 AP Babberich, op afspraak.",
+      "Zorgkompas Groep (KvK 95320938, AGB 98108646) is verantwoordelijk voor de verwerking van persoonsgegevens die bij de zorg en het contact met ons horen. U bereikt ons via info@zorgkompasgroep.nl of +31 6 14262385. Het bezoekadres is Dorpsstraat 86, 6909 AP Babberich, op afspraak.",
     ],
     topicsTitle: "Antwoorden op uw privacyvragen",
     topics: [
@@ -859,7 +859,7 @@ export const pages: Record<string, Page> = {
       },
       {
         title: "Welke privacyrechten heeft u?",
-        text: "U kunt een verzoek doen om inzage, correctie, verwijdering, beperking, overdracht of bezwaar. Of een recht in uw situatie volledig kan worden uitgevoerd, hangt ook af van toepasselijke wettelijke verplichtingen. Mail info@zorgkompasgroep.nl voor een privacyvraag, rechtenverzoek of probleemmelding. Geef uw vraag op hoofdlijnen en bespreek hoe noodzakelijke gegevens veilig kunnen worden gedeeld.",
+        text: "U kunt een verzoek doen om inzage, correctie, verwijdering, beperking, overdracht of bezwaar. Of een recht in uw situatie volledig kan worden uitgevoerd, hangt ook af van toepasselijke wettelijke verplichtingen. Mail info@zorgkompasgroep.nl voor een privacyvraag, rechtenverzoek of probleemmelding. Geef uw vraag op hoofdlijnen en bespreek hoe noodzakelijke gegevens veilig kunnen worden gedeeld. Komt u er met ons niet uit, dan hebt u het recht om een klacht in te dienen bij de Autoriteit Persoonsgegevens.",
         href: "mailto:info@zorgkompasgroep.nl?subject=Privacyvraag",
         label: "Open een mailconcept voor een privacyvraag",
       },
@@ -874,6 +874,12 @@ export const pages: Record<string, Page> = {
       {
         title: "Wat gebeurt er bij externe links?",
         text: "WhatsApp en LinkedIn zijn externe diensten met eigen privacyregels. Ook bij een klik naar een andere website gelden de voorwaarden en privacyregels van die dienst. Gebruik deze externe kanalen niet om een dossier, BSN of medische informatie te delen.",
+      },
+    ],
+    sources: [
+      {
+        label: "Uw privacyrechten — Autoriteit Persoonsgegevens",
+        href: "https://www.autoriteitpersoonsgegevens.nl/",
       },
     ],
   },
@@ -895,7 +901,7 @@ export const pages: Record<string, Page> = {
     topics: [
       {
         title: "Over onze begeleiding via de Jeugdwet",
-        text: "Een klacht over jeugdhulp kan rechtstreeks naar de bevoegde onafhankelijke klachtencommissie. Een intern gesprek of bemiddeling is niet verplicht. JeugdStem is geen klachtencommissie, maar biedt jongeren, ouders en verzorgers gratis onafhankelijke hulp bij rechten, het vinden van de juiste route en het schrijven van een klacht. U kunt rechtstreeks contact opnemen; toestemming van Zorgkompas is niet nodig.",
+        text: "Een klacht over jeugdhulp kan rechtstreeks naar de bevoegde onafhankelijke klachtencommissie. Een intern gesprek of bemiddeling is niet verplicht. JeugdStem is geen klachtencommissie, maar biedt jongeren, ouders, pleegouders en verzorgers gratis onafhankelijke hulp bij rechten, het vinden van de juiste route en het schrijven van een klacht. U kunt rechtstreeks bellen met 088 555 1000 of chatten via jeugdstem.nl; toestemming van Zorgkompas is niet nodig.",
         href: "https://jeugdstem.nl/contact/ik-heb-een-klacht",
         label: "Vraag hulp bij JeugdStem",
       },
@@ -913,6 +919,10 @@ export const pages: Record<string, Page> = {
       },
     ],
     sources: [
+      {
+        label: "Jeugdstem — onafhankelijke vertrouwenspersonen (088 555 1000)",
+        href: "https://jeugdstem.nl/",
+      },
       {
         label: "Klacht over jeugdhulp — Rijksoverheid",
         href: "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/jeugdhulp/jeugdhulp-klacht",
@@ -934,7 +944,7 @@ export const pages: Record<string, Page> = {
     bodyTitle: "Hulp vragen en toegankelijkheidsstatus",
     paragraphs: [
       "U kunt een probleem melden via info@zorgkompasgroep.nl. Vermeld de pagina, wat u wilde doen en wat er niet lukte. Geef eventueel aan welke uitleg u nodig hebt. De meldlink hieronder opent een mailconcept in uw eigen mailprogramma; u verstuurt dit zelf. Zonder ingestelde mailapp kunt u het adres gebruiken in uw eigen e-maildienst.",
-      "De website heeft hulpmiddelen voor lezen, voorlezen en informatie vinden. We werken aan duidelijke koppen, beschrijvende links, toetsenbordbediening, bruikbaarheid op mobiel en ondersteuning voor verminderde beweging. Er is nog geen volledige onafhankelijke WCAG-audit uitgevoerd en we claimen geen formele conformiteitsstatus of certificering. Meld het als een onderdeel niet bruikbaar is, zodat we het probleem kunnen onderzoeken en kunnen bespreken hoe u de informatie kunt krijgen.",
+      "De website heeft hulpmiddelen voor lezen, voorlezen en informatie vinden. Wij hanteren WCAG 2.2 AA als toegankelijkheidsdoel en werken doorlopend aan duidelijke koppen, beschrijvende links, toetsenbordbediening, bruikbaarheid op mobiel en ondersteuning voor verminderde beweging. Er is nog geen volledige onafhankelijke WCAG-audit uitgevoerd en we claimen geen formele conformiteitsstatus of certificering. Meld het als een onderdeel niet bruikbaar is, zodat we het probleem kunnen onderzoeken en kunnen bespreken hoe u de informatie kunt krijgen.",
     ],
     topicsTitle: "Hulp bij het gebruiken van de website",
     topics: [

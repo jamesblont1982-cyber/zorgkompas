@@ -496,9 +496,14 @@ export function QualityContent() {
             </article>
           ))}
         </div>
-        <TextLink href={quality.learning.skjHref}>
-          {quality.learning.skjLabel}
-        </TextLink>
+        <div className="zk-pq-link-row">
+          <TextLink href={quality.learning.bigHref}>
+            {quality.learning.bigLabel}
+          </TextLink>
+          <TextLink href={quality.learning.skjHref}>
+            {quality.learning.skjLabel}
+          </TextLink>
+        </div>
       </section>
 
       <section

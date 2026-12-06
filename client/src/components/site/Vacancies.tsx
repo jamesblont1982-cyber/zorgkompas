@@ -182,7 +182,9 @@ export function VacancyCards() {
         <p className="small-note">
           De knoppen openen een concept in je mailapp. Je verstuurt het zelf.
           Deel geen gevoelige documenten.{" "}
-          <Link href="/privacy">Privacyinformatie</Link>.
+          <Link href="/privacy">Privacyinformatie</Link> ·{" "}
+          <Link href="/ons-team">Ons team & deskundigheid</Link> ·{" "}
+          <Link href="/werkwijze">Onze werkwijze</Link>.
         </p>
       </div>
     </>

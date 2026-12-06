@@ -7,6 +7,7 @@ import { Footer } from "../client/src/components/site/Shell";
 import Home from "../client/src/pages/Home";
 import { safeContactNote } from "../client/src/content/contact";
 import { site } from "../client/src/content/site";
+import { render } from "../client/src/entry-server";
 
 function markup(component = Footer) {
   return renderToStaticMarkup(
@@ -106,6 +107,7 @@ describe("approved light footer variant B", () => {
       "De Eik – Arnhem",
       "Stages",
       "Privacyverklaring",
+      "Klachtenregeling",
     ]) {
       expect(html).toContain(`>${label}</a>`);
     }
@@ -149,5 +151,50 @@ describe("approved light footer variant B", () => {
     expect(css).toContain("var(--head)");
     expect(css).toContain("@media (max-width: 640px)");
     expect(css).toContain("prefers-reduced-motion");
+  });
+
+  it("verwerkt Fase 3: Deskundigheid, registratie & ondersteuning met SKJ, officiële BIG-verwijzing en Jeugdstem", () => {
+    const html = markup();
+    expect(html).toContain(
+      '<h2 id="quality-heading">Deskundigheid, registratie &amp; ondersteuning</h2>'
+    );
+    expect(html).toContain('src="/official/quality/clean/skj.webp"');
+    expect(html).toContain("SKJ-geregistreerde medewerkers");
+    expect(html).toContain('href="https://www.bigregister.nl/"');
+    expect(html).toContain("BIG-register");
+    expect(html).toContain("GZ-psycholoog (BIG-geregistreerd)");
+    expect(html).toContain("officiële tekstverwijzing");
+    expect(html).toContain('src="/official/quality/clean/jeugdstem.webp"');
+    expect(html).toContain("088 555 1000");
+    expect(html).toContain('href="https://jeugdstem.nl/"');
+    expect(html).toContain(
+      "persoonsgebonden en gelden voor de betreffende professional, niet voor de organisatie als geheel"
+    );
+  });
+
+  it("houdt privacy, klachtenregeling, toegankelijkheid, kwaliteit, kennis & downloads, 18+ en vacatures & stages compleet", () => {
+    const privacy = render("/privacy");
+    expect(privacy.status).toBe(200);
+    expect(privacy.body).toContain("Autoriteit Persoonsgegevens");
+    expect(privacy.body).toContain(site.kvk);
+    expect(privacy.body).toContain(site.agb);
+
+    const klachten = render("/klachten");
+    expect(klachten.status).toBe(200);
+    expect(klachten.body).toContain("088 555 1000");
+    expect(klachten.body).toContain("https://jeugdstem.nl/");
+
+    const toegankelijkheid = render("/toegankelijkheid");
+    expect(toegankelijkheid.status).toBe(200);
+    expect(toegankelijkheid.body).toContain("WCAG 2.2 AA");
+
+    const kwaliteit = render("/kwaliteit");
+    expect(kwaliteit.status).toBe(200);
+    expect(kwaliteit.body).toContain("https://www.bigregister.nl/");
+    expect(kwaliteit.body).toContain("088 555 1000");
+
+    for (const route of ["/kennisplein", "/18-jaar-en-dan", "/werken-bij"]) {
+      expect(render(route).status).toBe(200);
+    }
   });
 });

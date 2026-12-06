@@ -51,8 +51,13 @@ export function DownloadLibrary() {
       <p className="small-note">
         Liever op de website lezen? Bekijk{" "}
         <Link href="/zorg-en-begeleiding">onze begeleiding</Link>,{" "}
-        <Link href="/locaties">beide woonlocaties</Link> en{" "}
-        <Link href="/aanmelden">de aanmeldstappen</Link>.
+        <Link href="/locaties">beide woonlocaties</Link>,{" "}
+        <Link href="/aanmelden">de aanmeldstappen</Link>,{" "}
+        <Link href="/18-jaar-en-dan">18 jaar en dan?</Link>,{" "}
+        <Link href="/kwaliteit">kwaliteit & registraties</Link>,{" "}
+        <Link href="/klachten">klachtenregeling</Link>,{" "}
+        <Link href="/privacy">privacyverklaring</Link> en{" "}
+        <Link href="/toegankelijkheid">toegankelijkheid</Link>.
       </p>
     </div>
   );
