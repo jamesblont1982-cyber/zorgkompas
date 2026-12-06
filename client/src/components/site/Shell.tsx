@@ -448,13 +448,6 @@ export function QualitySection() {
             </a>
           ))}
         </div>
-        <p className="quality-note">
-          Binnen Zorgkompas Groep zijn een BIG-geregistreerde GZ-psycholoog en
-          SKJ-geregistreerde medewerkers betrokken. BIG- en SKJ-registraties
-          zijn persoonsgebonden en gelden voor de betreffende professional, niet
-          voor de organisatie als geheel. Jeugdstem is de onafhankelijke organisatie van
-          vertrouwenspersonen in de jeugdhulp (gratis via 088 555 1000).
-        </p>
       </div>
     </section>
   );

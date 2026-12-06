@@ -168,9 +168,7 @@ describe("approved light footer variant B", () => {
     expect(html).toContain('src="/official/quality/clean/jeugdstem.webp"');
     expect(html).toContain("088 555 1000");
     expect(html).toContain('href="https://jeugdstem.nl/"');
-    expect(html).toContain(
-      "persoonsgebonden en gelden voor de betreffende professional, niet voor de organisatie als geheel"
-    );
+    expect(html).not.toContain('class="quality-note"');
   });
 
   it("houdt privacy, klachtenregeling, toegankelijkheid, kwaliteit, kennis & downloads, 18+ en vacatures & stages compleet", () => {

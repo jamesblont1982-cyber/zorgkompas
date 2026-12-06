@@ -170,9 +170,7 @@ describe("mobile-first refinements without losing care information", () => {
       for (const id of ["hkz", "skj", "sbb", "jeugdstem", "klachtenportaal"]) {
         expect(html).toContain(`/official/quality/clean/${id}.webp`);
       }
-      expect(html).toContain(
-        "persoonsgebonden en gelden voor de betreffende professional, niet voor de organisatie als geheel."
-      );
+      expect(html).toContain("/official/quality/clean/big.webp");
       expect(html.indexOf('class="quality-section"')).toBeLessThan(
         html.indexOf("<footer")
       );
