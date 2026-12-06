@@ -1,0 +1,195 @@
+.zk-contact-page {
+  --focus-color: var(--navy);
+}
+.zk-contact-methods {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.zk-contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid #c4dcd5;
+  border-radius: 10px;
+  background: #fff;
+}
+.zk-contact-icon {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  border-radius: 13px;
+  background: var(--mint);
+  color: #296d66;
+  margin-bottom: 15px;
+}
+.zk-contact-card h2 {
+  color: var(--navy);
+  font: 600 25px/1.4 var(--head);
+  margin: 0 0 8px;
+}
+.zk-contact-card > p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 12px;
+}
+.zk-contact-card .zk-contact-detail {
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.zk-contact-card .button {
+  margin-top: auto;
+  min-height: 48px;
+  width: 100%;
+}
+.zk-contact-safety {
+  margin: 19px 0 0;
+  color: #496575;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.zk-contact-admission {
+  margin-block: 25px 36px;
+  padding: 18px 22px;
+  border: 1px solid #c4dcd5;
+  background: var(--mint-light);
+  border-radius: 8px;
+}
+.zk-contact-admission .text-link {
+  min-height: 44px;
+}
+.zk-contact-form-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 48px;
+  align-items: start;
+}
+.zk-contact-form-layout > * {
+  min-width: 0;
+}
+.zk-contact-information section {
+  padding: 0 0 24px;
+  margin: 0 0 23px;
+  border-bottom: 1px solid var(--line);
+}
+.zk-contact-information section:last-child {
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+.zk-contact-information section > svg {
+  color: #296d66;
+  margin-bottom: 13px;
+}
+.zk-contact-information h2 {
+  margin: 0 0 14px;
+  font: 600 25px/1.4 var(--head);
+  color: var(--navy);
+}
+.zk-contact-information h3 {
+  margin: 0 0 13px;
+  font: 600 22px/1.45 var(--head);
+  color: var(--navy);
+}
+.zk-contact-information p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+.zk-contact-information address {
+  font-style: normal;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.8;
+  color: var(--navy);
+}
+.zk-contact-information .zk-contact-boundary {
+  font-size: 13px;
+}
+.zk-contact-information a {
+  text-decoration: underline;
+  color: var(--navy);
+}
+.zk-contact-page .contact-form {
+  background: var(--mint-light);
+  border-color: #c4dcd5;
+}
+.zk-contact-page .contact-form > p {
+  font-size: 14px;
+  line-height: 1.75;
+}
+.zk-contact-page .contact-form label {
+  font-size: 14px;
+}
+.zk-contact-page .contact-form .small-note {
+  font-size: 12px;
+  line-height: 1.75;
+}
+.zk-contact-methods-compact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 18px 0;
+}
+.zk-contact-methods-compact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: none;
+}
+.zk-contact-methods-compact svg {
+  flex: none;
+}
+.zk-contact-methods-compact a:hover {
+  text-decoration: underline;
+}
+.zk-contact-page a:focus-visible,
+.zk-contact-methods-compact a:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 4px;
+}
+@media (max-width: 900px) {
+  .zk-contact-form-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+  }
+  .zk-contact-card {
+    padding: 20px;
+  }
+  .zk-contact-card h2 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 700px) {
+  .zk-contact-methods {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .zk-contact-card {
+    padding: 22px;
+  }
+  .zk-contact-card .zk-contact-icon {
+    margin-bottom: 12px;
+  }
+  .zk-contact-admission {
+    padding: 15px 18px;
+  }
+  .zk-contact-page .contact-form {
+    padding: 22px;
+  }
+  .zk-contact-page .contact-form input,
+  .zk-contact-page .contact-form select,
+  .zk-contact-page .contact-form textarea {
+    font-size: 16px;
+  }
+}

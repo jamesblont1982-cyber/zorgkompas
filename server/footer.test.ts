@@ -1,0 +1,153 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { readFileSync } from "node:fs";
+import { Router } from "wouter";
+import { describe, expect, it } from "vitest";
+import { Footer } from "../client/src/components/site/Shell";
+import Home from "../client/src/pages/Home";
+import { safeContactNote } from "../client/src/content/contact";
+import { site } from "../client/src/content/site";
+
+function markup(component = Footer) {
+  return renderToStaticMarkup(
+    createElement(Router, { ssrPath: "/", children: createElement(component) })
+  );
+}
+function footer() {
+  return markup().slice(markup().indexOf('<footer class="site-footer">'));
+}
+const css = readFileSync("client/src/components/site/Footer.css", "utf8");
+const escaped = (text: string) => text.replace(/&/g, "&amp;");
+
+describe("approved light footer variant B", () => {
+  it("keeps the exact original complete logo without a brand panel", () => {
+    const html = footer();
+    expect(html).toContain('src="/official/zorgkompas-groep-logo.jpg"');
+    expect(html).toContain('width="982" height="549"');
+    expect(html).toContain('class="footer-slogan"');
+    expect(html).toContain("Zorg met richting,<br/>samen voor jongeren.");
+    expect(html).not.toContain("footer-brand-panel");
+    expect(html.match(/alt="Zorgkompas Groep"/g)).toHaveLength(1);
+    expect(html).toContain(`href="${site.linkedin}"`);
+  });
+
+  it("puts uncollapsed contact before both navigation lists in reading order", () => {
+    const html = footer();
+    const contact = html.indexOf('class="footer-links footer-contact"');
+    expect(contact).toBeGreaterThan(0);
+    expect(contact).toBeLessThan(html.indexOf('id="footer-discover-links"'));
+    expect(contact).toBeLessThan(html.indexOf('id="footer-audience-links"'));
+    expect(html).toContain("<h2>Contact</h2>");
+    expect(html).toContain('class="footer-address"');
+    for (const value of [
+      site.phone,
+      site.email,
+      site.address,
+      site.postalCode,
+      site.city,
+      "Bezoek op afspraak",
+      safeContactNote,
+    ]) {
+      expect(html).toContain(escaped(value));
+    }
+    expect(html.match(new RegExp(escaped(safeContactNote), "g"))).toHaveLength(
+      1
+    );
+  });
+
+  it("distinguishes a true phone action from WhatsApp and e-mail", () => {
+    const html = footer();
+    expect(html).toContain(`class="footer-phone" href="${site.tel}"`);
+    expect(html).toContain(`href="${site.whatsapp}"`);
+    expect(html).toContain("Bel ons");
+    expect(html).toContain("WhatsApp ons");
+    expect(html).toContain("Mail ons");
+    expect(html).toContain(`href="mailto:${site.email}"`);
+    expect(html).not.toContain("Bel direct");
+  });
+
+  it("keeps all unique link destinations and uses the approved shorter labels", () => {
+    const html = footer();
+    const hrefs = [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]);
+    expect(hrefs).toHaveLength(25);
+    expect(new Set(hrefs).size).toBe(hrefs.length);
+    expect(hrefs).toEqual([
+      "/",
+      site.linkedin,
+      site.tel,
+      site.whatsapp,
+      `mailto:${site.email}`,
+      "/zorg-en-begeleiding",
+      "/werkwijze",
+      "/een-dag-bij-zorgkompas",
+      "/over-ons",
+      "/ons-team",
+      "/locaties",
+      "/locaties/de-linde",
+      "/locaties/de-eik",
+      "/werken-bij",
+      "/werken-bij#stages",
+      "/voor-jongeren",
+      "/voor-ouders",
+      "/voor-verwijzers",
+      "/18-jaar-en-dan",
+      "/kennisplein",
+      "/aanmelden",
+      "/kwaliteit",
+      "/privacy",
+      "/klachten",
+      "/toegankelijkheid",
+    ]);
+    for (const label of [
+      "Een dag bij Zorgkompas",
+      "Ons team &amp; deskundigheid",
+      "Onze woonlocaties",
+      "De Linde – Babberich",
+      "De Eik – Arnhem",
+      "Stages",
+      "Privacyverklaring",
+    ]) {
+      expect(html).toContain(`>${label}</a>`);
+    }
+  });
+
+  it("groups registrations and legal navigation in a separate bottom bar", () => {
+    const html = footer();
+    const bottom = html.slice(html.indexOf('class="footer-bottom"'));
+    expect(bottom).toContain('class="footer-identifiers"');
+    expect(bottom).toContain(`KvK ${site.kvk}`);
+    expect(bottom).toContain(`AGB ${site.agb}`);
+    expect(bottom).toContain('class="footer-legal"');
+    expect(bottom).toContain(`© ${new Date().getFullYear()} ${site.name}`);
+    expect(bottom).toContain('aria-label="Juridische informatie"');
+    for (const href of ["/privacy", "/klachten", "/toegankelijkheid"]) {
+      expect(bottom).toContain(`href="${href}"`);
+    }
+  });
+
+  it("keeps partners and quality separate and above the footer", () => {
+    const html = markup(Home);
+    expect(html.indexOf('class="partners-section"')).toBeLessThan(
+      html.indexOf('class="quality-section"')
+    );
+    expect(html.indexOf('class="quality-section"')).toBeLessThan(
+      html.indexOf('<footer class="site-footer">')
+    );
+    expect(footer()).not.toContain("partners-section");
+    expect(footer()).not.toContain("quality-section");
+  });
+
+  it("uses one isolated stylesheet without obsolete dark footer rules", () => {
+    const globalCss = readFileSync("client/src/index.css", "utf8");
+    expect(globalCss).not.toMatch(
+      /^\s*\.(?:site-footer|footer-|linkedin-link)/m
+    );
+    expect(css).toContain("background: #fff");
+    expect(css).toContain("var(--sand)");
+    expect(css).toContain("var(--navy)");
+    expect(css).toContain("var(--teal)");
+    expect(css).toContain("var(--head)");
+    expect(css).toContain("@media (max-width: 640px)");
+    expect(css).toContain("prefers-reduced-motion");
+  });
+});

@@ -1,0 +1,177 @@
+.site-tools {
+  border-bottom: 1px solid var(--line, #d5dfe1);
+  background: var(--cream, #f8f7f4);
+  color: var(--navy, #123b63);
+}
+.site-tools .site-tools-inner {
+  min-width: 0;
+}
+.site-tools .site-tools-bar,
+.site-tools .site-tools-actions,
+.site-tools .site-tools-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  min-width: 0;
+}
+.site-tools .site-tools-bar {
+  justify-content: space-between;
+  padding-block: 3px;
+}
+.site-tools .site-tools-actions {
+  margin-left: auto;
+  justify-content: flex-end;
+  gap: 2px 4px;
+}
+.site-tools button,
+.site-tools .site-tools-link,
+.site-tools .site-tools-options > label,
+.site-tools select {
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.site-tools button,
+.site-tools .site-tools-link,
+.site-tools .site-tools-options > label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.site-tools button,
+.site-tools .site-tools-link {
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-weight: 600;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+}
+.site-tools svg {
+  flex: none;
+}
+.site-tools button:hover:not(:disabled),
+.site-tools .site-tools-link:hover,
+.site-tools button[aria-expanded="true"] {
+  background: var(--mint, #dcefeb);
+}
+.site-tools button:disabled,
+.site-tools select:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+.site-tools :is(button, a, input, select):focus-visible {
+  outline: 3px solid var(--navy, #123b63);
+  outline-offset: 2px;
+}
+.site-tools button[aria-expanded="true"] > svg:last-child {
+  transform: rotate(180deg);
+}
+.site-tools .site-tools-state {
+  font-size: 12px;
+  font-weight: 400;
+}
+.site-tools .site-tools-panel {
+  padding: 14px 0 18px;
+  border-top: 1px solid var(--line, #d5dfe1);
+  min-width: 0;
+}
+.site-tools .site-tools-panel[hidden] {
+  display: none;
+}
+.site-tools fieldset {
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  margin: 0 0 8px;
+}
+.site-tools legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.site-tools .site-tools-options > label {
+  padding: 4px 3px;
+  flex-wrap: wrap;
+  cursor: pointer;
+}
+.site-tools input[type="checkbox"] {
+  width: 1.2em;
+  height: 1.2em;
+  margin: 0 3px 0 0;
+  flex: none;
+  accent-color: var(--navy, #123b63);
+}
+.site-tools .site-tools-options > button {
+  border-color: var(--line, #d5dfe1);
+}
+.site-tools select {
+  padding: 8px;
+  border: 1px solid var(--line, #d5dfe1);
+  border-radius: 5px;
+  color: inherit;
+  background: #fff;
+  font-size: 16px;
+}
+.site-tools .site-tools-help,
+.site-tools .site-tools-status {
+  margin: 8px 0 0;
+  max-width: 85ch;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #425866;
+  overflow-wrap: anywhere;
+}
+.site-tools .site-tools-status {
+  color: var(--navy, #123b63);
+  font-weight: 500;
+}
+
+/* Opt-in main editorial nodes only; no font-family, root sizing, image,
+   partner, footer or brand overrides. JS measures unscaled responsive sizes. */
+html[data-zk-large="true"] main [data-zk-text] {
+  font-size: calc(var(--zk-text-size) * 1.25) !important;
+  overflow-wrap: anywhere;
+}
+html[data-zk-spacious="true"] main [data-zk-text] {
+  line-height: 1.95 !important;
+}
+html[data-zk-contrast="true"] main [data-zk-text] {
+  background-color: #fff !important;
+  color: #111 !important;
+  --focus-color: #111;
+}
+html[data-zk-contrast="true"]
+  main
+  [data-zk-text]
+  :is(span, strong, em, b, i, a, small, mark) {
+  color: inherit !important;
+  background-color: transparent !important;
+}
+html[data-zk-contrast="true"] main [data-zk-text] a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 640px) {
+  .site-tools .site-tools-bar {
+    gap: 0 4px;
+  }
+  .site-tools .site-tools-actions {
+    gap: 0;
+  }
+  .site-tools button,
+  .site-tools .site-tools-link {
+    padding-inline: 7px;
+    gap: 5px;
+  }
+  .site-tools .site-tools-options {
+    align-items: stretch;
+    gap: 8px;
+  }
+}

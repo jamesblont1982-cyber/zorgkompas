@@ -1,0 +1,215 @@
+.opening-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--cream);
+  pointer-events: none;
+  animation: opening-intro-dismiss 1.65s cubic-bezier(0.76, 0, 0.24, 1)
+    forwards;
+}
+
+.opening-intro__field {
+  position: relative;
+  display: grid;
+  width: min(500px, 78vw);
+  aspect-ratio: 1;
+  place-items: center;
+  isolation: isolate;
+}
+
+.opening-intro__field::before {
+  position: absolute;
+  inset: 15%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(220, 239, 235, 0.88) 0%,
+    rgba(220, 239, 235, 0.38) 42%,
+    rgba(220, 239, 235, 0) 72%
+  );
+  content: "";
+  opacity: 0;
+  animation: opening-intro-glow 1.2s ease-out 0.05s forwards;
+}
+
+.opening-intro__halo,
+.opening-intro__orbit {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.opening-intro__halo {
+  width: 64%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(38, 182, 174, 0.28);
+  opacity: 0;
+  transform: scale(0.78);
+  animation: opening-intro-halo 1.15s ease-out 0.12s forwards;
+}
+
+.opening-intro__orbit--outer {
+  width: 82%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(18, 59, 99, 0.12);
+  border-left-color: rgba(38, 182, 174, 0.64);
+  opacity: 0;
+  transform: rotate(-22deg) scale(0.82);
+  animation: opening-intro-orbit-in 1.08s cubic-bezier(0.22, 1, 0.36, 1)
+    0.12s forwards;
+}
+
+.opening-intro__orbit--outer::after {
+  position: absolute;
+  top: 7%;
+  left: 17%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 6px rgba(38, 182, 174, 0.12);
+  content: "";
+  transform: rotate(22deg);
+}
+
+.opening-intro__orbit--inner {
+  width: 68%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(38, 182, 174, 0.22);
+  border-top-color: rgba(38, 182, 174, 0.78);
+  opacity: 0;
+  transform: rotate(30deg) scale(0.8);
+  animation: opening-intro-orbit-in 0.92s cubic-bezier(0.22, 1, 0.36, 1)
+    0.24s forwards;
+}
+
+.opening-intro__sweep {
+  position: absolute;
+  inset: 17% 5%;
+  z-index: 2;
+  background: linear-gradient(
+    108deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.72) 50%,
+    transparent 62%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform: translateX(-120%) rotate(12deg);
+  animation: opening-intro-sweep 1.05s ease-in-out 0.38s forwards;
+}
+
+.opening-intro__logo {
+  position: relative;
+  z-index: 3;
+  width: min(360px, 70vw);
+  height: auto;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transform: translateY(13px) scale(0.92);
+  animation: opening-intro-logo 0.92s cubic-bezier(0.22, 1, 0.36, 1) 0.2s
+    forwards;
+}
+
+@keyframes opening-intro-dismiss {
+  0%,
+  58% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes opening-intro-glow {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes opening-intro-halo {
+  0% {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+  48% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.45;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes opening-intro-orbit-in {
+  0% {
+    opacity: 0;
+    transform: rotate(-22deg) scale(0.82);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes opening-intro-logo {
+  0% {
+    opacity: 0;
+    transform: translateY(13px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes opening-intro-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-120%) rotate(12deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(120%) rotate(12deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .opening-intro__field {
+    width: min(400px, 92vw);
+  }
+
+  .opening-intro__logo {
+    width: min(330px, 76vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-intro {
+    animation: none;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .opening-intro__field,
+  .opening-intro__halo,
+  .opening-intro__orbit,
+  .opening-intro__sweep,
+  .opening-intro__logo {
+    animation: none;
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "Wonen en begeleiding voor jongeren | Zorgkompas Groep"
+    },
+    {
+      "path": "/zorg-en-begeleiding",
+      "title": "Wonen of ambulante begeleiding | Zorgkompas Groep"
+    },
+    {
+      "path": "/24-uursbegeleiding",
+      "title": "Begeleid wonen jongeren 12 tot 23 | Zorgkompas Groep"
+    },
+    {
+      "path": "/ambulante-begeleiding",
+      "title": "Ambulante begeleiding voor jongeren | Zorgkompas Groep"
+    },
+    {
+      "path": "/wonen-en-studios",
+      "title": "Een kamer of studio: onze woonplekken | Zorgkompas Groep"
+    },
+    {
+      "path": "/over-ons",
+      "title": "Over Zorgkompas Groep | Kleinschalige jeugdhulp"
+    },
+    {
+      "path": "/werkwijze",
+      "title": "Gentle Teaching en onze werkwijze | Zorgkompas Groep"
+    },
+    {
+      "path": "/voor-jongeren",
+      "title": "Voor jongeren: wonen en begeleiding | Zorgkompas Groep"
+    },
+    {
+      "path": "/voor-ouders",
+      "title": "Voor ouders en naasten | Zorgkompas Groep"
+    },
+    {
+      "path": "/voor-verwijzers",
+      "title": "Voor verwijzers en gemeenten | Zorgkompas Groep"
+    },
+    {
+      "path": "/aanmelden",
+      "title": "Eerste contact en aanmelden | Zorgkompas Groep"
+    },
+    {
+      "path": "/locaties",
+      "title": "Woonlocaties in Babberich en Arnhem | Zorgkompas Groep"
+    },
+    {
+      "path": "/locaties/de-linde",
+      "title": "Begeleid wonen Babberich · De Linde | Zorgkompas Groep"
+    },
+    {
+      "path": "/locaties/de-eik",
+      "title": "De Eik in Arnhem | Wonen met begeleiding | Zorgkompas Groep"
+    },
+    {
+      "path": "/kwaliteit",
+      "title": "Kwaliteit en veiligheid: normen en vragen | Zorgkompas Groep"
+    },
+    {
+      "path": "/werken-bij",
+      "title": "Vacatures & MBO/HBO-stages | Zorgkompas Groep"
+    },
+    {
+      "path": "/contact",
+      "title": "Contact en eerste overleg | Zorgkompas Groep"
+    },
+    {
+      "path": "/privacy",
+      "title": "Privacy en veilig contact | Zorgkompas Groep"
+    },
+    {
+      "path": "/klachten",
+      "title": "Klachten en onafhankelijke steun | Zorgkompas Groep"
+    },
+    {
+      "path": "/toegankelijkheid",
+      "title": "Toegankelijkheid van deze website | Zorgkompas Groep"
+    },
+    {
+      "path": "/18-jaar-en-dan",
+      "title": "18 jaar, en dan? Je volgende stap | Zorgkompas Groep"
+    },
+    {
+      "path": "/kennisplein",
+      "title": "Kennisplein: wonen, begeleiding en 18+ | Zorgkompas Groep"
+    },
+    {
+      "path": "/zoeken",
+      "title": "Zoek informatie op de website | Zorgkompas Groep"
+    },
+    {
+      "path": "/een-dag-bij-zorgkompas",
+      "title": "Een dag bij Zorgkompas | Dagelijks leven en begeleiding"
+    },
+    {
+      "path": "/ons-team",
+      "title": "Ons team en deskundigheid | Zorgkompas Groep"
+    }
+  ]
+}

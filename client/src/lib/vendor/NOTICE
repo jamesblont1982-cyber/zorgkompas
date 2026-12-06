@@ -1,0 +1,25 @@
+Fuse.js v7.1.0
+https://github.com/krisk/Fuse/tree/v7.1.0
+https://www.fusejs.io/
+
+Distribution header, retained unchanged in fuse.mjs:
+Copyright (c) 2025 Kiro Risk (http://kiro.me)
+All Rights Reserved. Apache Software License 2.0
+http://www.apache.org/licenses/LICENSE-2.0
+
+The complete upstream LICENSE is included in this directory. It contains the
+upstream attribution Copyright 2017 Kirollos Risk.
+
+Local provenance notice, not an upstream NOTICE:
+The complete GitHub v7.1.0 tree (8119c18862f7df585688b1320ff307eb19f8ff89)
+was checked on 2026-12-05 and contains no separate NOTICE file. This file
+records provenance and preserves the distribution's attribution; it does not
+add to or modify the Apache License.
+
+fuse.mjs is an unmodified copy of dist/fuse.mjs from tag v7.1.0.
+fuse.d.mts has unmodified bytes from dist/fuse.d.ts; only its filename was
+changed for TypeScript ESM declaration resolution. No dependency installation,
+remote runtime import, account or API key is needed.
+
+Source URLs, SHA-256 checksums and verification results are recorded outside
+the website in zorgkompas-validatie-stap3/zoekproef/vendor-herkomst.json.

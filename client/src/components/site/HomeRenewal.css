@@ -1,0 +1,504 @@
+/* Afgebakende homepagevernieuwing; partners, kwaliteit en footer worden niet gestyled. */
+.home-renewal .hero {
+  padding-block: 44px 18px;
+}
+.home-renewal .hero-layout {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 44px;
+}
+.home-renewal .hero h1 {
+  font-size: clamp(35px, 3.7vw, 54px);
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  word-spacing: normal;
+  max-width: 560px;
+}
+.home-renewal .hero-copy > p {
+  max-width: 54ch;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.home-renewal .hero-actions {
+  gap: 12px;
+}
+.home-renewal .button-outline {
+  border-color: var(--line);
+  color: var(--navy);
+  background: transparent;
+}
+.home-renewal .button-outline:hover {
+  border-color: var(--teal-dark);
+  background: var(--mint);
+}
+.home-renewal .home-hero-photo {
+  min-width: 0;
+  margin: 0;
+}
+.home-renewal .hero-visual {
+  grid-column: auto;
+  grid-row: auto;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 8px 8px 48px 8px;
+  background: var(--mint);
+}
+.home-renewal .hero-visual::after {
+  display: none;
+}
+.home-renewal .hero-visual img {
+  object-position: 50% 30%;
+}
+.home-renewal .home-photo-credit {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin-top: 9px;
+  font: 400 11px/1.6 var(--body);
+  color: var(--muted);
+}
+.home-renewal .home-photo-credit a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.home-renewal .home-chapter {
+  padding-block: 48px;
+}
+.home-renewal .home-chapter-heading {
+  margin-bottom: 28px;
+}
+.home-renewal .home-chapter-heading .eyebrow {
+  margin-bottom: 10px;
+}
+.home-renewal .home-chapter h2,
+.home-renewal .zk-help-guide h2,
+.home-renewal .home-contact h2 {
+  font-size: clamp(27px, 2.8vw, 36px);
+  letter-spacing: -0.035em;
+  margin-bottom: 0;
+}
+.home-renewal .home-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.home-renewal .home-visual-grid article {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.home-renewal .home-visual-grid figure {
+  margin: 0;
+}
+.home-renewal .home-visual-grid img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 7px;
+}
+.home-renewal .home-offer-ambulant img {
+  object-position: 50% 42%;
+}
+.home-renewal .home-offer-copy,
+.home-renewal .home-place-copy {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 22px;
+}
+.home-renewal .home-visual-grid h3 {
+  color: var(--navy);
+  font-size: clamp(22px, 2.1vw, 27px);
+  margin-bottom: 12px;
+  letter-spacing: -0.025em;
+}
+.home-renewal .home-visual-grid p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin-bottom: 16px;
+  max-width: 54ch;
+}
+.home-renewal .home-visual-grid .text-link {
+  margin-top: auto;
+}
+.home-renewal .text-link {
+  min-height: 44px;
+  padding-block: 10px;
+}
+.home-renewal .home-useful-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  margin-top: 22px;
+}
+.home-renewal .home-places {
+  background: var(--mint-light);
+}
+.home-renewal .home-place h3 span {
+  font-weight: 400;
+}
+.home-renewal .home-method-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  margin-bottom: 30px;
+}
+.home-renewal .home-method-heading > p {
+  max-width: 52ch;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 0;
+}
+.home-renewal .home-principles {
+  display: flex;
+  gap: 34px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.home-renewal .home-principles li {
+  flex: 1;
+  min-width: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.home-renewal .home-principle-number {
+  display: block;
+  color: var(--teal-dark);
+  font-size: 12px;
+  margin-bottom: 13px;
+}
+.home-renewal .home-principles h3 {
+  color: var(--navy);
+  font-size: 21px;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+.home-renewal .home-principles p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+  margin: 0;
+}
+.home-renewal .zk-help-guide {
+  padding-block: 18px 42px;
+}
+.home-renewal .zk-journey-heading {
+  margin-bottom: 22px;
+  gap: 20px;
+}
+.home-renewal .zk-journey-heading .eyebrow {
+  margin-bottom: 10px;
+}
+.home-renewal .zk-help-panel {
+  padding: 24px;
+  border-radius: 8px;
+  background: transparent;
+  border-color: var(--line);
+}
+.home-renewal .zk-help-progress {
+  margin-bottom: 16px;
+}
+.home-renewal .zk-help-audiences {
+  flex-direction: row;
+  gap: 12px;
+}
+.home-renewal .zk-help-choice {
+  min-height: 66px;
+  align-items: center;
+  padding: 14px 18px;
+  background: var(--mint-light);
+  border: 0;
+}
+.home-renewal .zk-help-options {
+  gap: 0 24px;
+}
+.home-renewal .zk-help-option {
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+}
+.home-renewal .zk-help-option strong {
+  font-size: 16px;
+}
+.home-renewal .zk-help-option p {
+  margin-top: 4px;
+}
+.home-renewal .zk-help-next {
+  margin-top: 16px;
+}
+.home-renewal .zk-help-next .button {
+  background: transparent;
+  color: var(--navy);
+  border-color: var(--line);
+}
+.home-renewal .zk-help-privacy {
+  border: 0;
+  margin-top: 14px;
+  padding-top: 0;
+  font-size: 12px;
+}
+.home-renewal .home-jobs {
+  padding-block: 30px;
+  border-top: 1px solid var(--line);
+}
+.home-renewal .home-jobs-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+}
+.home-renewal .home-jobs h2 {
+  font-size: clamp(23px, 2.1vw, 29px);
+  margin-bottom: 9px;
+}
+.home-renewal .home-jobs p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+.home-renewal .home-jobs .button {
+  flex-shrink: 0;
+}
+.home-renewal .home-contact {
+  padding-block: 42px;
+  background: var(--mint-light);
+}
+.home-renewal .home-contact-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  margin-bottom: 26px;
+}
+.home-renewal .home-contact-heading p {
+  max-width: 52ch;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 0;
+}
+.home-renewal .home-contact-channels {
+  display: flex;
+  gap: 26px;
+}
+.home-renewal .home-contact-channels > a {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex: 1;
+  min-width: 0;
+  min-height: 76px;
+  padding-block: 14px;
+  border-block: 1px solid var(--line);
+  color: var(--navy);
+}
+.home-renewal .home-contact-channels > a > span {
+  flex: 1;
+  min-width: 0;
+}
+.home-renewal .home-contact-channels svg {
+  flex-shrink: 0;
+}
+.home-renewal .home-contact-channels strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+.home-renewal .home-contact-channels small {
+  display: block;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.home-renewal .home-contact-channels > a:hover {
+  color: var(--teal-dark);
+}
+.home-renewal .home-contact-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px 40px;
+  margin-top: 20px;
+}
+.home-renewal .home-contact-foot > p {
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 0;
+  max-width: 78ch;
+}
+.home-renewal .home-contact-foot .text-link {
+  flex-shrink: 0;
+}
+@media (max-width: 1000px) {
+  .home-renewal .hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .home-renewal .hero-copy {
+    grid-column: auto;
+    grid-row: auto;
+    max-width: 680px;
+  }
+  .home-renewal .hero h1 {
+    max-width: 680px;
+    font-size: clamp(34px, 5.5vw, 48px);
+  }
+  .home-renewal .home-hero-photo {
+    max-width: 760px;
+  }
+}
+@media (max-width: 700px) {
+  .home-renewal .hero {
+    padding-block: 28px 12px;
+  }
+  .home-renewal .hero h1 {
+    font-size: clamp(30px, 7.6vw, 40px);
+    line-height: 1.16;
+    margin-bottom: 18px;
+  }
+  .home-renewal .hero-copy {
+    padding: 0;
+  }
+  .home-renewal .hero-copy > p {
+    font-size: 15px;
+    margin-bottom: 21px;
+  }
+  .home-renewal .hero-actions {
+    gap: 10px;
+  }
+  .home-renewal .hero-actions .button {
+    padding-inline: 16px;
+    font-size: 13px;
+  }
+  .home-renewal .hero-visual {
+    border-radius: 7px 7px 30px 7px;
+  }
+  .home-renewal .home-chapter {
+    padding-block: 32px;
+  }
+  .home-renewal .home-chapter-heading {
+    margin-bottom: 22px;
+  }
+  .home-renewal .home-visual-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .home-renewal .home-offer-copy,
+  .home-renewal .home-place-copy {
+    padding-top: 17px;
+  }
+  .home-renewal .home-method-heading,
+  .home-renewal .home-contact-heading {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    margin-bottom: 22px;
+  }
+  .home-renewal .home-principles {
+    flex-direction: column;
+    gap: 23px;
+  }
+  .home-renewal .home-principles li {
+    padding-top: 14px;
+  }
+  .home-renewal .home-principle-number {
+    margin-bottom: 8px;
+  }
+  .home-renewal .home-principles h3 {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .home-renewal .home-useful-links {
+    margin-top: 16px;
+    gap: 2px 20px;
+  }
+  .home-renewal .zk-help-guide {
+    padding-block: 10px 30px;
+  }
+  .home-renewal .zk-journey-heading {
+    gap: 10px;
+  }
+  .home-renewal .zk-help-panel {
+    padding: 18px;
+  }
+  .home-renewal .zk-help-audiences {
+    gap: 7px;
+  }
+  .home-renewal .zk-help-choice {
+    min-height: 54px;
+    justify-content: center;
+    padding: 10px 8px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .home-renewal .zk-help-choice > svg {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+  }
+  .home-renewal .zk-help-choice > span {
+    flex: none;
+  }
+  .home-renewal .zk-help-choice > svg:last-child {
+    display: none;
+  }
+  .home-renewal .zk-help-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-renewal .home-jobs {
+    padding-block: 26px;
+  }
+  .home-renewal .home-jobs-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .home-renewal .home-contact {
+    padding-block: 32px;
+  }
+  .home-renewal .home-contact-channels {
+    flex-direction: column;
+    gap: 0;
+  }
+  .home-renewal .home-contact-channels > a {
+    border-top: 0;
+    min-height: 76px;
+  }
+  .home-renewal .home-contact-channels > a:first-child {
+    border-top: 1px solid var(--line);
+  }
+  .home-renewal .home-contact-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 18px;
+  }
+}
+@media (max-width: 370px) {
+  .home-renewal .zk-help-audiences {
+    flex-direction: column;
+  }
+  .home-renewal .zk-help-choice {
+    justify-content: flex-start;
+    padding-inline: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-renewal .zk-help-state {
+    animation: none;
+  }
+  .home-renewal .zk-help-choice,
+  .home-renewal .zk-help-option {
+    transition: none;
+  }
+}

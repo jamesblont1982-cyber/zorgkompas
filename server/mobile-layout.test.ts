@@ -1,0 +1,208 @@
+import { createElement } from "react";
+import { readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Router } from "wouter";
+import { describe, expect, it } from "vitest";
+import Home from "../client/src/pages/Home";
+import { pages, publicPaths } from "../client/src/content/site";
+import { woonlocaties } from "../client/src/content/locations";
+import { homePrinciples } from "../client/src/content/homepage";
+import {
+  firstContactNote,
+  safeContactNote,
+} from "../client/src/content/contact";
+
+const css = readFileSync("client/src/index.css", "utf8");
+const phone = css.slice(css.indexOf("@media (max-width: 640px)"));
+const desktop = css.slice(0, css.indexOf("@media (max-width: 640px)"));
+const homeCss = readFileSync(
+  "client/src/components/site/HomeRenewal.css",
+  "utf8"
+);
+const homePhone = homeCss.slice(homeCss.indexOf("@media (max-width: 700px)"));
+const footerCss = readFileSync("client/src/components/site/Footer.css", "utf8");
+const footerPhone = footerCss.slice(
+  footerCss.indexOf("@media (max-width: 640px)")
+);
+const markup = (path = "/") =>
+  renderToStaticMarkup(
+    createElement(Router, { ssrPath: path, children: createElement(Home) })
+  );
+const main = (html: string) => html.match(/<main[\s\S]*?<\/main>/)![0];
+const escapeHtml = (value: string) => value.replace(/&/g, "&amp;");
+
+function rule(source: string, selector: string) {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return (
+    source.match(new RegExp(`(?:^|\\n)\\s*${escaped}\\s*\\{([^}]+)\\}`))?.[1] ||
+    ""
+  );
+}
+
+describe("mobile-first refinements without losing care information", () => {
+  it("keeps the three principles and every explanation openly in the homepage", () => {
+    const html = main(markup());
+    const method = html.match(
+      /<section class="home-method home-chapter"[\s\S]*?<\/section>/
+    )![0];
+    const principles = [
+      ...method.matchAll(
+        /<li><span class="home-principle-number" aria-hidden="true">(\d{2})<\/span><h3>(.*?)<\/h3><p>(.*?)<\/p><\/li>/g
+      ),
+    ];
+    expect(homePrinciples.map(item => item.title)).toEqual([
+      "Vertrouwen en verbinding",
+      "Gentle Teaching",
+      "Groei en zelfstandigheid",
+    ]);
+    expect(principles.map(principle => principle.slice(1))).toEqual(
+      homePrinciples.map((item, index) => [
+        `0${index + 1}`,
+        item.title,
+        item.text,
+      ])
+    );
+    expect(method).not.toMatch(
+      /<details|\shidden(?:=|[ >])|aria-hidden="true"[^>]*>[^<]*Vertrouwen/
+    );
+    const hero = html.match(/<section class="hero">[\s\S]*?<\/section>/)![0];
+    expect(hero).toContain("Voor jongeren van 12 tot 23 jaar");
+    expect(hero).toContain(pages["/"].intro);
+    expect(principles).toHaveLength(3);
+    expect(rule(homePhone, ".home-renewal .home-principles")).toContain(
+      "flex-direction: column"
+    );
+  });
+
+  it("replaces the old contact strip with one calm contact section and retains the compact help guide", () => {
+    const html = main(markup());
+    expect(html).not.toContain('class="contact-banner home-contact"');
+    expect(html).not.toContain('class="contact-start-steps"');
+    expect(html).toContain("Waar zoekt u informatie over?");
+    expect(html.match(/class="home-contact"/g)).toHaveLength(1);
+    expect(rule(homePhone, ".home-renewal .home-contact-channels")).toContain(
+      "flex-direction: column"
+    );
+    const touchHeight = rule(
+      homePhone,
+      ".home-renewal .home-contact-channels > a"
+    ).match(/min-height:\s*(\d+)px/)?.[1];
+    expect(Number(touchHeight)).toBeGreaterThanOrEqual(44);
+    expect(html).toContain('href="/contact"');
+    expect(markup()).toContain(safeContactNote);
+    expect(main(markup("/contact"))).toContain(firstContactNote);
+    expect(main(markup("/contact"))).toContain(safeContactNote);
+  });
+
+  it("keeps every confirmed room fact in the visible concise summary without duplicate homepage bullets", () => {
+    const home = main(markup());
+    const locations = home.match(
+      /<section class="home-places home-chapter"[\s\S]*?<\/section>/
+    )![0];
+    expect(locations).not.toContain('class="location-feature-list"');
+    for (const location of woonlocaties) {
+      expect(home).toContain(`<p>${escapeHtml(location.summary)}</p>`);
+      expect(main(markup(location.href))).toContain(location.features[0].title);
+    }
+    expect(woonlocaties[0].summary).toMatch(
+      /6 kamers.*3 kamers beneden.*3 studio’s boven/
+    );
+    expect(woonlocaties[1].summary).toMatch(
+      /3 kamers.*1 zelfstandige studio.*badkamer en toilet/
+    );
+    expect(rule(homePhone, ".home-renewal .home-visual-grid")).toContain(
+      "grid-template-columns: minmax(0, 1fr)"
+    );
+    expect(rule(homeCss, ".home-renewal .home-visual-grid article")).toContain(
+      "min-width: 0"
+    );
+  });
+
+  it("provides one focusable contact-form fragment without changing mail-draft submission", () => {
+    const html = main(markup("/contact"));
+    expect(html).not.toContain('class="text-link contact-form-jump"');
+    expect((html.match(/id="contact-vraag"/g) || []).length).toBe(1);
+    expect(html).toContain(
+      'id="contact-vraag" class="contact-form" tabindex="-1"'
+    );
+    const form = html.match(/<form[^>]*>/)![0];
+    expect(form).toContain('method="post"');
+    expect(form).toContain('action="/contact"');
+    expect(html).toContain("Open e-mailconcept");
+    expect(html).toContain("U controleert en verstuurt het zelf.");
+    expect(html).toContain('href="tel:112"');
+    expect(html).toContain(firstContactNote);
+    expect(html).toContain(safeContactNote);
+    expect(rule(phone, ".contact-form textarea")).toContain("font-size: 16px");
+    expect(rule(desktop, ".contact-form textarea")).toContain(
+      "font-size: 14px"
+    );
+  });
+
+  it("gives non-compact care-card actions and legal footer actions sufficient mobile targets", () => {
+    expect(rule(phone, ".care-link")).toContain("min-height: 44px");
+    expect(rule(footerPhone, ".site-footer .footer-legal a")).toContain(
+      "min-height: 44px"
+    );
+    expect(rule(footerPhone, ".site-footer .footer-legal a")).toContain(
+      "min-width: 44px"
+    );
+  });
+
+  it("preserves image proportions and all five full quality logos above every footer", () => {
+    expect(rule(homeCss, ".home-renewal .hero-visual")).toContain(
+      "aspect-ratio: 3 / 2"
+    );
+    expect(rule(homeCss, ".home-renewal .home-visual-grid img")).toContain(
+      "height: auto"
+    );
+    expect(rule(homeCss, ".home-renewal .home-visual-grid img")).toContain(
+      "object-fit: cover"
+    );
+    expect(rule(phone, ".environment-photo img")).toContain("height: auto");
+    expect(rule(phone, ".environment-photo img")).toContain(
+      "max-height: 200px"
+    );
+    expect(rule(css, ".quality-image img")).toContain("object-fit: contain");
+    expect(rule(phone, ".quality-image")).toContain("height: 84px");
+    for (const path of publicPaths) {
+      const html = markup(path);
+      for (const id of ["hkz", "skj", "sbb", "jeugdstem", "klachtenportaal"]) {
+        expect(html).toContain(`/official/quality/clean/${id}.webp`);
+      }
+      expect(html).toContain(
+        "Ook registratie en erkenning van Zorgkompas Groep worden hiermee niet aangetoond."
+      );
+      expect(html.indexOf('class="quality-section"')).toBeLessThan(
+        html.indexOf("<footer")
+      );
+    }
+  });
+
+  it("uses one compact responsive jobs invitation and keeps all jobs, SKJ and MBO/HBO stages on the detail page", () => {
+    const preview = main(markup()).match(
+      /<section class="home-jobs"[\s\S]*?<\/section>/
+    )![0];
+    expect(preview).toContain("Werken bij Zorgkompas Groep?");
+    expect(preview).toContain(
+      "Ontdek onze mogelijkheden en bekijk de actuele vacatures."
+    );
+    expect(preview.match(/<a /g)).toHaveLength(1);
+    expect(preview).toContain('href="/werken-bij"');
+    expect(preview).toContain("Bekijk vacatures");
+    expect(preview).not.toMatch(/Openstaande vacature|vacancy-preview/);
+    const details = main(markup("/werken-bij"));
+    for (const text of [
+      "Gedragswetenschapper",
+      "Jeugdzorgwerker C",
+      "Jeugdzorgwerker D",
+      "MBO",
+      "HBO",
+    ])
+      expect(details).toContain(text);
+    expect(details).toContain("SKJ");
+    expect(rule(homePhone, ".home-renewal .home-jobs-inner")).toContain(
+      "flex-direction: column"
+    );
+  });
+});

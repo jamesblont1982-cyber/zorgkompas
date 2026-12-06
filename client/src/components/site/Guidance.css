@@ -1,0 +1,110 @@
+.zk-guidance {
+  margin-block: 30px;
+}
+.zk-guidance-heading {
+  max-width: 760px;
+  margin-bottom: 26px;
+}
+.zk-guidance-heading h2 {
+  font-size: clamp(25px, 2.8vw, 35px);
+}
+.zk-guidance-heading p {
+  color: var(--muted);
+  font-size: 15px;
+}
+.zk-guidance-options {
+  display: flex;
+  gap: 28px;
+  align-items: stretch;
+}
+.zk-guidance-option {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: clamp(22px, 3vw, 36px);
+  background: var(--mint-light);
+  border: 1px solid #c5ddd6;
+  border-radius: 12px 12px 38px 12px;
+}
+.zk-guidance-option.zk-guidance-ambulant {
+  background: var(--blue-light);
+  border-color: #c6d4e0;
+  border-radius: 12px 38px 12px 12px;
+}
+.zk-guidance-mark {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+  color: var(--navy);
+}
+.zk-guidance-mark .eyebrow {
+  margin: 0;
+}
+.zk-guidance-mark svg {
+  flex: none;
+}
+.zk-guidance-option h3 {
+  font-size: clamp(23px, 2.5vw, 30px);
+  margin-bottom: 22px;
+}
+.zk-guidance-option dl {
+  margin: 0 0 22px;
+}
+.zk-guidance-option dl > div {
+  padding-block: 15px;
+  border-top: 1px solid #bccfcf;
+}
+.zk-guidance-option dt {
+  font-size: 13px;
+  color: var(--navy);
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.zk-guidance-option dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.zk-guidance-option .text-link {
+  min-height: 44px;
+}
+.zk-guidance-fit {
+  display: flex;
+  align-items: center;
+  gap: 24px 48px;
+  padding-block: 38px 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.zk-guidance-fit > div {
+  flex: 1;
+  min-width: 0;
+}
+.zk-guidance-fit h2 {
+  font-size: clamp(23px, 2.3vw, 30px);
+}
+.zk-guidance-fit p {
+  max-width: 78ch;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.zk-guidance-fit > .button {
+  flex: 0 1 255px;
+}
+@media (max-width: 760px) {
+  .zk-guidance-options {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .zk-guidance-fit {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .zk-guidance-fit > .button {
+    flex-basis: auto;
+    width: 100%;
+  }
+}

@@ -1,0 +1,10 @@
+HERKOMST EN GEBRUIK
+Tekst: site.ts, locations.ts en contact.ts uit de lokale Zorgkompas-website.
+Logo: ongewijzigd public/official/zorgkompas-groep-logo.jpg; door opdrachtgever aangeleverde huisstijlbron. Geen open licentie verondersteld.
+Geen externe foto's of betaalde beeldassets gebruikt. QR lokaal statisch gegenereerd.
+Inter en Plus Jakarta Sans: SIL Open Font License 1.1, licenties bijgevoegd.
+Bestaande variabele WOFF2-bestanden lokaal omgezet naar statische TTF; ingebed in ODT en gesubset in PDF.
+ReportLab en pypdf: BSD-3-Clause. FontTools/Brotli: MIT. Pillow: MIT-CMU.
+LibreOffice, Poppler, ZBar en Fontconfig: zie meegeleverde pakket-copyrightbestanden voor onderdelen.
+Python-standaardbibliotheek: PSF-2.0.
+Generator hergebruikt de gecontroleerde lokale documentproef-generator en controlebenadering.

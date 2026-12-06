@@ -1,0 +1,13 @@
+import { build } from 'esbuild';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const here = path.dirname(fileURLToPath(import.meta.url));
+const project = path.resolve(here, '../../..');
+const output = path.resolve(project, '../zorgkompas-validatie-stap3/webproef');
+await fs.mkdir(path.join(output, 'assets'), { recursive: true });
+await build({ entryPoints: [path.join(here, 'main.ts')], bundle: true, format: 'esm', target: 'es2022', outfile: path.join(output, 'main.js'), legalComments: 'eof', sourcemap: false });
+for (const file of ['index.html', 'proef.css']) await fs.copyFile(path.join(here, file), path.join(output, file));
+for (const file of ['inter-latin.woff2','plus-jakarta-sans-latin.woff2','inter-OFL.txt','plusjakartasans-OFL.txt']) await fs.copyFile(path.join(project,'client/public/fonts',file), path.join(output,'assets',file));
+await fs.copyFile(path.join(project,'client/public/official/zorgkompas-groep-logo.jpg'),path.join(output,'assets/logo.jpg'));
+console.log('Afzonderlijke proefoutput gereed; geen productiebestanden gewijzigd.');

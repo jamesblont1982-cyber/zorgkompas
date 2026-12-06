@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="logo-maasdriel" viewBox="0 0 311.80999 284.19">
+<style>#logo-maasdriel .cls-1{fill:url(#linear-gradient-2)}#logo-maasdriel .cls-2{fill:#fff}#logo-maasdriel .cls-3{fill:#432918}#logo-maasdriel .cls-4{fill:url(#linear-gradient-3)}#logo-maasdriel .cls-5{fill:url(#linear-gradient)}#logo-maasdriel .cls-6{fill:url(#linear-gradient-4)}</style>
+<defs>
+      <linearGradient id="linear-gradient" x1="170.08" y1="283.45999" x2="170.08" y2="56.689999" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#36a9e1" id="stop4"></stop>
+        <stop offset="1" stop-color="#00619d" id="stop6"></stop>
+      </linearGradient>
+      <linearGradient id="linear-gradient-2" x1="141.73" y1="56.689999" x2="85.040001" y2="283.45999" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#005f80" id="stop9"></stop>
+        <stop offset="1" stop-color="#29235c" id="stop11"></stop>
+      </linearGradient>
+      <linearGradient id="linear-gradient-3" x1="255.12" y1="56.689999" x2="311.81" y2="283.47" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#f39200" id="stop14"></stop>
+        <stop offset="1" stop-color="#e6332a" id="stop16"></stop>
+      </linearGradient>
+      <linearGradient id="linear-gradient-4" x1="198.42" y1="283.45999" x2="255.12" y2="56.689999" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#95c11f" id="stop19"></stop>
+        <stop offset="1" stop-color="#063" id="stop21"></stop>
+      </linearGradient>
+    </defs>
+
+      <g id="g36" transform="translate(-42.52,-56.69)">
+        <polygon class="cls-5" points="226.77,283.46 170.08,56.69 113.39,56.69 170.08,283.46 " id="polygon28"></polygon>
+        <polygon class="cls-1" points="56.69,283.46 113.39,56.69 170.08,56.69 113.39,283.46 " id="polygon30"></polygon>
+        <polygon class="cls-4" points="340.16,283.46 283.46,56.69 226.77,56.69 283.46,283.46 " id="polygon32"></polygon>
+        <polygon class="cls-6" points="170.08,283.46 226.77,56.69 283.46,56.69 226.77,283.46 " id="polygon34"></polygon>
+      </g>
+      <g id="g46" transform="translate(-42.52,-56.69)">
+        <polygon class="cls-3" points="74.53,340.15 63.86,297.47 53.19,297.47 63.86,340.15 " id="polygon38"></polygon>
+        <polygon class="cls-3" points="42.52,340.15 53.19,297.47 63.86,297.47 53.19,340.15 " id="polygon40"></polygon>
+        <polygon class="cls-3" points="95.87,340.15 85.2,297.47 74.53,297.47 85.2,340.15 " id="polygon42"></polygon>
+        <polygon class="cls-3" points="63.86,340.15 74.53,297.47 85.2,297.47 74.53,340.15 " id="polygon44"></polygon>
+      </g>
+      <path class="cls-3" d="m 78.95,283.46 -2.2,-8.21 H 66.64 l -2.33,8.21 H 52.8 l 13.72,-42.68 h 11.39 l 12.92,42.68 z m -6.24,-24.43 c -0.43,-1.9 -0.74,-4.41 -0.8,-6 -0.12,1.59 -0.43,3.92 -1.16,6.8 l -1.72,6.98 h 5.51 l -1.84,-7.78 z" id="path48"></path>
+      <path class="cls-3" d="m 191.15,278.31 c -2.7,3.25 -6.12,5.15 -11.88,5.15 h -15.49 v -42.68 h 15.06 c 2.94,0 6.74,0.25 10.16,2.63 4.84,3.37 6.98,9.25 6.98,17.94 0,6.61 -0.98,12.37 -4.84,16.96 z m -13.04,-28.53 h -3.37 v 24.55 h 3.67 c 3.06,0 5.51,-1.53 5.51,-13.35 0,-9.92 -2.51,-11.21 -5.82,-11.21 z" id="path50"></path>
+      <path class="cls-3" d="m 220.76,283.46 -4.47,-11.94 c -1.65,-4.41 -2.63,-4.96 -5.02,-4.96 v 16.9 h -10.96 v -42.68 h 14.7 c 12.56,0 16.6,5.08 16.6,12.18 0,7.1 -3.86,11.08 -8.88,11.94 1.47,0.43 3.25,2.39 4.29,4.59 1.41,2.88 5.02,10.78 6.43,13.96 h -12.68 z m -6.43,-33.68 h -3.06 v 8.69 h 3.12 c 3.74,0 5.02,-1.77 5.02,-4.65 0,-3.06 -1.65,-4.04 -5.08,-4.04 z" id="path52"></path>
+      <path class="cls-3" d="m 237.42,283.46 v -42.68 h 11.21 v 42.68 z" id="path54"></path>
+      <path class="cls-3" d="m 254.36,283.46 v -42.68 h 24.8 l -0.79,9 h -13.04 v 7.16 h 10.66 v 8.69 h -10.66 v 8.7 h 14.63 v 9.12 h -25.6 z" id="path56"></path>
+      <path class="cls-3" d="m 311.81,283.46 h -26.95 v -42.68 h 11.55 v 33.62 h 13.13 l 2.27,9.07 z" id="path58"></path>
+      <path class="cls-3" d="m 116.34,283.46 -2.2,-8.21 h -10.11 l -2.33,8.21 H 90.19 l 13.72,-42.68 h 11.39 l 12.92,42.68 z m -6.24,-24.43 c -0.43,-1.9 -0.74,-4.41 -0.8,-6 -0.12,1.59 -0.43,3.92 -1.16,6.8 l -1.71,6.98 h 5.51 l -1.83,-7.78 z" id="path60"></path>
+      <path class="cls-3" d="m 149.39,256.76 -4.35,-1.1 c -3.18,-0.79 -4.16,-2.2 -4.16,-3.61 0,-1.71 1.53,-3.06 4.35,-3.06 2.82,0 6.73,1.1 9.61,3 v -0.02 c 0,0 2.36,-9.4 2.36,-9.4 -3.47,-1.61 -7.78,-2.53 -12.34,-2.53 -9.55,0 -16.53,5.63 -16.53,14.08 0,7.35 4.23,10.78 10.41,12.37 l 5.02,1.28 c 2.94,0.74 4.29,1.59 4.29,3.49 0,2.33 -1.72,3.92 -6,3.92 -4.28,0 -8.36,-1.46 -11.4,-3.1 l -2.32,9.28 c 3.81,1.7 8.21,2.83 13.6,2.83 11.08,0 18.68,-5.39 18.68,-15.62 0,-8.58 -6.61,-10.66 -11.21,-11.82 z" id="path62"></path>
+    
+</svg>

@@ -1,25 +1,458 @@
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
+import { ArrowUpRight, ChevronRight, Compass, ShieldCheck } from "lucide-react";
+import React, { useCallback, useEffect, useState } from "react";
+import { Link, useLocation } from "wouter";
+import { robotsDirectives } from "@shared/indexing";
+import { Footer, Header } from "../components/site/Shell";
+import { OpeningIntro } from "../components/site/OpeningIntro";
+import { useRouteFocus } from "../components/site/useRouteFocus";
+import { VacancyCards } from "../components/site/Vacancies";
+import { HomeRenewal } from "../components/site/HomeRenewal";
+import { AccessibilityTools } from "../components/accessibility/AccessibilityTools";
+import { SiteSearch } from "../components/search/SiteSearch";
+import {
+  EighteenContent,
+  KnowledgeContent,
+} from "../components/site/Knowledge";
+import { DownloadLibrary, FactsheetLink } from "../components/site/Downloads";
+import { ContactContent } from "../components/site/Contact";
+import { CareComparison } from "../components/site/Guidance";
+import { DayContent, TeamContent } from "../components/site/Experience";
+import { AdmissionRoute, JourneyLinks } from "../components/site/UserJourney";
+import {
+  ProfessionalsContent,
+  QualityContent,
+} from "../components/site/ProfessionalQuality";
+import "../components/site/Refinement.css";
+import { pageSchema } from "../content/page-schema";
+import {
+  LocationDetail,
+  LocationsOverview,
+} from "../components/site/Locations";
+import { woonlocaties } from "../content/locations";
+import { contactPrompts, formalPaths } from "../content/contact";
+import {
+  care,
+  homeFaq,
+  careAudience,
+  pages,
+  site,
+  type Page,
+  type Topic,
+} from "../content/site";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Workflow, Frontend Best Practices, Design Guide and Common Pitfalls
- */
-export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+function ActionLink({
+  href,
+  children,
+  dark = false,
+}: {
+  href: string;
+  children: React.ReactNode;
+  dark?: boolean;
+}) {
+  const className = `text-link${dark ? " text-link-light" : ""}`;
+  return href.startsWith("/") ? (
+    <Link href={href} className={className}>
+      {children}
+      <ArrowUpRight size={17} aria-hidden="true" />
+    </Link>
+  ) : (
+    <a
+      href={href}
+      className={className}
+      {...(href.startsWith("https:")
+        ? { target: "_blank", rel: "noopener noreferrer" }
+        : {})}
+    >
+      {children}
+      <ArrowUpRight size={17} aria-hidden="true" />
+    </a>
+  );
+}
 
+function Faq({
+  items = homeFaq,
+  formal = false,
+}: {
+  items?: { question: string; answer: string }[];
+  formal?: boolean;
+}) {
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
-      </main>
+    <section className="faq-section" aria-labelledby="faq-title">
+      <div className="faq-intro">
+        <span className="eyebrow">Goed om te weten</span>
+        <h2 id="faq-title">Veelgestelde vragen</h2>
+        <ActionLink href="/contact">
+          {formal ? "Stel uw vraag" : "Stel je vraag"}
+        </ActionLink>
+      </div>
+      <div className="faq-list">
+        {items.map(item => (
+          <details key={item.question}>
+            <summary>
+              {item.question}
+              <span aria-hidden="true">+</span>
+            </summary>
+            <div>
+              <p>{item.answer}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ContactBanner({ path = "/" }: { path?: string }) {
+  const prompt = contactPrompts[path] || {
+    heading: "Vragen over begeleiding?",
+    label: formalPaths.has(path) ? "Stel uw vraag" : "Stel je vraag",
+  };
+  return (
+    <section className="contact-banner">
+      <div className="container contact-banner-inner">
+        <div>
+          <h2>{prompt.heading}</h2>
+        </div>
+        <div className="contact-banner-actions">
+          <Link href="/contact" className="button button-teal">
+            {prompt.label} <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HomePage() {
+  return <HomeRenewal />;
+}
+
+function TopicCards({ topics }: { topics: Topic[] }) {
+  return (
+    <div
+      className={`topic-grid${topics.length >= 4 && topics.length % 2 === 0 ? " zk-topic-grid-balanced" : ""}`}
+    >
+      {topics.map((topic, index) => (
+        <article className="topic-card" key={topic.title}>
+          <span className="card-number">0{index + 1}</span>
+          <h3>{topic.title}</h3>
+          <p>{topic.text}</p>
+          {topic.href && (
+            <ActionLink href={topic.href}>
+              {topic.label || "Meer informatie"}
+            </ActionLink>
+          )}
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function SourceLinks({
+  sources,
+  formal = false,
+}: {
+  sources?: Page["sources"];
+  formal?: boolean;
+}) {
+  if (!sources?.length) return null;
+  return (
+    <p className="source-note">
+      Algemene landelijke informatie:{" "}
+      {sources.map((source, index) => (
+        <span key={source.href}>
+          {index > 0 && " · "}
+          <a href={source.href} target="_blank" rel="noopener noreferrer">
+            {source.label}
+          </a>
+        </span>
+      ))}
+      .{" "}
+      {formal
+        ? "Bespreek uw zorgroute met uw gemeente of verwijzer."
+        : "Bespreek jouw zorgroute met je gemeente of verwijzer."}
+    </p>
+  );
+}
+
+function StandardContent({ page, path }: { page: Page; path: string }) {
+  const topicHeading: Record<string, string> = {
+    "/24-uursbegeleiding": "Woonplekken en begeleiding",
+    "/ambulante-begeleiding": "Waar je aan kunt werken",
+    "/wonen-en-studios": "Vergelijk onze woonplekken",
+    "/over-ons": "Wat ons richting geeft",
+    "/werkwijze": "Van een doel naar dagelijkse stappen",
+    "/voor-jongeren": "Jouw vragen, jouw volgende stap",
+    "/voor-ouders": "Uw rol en de afspraken rondom de jongere",
+    "/aanmelden": "Zo begint het contact",
+    "/privacy": "Uw privacyvragen",
+    "/klachten": "Welke route past bij uw klacht?",
+    "/toegankelijkheid": "Hulp bij het gebruiken van deze website",
+  };
+  return (
+    <>
+      {["/voor-jongeren", "/voor-ouders"].includes(path) && <JourneyLinks />}
+      {path === "/aanmelden" && <AdmissionRoute />}
+      {page.bodyTitle && (
+        <div className="body-intro">
+          <h2>{page.bodyTitle}</h2>
+          <div>
+            {page.paragraphs?.map(paragraph => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      )}
+      {path === "/werken-bij" && <VacancyCards />}
+      {path === "/zorg-en-begeleiding" ? (
+        <>
+          <CareComparison />
+          <div className="care-detail-note">
+            <p>
+              Wonen in een dorpse omgeving of dichtbij de Arnhemse binnenstad?
+              Vergelijk de indeling en omgeving van De Linde en De Eik.
+            </p>
+            <ActionLink href="/locaties">Vergelijk de woonlocaties</ActionLink>
+          </div>
+        </>
+      ) : path === "/aanmelden" ? null : (
+        page.topics && (
+          <>
+            {(page.topicsTitle || topicHeading[path]) && (
+              <h2 className="zk-topic-heading">
+                {page.topicsTitle || topicHeading[path]}
+              </h2>
+            )}
+            <TopicCards topics={page.topics} />
+          </>
+        )
+      )}
+      {[
+        "/24-uursbegeleiding",
+        "/ambulante-begeleiding",
+        "/wonen-en-studios",
+      ].includes(path) && (
+        <div className="related-care">
+          <h2>Meer over onze begeleiding</h2>
+          {care
+            .filter(item => item.href !== path)
+            .map(item => (
+              <ActionLink key={item.href} href={item.href}>
+                {item.title}
+              </ActionLink>
+            ))}
+          {path !== "/wonen-en-studios" && (
+            <ActionLink href="/wonen-en-studios">
+              Een kamer of studio: onze woonplekken
+            </ActionLink>
+          )}
+        </div>
+      )}
+      {["/over-ons", "/werkwijze", "/voor-jongeren", "/voor-ouders"].includes(
+        path
+      ) && (
+        <nav
+          className="zk-page-next"
+          aria-label="Meer over het dagelijks begeleiden"
+        >
+          <ActionLink href="/een-dag-bij-zorgkompas">
+            Een dag bij Zorgkompas
+          </ActionLink>
+          <ActionLink href="/ons-team">Ons team en deskundigheid</ActionLink>
+        </nav>
+      )}
+      {page.faq && <Faq items={page.faq} formal={formalPaths.has(path)} />}
+      <SourceLinks sources={page.sources} formal={formalPaths.has(path)} />
+      {["/voor-jongeren", "/voor-ouders", "/aanmelden"].includes(path) && (
+        <aside className="zk-inline-resource">
+          <Compass size={23} aria-hidden="true" />
+          <div>
+            <strong>Bijna 18 of al volwassen?</strong>
+            <p>
+              Lees wat je samen kunt voorbereiden rond wonen, geldzaken en
+              passende ondersteuning.
+            </p>
+            <Link href="/18-jaar-en-dan" className="text-link">
+              18 jaar en dan? <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
+        </aside>
+      )}
+      {path === "/aanmelden" && <FactsheetLink />}
+      {path === "/kwaliteit" && (
+        <aside className="information-note">
+          <ShieldCheck size={22} aria-hidden="true" />
+          <p>
+            Vraag ons naar actuele kwaliteitsinformatie en de regeling die bij
+            jouw begeleiding hoort.
+          </p>
+        </aside>
+      )}
+    </>
+  );
+}
+
+function Subpage({ page, path }: { page: Page; path: string }) {
+  const isMissing = path === "/404";
+  const isCare24 = path === "/24-uursbegeleiding";
+  const location = woonlocaties.find(item => item.href === path);
+  return (
+    <main
+      id="main-content"
+      className={`subpage${path === "/werken-bij" ? " vacancies-page" : ""}${isCare24 ? " care24-page" : ""}${location ? ` location-page location-page-${location.id}` : ""}`}
+      tabIndex={-1}
+    >
+      <section className="sub-hero">
+        <div className="container">
+          <nav className="breadcrumbs" aria-label="Broodkruimelnavigatie">
+            <Link href="/">Home</Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            {location && (
+              <>
+                <Link href="/locaties">Woonlocaties</Link>
+                <ChevronRight size={14} aria-hidden="true" />
+              </>
+            )}
+            <span aria-current="page">{page.eyebrow}</span>
+          </nav>
+          <div className="sub-hero-layout">
+            <div>
+              <span className="eyebrow">{page.eyebrow}</span>
+              <h1>{page.heading}</h1>
+            </div>
+            {isCare24 ? (
+              <div className="care24-hero-summary">
+                <p>{page.intro}</p>
+                <div className="care24-hero-actions">
+                  <Link href="/contact" className="button button-teal">
+                    Bespreek of deze woonvorm past
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </Link>
+                  <ActionLink href="/aanmelden">Zo werkt aanmelden</ActionLink>
+                </div>
+              </div>
+            ) : (
+              page.intro && <p>{page.intro}</p>
+            )}
+          </div>
+        </div>
+      </section>
+      <div className="container sub-content">
+        {isMissing ? (
+          <div className="missing-page">
+            <Link href="/" className="button button-dark">
+              Naar de homepage <ArrowUpRight size={17} />
+            </Link>
+            <ActionLink href="/zorg-en-begeleiding">
+              Bekijk ons zorgaanbod
+            </ActionLink>
+          </div>
+        ) : path === "/contact" ? (
+          <ContactContent />
+        ) : path === "/zoeken" ? (
+          <SiteSearch />
+        ) : path === "/18-jaar-en-dan" ? (
+          <EighteenContent />
+        ) : path === "/kennisplein" ? (
+          <KnowledgeContent documents={<DownloadLibrary />} />
+        ) : path === "/voor-verwijzers" ? (
+          <>
+            <JourneyLinks />
+            <ProfessionalsContent />
+            {page.faq && <Faq items={page.faq} formal />}
+            <SourceLinks sources={page.sources} formal />
+          </>
+        ) : path === "/kwaliteit" ? (
+          <QualityContent />
+        ) : path === "/een-dag-bij-zorgkompas" ? (
+          <DayContent />
+        ) : path === "/ons-team" ? (
+          <TeamContent />
+        ) : path === "/locaties" ? (
+          <LocationsOverview />
+        ) : location ? (
+          <LocationDetail location={location} />
+        ) : (
+          <StandardContent page={page} path={path} />
+        )}
+      </div>
+      {![
+        "/contact",
+        "/aanmelden",
+        "/werken-bij",
+        "/404",
+        "/privacy",
+        "/klachten",
+        "/toegankelijkheid",
+        "/zoeken",
+        "/kennisplein",
+        ...woonlocaties.map(item => item.href),
+      ].includes(path) && <ContactBanner path={path} />}
+    </main>
+  );
+}
+
+export default function Home() {
+  const [location] = useLocation();
+  const path = pages[location] ? location : "/404";
+  const page = pages[path];
+  const [showOpeningIntro, setShowOpeningIntro] = useState(
+    () => location === "/"
+  );
+  const completeOpeningIntro = useCallback(() => {
+    setShowOpeningIntro(false);
+  }, []);
+  useRouteFocus(path);
+  useEffect(() => {
+    if (path !== "/") setShowOpeningIntro(false);
+  }, [path]);
+  useEffect(() => {
+    document.title = page.title;
+    const set = (selector: string, value: string) =>
+      document.querySelector(selector)?.setAttribute("content", value);
+    set('meta[name="description"]', page.description);
+    set('meta[property="og:title"]', page.title);
+    set('meta[property="og:description"]', page.description);
+    set('meta[property="og:url"]', `${site.origin}${path}`);
+    set('meta[name="twitter:title"]', page.title);
+    set('meta[name="twitter:description"]', page.description);
+    set(
+      'meta[name="robots"]',
+      robotsDirectives(
+        site.origin,
+        {
+          isProduction: import.meta.env.PROD,
+          requestOrigin: window.location.origin,
+        },
+        path === "/404" ? 404 : 200
+      )
+    );
+    document
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute("href", `${site.origin}${path}`);
+    const previousSchema = document.querySelector('script[data-seo="page"]');
+    if (path === "/404") previousSchema?.remove();
+    else {
+      const script = previousSchema || document.createElement("script");
+      script.setAttribute("type", "application/ld+json");
+      script.setAttribute("data-seo", "page");
+      script.textContent = JSON.stringify(pageSchema(path));
+      if (!previousSchema) document.head.appendChild(script);
+    }
+  }, [path, page]);
+  return (
+    <div className="site-shell">
+      {path === "/" && showOpeningIntro && (
+        <OpeningIntro onComplete={completeOpeningIntro} />
+      )}
+      <Header />
+      <AccessibilityTools path={path} />
+      {path === "/" ? (
+        <HomePage />
+      ) : (
+        <Subpage key={path} page={page} path={path} />
+      )}
+      <Footer />
     </div>
   );
 }

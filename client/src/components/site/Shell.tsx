@@ -1,0 +1,584 @@
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Linkedin,
+  Mail,
+  MessageCircle,
+  Menu,
+  X,
+} from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "wouter";
+import { site } from "../../content/site";
+import { safeContactNote } from "../../content/contact";
+import { contactChannels } from "../../content/contact-channels";
+import { contactIcons } from "./Contact";
+import { woonlocaties } from "../../content/locations";
+import { isNavigationActive, navigation } from "../../content/navigation";
+import "./Footer.css";
+import "./Header.css";
+import "./LogoCompass.css";
+
+export function Logo() {
+  const [location, navigate] = useLocation();
+  const [isCompassActive, setIsCompassActive] = useState(false);
+  const navigationTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (navigationTimer.current !== null) {
+        window.clearTimeout(navigationTimer.current);
+      }
+    };
+  }, []);
+
+  const handleLogoClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey ||
+      event.shiftKey
+    ) {
+      return;
+    }
+
+    event.preventDefault();
+    setIsCompassActive(true);
+    if (navigationTimer.current !== null) {
+      window.clearTimeout(navigationTimer.current);
+    }
+
+    navigationTimer.current = window.setTimeout(() => {
+      setIsCompassActive(false);
+      if (location !== "/") navigate("/");
+    }, 1000);
+  };
+
+  return (
+    <Link
+      href="/"
+      className={`brand${isCompassActive ? " brand--compass-active" : ""}`}
+      aria-label="Zorgkompas Groep — naar de homepage"
+      onClick={handleLogoClick}
+    >
+      {isCompassActive && (
+        <span className="brand-compass" aria-hidden="true">
+          <span className="brand-compass__cardinal brand-compass__north">N</span>
+          <span className="brand-compass__cardinal brand-compass__east">O</span>
+          <span className="brand-compass__cardinal brand-compass__south">Z</span>
+          <span className="brand-compass__cardinal brand-compass__west">W</span>
+          <span className="brand-compass__ticks brand-compass__ticks--diagonal" />
+          <span className="brand-compass__needle" />
+          <span className="brand-compass__light" />
+        </span>
+      )}
+      <img
+        src="/official/zorgkompas-groep-logo.jpg"
+        width="982"
+        height="549"
+        alt="Zorgkompas Groep"
+      />
+    </Link>
+  );
+}
+
+export function Header() {
+  const [location] = useLocation();
+  const [open, setOpen] = useState(false);
+  const [activeGroup, setActiveGroup] = useState<string | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const pendingMainFocus = useRef<number | null>(null);
+  const cancelMainFocus = () => {
+    if (pendingMainFocus.current !== null) {
+      cancelAnimationFrame(pendingMainFocus.current);
+      pendingMainFocus.current = null;
+    }
+  };
+  const closeNavigation = () => {
+    setOpen(false);
+    setActiveGroup(null);
+  };
+
+  const handleNavigationClick = (
+    event: React.MouseEvent<HTMLAnchorElement>
+  ) => {
+    cancelMainFocus();
+    closeNavigation();
+    if (
+      !open ||
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.altKey ||
+      event.shiftKey ||
+      (event.currentTarget.target && event.currentTarget.target !== "_self") ||
+      !document.getElementById("menu-toggle")?.getClientRects().length
+    )
+      return;
+
+    const destination = new URL(event.currentTarget.href, window.location.href);
+    // Leave all real route, query and fragment navigation to useRouteFocus.
+    if (destination.href !== window.location.href || destination.hash) return;
+
+    event.preventDefault();
+    pendingMainFocus.current = requestAnimationFrame(() => {
+      pendingMainFocus.current = null;
+      if (window.location.href === destination.href) {
+        document.getElementById("main-content")?.focus({ preventScroll: true });
+      }
+    });
+  };
+
+  useEffect(() => {
+    setOpen(false);
+    setActiveGroup(null);
+    return cancelMainFocus;
+  }, [location]);
+
+  useEffect(() => {
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        if (activeGroup) {
+          setActiveGroup(null);
+          document.getElementById(`nav-trigger-${activeGroup}`)?.focus();
+        } else {
+          setOpen(false);
+          document.getElementById("menu-toggle")?.focus();
+        }
+      }
+    };
+    const closeOutside = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+        setActiveGroup(null);
+      }
+    };
+    if (open || activeGroup) {
+      document.addEventListener("keydown", close);
+      document.addEventListener("pointerdown", closeOutside);
+    }
+    return () => {
+      document.removeEventListener("keydown", close);
+      document.removeEventListener("pointerdown", closeOutside);
+    };
+  }, [open, activeGroup]);
+
+  const focusSubmenu = (id: string, last = false) => {
+    setActiveGroup(id);
+    requestAnimationFrame(() => {
+      const links = document
+        .getElementById(`nav-submenu-${id}`)
+        ?.querySelectorAll<HTMLAnchorElement>("a");
+      if (links?.length) links[last ? links.length - 1 : 0].focus();
+    });
+  };
+
+  return (
+    <header
+      className="site-header"
+      ref={headerRef}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          closeNavigation();
+        }
+      }}
+    >
+      <a className="skip-link" href="#main-content">
+        Ga naar de inhoud
+      </a>
+      <div className="container header-inner">
+        <Logo />
+        <button
+          id="menu-toggle"
+          className="menu-toggle"
+          type="button"
+          onClick={() => {
+            setOpen(!open);
+            setActiveGroup(null);
+          }}
+          aria-expanded={open}
+          aria-controls="main-navigation"
+          aria-label={open ? "Menu sluiten" : "Menu openen"}
+        >
+          {open ? <X size={24} /> : <Menu size={24} />}
+        </button>
+        <nav
+          id="main-navigation"
+          className={`main-nav${open ? " is-open" : ""}`}
+          aria-label="Hoofdnavigatie"
+        >
+          {navigation.map(item => {
+            const active = isNavigationActive(item, location);
+            if (!item.children?.length) {
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  onClick={handleNavigationClick}
+                  className={`nav-link${active ? " is-active" : ""}`}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              );
+            }
+            const expanded = activeGroup === item.id;
+            const primary = item.id === "contact";
+            return (
+              <div
+                key={item.id}
+                className={`nav-item${primary ? " nav-contact" : ""}${expanded ? " is-open" : ""}`}
+                onPointerEnter={event => {
+                  if (event.pointerType === "mouse") setActiveGroup(item.id);
+                }}
+                onPointerLeave={event => {
+                  if (event.pointerType === "mouse" && expanded) {
+                    const submenu = document.getElementById(
+                      `nav-submenu-${item.id}`
+                    );
+                    if (submenu?.contains(document.activeElement)) {
+                      document
+                        .getElementById(`nav-trigger-${item.id}`)
+                        ?.focus();
+                    }
+                    setActiveGroup(null);
+                  }
+                }}
+                onBlur={event => {
+                  if (
+                    !event.currentTarget.contains(
+                      event.relatedTarget as Node | null
+                    )
+                  ) {
+                    setActiveGroup(current =>
+                      current === item.id ? null : current
+                    );
+                  }
+                }}
+              >
+                <button
+                  id={`nav-trigger-${item.id}`}
+                  type="button"
+                  className={`nav-link nav-trigger${primary ? " nav-trigger-primary" : ""}${active ? " is-active" : ""}`}
+                  aria-expanded={expanded}
+                  aria-controls={`nav-submenu-${item.id}`}
+                  onClick={() => setActiveGroup(expanded ? null : item.id)}
+                  onKeyDown={event => {
+                    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                      event.preventDefault();
+                      focusSubmenu(item.id, event.key === "ArrowUp");
+                    }
+                  }}
+                >
+                  <span>{item.label}</span>
+                  {item.id === "locaties" && (
+                    <span
+                      className="nav-location-count"
+                      aria-label={`${woonlocaties.length} woonlocaties`}
+                    >
+                      {woonlocaties.length}
+                    </span>
+                  )}
+                  <ChevronDown size={14} aria-hidden="true" />
+                </button>
+                <ul
+                  id={`nav-submenu-${item.id}`}
+                  className="nav-submenu"
+                  hidden={!expanded}
+                  onKeyDown={event => {
+                    if (
+                      !["ArrowDown", "ArrowUp", "Home", "End"].includes(
+                        event.key
+                      )
+                    )
+                      return;
+                    const links = Array.from(
+                      event.currentTarget.querySelectorAll<HTMLAnchorElement>(
+                        "a"
+                      )
+                    );
+                    const index = links.indexOf(
+                      document.activeElement as HTMLAnchorElement
+                    );
+                    if (index < 0) return;
+                    event.preventDefault();
+                    const next =
+                      event.key === "Home"
+                        ? 0
+                        : event.key === "End"
+                          ? links.length - 1
+                          : (index +
+                              (event.key === "ArrowDown" ? 1 : -1) +
+                              links.length) %
+                            links.length;
+                    links[next]?.focus();
+                  }}
+                >
+                  {item.children.map(child => {
+                    const current =
+                      !child.href.includes("#") && location === child.href;
+                    const props = {
+                      href: child.href,
+                      className: `nav-sublink${current ? " is-active" : ""}`,
+                      "aria-current": current ? ("page" as const) : undefined,
+                      onClick: handleNavigationClick,
+                    };
+                    const content = (
+                      <>
+                        {child.label}
+                        <ArrowUpRight size={14} aria-hidden="true" />
+                      </>
+                    );
+                    return (
+                      <li key={child.href}>
+                        {child.href.includes("#") ? (
+                          <a {...props}>{content}</a>
+                        ) : (
+                          <Link {...props}>{content}</Link>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })}
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+const qualityLogos = [
+  {
+    id: "hkz",
+    name: "HKZ",
+    label: "Kwaliteitsnormen",
+    alt: "HKZ Zorg & Welzijn",
+    href: "https://www.hkz.nl/",
+  },
+  {
+    id: "skj",
+    name: "SKJ",
+    label: "Beroepsregister jeugd",
+    alt: "SKJ Kwaliteitsregister Jeugd",
+    href: "https://skjeugd.nl/",
+  },
+  {
+    id: "sbb",
+    name: "SBB",
+    label: "Leren in de praktijk",
+    alt: "SBB",
+    href: "https://www.s-bb.nl/",
+  },
+  {
+    id: "jeugdstem",
+    name: "JeugdStem",
+    label: "Vertrouwenspersonen",
+    alt: "JeugdStem vertrouwenspersonen",
+    href: "https://jeugdstem.nl/",
+  },
+  {
+    id: "klachtenportaal",
+    name: "Klachtenportaal Zorg",
+    label: "Klachtenondersteuning",
+    alt: "Klachtenportaal Zorg",
+    href: "https://klachtenportaalzorg.nl/",
+  },
+];
+
+export function QualitySection() {
+  return (
+    <section className="quality-section" aria-labelledby="quality-heading">
+      <div className="container">
+        <div className="quality-heading">
+          <div>
+            <span className="eyebrow">Vertrouwen & duidelijkheid</span>
+            <h2 id="quality-heading">Kwaliteit & ondersteuning</h2>
+          </div>
+          <Link href="/kwaliteit" className="text-link">
+            Zo werken we aan kwaliteit{" "}
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="quality-grid">
+          {qualityLogos.map(logo => (
+            <a
+              key={logo.id}
+              className={`quality-card quality-${logo.id}`}
+              href={logo.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${logo.name} — externe website openen`}
+            >
+              <div className="quality-image">
+                <img
+                  src={`/official/quality/clean/${logo.id}.webp`}
+                  alt={logo.alt}
+                  loading="lazy"
+                />
+              </div>
+              <span className="quality-name">{logo.name}</span>
+              <span className="quality-label">{logo.label}</span>
+              <ArrowUpRight
+                className="quality-arrow"
+                size={15}
+                aria-hidden="true"
+              />
+            </a>
+          ))}
+        </div>
+        <p className="quality-note">
+          Informatie over externe organisaties en registers. De getoonde logo’s
+          zijn op zichzelf geen verklaring van certificering of aansluiting. Ook
+          registratie en erkenning van Zorgkompas Groep worden hiermee niet
+          aangetoond.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export function FooterLinkGroup({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: React.ReactNode;
+}) {
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <div
+      className={`footer-links footer-link-group${expanded ? " is-open" : ""}`}
+    >
+      <h2>
+        <span className="footer-group-title">{title}</span>
+        <button
+          className="footer-group-toggle"
+          type="button"
+          aria-expanded={expanded}
+          aria-controls={id}
+          onClick={() => setExpanded(current => !current)}
+        >
+          {title}
+          <ChevronDown size={18} aria-hidden="true" />
+        </button>
+      </h2>
+      <div className="footer-link-list" id={id}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export function Footer() {
+  return (
+    <>
+      <QualitySection />
+      <footer className="site-footer">
+        <div className="container footer-grid">
+          <div className="footer-brand">
+            <Logo />
+            <p className="footer-slogan">
+              Zorg met richting,
+              <br />
+              samen voor jongeren.
+            </p>
+            <a
+              className="linkedin-link"
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Zorgkompas Groep op LinkedIn — externe website"
+            >
+              <Linkedin size={18} aria-hidden="true" />
+              <span>Volg ons op LinkedIn</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          </div>
+          <div className="footer-links footer-contact">
+            <h2>Contact</h2>
+            {contactChannels.map(channel => {
+              const Icon = contactIcons[channel.id];
+              return (
+                <a
+                  key={channel.id}
+                  className={`footer-${channel.id}`}
+                  href={channel.href}
+                  data-contact-channel={channel.id}
+                  target={channel.external ? "_blank" : undefined}
+                  rel={channel.external ? "noopener noreferrer" : undefined}
+                >
+                  <Icon size={18} aria-hidden="true" />
+                  <span>
+                    <strong>{channel.label}</strong>
+                    {channel.id !== "whatsapp" && (
+                      <small>{channel.detail}</small>
+                    )}
+                  </span>
+                </a>
+              );
+            })}
+            <address className="footer-address">
+              <span>{site.address}</span>
+              <span>
+                {site.postalCode} {site.city}
+              </span>
+            </address>
+            <p className="footer-visit">Bezoek op afspraak</p>
+            <p className="footer-contact-note">{safeContactNote}</p>
+          </div>
+          <FooterLinkGroup id="footer-discover-links" title="Ontdek Zorgkompas">
+            <Link href="/zorg-en-begeleiding">Onze begeleiding</Link>
+            <Link href="/werkwijze">Onze werkwijze</Link>
+            <Link href="/een-dag-bij-zorgkompas">Een dag bij Zorgkompas</Link>
+            <Link href="/over-ons">Over ons</Link>
+            <Link href="/ons-team">Ons team & deskundigheid</Link>
+            <Link href="/locaties">Onze woonlocaties</Link>
+            {woonlocaties.map(location => (
+              <Link key={location.id} href={location.href}>
+                {location.name} – {location.city}
+              </Link>
+            ))}
+            <Link href="/werken-bij">Vacatures</Link>
+            <a href="/werken-bij#stages">Stages</a>
+          </FooterLinkGroup>
+          <FooterLinkGroup id="footer-audience-links" title="Voor jou & voor u">
+            <Link href="/voor-jongeren">Voor jongeren</Link>
+            <Link href="/voor-ouders">Voor ouders & naasten</Link>
+            <Link href="/voor-verwijzers">Verwijzers & gemeenten</Link>
+            <Link href="/18-jaar-en-dan">18 jaar en dan?</Link>
+            <Link href="/kennisplein">Kennis & downloads</Link>
+            <Link href="/aanmelden">Aanmelden</Link>
+            <Link href="/kwaliteit">Kwaliteit</Link>
+          </FooterLinkGroup>
+        </div>
+        <div className="footer-bottom">
+          <div className="container footer-details">
+            <div className="footer-identifiers">
+              <span>KvK {site.kvk}</span>
+              <span>AGB {site.agb}</span>
+            </div>
+            <div className="footer-legal">
+              <span>
+                © {new Date().getFullYear()} {site.name}
+              </span>
+              <nav aria-label="Juridische informatie">
+                <Link href="/privacy">Privacyverklaring</Link>
+                <Link href="/klachten">Klachten</Link>
+                <Link href="/toegankelijkheid">Toegankelijkheid</Link>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}

@@ -1,0 +1,796 @@
+.zk-experience {
+  min-width: 0;
+  color: var(--ink, #263642);
+  font-family: var(--body, "Inter", sans-serif);
+}
+
+.zk-experience h2,
+.zk-experience h3 {
+  color: var(--navy, #123b63);
+  font-family: var(--head, "Plus Jakarta Sans", sans-serif);
+  text-wrap: pretty;
+}
+
+.zk-experience h2 {
+  margin: 0 0 17px;
+  font-size: clamp(25px, 2.7vw, 34px);
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+}
+
+.zk-experience h3 {
+  margin: 0 0 13px;
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.zk-experience p,
+.zk-experience dd,
+.zk-experience li {
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.zk-experience p {
+  margin: 0 0 16px;
+}
+
+.zk-experience [id] {
+  scroll-margin-top: 140px;
+}
+
+.zk-experience .zk-experience-eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: #426978;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.zk-experience .zk-experience-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  max-width: 100%;
+  padding-block: 9px;
+  color: var(--navy, #123b63);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.55;
+  text-decoration: underline;
+  text-decoration-color: #9ab8b5;
+  text-underline-offset: 4px;
+}
+
+.zk-experience .zk-experience-link:hover {
+  color: #08776f;
+  text-decoration-color: currentColor;
+}
+
+.zk-experience .zk-experience-link:focus-visible {
+  outline: 3px solid var(--navy, #123b63);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+.zk-experience .zk-experience-link span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.zk-experience svg {
+  flex: none;
+}
+
+.zk-experience .zk-experience-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+}
+
+.zk-experience .zk-experience-section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 24px 54px;
+  margin-bottom: 28px;
+}
+
+.zk-experience .zk-experience-section-heading h2 {
+  margin-bottom: 0;
+}
+
+.zk-experience .zk-experience-section-heading > p {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--muted, #586976);
+}
+
+.zk-experience .zk-experience-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: 28px 54px;
+  padding-bottom: 42px;
+}
+
+.zk-experience .zk-experience-opening-copy {
+  max-width: 70ch;
+}
+
+.zk-experience .zk-experience-opening-copy p:last-child {
+  margin-bottom: 0;
+  padding-left: 17px;
+  border-left: 3px solid var(--teal, #26b6ae);
+}
+
+.zk-experience .zk-experience-note {
+  padding: 25px 27px;
+  border: 1px solid #bed8d2;
+  border-radius: 6px 6px 30px 6px;
+  background: var(--mint, #dcefeb);
+}
+
+.zk-experience .zk-experience-note h3 {
+  font-size: 22px;
+}
+
+.zk-experience .zk-experience-note p {
+  color: #385664;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.zk-experience .zk-day-moments {
+  padding-top: 34px;
+  border-top: 1px solid var(--line, #d5dfe1);
+}
+
+.zk-experience .zk-day-moment-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zk-experience .zk-day-moment {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 24px 54px;
+  margin: 0;
+  padding: 31px 0;
+  border-top: 1px solid var(--line, #d5dfe1);
+}
+
+.zk-experience .zk-day-moment-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.zk-experience .zk-day-moment-heading > div {
+  min-width: 0;
+}
+
+.zk-experience .zk-day-moment-heading h3 {
+  max-width: 25ch;
+  margin-bottom: 0;
+}
+
+.zk-experience .zk-day-moment-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 37px;
+  height: 37px;
+  flex: none;
+  margin-top: 2px;
+  border: 1px solid #b7d5cf;
+  border-radius: 50%;
+  background: var(--mint, #dcefeb);
+  color: #2e6966;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.zk-experience .zk-day-moment-details {
+  margin: 0;
+  min-width: 0;
+}
+
+.zk-experience .zk-day-moment-details > div {
+  margin-bottom: 17px;
+}
+
+.zk-experience .zk-day-moment-details dt,
+.zk-experience .zk-team-agreements dt {
+  margin: 0 0 5px;
+  color: var(--navy, #123b63);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+.zk-experience .zk-day-moment-details dd,
+.zk-experience .zk-team-agreements dd {
+  margin: 0;
+}
+
+.zk-experience .zk-day-situation dd {
+  color: var(--muted, #586976);
+}
+
+.zk-experience .zk-day-moment-details .zk-day-own-choice {
+  margin-bottom: 0;
+  padding: 15px 18px;
+  border-left: 3px solid var(--teal, #26b6ae);
+  border-radius: 0 5px 5px 0;
+  background: var(--mint-light, #eaf5f2);
+}
+
+.zk-experience .zk-day-own-choice dd {
+  color: #385664;
+  font-size: 14px;
+}
+
+.zk-experience .zk-day-night {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 24px 42px;
+  margin-top: 8px;
+  padding: 30px 32px;
+  border: 1px solid #c4d1dc;
+  border-radius: 6px 30px 6px 6px;
+  background: var(--blue-light, #e2eaf1);
+}
+
+.zk-experience .zk-day-night-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.zk-experience .zk-day-night-heading > svg {
+  color: var(--navy, #123b63);
+  margin-top: 3px;
+}
+
+.zk-experience .zk-day-night h2 {
+  font-size: clamp(24px, 2.3vw, 29px);
+}
+
+.zk-experience .zk-day-night p {
+  font-size: 14px;
+}
+
+.zk-experience .zk-experience-agreements {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: 28px 54px;
+  margin-top: 43px;
+}
+
+.zk-experience .zk-experience-question-note {
+  padding: 23px 26px;
+  background: #fff;
+  border: 1px solid var(--line, #d5dfe1);
+  border-radius: 6px 6px 26px 6px;
+}
+
+.zk-experience .zk-experience-question-note > svg {
+  color: #2e7770;
+  margin-bottom: 13px;
+}
+
+.zk-experience .zk-experience-question-note h3 {
+  font-size: 21px;
+}
+
+.zk-experience .zk-experience-question-note ul {
+  margin: 0;
+  padding-left: 19px;
+}
+
+.zk-experience .zk-experience-question-note li {
+  margin-top: 10px;
+  padding-left: 3px;
+  color: #385664;
+  font-size: 14px;
+}
+
+.zk-experience .zk-experience-question-note li::marker {
+  color: #28756c;
+}
+
+.zk-experience .zk-experience-related {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 20px 54px;
+  margin-top: 42px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line, #d5dfe1);
+}
+
+.zk-experience .zk-experience-related h2 {
+  font-size: clamp(23px, 2.2vw, 28px);
+}
+
+.zk-experience .zk-experience-related nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 22px;
+}
+
+.zk-experience .zk-experience-related .zk-experience-link {
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line, #d5dfe1);
+  text-decoration: none;
+}
+
+.zk-experience .zk-experience-related .zk-experience-link svg {
+  margin-top: 3px;
+}
+
+.zk-experience .zk-experience-related .zk-experience-link:hover span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.zk-experience .zk-team-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 25px 54px;
+  margin-bottom: 36px;
+}
+
+.zk-experience .zk-team-introductions-note {
+  margin: 13px 0 0;
+  padding-left: 15px;
+  border-left: 2px solid #9bbdb5;
+  color: var(--muted, #586976);
+  font-size: 13px;
+}
+
+.zk-experience .zk-team-cooperation {
+  padding-top: 32px;
+  border-top: 1px solid var(--line, #d5dfe1);
+}
+
+.zk-experience .zk-team-cooperation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 42px;
+}
+
+.zk-experience .zk-team-cooperation-item {
+  position: relative;
+  min-width: 0;
+  padding: 25px 0 26px 43px;
+  border-top: 1px solid #c9d9d6;
+}
+
+.zk-experience .zk-team-cooperation-item p {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.zk-experience .zk-team-cooperation-item p:last-child {
+  margin-bottom: 0;
+}
+
+.zk-experience .zk-team-section-marker {
+  position: absolute;
+  top: 29px;
+  left: 0;
+  color: #2e7770;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.zk-experience .zk-team-agreements {
+  padding: 30px 32px;
+  margin-top: 14px;
+  background: var(--mint, #dcefeb);
+  border: 1px solid #bdd8d1;
+  border-radius: 6px 6px 30px 6px;
+}
+
+.zk-experience .zk-team-agreements .zk-experience-section-heading {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+
+.zk-experience .zk-team-agreements .zk-experience-section-heading p {
+  color: #385664;
+  font-size: 14px;
+}
+
+.zk-experience .zk-team-agreements dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 21px 40px;
+  margin: 0 0 18px;
+}
+
+.zk-experience .zk-team-agreements dl > div {
+  padding-top: 15px;
+  border-top: 1px solid #abcac2;
+}
+
+.zk-experience .zk-team-agreements dt {
+  font-size: 15px;
+}
+
+.zk-experience .zk-team-agreements dd {
+  color: #385664;
+  font-size: 14px;
+}
+
+.zk-experience .zk-team-expertise {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 28px 54px;
+  padding-top: 40px;
+  margin-top: 34px;
+  border-top: 1px solid var(--line, #d5dfe1);
+}
+
+.zk-experience .zk-team-expertise-intro > p {
+  color: var(--muted, #586976);
+}
+
+.zk-experience .zk-team-expertise-questions article {
+  padding: 21px 0;
+  border-bottom: 1px solid var(--line, #d5dfe1);
+}
+
+.zk-experience .zk-team-expertise-questions article:first-child {
+  padding-top: 0;
+}
+
+.zk-experience .zk-team-expertise-questions h3 {
+  font-size: 21px;
+  margin-bottom: 9px;
+}
+
+.zk-experience .zk-team-expertise-questions p {
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.zk-experience .zk-team-organisation {
+  max-width: 90ch;
+  padding-top: 32px;
+  margin-top: 37px;
+  border-top: 1px solid var(--line, #d5dfe1);
+}
+
+.zk-experience .zk-team-organisation h2 {
+  font-size: clamp(24px, 2.4vw, 30px);
+}
+
+.zk-experience .zk-team-introductions {
+  margin-bottom: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line, #d5dfe1);
+}
+
+.zk-experience .zk-team-introduction-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.zk-experience .zk-team-introduction {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--line, #d5dfe1);
+  border-radius: 7px 7px 26px 7px;
+  overflow: hidden;
+}
+
+.zk-experience .zk-team-introduction img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.zk-experience .zk-team-introduction > div {
+  padding: 24px;
+}
+
+.zk-experience .zk-team-introduction p {
+  font-size: 14px;
+}
+
+.zk-experience .zk-team-confirmed-expertise strong {
+  color: var(--navy, #123b63);
+  font-size: 13px;
+}
+
+.zk-experience .zk-team-confirmed-expertise ul {
+  padding-left: 18px;
+  margin: 6px 0 0;
+}
+
+.zk-experience .zk-team-confirmed-expertise li {
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .zk-experience .zk-experience-opening,
+  .zk-experience .zk-experience-agreements {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+    gap: 26px;
+  }
+
+  .zk-experience .zk-experience-section-heading,
+  .zk-experience .zk-day-moment,
+  .zk-experience .zk-day-night,
+  .zk-experience .zk-team-opening,
+  .zk-experience .zk-team-expertise,
+  .zk-experience .zk-experience-related {
+    column-gap: 28px;
+  }
+
+  .zk-experience .zk-experience-related nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .zk-experience .zk-experience-opening,
+  .zk-experience .zk-experience-section-heading,
+  .zk-experience .zk-day-moment,
+  .zk-experience .zk-day-night,
+  .zk-experience .zk-experience-agreements,
+  .zk-experience .zk-team-opening,
+  .zk-experience .zk-team-cooperation-grid,
+  .zk-experience .zk-team-agreements .zk-experience-section-heading,
+  .zk-experience .zk-team-agreements dl,
+  .zk-experience .zk-team-expertise,
+  .zk-experience .zk-experience-related,
+  .zk-experience .zk-team-introduction-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .zk-experience .zk-experience-opening {
+    padding-bottom: 30px;
+  }
+
+  .zk-experience .zk-experience-note,
+  .zk-experience .zk-experience-question-note,
+  .zk-experience .zk-team-agreements,
+  .zk-experience .zk-day-night {
+    padding: 23px;
+  }
+
+  .zk-experience .zk-day-moment {
+    padding-block: 25px;
+  }
+
+  .zk-experience .zk-day-moment-heading h3 {
+    max-width: none;
+  }
+
+  .zk-experience .zk-team-cooperation-grid {
+    gap: 0;
+  }
+
+  .zk-experience .zk-team-cooperation-item {
+    padding-block: 23px;
+  }
+
+  .zk-experience .zk-experience-agreements,
+  .zk-experience .zk-team-expertise {
+    margin-top: 29px;
+  }
+
+  .zk-experience .zk-team-expertise {
+    padding-top: 29px;
+  }
+
+  .zk-experience .zk-experience-related {
+    margin-top: 31px;
+    padding-top: 25px;
+    gap: 7px;
+  }
+
+  .zk-experience .zk-experience-related nav {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .zk-experience .zk-experience-note,
+  .zk-experience .zk-experience-question-note,
+  .zk-experience .zk-team-agreements,
+  .zk-experience .zk-day-night {
+    padding: 19px;
+  }
+
+  .zk-experience .zk-day-moment-heading {
+    gap: 11px;
+  }
+
+  .zk-experience .zk-day-moment-marker {
+    width: 31px;
+    height: 31px;
+  }
+
+  .zk-experience .zk-day-own-choice {
+    padding-inline: 14px;
+  }
+}
+
+/* Bevestigde teamfuncties: twee specialisten, drie begeleidings-/organisatierollen. */
+.zk-experience .zk-team-roles {
+  padding-top: 28px;
+  border-top: 1px solid var(--line, #d5dfe1);
+}
+
+.zk-experience .zk-team-role-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.zk-experience .zk-team-role-card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid #d0dfdb;
+  border-radius: 8px 8px 26px 8px;
+  background: #fff;
+}
+
+.zk-experience .zk-team-role-card:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+.zk-experience .zk-team-role-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  background: var(--mint, #dcefeb);
+  color: #286f68;
+}
+
+.zk-experience .zk-team-role-card h3 {
+  margin-bottom: 12px;
+  font-size: clamp(21px, 1.8vw, 25px);
+  overflow-wrap: anywhere;
+}
+
+.zk-experience .zk-team-role-card p {
+  flex: 1;
+  margin-bottom: 0;
+  color: var(--muted, #586976);
+  font-size: 14px;
+}
+
+.zk-experience .zk-team-role-card .zk-experience-eyebrow {
+  margin-bottom: 8px;
+  letter-spacing: 0.055em;
+}
+
+.zk-experience .zk-team-role-registration {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  margin-top: 18px;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background: var(--mint-light, #eaf5f2);
+  color: #245f59;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.zk-experience .zk-team-registrations {
+  margin: 30px 0 36px;
+  padding: 30px 32px;
+  border: 1px solid #bdd8d1;
+  border-radius: 8px 26px 8px 8px;
+  background: var(--mint-light, #eaf5f2);
+}
+
+.zk-experience .zk-team-registration-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 23px;
+}
+
+.zk-experience .zk-team-registration-grid article {
+  min-width: 0;
+  padding-top: 20px;
+  border-top: 1px solid #bdd4cd;
+}
+
+.zk-experience .zk-team-registration-grid h3 {
+  font-size: 21px;
+}
+
+.zk-experience .zk-team-registration-grid p {
+  font-size: 14px;
+  color: #385664;
+}
+
+.zk-experience .zk-team-registration-grid p:last-child {
+  margin-bottom: 0;
+}
+
+.zk-experience .zk-team-registration-statement {
+  font-weight: 600;
+}
+
+.zk-experience .zk-team-registration-note {
+  margin: 24px 0 0;
+  padding-top: 19px;
+  border-top: 1px solid #bdd4cd;
+  color: #385664;
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .zk-experience .zk-team-role-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .zk-experience .zk-team-role-card,
+  .zk-experience .zk-team-role-card:nth-child(-n + 2) {
+    grid-column: span 1;
+  }
+
+  .zk-experience .zk-team-role-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .zk-experience .zk-team-role-grid,
+  .zk-experience .zk-team-registration-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .zk-experience .zk-team-role-card {
+    padding: 23px;
+  }
+
+  .zk-experience .zk-team-role-icon {
+    margin-bottom: 16px;
+  }
+
+  .zk-experience .zk-team-registrations {
+    padding: 23px;
+    margin-block: 25px 30px;
+  }
+}
+
+@media (max-width: 400px) {
+  .zk-experience .zk-team-role-card,
+  .zk-experience .zk-team-registrations {
+    padding: 19px;
+  }
+}
