@@ -17,6 +17,7 @@ const rolesHtml = () => renderToStaticMarkup(createElement(TeamRoleCards));
 const main = () => render("/ons-team").body.match(/<main[\s\S]*?<\/main>/)![0];
 
 const expectedRoles = [
+  "GZ-psycholoog",
   "Gedragswetenschapper",
   "Orthopedagoog",
   "Jeugdzorgwerker C",
@@ -25,35 +26,36 @@ const expectedRoles = [
 ];
 
 describe("bevestigde teampagina en registratiegrenzen", () => {
-  it("presenteert exact vijf afzonderlijke functies in de opgegeven volgorde", () => {
+  it("presenteert exact zes afzonderlijke functies in de opgegeven volgorde", () => {
     expect(teamRoles.map(role => role.title)).toEqual(expectedRoles);
     const html = rolesHtml();
-    expect(html.match(/class="zk-team-role-card"/g)).toHaveLength(5);
+    expect(html.match(/class="zk-team-role-card"/g)).toHaveLength(6);
     expect(
       [...html.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map(match => match[1])
     ).toEqual(expectedRoles);
-    expect(new Set(teamRoles.map(role => role.id)).size).toBe(5);
+    expect(new Set(teamRoles.map(role => role.id)).size).toBe(6);
   });
 
-  it("houdt gedragswetenschapper en orthopedagoog verschillende professionals", () => {
+  it("houdt GZ-psycholoog, gedragswetenschapper en orthopedagoog verschillende professionals", () => {
     expect(main()).toContain(
-      "De gedragswetenschapper en orthopedagoog zijn verschillende professionals"
+      "De GZ-psycholoog, gedragswetenschapper en orthopedagoog zijn verschillende professionals"
     );
+    expect(rolesHtml()).toContain('id="team-role-gz-psycholoog"');
     expect(rolesHtml()).toContain('id="team-role-gedragswetenschapper"');
     expect(rolesHtml()).toContain('id="team-role-orthopedagoog"');
   });
 
-  it("vermeldt BIG uitsluitend bij de orthopedagoogkaart", () => {
+  it("vermeldt BIG uitsluitend bij de GZ-psycholoogkaart", () => {
     expect(
       teamRoles
         .filter(role => role.registration === "BIG-geregistreerd")
         .map(role => role.title)
-    ).toEqual(["Orthopedagoog"]);
+    ).toEqual(["GZ-psycholoog"]);
     const articles = [
       ...rolesHtml().matchAll(/<article[\s\S]*?<\/article>/g),
     ].map(match => match[0]);
-    expect(articles[1]).toContain("BIG-geregistreerd");
-    for (const index of [0, 2, 3, 4])
+    expect(articles[0]).toContain("BIG-geregistreerd");
+    for (const index of [1, 2, 3, 4, 5])
       expect(articles[index]).not.toContain("BIG-geregistreerd");
   });
 
@@ -66,22 +68,22 @@ describe("bevestigde teampagina en registratiegrenzen", () => {
     const articles = [
       ...rolesHtml().matchAll(/<article[\s\S]*?<\/article>/g),
     ].map(match => match[0]);
-    for (const index of [0, 2])
+    for (const index of [1, 3])
       expect(articles[index]).toContain("SKJ-geregistreerd");
-    for (const index of [1, 3, 4])
+    for (const index of [0, 2, 4, 5])
       expect(articles[index]).not.toContain("SKJ-geregistreerd");
     expect(
       rolesHtml().match(/class="zk-team-role-registration"/g)
     ).toHaveLength(3);
   });
 
-  it("toont de bevestigde SKJ-professionals en BIG-orthopedagoog in SSR", () => {
+  it("toont de bevestigde BIG-geregistreerde GZ-psycholoog en SKJ-medewerkers in SSR", () => {
     const html = main();
     expect(html).toContain(
-      "Binnen Zorgkompas Groep zijn SKJ-geregistreerde professionals werkzaam."
+      "Binnen Zorgkompas Groep is een GZ-psycholoog met BIG-registratie betrokken."
     );
     expect(html).toContain(
-      "Onze orthopedagoog beschikt over een BIG-registratie."
+      "Binnen Zorgkompas Groep werken SKJ-geregistreerde medewerkers."
     );
     expect(html).toContain(
       "niet bij de organisatie of automatisch bij ieder teamlid"
@@ -111,12 +113,12 @@ describe("bevestigde teampagina en registratiegrenzen", () => {
     const html = rolesHtml();
     expect(
       html.match(/class="zk-team-role-icon" aria-hidden="true"/g)
-    ).toHaveLength(5);
+    ).toHaveLength(6);
     for (const role of teamRoles)
       expect(html).toContain(`aria-labelledby="team-role-title-${role.id}"`);
   });
 
-  it.each(["orthopedagoog", "zorgmanager", "BIG", "SKJ"])(
+  it.each(["GZ-psycholoog", "orthopedagoog", "zorgmanager", "BIG", "SKJ"])(
     "maakt %s vindbaar in de lokale zoekindex",
     query => {
       expect(search(query).some(hit => hit.href === "/ons-team")).toBe(true);
@@ -129,9 +131,50 @@ describe("bevestigde teampagina en registratiegrenzen", () => {
 
   it("behoudt route-eigen metadata en Preview-noindex", () => {
     const page = experiencePages["/ons-team"];
-    expect(page.description).toContain("BIG-geregistreerde orthopedagoog");
+    expect(page.description).toContain("GZ-psycholoog met BIG-registratie");
+    expect(page.description).toContain("SKJ-geregistreerde medewerkers");
     expect(page.description.length).toBeLessThanOrEqual(160);
     expect(page.description.length).toBeGreaterThanOrEqual(50);
     expect(render("/ons-team").head).toContain('content="noindex, nofollow"');
+  });
+
+  it("verbindt alle zeven Fase 2-pagina's onderling en vermeldt BIG/SKJ en woonlocaties consistent", () => {
+    const phase2Pages = [
+      "/voor-jongeren",
+      "/voor-ouders",
+      "/voor-verwijzers",
+      "/over-ons",
+      "/werkwijze",
+      "/ons-team",
+      "/locaties",
+      "/locaties/de-linde",
+      "/locaties/de-eik",
+    ];
+    for (const route of phase2Pages) {
+      const rendered = render(route);
+      expect(rendered.status).toBe(200);
+      const content = rendered.body.match(/<main[\s\S]*?<\/main>/)![0];
+      if (route !== "/locaties/de-linde" && route !== "/locaties/de-eik") {
+        expect(content, route).toContain("GZ-psycholoog met BIG-registratie");
+        expect(content, route).toContain("SKJ-geregistreerde medewerkers");
+      }
+      if (route !== "/ons-team") {
+        expect(content, route).toContain('href="/ons-team"');
+      }
+      if (!route.startsWith("/locaties")) {
+        expect(content, route).toContain('href="/locaties"');
+      }
+    }
+    const teamMain = main();
+    for (const href of [
+      "/voor-jongeren",
+      "/voor-ouders",
+      "/voor-verwijzers",
+      "/over-ons",
+      "/werkwijze",
+      "/locaties",
+    ]) {
+      expect(teamMain).toContain(`href="${href}"`);
+    }
   });
 });

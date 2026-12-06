@@ -12,8 +12,17 @@ export type TeamRole = {
   registration?: string;
 };
 
-/** Functies en registratieclaims bevestigd door Zorgkompas op 5 december 2026. */
+/** Functies en registratieclaims bijgewerkt voor Fase 2 (GZ-psycholoog met BIG-registratie en SKJ-geregistreerde medewerkers). */
 export const teamRoles: readonly TeamRole[] = [
+  {
+    id: "gz-psycholoog",
+    title: "GZ-psycholoog",
+    focus: "Psychologische deskundigheid",
+    description:
+      "Brengt psychologische deskundigheid in rond ontwikkeling, draagkracht en passende begeleiding, en denkt mee met de jongere, begeleiders en het netwerk over wat helpt in het dagelijks leven.",
+    icon: "development",
+    registration: "BIG-geregistreerd",
+  },
   {
     id: "gedragswetenschapper",
     title: "Gedragswetenschapper",
@@ -30,7 +39,6 @@ export const teamRoles: readonly TeamRole[] = [
     description:
       "Brengt kennis van opvoeding en ontwikkeling in bij het afstemmen van de begeleiding op de jongere en diens omgeving.",
     icon: "development",
-    registration: "BIG-geregistreerd",
   },
   {
     id: "jeugdzorgwerker-c",
@@ -62,7 +70,7 @@ export const teamRoles: readonly TeamRole[] = [
 export const teamRolesContent = {
   title: "Verschillende functies, samen rond de jongere",
   intro:
-    "Ons team bestaat uit de onderstaande functies. De gedragswetenschapper en orthopedagoog zijn verschillende professionals, ieder met een eigen functie. Wie bij jouw begeleiding betrokken is, bespreek je bij de kennismaking.",
+    "Ons team bestaat uit zes functies, waaronder onze GZ-psycholoog met BIG-registratie en SKJ-geregistreerde medewerkers. De GZ-psycholoog, gedragswetenschapper en orthopedagoog zijn verschillende professionals, ieder met een eigen functie. Wie bij jouw begeleiding betrokken is, bespreek je bij de kennismaking.",
 };
 
 export const teamRegistrations = {
@@ -70,19 +78,20 @@ export const teamRegistrations = {
   title: "Professionele kennis, begrijpelijk uitgelegd",
   items: [
     {
-      id: "skj",
-      title: "SKJ-geregistreerde professionals",
+      id: "big",
+      title: "GZ-psycholoog met BIG-registratie",
       statement:
-        "Binnen Zorgkompas Groep zijn SKJ-geregistreerde professionals werkzaam.",
+        "Binnen Zorgkompas Groep is een GZ-psycholoog met BIG-registratie betrokken.",
       explanation:
-        "SKJ staat voor Stichting Kwaliteitsregister Jeugd. De registratie hoort bij de professional, niet bij de organisatie of automatisch bij ieder teamlid.",
+        "De BIG-registratie is een wettelijke, persoonsgebonden beroepsregistratie. Deze registratie hoort bij de GZ-psycholoog, niet bij de organisatie als geheel of automatisch bij ieder teamlid. We verbinden er geen onbevestigd behandelaanbod aan.",
     },
     {
-      id: "big",
-      title: "Onze orthopedagoog is BIG-geregistreerd",
-      statement: "Onze orthopedagoog beschikt over een BIG-registratie.",
+      id: "skj",
+      title: "SKJ-geregistreerde medewerkers",
+      statement:
+        "Binnen Zorgkompas Groep werken SKJ-geregistreerde medewerkers.",
       explanation:
-        "Dit is een persoonsgebonden beroepsregistratie. Deze vermelding geldt voor onze orthopedagoog; we verbinden er geen extra functietitel of behandelaanbod aan.",
+        "SKJ staat voor Stichting Kwaliteitsregister Jeugd. De registratie hoort bij de professional, niet bij de organisatie of automatisch bij ieder teamlid.",
     },
   ],
   note: "Voor jongeren, ouders en verwijzers: vraag gerust wie bij de begeleiding betrokken is en welke deskundigheid bij jouw vraag past. Een registratie vervangt niet het gesprek over passende ondersteuning.",

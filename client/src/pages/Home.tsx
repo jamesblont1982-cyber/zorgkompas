@@ -258,6 +258,15 @@ function StandardContent({ page, path }: { page: Page; path: string }) {
             Een dag bij Zorgkompas
           </ActionLink>
           <ActionLink href="/ons-team">Ons team en deskundigheid</ActionLink>
+          <ActionLink href="/locaties">Onze woonlocaties</ActionLink>
+          {path !== "/over-ons" && (
+            <ActionLink href="/over-ons">Over Zorgkompas Groep</ActionLink>
+          )}
+          {path === "/over-ons" && (
+            <ActionLink href="/voor-verwijzers">
+              Voor verwijzers en gemeenten
+            </ActionLink>
+          )}
         </nav>
       )}
       {page.faq && <Faq items={page.faq} formal={formalPaths.has(path)} />}

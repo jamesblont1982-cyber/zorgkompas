@@ -108,7 +108,7 @@ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
       "Kleinschalig wonen en begeleiding voor jongeren"
     );
     expect(html).toContain("zorgkompas-home-samen-op-pad");
-    expect(html).toContain("zorgkompas-home-samen-zelfstandiger");
+    expect(html).toContain("home-care-grid");
     expect(html).toContain("AI-gegenereerd sfeerbeeld");
     expect(html).toContain("Zorgkompas Groep Partners");
     expect(html).toContain('class="site-footer"');

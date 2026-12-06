@@ -219,7 +219,7 @@ export const teamContent = {
     title: "Weten bij wie je terechtkunt",
     paragraphs: [
       "Voor een jongere maakt het verschil wie luistert, afspraken uitlegt en meedenkt als iets lastig is. Zorgkompas begeleidt jongeren van 12 tot 23 jaar bij wonen en in hun eigen omgeving. Een mentor of persoonlijk begeleider is het vaste aanspreekpunt.",
-      "Maak kennis met de vijf functies binnen ons team en onze bevestigde beroepsregistraties. Samen stemmen we de begeleiding af vanuit Gentle Teaching en presentie, met persoonlijke doelen, evaluaties en aandacht voor het netwerk.",
+      "Maak kennis met de zes functies binnen ons team, waaronder onze GZ-psycholoog met BIG-registratie en SKJ-geregistreerde medewerkers. Samen stemmen we de begeleiding af vanuit Gentle Teaching en presentie, met persoonlijke doelen, evaluaties en aandacht voor het netwerk.",
     ],
     introductionsNote:
       "Je ziet hier onze functies, zonder namen of medewerkerfoto’s. Persoonlijke introducties kunnen later worden toegevoegd.",
@@ -288,15 +288,17 @@ export const teamContent = {
   related: {
     title: "De begeleiding in het dagelijks leven",
     links: [
-      {
-        href: "/een-dag-bij-zorgkompas",
-        label: "Een dag bij Zorgkompas: illustratieve oefenmomenten",
-      },
-      { href: "/locaties", label: "Vergelijk onze woonlocaties" },
+      { href: "/voor-jongeren", label: "Informatie voor jongeren" },
       { href: "/voor-ouders", label: "Meer informatie voor ouders en naasten" },
       {
         href: "/voor-verwijzers",
         label: "Afstemming voor verwijzers en gemeenten",
+      },
+      { href: "/over-ons", label: "Over Zorgkompas Groep" },
+      { href: "/locaties", label: "Vergelijk onze woonlocaties De Linde en De Eik" },
+      {
+        href: "/een-dag-bij-zorgkompas",
+        label: "Een dag bij Zorgkompas: illustratieve oefenmomenten",
       },
     ] satisfies ExperienceLink[],
   },
@@ -315,11 +317,11 @@ export const experiencePages: Record<string, Page> = {
   "/ons-team": {
     title: "Ons team en deskundigheid | Zorgkompas Groep",
     description:
-      "Maak kennis met de vijf functies van Zorgkompas Groep, onze SKJ-geregistreerde professionals en BIG-geregistreerde orthopedagoog. Samen rond de jongere.",
+      "Maak kennis met ons team bij Zorgkompas Groep: onze GZ-psycholoog met BIG-registratie, SKJ-geregistreerde medewerkers en vaste begeleiders rond de jongere.",
     eyebrow: "Ons team",
     heading: "Ons team en deskundigheid",
     intro:
-      "Vijf functies, ieder met een eigen bijdrage. Leer ons team kennen en lees hoe deskundigheid, een vast aanspreekpunt en samenwerking richting geven aan jouw begeleiding.",
+      "Zes functies, ieder met een eigen bijdrage. Maak kennis met onze GZ-psycholoog met BIG-registratie, SKJ-geregistreerde medewerkers en het vaste aanspreekpunt rond jouw begeleiding.",
   },
 };
 

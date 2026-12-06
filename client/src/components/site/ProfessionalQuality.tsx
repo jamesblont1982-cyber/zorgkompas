@@ -284,7 +284,7 @@ export function ProfessionalsContent() {
             </article>
           ))}
         </div>
-        <div className="zk-pq-grid zk-pq-grid--two zk-pq-grid--plain">
+        <div className="zk-pq-grid zk-pq-grid--three zk-pq-grid--plain">
           {professional.plan.coordination.map(item => (
             <article className="zk-pq-topic" key={item.title}>
               <h3>{item.title}</h3>
@@ -297,6 +297,7 @@ export function ProfessionalsContent() {
             {professional.plan.workingLabel}
           </TextLink>
           <TextLink href="/ons-team">{professional.plan.teamLabel}</TextLink>
+          <TextLink href="/over-ons">{professional.plan.aboutLabel}</TextLink>
           <TextLink href="/kwaliteit">
             {professional.plan.qualityLabel}
           </TextLink>

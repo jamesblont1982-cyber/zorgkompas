@@ -127,7 +127,7 @@ export const locationPresentation = {
       "De Linde in Babberich en De Eik in Arnhem bieden kleinschalig wonen met begeleiding voor jongeren van 12 tot 23 jaar. De kamerindeling verschilt. Welke plek past, hangt ook af van de hulpvraag en de ondersteuning die nodig is.",
     supportHeading: "Niet alleen een kamer, ook begeleiding",
     supportText:
-      "Een mentor of persoonlijk begeleider is je aanspreekpunt. Samen werk je aan persoonlijke doelen in een individueel begeleidingsplan. We evalueren hoe het gaat en stemmen af met ouders, naasten en betrokken professionals, passend bij jouw situatie en toestemming.",
+      "Een mentor of persoonlijk begeleider is je aanspreekpunt, met betrokkenheid van SKJ-geregistreerde medewerkers en onze GZ-psycholoog met BIG-registratie waar passend. Samen werk je aan persoonlijke doelen in een individueel begeleidingsplan. We evalueren hoe het gaat en stemmen af met ouders, naasten en betrokken professionals, passend bij jouw situatie en toestemming.",
     visitHeading: "Vragen over een woonplek?",
     visitText:
       "Wilt u de locatie leren kennen of meer weten over privéruimte, voorzieningen en bezoek? Bespreek uw vragen met ons. Ook de mogelijkheid om een locatie te bezoeken is een onderwerp voor overleg. Het openbare bezoekadres is niet automatisch het adres van een woonlocatie.",
@@ -169,6 +169,10 @@ export const locationPresentation = {
     { href: "/24-uursbegeleiding", label: "Lees over 24-uursbegeleiding" },
     { href: "/een-dag-bij-zorgkompas", label: "Een dag bij Zorgkompas" },
     { href: "/werkwijze", label: "Onze werkwijze en begeleidingsdoelen" },
+    { href: "/ons-team", label: "Ons team en deskundigheid" },
+    { href: "/voor-jongeren", label: "Informatie voor jongeren" },
+    { href: "/voor-ouders", label: "Voor ouders en naasten" },
+    { href: "/voor-verwijzers", label: "Voor verwijzers en gemeenten" },
   ],
 } as const;
 

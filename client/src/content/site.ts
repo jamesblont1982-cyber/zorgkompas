@@ -331,10 +331,10 @@ export const pages: Record<string, Page> = {
       "Zorgkompas Groep biedt kleinschalige woon- en ambulante begeleiding aan jongeren van 12 tot 23 jaar. We verbinden een betrouwbare relatie met concrete stappen in het dagelijks leven.",
     bodyTitle: "Wat ons drijft en hoe dat zichtbaar wordt",
     paragraphs: [
-      "Onze woonlocaties zijn De Linde in Babberich en De Eik in Arnhem. Daarnaast begeleiden we jongeren in hun eigen omgeving. We kijken naar de jongere achter de hulpvraag: wat gaat goed, wie zijn belangrijk en wat wil de jongere leren? Kleinschaligheid betekent hier dat begeleiding aansluit bij de persoonlijke situatie, niet dat iedereen hetzelfde traject volgt.",
+      "Onze woonlocaties zijn De Linde in Babberich (6 kamers: 3 kamers op de begane grond en 3 studio’s op de eerste verdieping) en De Eik in het Arnhemse Statenkwartier (3 kamers in totaal, waaronder 1 zelfstandige studio met een eigen badkamer en toilet). Daarnaast bieden we ambulante begeleiding in de eigen omgeving. We kijken naar de jongere achter de hulpvraag: wat gaat goed, wie zijn belangrijk en wat wil de jongere leren? Kleinschaligheid betekent hier dat begeleiding aansluit bij de persoonlijke situatie, niet dat iedereen hetzelfde traject volgt.",
       "Vanuit Gentle Teaching bouwen we aan een relatie waarin een jongere zich veilig, geaccepteerd en verbonden kan voelen. We benaderen jongeren met geduld en respect, ook als iets moeilijk gaat. De presentiebenadering betekent dat we aandachtig luisteren, aansluiten bij het dagelijks leven en samen onderzoeken wat op dat moment helpt.",
       "Een mentor of persoonlijk begeleider is het vaste aanspreekpunt. Met de jongere maken we een persoonlijk begeleidingsplan, volgen we de doelen en evalueren we wat helpt. Duidelijke afspraken geven structuur en laten ruimte om te oefenen, fouten te maken en eigen keuzes te ontwikkelen. Groei kan zichtbaar worden in zelf koken, overzicht houden over geld, naar school of werk gaan, emoties begrijpen of verantwoordelijkheid nemen voor een afspraak.",
-      "We werken samen met de jongere en betrekken ouders en verzorgers waar dat passend is. Met gemeenten, scholen en andere betrokken professionals stemmen we af over de ondersteuning en de doelen. Daarbij houden we rekening met de wensen, leeftijd en privacy van de jongere en de geldende afspraken over het delen van informatie.",
+      "Binnen Zorgkompas Groep werken SKJ-geregistreerde medewerkers en is een GZ-psycholoog met BIG-registratie betrokken. We werken samen met de jongere en betrekken ouders en verzorgers waar dat passend is. Met gemeenten, scholen en andere betrokken professionals stemmen we af over de ondersteuning en de doelen. Daarbij houden we rekening met de wensen, leeftijd en privacy van de jongere en de geldende afspraken over het delen van informatie.",
     ],
     topicsTitle: "Onze uitgangspunten in de praktijk",
     topics: [
@@ -354,9 +354,21 @@ export const pages: Record<string, Page> = {
       },
       {
         title: "Wie helpt bij de begeleiding?",
-        text: "Lees welke rol het vaste aanspreekpunt heeft en hoe de begeleiding samenkomt rond de jongere, diens doelen en het betrokken netwerk.",
+        text: "Lees hoe het vaste aanspreekpunt, onze SKJ-geregistreerde medewerkers en onze GZ-psycholoog met BIG-registratie samenwerken rond de jongere en het betrokken netwerk.",
         href: "/ons-team",
         label: "Ons team en de begeleidingsrollen",
+      },
+      {
+        title: "Onze woonlocaties: De Linde en De Eik",
+        text: "De Linde in Babberich (6 kamers: 3 kamers op de begane grond en 3 studio’s op de eerste verdieping) en De Eik in Arnhem (3 kamers in totaal, waaronder 1 zelfstandige studio met een eigen badkamer en toilet).",
+        href: "/locaties",
+        label: "Bekijk onze woonlocaties",
+      },
+      {
+        title: "Organisatiegegevens en contact",
+        text: "Zorgkompas Groep is geregistreerd onder KvK-nummer 95320938 en AGB-code 98108646. Ons openbare bezoekadres is Dorpsstraat 86, 6909 AP Babberich (op afspraak).",
+        href: "/contact",
+        label: "Neem contact op",
       },
     ],
   },
@@ -372,7 +384,7 @@ export const pages: Record<string, Page> = {
     paragraphs: [
       "Met Gentle Teaching staat een betrouwbare relatie centraal: je mag ervaren dat je erbij hoort en de moeite waard bent. We nemen tijd voor contact en bieden duidelijke, zorgzame structuur. Ook als iets niet lukt, blijven we respectvol en zoeken we samen welke steun helpt.",
       "De presentiebenadering betekent dat we aandachtig luisteren en je leren kennen in het dagelijks leven. Wat is voor jou belangrijk, wat gaat goed en waar loop je tegenaan? Daar sluiten we onze begeleiding en ons tempo op aan. Ouders, naasten en andere professionals worden betrokken waar dat passend en toegestaan is.",
-      "Bij het kennismaken verkennen we jouw situatie en of onze begeleiding aansluit. Dat is iets anders dan een automatische start na een eerste contact. In de begeleiding is een mentor of persoonlijk begeleider je vaste aanspreekpunt. Het verloop en de duur stemmen we af op jouw situatie; er is geen vaste trajectduur die voor iedereen geldt. De benadering geldt bij wonen én bij ambulante begeleiding, in een verschillende dagelijkse omgeving.",
+      "Bij het kennismaken verkennen we jouw situatie en of onze begeleiding aansluit. Dat is iets anders dan een automatische start na een eerste contact. In de begeleiding is een mentor of persoonlijk begeleider je vaste aanspreekpunt; waar nodig denken SKJ-geregistreerde medewerkers en onze GZ-psycholoog met BIG-registratie mee. Het verloop en de duur stemmen we af op jouw situatie; er is geen vaste trajectduur die voor iedereen geldt. De benadering geldt bij wonen én bij ambulante begeleiding, in een verschillende dagelijkse omgeving.",
     ],
     topicsTitle: "Van persoonlijke doelen naar dagelijks oefenen",
     topics: [
@@ -419,7 +431,7 @@ export const pages: Record<string, Page> = {
     bodyTitle: "Waar wil jij aan werken?",
     paragraphs: [
       "In een eerste gesprek leren we elkaar kennen. Wat gaat goed? Wat vind je moeilijk? Wat wil je anders? Je mag vragen stellen en iemand meenemen die je vertrouwt.",
-      "Woon je bij Zorgkompas, dan krijg je ondersteuning op een kleinschalige woonplek. Bij onze 24-uursbegeleiding is er een slaapdienst; de afspraken over hulp en bereikbaarheid bespreken we vooraf. Met ambulante begeleiding krijg je steun in je eigen omgeving, bijvoorbeeld thuis of in de wijk, zonder bij ons te wonen.",
+      "Woon je bij Zorgkompas, dan krijg je ondersteuning op een kleinschalige woonplek: De Linde in Babberich (6 kamers: 3 kamers op de begane grond en 3 studio’s op de eerste verdieping) of De Eik in Arnhem (3 kamers in totaal, waaronder 1 zelfstandige studio met een eigen badkamer en toilet). Bij onze 24-uursbegeleiding is er een slaapdienst; de afspraken over hulp en bereikbaarheid bespreken we vooraf. Met ambulante begeleiding krijg je steun in je eigen omgeving, bijvoorbeeld thuis of in de wijk, zonder bij ons te wonen.",
       "Als begeleiding passend is, kies je met je begeleider doelen. Misschien wil je een dagritme opbouwen, zelf koken, boodschappen doen, je huishouden of geld regelen, omgaan met gevoelens, naar school of werk gaan of contact met anderen onderhouden. We oefenen in kleine stappen en evalueren samen wat helpt. Vanuit Gentle Teaching en presentie blijven we luisteren en respectvol begeleiden als iets niet lukt. Je mag vertellen wat je prettig vindt en wat niet.",
     ],
     topicsTitle: "Jouw vragen, keuzes en mensen om je heen",
@@ -432,9 +444,15 @@ export const pages: Record<string, Page> = {
       },
       {
         title: "Wie is er voor jou?",
-        text: "Je mentor of persoonlijk begeleider is je vaste aanspreekpunt. Bij diegene kun je terecht met vragen over je begeleiding en de afspraken die je samen maakt.",
+        text: "Je mentor of persoonlijk begeleider is je vaste aanspreekpunt. Waar nodig denken ook SKJ-geregistreerde medewerkers en onze GZ-psycholoog met BIG-registratie mee over passende ondersteuning.",
         href: "/ons-team",
-        label: "Lees over de begeleidingsrollen",
+        label: "Lees over ons team en deskundigheid",
+      },
+      {
+        title: "Onze woonlocaties: De Linde en De Eik",
+        text: "Wonen in een dorpse omgeving in Babberich of dicht bij de stad in Arnhem? Bekijk de kamerindeling en omgeving van beide woonlocaties.",
+        href: "/locaties",
+        label: "Bekijk De Linde en De Eik",
       },
       {
         title: "Een dag bij Zorgkompas",
@@ -493,7 +511,7 @@ export const pages: Record<string, Page> = {
       "Zoekt u woon- of ambulante begeleiding voor een jongere van 12 tot 23 jaar? Hier leest u wat de jongere kan oefenen, hoe we doelen volgen en welke rol u en het netwerk kunnen hebben.",
     bodyTitle: "Uw rol, contact en evaluaties",
     paragraphs: [
-      "Wij begeleiden jongeren die ondersteuning nodig hebben bij wonen, structuur en het dagelijks leven. Wonen met begeleiding vindt plaats in De Linde in Babberich of De Eik in Arnhem; ambulante begeleiding bijvoorbeeld thuis of in de wijk. Samen beoordelen we of de hulpvraag en de benodigde ondersteuning aansluiten op ons aanbod.",
+      "Wij begeleiden jongeren die ondersteuning nodig hebben bij wonen, structuur en het dagelijks leven. Wonen met begeleiding vindt plaats in De Linde in Babberich (6 kamers: 3 kamers op de begane grond en 3 studio’s op de eerste verdieping) of De Eik in het Arnhemse Statenkwartier (3 kamers in totaal, waaronder 1 zelfstandige studio met een eigen badkamer en toilet); ambulante begeleiding vindt bijvoorbeeld thuis of in de wijk plaats. Samen beoordelen we of de hulpvraag en de benodigde ondersteuning aansluiten op ons aanbod.",
       "Gentle Teaching en presentie betekenen: vertrouwen opbouwen, aandachtig luisteren en aansluiten bij de jongere. Dat wordt concreet bij dagritme, omgaan met emoties, huishouden, koken, boodschappen, geld, school, werk en sociale contacten. De mentor of persoonlijk begeleider is het vaste aanspreekpunt. We werken met een persoonlijk begeleidingsplan en evalueren samen de doelen en passende steun. Bij de 24-uurswoonbegeleiding is er ’s nachts een slaapdienst; ambulante contact- en bereikbaarheidsafspraken worden apart besproken.",
       "Ouders en naasten kennen een jongere op een andere manier dan een begeleider. Die kennis is waardevol bij doelen en evaluaties. We bespreken uw rol, contact en het delen van informatie met het betrokken netwerk. Wensen, leeftijd, gezag of wettelijke vertegenwoordiging, toestemming en privacy spelen daarbij mee. Betrokken zijn betekent niet automatisch toegang hebben tot alle gegevens.",
     ],
@@ -504,6 +522,12 @@ export const pages: Record<string, Page> = {
         text: "Wonen met begeleiding of ondersteuning in de eigen omgeving: de hulpvraag bepaalt wat nodig is. Bekijk de verschillen en bespreek welke begeleiding en woonomgeving passen.",
         href: "/zorg-en-begeleiding",
         label: "Vergelijk de begeleiding",
+      },
+      {
+        title: "Woonlocaties: De Linde en De Eik",
+        text: "Bekijk de kamerindeling, begeleiding en woonomgeving van De Linde in Babberich en De Eik in Arnhem.",
+        href: "/locaties",
+        label: "Vergelijk onze woonlocaties",
       },
       {
         title: "Kennismaken en aanmelden",
@@ -524,8 +548,8 @@ export const pages: Record<string, Page> = {
         label: "Een dag bij Zorgkompas",
       },
       {
-        title: "Het vaste aanspreekpunt",
-        text: "De mentor of persoonlijk begeleider helpt om vragen, doelen en afspraken te verbinden. Lees de uitleg over rollen en samenwerking rond de jongere.",
+        title: "Het vaste aanspreekpunt en deskundigheid",
+        text: "De mentor of persoonlijk begeleider verbindt vragen, doelen en afspraken. Waar nodig denken SKJ-geregistreerde medewerkers en onze GZ-psycholoog met BIG-registratie mee.",
         href: "/ons-team",
         label: "Ons team en de begeleidingsrollen",
       },

@@ -153,6 +153,14 @@ export function LocationDetail({ location }: { location: Location }) {
           <span className="eyebrow">De bevestigde kamerindeling</span>
           <h2 id={roomsId}>Woonruimte in {location.name}</h2>
           <p>{location.description}</p>
+          <dl className="location-room-features">
+            {location.features.map(feature => (
+              <div key={feature.title}>
+                <dt>{feature.title}</dt>
+                <dd>{feature.text}</dd>
+              </div>
+            ))}
+          </dl>
           <div className="location-room-questions">
             <h3>{roomQuestions.heading}</h3>
             <p>{roomQuestions.text}</p>

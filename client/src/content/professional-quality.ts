@@ -198,9 +198,14 @@ export const professionalsContent = {
         title: "Samen met ouders en netwerk",
         text: "We betrekken ouders, naasten, gemeente, school en andere professionals waar dat passend is. Stem rollen, overleg en informatieafspraken af op leeftijd, bevoegdheid, toestemming en geldende regels. Betrokkenheid betekent niet automatisch toegang tot alle gegevens.",
       },
+      {
+        title: "Team en beroepsregistraties",
+        text: "Binnen Zorgkompas Groep werken SKJ-geregistreerde medewerkers en is een GZ-psycholoog met BIG-registratie betrokken. Registraties zijn persoonsgebonden en gelden voor de betreffende professional, niet voor de organisatie als geheel. Bespreek bij het eerste overleg welke deskundigheid aansluit bij de begeleidingsvraag.",
+      },
     ],
     workingLabel: "Meer over onze werkwijze",
     teamLabel: "Ons team en deskundigheid",
+    aboutLabel: "Over Zorgkompas Groep",
     qualityLabel: "Kwaliteit en ondersteuning",
   },
   funding: {
