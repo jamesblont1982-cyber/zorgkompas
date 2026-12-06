@@ -30,15 +30,15 @@ describe("hulpwijzer en visuele aanmeldroute", () => {
     ]);
     expect(helpAudiences.map(role => role.label)).toEqual([
       "Jongeren",
-      "Ouders",
-      "Verwijzers",
+      "Ouders & naasten",
+      "Verwijzers & gemeenten",
     ]);
     expect(helpAudiences.map(role => role.href)).toEqual([
       "/voor-jongeren",
       "/voor-ouders",
       "/voor-verwijzers",
     ]);
-    expect(helpGuide.title).toBe("Waar zoekt u informatie over?");
+    expect(helpGuide.title).toBe("Voor wie zoekt u informatie?");
     expect(helpOptions.map(option => option.href)).toEqual([
       "/24-uursbegeleiding",
       "/ambulante-begeleiding",
@@ -57,10 +57,10 @@ describe("hulpwijzer en visuele aanmeldroute", () => {
     expect(html.indexOf('id="voor-wie"')).toBeLessThan(
       html.indexOf('id="begeleiding"')
     );
-    expect(html).toContain("Waar zoekt u informatie over?");
+    expect(html).toContain("Voor wie zoekt u informatie?");
     expect(html).toContain("Jongeren");
-    expect(html).toContain("Ouders");
-    expect(html).toContain("Verwijzers");
+    expect(html).toContain("Ouders &amp; naasten");
+    expect(html).toContain("Verwijzers &amp; gemeenten");
   });
   it("biedt drie native keuzes zonder persoonlijke invoer en een no-JavaScript-terugval", () => {
     const html = renderToStaticMarkup(createElement(HelpGuide));
@@ -128,7 +128,7 @@ describe("hulpwijzer en visuele aanmeldroute", () => {
     const home = main("/");
     expect(home).not.toContain('class="contact-start-steps"');
     expect(home).not.toContain('id="aanmeldstap-');
-    expect(home).toContain("Waar zoekt u informatie over?");
+    expect(home).toContain("Voor wie zoekt u informatie?");
     const audiences = home.match(
       /<section id="voor-wie" class="zk-help-guide home-audiences" aria-labelledby="help-guide-title">([\s\S]*?)<\/section>/
     )![1];

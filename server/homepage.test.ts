@@ -65,7 +65,10 @@ describe("compact homepage", () => {
     const html = main(markup());
     expect(html.match(/id="voor-wie"/g)).toHaveLength(1);
     expect(html.match(/class="zk-help-guide home-audiences"/g)).toHaveLength(1);
-    expect(html).toContain("Waar zoekt u informatie over?");
+    expect(html).toContain("Voor wie zoekt u informatie?");
+    expect(html).toContain(
+      "Kies wat bij uw situatie past en ga direct naar de juiste uitleg."
+    );
     expect(html).not.toMatch(/audience-band|people-section|person-card/);
     expect(html.indexOf('class="hero"')).toBeLessThan(
       html.indexOf('id="voor-wie"')
@@ -79,7 +82,21 @@ describe("compact homepage", () => {
         /<span class="home-audience-label">([^<]+)<\/span>/g
       ),
     ].map(match => match[1]);
-    expect(labels).toEqual(["Jongeren", "Ouders", "Verwijzers"]);
+    expect(labels).toEqual([
+      "Jongeren",
+      "Ouders &amp; naasten",
+      "Verwijzers &amp; gemeenten",
+    ]);
+    const subtitles = [
+      ...audienceSection.matchAll(
+        /<span class="home-audience-subtitle">([^<]+)<\/span>/g
+      ),
+    ].map(match => match[1]);
+    expect(subtitles).toEqual([
+      "12 tot 23 jaar: wonen &amp; begeleiding",
+      "ouders, verzorgers, pleegouders &amp; voogden",
+      "consulenten, GI&#x27;s &amp; professionals",
+    ]);
     for (const path of ["/voor-jongeren", "/voor-ouders", "/voor-verwijzers"]) {
       expect(audienceSection).toContain(`href="${path}"`);
     }

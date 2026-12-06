@@ -177,7 +177,7 @@ describe("eenduidige contactmogelijkheden", () => {
   });
   it("behoudt Home-contact en aparte aanmeldinformatie zonder de hulpwijzer te verbouwen", () => {
     const html = main("/");
-    expect(html).toContain("Waar zoekt u informatie over?");
+    expect(html).toContain("Voor wie zoekt u informatie?");
     expect(html).toContain('href="/contact"');
     expect(html.match(/class="zk-help-guide home-audiences"/g)).toHaveLength(1);
     expect(main("/aanmelden").match(/id="aanmeldstap-/g)).toHaveLength(5);

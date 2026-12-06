@@ -633,7 +633,7 @@
   }
 }
 
-/* Bevestigde teamfuncties: zes rollen in een evenwichtig 3x2-raster op desktop. */
+/* Bevestigde teamfuncties: vijf rollen in een evenwichtig 2+3-raster op desktop. */
 .zk-experience .zk-team-roles {
   padding-top: 28px;
   border-top: 1px solid var(--line, #d5dfe1);
@@ -641,11 +641,12 @@
 
 .zk-experience .zk-team-role-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 20px;
 }
 
 .zk-experience .zk-team-role-card {
+  grid-column: span 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -654,6 +655,10 @@
   border: 1px solid #d0dfdb;
   border-radius: 8px 8px 26px 8px;
   background: #fff;
+}
+
+.zk-experience .zk-team-role-card:nth-child(-n + 2) {
+  grid-column: span 3;
 }
 
 .zk-experience .zk-team-role-icon {
@@ -751,6 +756,15 @@
   .zk-experience .zk-team-role-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .zk-experience .zk-team-role-card,
+  .zk-experience .zk-team-role-card:nth-child(-n + 2) {
+    grid-column: auto;
+  }
+
+  .zk-experience .zk-team-role-card:last-child {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 700px) {
@@ -758,6 +772,10 @@
   .zk-experience .zk-team-registration-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
+  }
+
+  .zk-experience .zk-team-role-card:last-child {
+    grid-column: auto;
   }
 
   .zk-experience .zk-team-role-card {

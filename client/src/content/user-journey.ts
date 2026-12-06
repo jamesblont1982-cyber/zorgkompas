@@ -29,7 +29,7 @@ export const helpAudiences: readonly {
   },
   {
     id: "ouders",
-    label: "Ouders",
+    label: "Ouders & naasten",
     shortLabel: "Voor ouders en verzorgers",
     href: "/voor-ouders",
     detailLabel: "Meer informatie voor ouders en naasten",
@@ -37,7 +37,7 @@ export const helpAudiences: readonly {
   },
   {
     id: "verwijzers",
-    label: "Verwijzers",
+    label: "Verwijzers & gemeenten",
     shortLabel: "Voor verwijzers",
     href: "/voor-verwijzers",
     detailLabel: "Meer informatie voor verwijzers",
@@ -77,8 +77,8 @@ export const helpOptions = [
 ] as const;
 
 export const helpGuide = {
-  title: "Waar zoekt u informatie over?",
-  intro: "Kies uw ingang en vind de informatie die bij u past.",
+  title: "Voor wie zoekt u informatie?",
+  intro: "Kies wat bij uw situatie past en ga direct naar de juiste uitleg.",
   firstStep: "Voor wie zoek je informatie?",
   secondStep: "Wat wil je weten?",
   back: "Andere situatie kiezen",

@@ -149,7 +149,12 @@ export function HomeRenewal() {
                     aria-label={item.ariaLabel}
                   >
                     <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
-                    <span className="home-audience-label">{item.label}</span>
+                    <span className="home-audience-copy">
+                      <span className="home-audience-label">{item.label}</span>
+                      <span className="home-audience-subtitle">
+                        {item.subtitle}
+                      </span>
+                    </span>
                     <ArrowUpRight size={18} aria-hidden="true" />
                   </Link>
                 );

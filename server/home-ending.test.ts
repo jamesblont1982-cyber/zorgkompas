@@ -27,7 +27,7 @@ describe("compacte homepageafsluiting", () => {
     expect(html).not.toMatch(
       /faq-section|home-faq|<details|vacancy-preview|contact-start-steps/
     );
-    expect(html).toContain("Waar zoekt u informatie over?");
+    expect(html).toContain("Voor wie zoekt u informatie?");
     expect(html.match(/class="home-jobs"/g)).toHaveLength(1);
     expect(html.match(/class="home-contact"/g)).toHaveLength(1);
     expect(html.indexOf('class="home-jobs"')).toBeLessThan(

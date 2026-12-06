@@ -19,30 +19,30 @@ const main = () => render("/ons-team").body.match(/<main[\s\S]*?<\/main>/)![0];
 const expectedRoles = [
   "GZ-psycholoog",
   "Gedragswetenschapper",
-  "Orthopedagoog",
   "Jeugdzorgwerker C",
   "Jeugdzorgwerker D",
   "Zorgmanager",
 ];
 
 describe("bevestigde teampagina en registratiegrenzen", () => {
-  it("presenteert exact zes afzonderlijke functies in de opgegeven volgorde", () => {
+  it("presenteert exact vijf afzonderlijke functies in de opgegeven volgorde zonder orthopedagoog", () => {
     expect(teamRoles.map(role => role.title)).toEqual(expectedRoles);
     const html = rolesHtml();
-    expect(html.match(/class="zk-team-role-card"/g)).toHaveLength(6);
+    expect(html.match(/class="zk-team-role-card"/g)).toHaveLength(5);
     expect(
       [...html.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map(match => match[1])
     ).toEqual(expectedRoles);
-    expect(new Set(teamRoles.map(role => role.id)).size).toBe(6);
+    expect(new Set(teamRoles.map(role => role.id)).size).toBe(5);
+    expect(html).not.toMatch(/orthopedagoog/i);
   });
 
-  it("houdt GZ-psycholoog, gedragswetenschapper en orthopedagoog verschillende professionals", () => {
+  it("houdt GZ-psycholoog en gedragswetenschapper verschillende professionals", () => {
     expect(main()).toContain(
-      "De GZ-psycholoog, gedragswetenschapper en orthopedagoog zijn verschillende professionals"
+      "De GZ-psycholoog en de gedragswetenschapper zijn verschillende professionals"
     );
     expect(rolesHtml()).toContain('id="team-role-gz-psycholoog"');
     expect(rolesHtml()).toContain('id="team-role-gedragswetenschapper"');
-    expect(rolesHtml()).toContain('id="team-role-orthopedagoog"');
+    expect(main()).not.toMatch(/orthopedagoog/i);
   });
 
   it("vermeldt BIG uitsluitend bij de GZ-psycholoogkaart", () => {
@@ -55,7 +55,7 @@ describe("bevestigde teampagina en registratiegrenzen", () => {
       ...rolesHtml().matchAll(/<article[\s\S]*?<\/article>/g),
     ].map(match => match[0]);
     expect(articles[0]).toContain("BIG-geregistreerd");
-    for (const index of [1, 2, 3, 4, 5])
+    for (const index of [1, 2, 3, 4])
       expect(articles[index]).not.toContain("BIG-geregistreerd");
   });
 
@@ -68,9 +68,9 @@ describe("bevestigde teampagina en registratiegrenzen", () => {
     const articles = [
       ...rolesHtml().matchAll(/<article[\s\S]*?<\/article>/g),
     ].map(match => match[0]);
-    for (const index of [1, 3])
+    for (const index of [1, 2])
       expect(articles[index]).toContain("SKJ-geregistreerd");
-    for (const index of [0, 2, 4, 5])
+    for (const index of [0, 3, 4])
       expect(articles[index]).not.toContain("SKJ-geregistreerd");
     expect(
       rolesHtml().match(/class="zk-team-role-registration"/g)
@@ -113,12 +113,12 @@ describe("bevestigde teampagina en registratiegrenzen", () => {
     const html = rolesHtml();
     expect(
       html.match(/class="zk-team-role-icon" aria-hidden="true"/g)
-    ).toHaveLength(6);
+    ).toHaveLength(5);
     for (const role of teamRoles)
       expect(html).toContain(`aria-labelledby="team-role-title-${role.id}"`);
   });
 
-  it.each(["GZ-psycholoog", "orthopedagoog", "zorgmanager", "BIG", "SKJ"])(
+  it.each(["GZ-psycholoog", "gedragswetenschapper", "zorgmanager", "BIG", "SKJ"])(
     "maakt %s vindbaar in de lokale zoekindex",
     query => {
       expect(search(query).some(hit => hit.href === "/ons-team")).toBe(true);

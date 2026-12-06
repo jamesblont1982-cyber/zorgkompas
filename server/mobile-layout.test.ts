@@ -78,7 +78,7 @@ describe("mobile-first refinements without losing care information", () => {
     const html = main(markup());
     expect(html).not.toContain('class="contact-banner home-contact"');
     expect(html).not.toContain('class="contact-start-steps"');
-    expect(html).toContain("Waar zoekt u informatie over?");
+    expect(html).toContain("Voor wie zoekt u informatie?");
     expect(html.match(/class="home-contact"/g)).toHaveLength(1);
     expect(rule(homePhone, ".home-renewal .home-contact-channels")).toContain(
       "flex-direction: column"

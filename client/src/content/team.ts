@@ -33,14 +33,6 @@ export const teamRoles: readonly TeamRole[] = [
     registration: "SKJ-geregistreerd",
   },
   {
-    id: "orthopedagoog",
-    title: "Orthopedagoog",
-    focus: "Opvoeding en ontwikkeling",
-    description:
-      "Brengt kennis van opvoeding en ontwikkeling in bij het afstemmen van de begeleiding op de jongere en diens omgeving.",
-    icon: "development",
-  },
-  {
     id: "jeugdzorgwerker-c",
     title: "Jeugdzorgwerker C",
     focus: "Persoonlijke begeleiding",
@@ -70,7 +62,7 @@ export const teamRoles: readonly TeamRole[] = [
 export const teamRolesContent = {
   title: "Verschillende functies, samen rond de jongere",
   intro:
-    "Ons team bestaat uit zes functies, waaronder onze GZ-psycholoog met BIG-registratie en SKJ-geregistreerde medewerkers. De GZ-psycholoog, gedragswetenschapper en orthopedagoog zijn verschillende professionals, ieder met een eigen functie. Wie bij jouw begeleiding betrokken is, bespreek je bij de kennismaking.",
+    "Ons team bestaat uit vijf functies, waaronder onze GZ-psycholoog met BIG-registratie en SKJ-geregistreerde medewerkers. De GZ-psycholoog en de gedragswetenschapper zijn verschillende professionals, ieder met een eigen functie. Wie bij jouw begeleiding betrokken is, bespreek je bij de kennismaking.",
 };
 
 export const teamRegistrations = {

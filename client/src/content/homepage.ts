@@ -11,9 +11,10 @@ export const homepageCopy = {
   offerTitleLine2: "Op de plek die past.",
   offerIntro:
     "Van wonen met begeleiding tot ondersteuning thuis. We kijken naar de jongere, de omgeving en wat er nodig is om verder te komen.",
-  audienceEyebrow: "Een duidelijke ingang",
-  audienceHeading: "Waar zoekt u informatie over?",
-  audienceIntro: "Kies uw ingang en vind de informatie die bij u past.",
+  audienceEyebrow: "Voor wie",
+  audienceHeading: "Voor wie zoekt u informatie?",
+  audienceIntro:
+    "Kies wat bij uw situatie past en ga direct naar de juiste uitleg.",
   audiencePrivacy: "Geen persoonlijke of medische gegevens nodig.",
   methodHeading: "Zo begeleiden we",
   methodIntro:
@@ -90,20 +91,23 @@ export const homeAudiences = [
   {
     id: "jongeren",
     label: "Jongeren",
+    subtitle: "12 tot 23 jaar: wonen & begeleiding",
     href: "/voor-jongeren",
-    ariaLabel: "Jongeren — bekijk informatie voor jongeren",
+    ariaLabel: "Jongeren — 12 tot 23 jaar: wonen en begeleiding",
   },
   {
     id: "ouders",
-    label: "Ouders",
+    label: "Ouders & naasten",
+    subtitle: "ouders, verzorgers, pleegouders & voogden",
     href: "/voor-ouders",
-    ariaLabel: "Ouders — bekijk informatie voor ouders en naasten",
+    ariaLabel: "Ouders en naasten — ouders, verzorgers, pleegouders en voogden",
   },
   {
     id: "verwijzers",
-    label: "Verwijzers",
+    label: "Verwijzers & gemeenten",
+    subtitle: "consulenten, GI's & professionals",
     href: "/voor-verwijzers",
-    ariaLabel: "Verwijzers — bekijk informatie voor gemeenten en verwijzers",
+    ariaLabel: "Verwijzers en gemeenten — consulenten, GI's en professionals",
   },
 ] as const;
 
@@ -129,7 +133,7 @@ export const homeLocationPhotos = {
 
 export const extraHomepageSearchText = [
   ...Object.values(homepageCopy),
-  ...homeAudiences.map(item => item.label),
+  ...homeAudiences.flatMap(item => [item.label, item.subtitle]),
   ...homeOffer.flatMap(item => [
     item.label,
     item.title,
