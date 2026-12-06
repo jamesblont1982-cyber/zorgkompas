@@ -61,6 +61,66 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+.home-renewal .zk-help-guide.home-audiences {
+  padding-block: 22px 18px;
+}
+.home-renewal .home-audiences a.zk-help-choice {
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.home-renewal .home-audiences a.zk-help-choice:hover,
+.home-renewal .home-audiences a.zk-help-choice:focus-visible {
+  background: var(--mint);
+  border-color: var(--teal-dark);
+  color: var(--navy);
+}
+.home-renewal .home-audiences a.zk-help-choice:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+.home-renewal .home-offer-heading {
+  align-items: flex-end;
+  margin-bottom: 30px;
+}
+.home-renewal .home-offer .home-offer-heading h2 {
+  font-size: clamp(29px, 3vw, 40px);
+  line-height: 1.15;
+}
+.home-renewal .home-care-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.home-renewal .home-care-grid .care-card {
+  border-radius: 12px;
+  padding: 28px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.home-renewal .home-care-grid .care-label {
+  font-size: 12px;
+}
+.home-renewal .home-care-grid .care-card li {
+  font-size: 13.5px;
+}
+.home-renewal .home-care-grid .care-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(18, 59, 99, 0.08);
+}
+.home-renewal .home-care-grid .care-link {
+  min-height: 44px;
+}
+@media (max-width: 960px) {
+  .home-renewal .home-offer-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .home-renewal .home-care-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .home-renewal .home-chapter {
   padding-block: 48px;
 }
@@ -384,6 +444,16 @@
   .home-renewal .hero-visual {
     border-radius: 7px 7px 30px 7px;
   }
+  .home-renewal .home-audiences {
+    padding-block: 14px 18px;
+  }
+  .home-renewal .home-care-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .home-renewal .home-care-grid .care-card {
+    padding: 24px;
+  }
   .home-renewal .home-chapter {
     padding-block: 32px;
   }
@@ -498,7 +568,11 @@
     animation: none;
   }
   .home-renewal .zk-help-choice,
-  .home-renewal .zk-help-option {
+  .home-renewal .zk-help-option,
+  .home-renewal .home-care-grid .care-card {
     transition: none;
+  }
+  .home-renewal .home-care-grid .care-card:hover {
+    transform: none;
   }
 }

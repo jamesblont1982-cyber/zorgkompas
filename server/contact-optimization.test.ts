@@ -179,7 +179,7 @@ describe("eenduidige contactmogelijkheden", () => {
     const html = main("/");
     expect(html).toContain("Waar zoekt u informatie over?");
     expect(html).toContain('href="/contact"');
-    expect(html.match(/class="zk-help-guide"/g)).toHaveLength(1);
+    expect(html.match(/class="zk-help-guide home-audiences"/g)).toHaveLength(1);
     expect(main("/aanmelden").match(/id="aanmeldstap-/g)).toHaveLength(5);
     expect(pages["/aanmelden"].eyebrow).toBe("Aanmelden");
     expect(pages["/contact"].eyebrow).toBe("Contact");

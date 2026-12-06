@@ -12,23 +12,25 @@ export type NavigationItem = NavigationLink & {
 
 export const navigation: NavigationItem[] = [
   {
+    id: "doelgroepen",
+    label: "Voor wie",
+    href: "/voor-jongeren",
+    children: [
+      { label: "Jongeren", href: "/voor-jongeren" },
+      { label: "Ouders & naasten", href: "/voor-ouders" },
+      { label: "Gemeenten & verwijzers", href: "/voor-verwijzers" },
+      { label: "18 jaar en dan?", href: "/18-jaar-en-dan" },
+    ],
+  },
+  {
     id: "begeleiding",
-    label: "Aanbod",
+    label: "Zorgaanbod",
     href: "/zorg-en-begeleiding",
     children: [
       { label: "Alle begeleiding", href: "/zorg-en-begeleiding" },
       { label: "24-uursbegeleiding", href: "/24-uursbegeleiding" },
       { label: "Ambulante begeleiding", href: "/ambulante-begeleiding" },
       { label: "Kamers & studio", href: "/wonen-en-studios" },
-    ],
-  },
-  {
-    id: "werkwijze",
-    label: "Werkwijze",
-    href: "/werkwijze",
-    children: [
-      { label: "Onze werkwijze", href: "/werkwijze" },
-      { label: "Een dag bij Zorgkompas", href: "/een-dag-bij-zorgkompas" },
     ],
   },
   {
@@ -44,6 +46,15 @@ export const navigation: NavigationItem[] = [
     ],
   },
   {
+    id: "werkwijze",
+    label: "Werkwijze",
+    href: "/werkwijze",
+    children: [
+      { label: "Onze werkwijze", href: "/werkwijze" },
+      { label: "Een dag bij Zorgkompas", href: "/een-dag-bij-zorgkompas" },
+    ],
+  },
+  {
     id: "over-ons",
     label: "Over ons",
     href: "/over-ons",
@@ -51,21 +62,10 @@ export const navigation: NavigationItem[] = [
       { label: "Over Zorgkompas", href: "/over-ons" },
       { label: "Ons team & deskundigheid", href: "/ons-team" },
       { label: "Kwaliteit & ondersteuning", href: "/kwaliteit" },
-      { label: "Klachten", href: "/klachten" },
       { label: "Kennis & downloads", href: "/kennisplein" },
+      { label: "Klachten", href: "/klachten" },
       { label: "Vacatures", href: "/werken-bij#vacancies-title" },
       { label: "Stages (MBO & HBO)", href: "/werken-bij#stages" },
-    ],
-  },
-  {
-    id: "doelgroepen",
-    label: "Voor ouders en verwijzers",
-    href: "/voor-ouders",
-    children: [
-      { label: "Voor jongeren", href: "/voor-jongeren" },
-      { label: "Voor ouders & naasten", href: "/voor-ouders" },
-      { label: "Verwijzers & gemeenten", href: "/voor-verwijzers" },
-      { label: "18 jaar en dan?", href: "/18-jaar-en-dan" },
     ],
   },
   {

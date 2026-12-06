@@ -23,11 +23,11 @@ function markup(component: typeof Header, path = "/") {
 describe("header dropdown navigation", () => {
   it("renders the six requested primary headings in order with unique group IDs", () => {
     expect(navigation.map(item => item.label)).toEqual([
-      "Aanbod",
-      "Werkwijze",
+      "Voor wie",
+      "Zorgaanbod",
       "Woonlocaties",
+      "Werkwijze",
       "Over ons",
-      "Voor ouders en verwijzers",
       "Contact & aanmelden",
     ]);
     expect(new Set(navigation.map(item => item.id)).size).toBe(
@@ -36,7 +36,8 @@ describe("header dropdown navigation", () => {
   });
 
   it("names the existing residential detail entrance Kamers & studio", () => {
-    const living = navigation[0].children!.find(
+    const offerGroup = navigation.find(item => item.id === "begeleiding")!;
+    const living = offerGroup.children!.find(
       item => item.href === "/wonen-en-studios"
     );
     expect(living?.label).toBe("Kamers & studio");
@@ -45,7 +46,11 @@ describe("header dropdown navigation", () => {
   });
 
   it("keeps all four offer links and both houses reachable through their existing groups", () => {
-    expect(navigation[0].children?.map(child => child.href)).toEqual([
+    expect(
+      navigation
+        .find(item => item.id === "begeleiding")
+        ?.children?.map(child => child.href)
+    ).toEqual([
       "/zorg-en-begeleiding",
       "/24-uursbegeleiding",
       "/ambulante-begeleiding",
@@ -54,11 +59,11 @@ describe("header dropdown navigation", () => {
     expect(
       navigation.filter(item => item.children?.length).map(item => item.id)
     ).toEqual([
-      "begeleiding",
-      "werkwijze",
-      "locaties",
-      "over-ons",
       "doelgroepen",
+      "begeleiding",
+      "locaties",
+      "werkwijze",
+      "over-ons",
       "contact",
     ]);
     expect(navigation.find(item => item.id === "locaties")?.children).toEqual([
@@ -72,9 +77,9 @@ describe("header dropdown navigation", () => {
     expect(
       navigation.find(item => item.id === "doelgroepen")?.children
     ).toEqual([
-      { label: "Voor jongeren", href: "/voor-jongeren" },
-      { label: "Voor ouders & naasten", href: "/voor-ouders" },
-      { label: "Verwijzers & gemeenten", href: "/voor-verwijzers" },
+      { label: "Jongeren", href: "/voor-jongeren" },
+      { label: "Ouders & naasten", href: "/voor-ouders" },
+      { label: "Gemeenten & verwijzers", href: "/voor-verwijzers" },
       { label: "18 jaar en dan?", href: "/18-jaar-en-dan" },
     ]);
     expect(navigation.find(item => item.id === "werkwijze")?.children).toEqual([
@@ -133,8 +138,9 @@ describe("header dropdown navigation", () => {
         navigation.filter(item => isNavigationActive(item, path))
       ).toHaveLength(1);
     }
-    expect(isNavigationActive(navigation[0], "/24-uursbegeleiding")).toBe(true);
-    expect(isNavigationActive(navigation[0], "/contact")).toBe(false);
+    const offerGroup = navigation.find(item => item.id === "begeleiding")!;
+    expect(isNavigationActive(offerGroup, "/24-uursbegeleiding")).toBe(true);
+    expect(isNavigationActive(offerGroup, "/contact")).toBe(false);
   });
 
   it("uses one primary contact disclosure with separate contact and registration links", () => {

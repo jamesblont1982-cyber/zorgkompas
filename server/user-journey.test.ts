@@ -52,12 +52,15 @@ describe("hulpwijzer en visuele aanmeldroute", () => {
   it("vervangt de oude homepagekeuzebalk met één zichtbare hulpwijzer en behoudt het fragment", () => {
     const html = main("/");
     expect(html.match(/id="voor-wie"/g)).toHaveLength(1);
-    expect(html.match(/class="zk-help-guide"/g)).toHaveLength(1);
+    expect(html.match(/class="zk-help-guide home-audiences"/g)).toHaveLength(1);
     expect(html).not.toContain('class="audience-band"');
-    expect(html.indexOf('id="begeleiding"')).toBeLessThan(
-      html.indexOf('id="voor-wie"')
+    expect(html.indexOf('id="voor-wie"')).toBeLessThan(
+      html.indexOf('id="begeleiding"')
     );
     expect(html).toContain("Waar zoekt u informatie over?");
+    expect(html).toContain("Jongeren");
+    expect(html).toContain("Ouders");
+    expect(html).toContain("Verwijzers");
   });
   it("biedt drie native keuzes zonder persoonlijke invoer en een no-JavaScript-terugval", () => {
     const html = renderToStaticMarkup(createElement(HelpGuide));
@@ -126,10 +129,10 @@ describe("hulpwijzer en visuele aanmeldroute", () => {
     expect(home).not.toContain('class="contact-start-steps"');
     expect(home).not.toContain('id="aanmeldstap-');
     expect(home).toContain("Waar zoekt u informatie over?");
-    const guide = home.match(
-      /<section id="voor-wie" class="zk-help-guide" aria-labelledby="help-guide-title">([\s\S]*?)<\/section>/
+    const audiences = home.match(
+      /<section id="voor-wie" class="zk-help-guide home-audiences" aria-labelledby="help-guide-title">([\s\S]*?)<\/section>/
     )![1];
-    expect(guide.match(/class="zk-help-choice"/g)).toHaveLength(3);
+    expect(audiences.match(/class="zk-help-choice /g)).toHaveLength(3);
     expect(helpOptions.map(option => option.href)).toContain("/aanmelden");
     expect(home).not.toContain('class="contact-banner home-contact"');
     expect(home.match(/id="home-contact-title"/g)).toHaveLength(1);

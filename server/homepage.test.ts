@@ -61,44 +61,51 @@ describe("compact homepage", () => {
     );
   });
 
-  it("keeps exactly one compact audience entrance and the existing voor-wie fragment after the offer and method", () => {
+  it("places the clickable Jongeren, Ouders and Verwijzers section directly below the hero and before the care offer", () => {
     const html = main(markup());
     expect(html.match(/id="voor-wie"/g)).toHaveLength(1);
-    expect(html.match(/class="zk-help-guide"/g)).toHaveLength(1);
+    expect(html.match(/class="zk-help-guide home-audiences"/g)).toHaveLength(1);
     expect(html).toContain("Waar zoekt u informatie over?");
     expect(html).not.toMatch(/audience-band|people-section|person-card/);
-    expect(html.indexOf('id="begeleiding"')).toBeLessThan(
+    expect(html.indexOf('class="hero"')).toBeLessThan(
       html.indexOf('id="voor-wie"')
     );
-    expect(html.indexOf('id="method-title"')).toBeLessThan(
-      html.indexOf('id="voor-wie"')
+    expect(html.indexOf('id="voor-wie"')).toBeLessThan(
+      html.indexOf('id="begeleiding"')
     );
+    const audienceSection = section(html, "zk-help-guide");
+    const labels = [
+      ...audienceSection.matchAll(
+        /<span class="home-audience-label">([^<]+)<\/span>/g
+      ),
+    ].map(match => match[1]);
+    expect(labels).toEqual(["Jongeren", "Ouders", "Verwijzers"]);
     for (const path of ["/voor-jongeren", "/voor-ouders", "/voor-verwijzers"]) {
-      expect(html).toContain(`href="${path}"`);
+      expect(audienceSection).toContain(`href="${path}"`);
     }
   });
 
-  it("uses exactly two visual offer cards and keeps studios as housing detail, not a third care product", () => {
+  it("uses the three-card care offer section after the audience section while keeping guidance comparison on zorg-en-begeleiding", () => {
     const cards = section(main(markup()), "home-offer");
-    expect(cards).toContain(
-      '<h2 id="care-title">Waar kunnen we bij helpen?</h2>'
-    );
+    expect(cards).toContain("De steun die past.");
+    expect(cards).toContain("Op de plek die past.");
     expect(homeOffer.map(item => item.title)).toEqual([
-      "Wonen met begeleiding",
+      "24-uursbegeleiding",
       "Ambulante begeleiding",
+      "Eigen studio’s",
     ]);
-    expect(homeOffer.map(item => item.href)).toEqual(
-      primaryCare.map(item => item.href)
-    );
-    expect(cards.match(/<article class="home-offer-card /g)).toHaveLength(2);
-    expect(cards).not.toMatch(/card-number|care-label|care-studio|<ul/);
+    expect(homeOffer.map(item => item.href)).toEqual([
+      "/24-uursbegeleiding",
+      "/ambulante-begeleiding",
+      "/wonen-en-studios",
+    ]);
+    expect(cards.match(/<article class="care-card /g)).toHaveLength(3);
     for (const item of homeOffer) {
       const card = cards.match(
         new RegExp(
-          `<article class="home-offer-card home-offer-${item.id}">([\\s\\S]*?)<\\/article>`
+          `<article class="care-card care-${item.id} home-offer-card home-offer-${item.id}">([\\s\\S]*?)<\\/article>`
         )
       )![1];
-      expect(card.match(/<img /g)).toHaveLength(1);
       expect(card).toContain(`<h3>${item.title}</h3>`);
       expect(card).toContain(escapeHtml(item.text));
       expect(card).toContain(`href="${item.href}"`);
@@ -147,7 +154,7 @@ describe("compact homepage", () => {
   it("removes repeated home care, day and professional presentations without removing their detailed routes", () => {
     const html = main(markup());
     expect(html).not.toMatch(
-      /professional-title|professional-section|home-care-detail|zk-guidance|zk-professionals|day-preview|home-day|care-grid/
+      /professional-title|professional-section|home-care-detail|zk-guidance|zk-professionals|day-preview|home-day/
     );
     expect(main(markup("/voor-verwijzers"))).toContain(
       'id="professionals-aanbod"'
@@ -189,41 +196,25 @@ describe("compact homepage", () => {
   it("retains the existing approved atmosphere photos honestly credited, never as real living rooms", () => {
     const html = main(markup());
     const hero = section(html, "hero");
-    const support = html.match(
-      /<article class="home-offer-card home-offer-ambulant">([\s\S]*?)<\/article>/
-    )![1];
     expect(hero).toContain("zorgkompas-home-samen-op-pad-1536_");
-    expect(support).toContain("zorgkompas-home-samen-zelfstandiger-1536_");
     expect(html).not.toContain("samen-in-eigen-keuken");
     expect(html).not.toContain("IvguvfVBUiNA2GAKcj2Lx5");
-    for (const photo of [hero, support]) {
-      expect(photo).toContain("/manus-storage/public/");
-      expect(photo).toContain('alt="AI-gegenereerd sfeerbeeld:');
-      expect(photo).toContain(
-        'class="home-photo-credit">AI-gegenereerd sfeerbeeld'
-      );
-    }
+    expect(hero).toContain("/manus-storage/public/");
+    expect(hero).toContain('alt="AI-gegenereerd sfeerbeeld:');
+    expect(hero).toContain(
+      'class="home-photo-credit">AI-gegenereerd sfeerbeeld'
+    );
     expect(hero).toContain("wandelen samen buiten");
-    expect(support).toContain("bereidt lunch aan een keukentafel");
-    expect(support).toContain("niet een woonlocatie");
   });
 
   it("provides responsive WebP sources, correct proportions and suitable image loading", () => {
     const html = main(markup());
     const hero = section(html, "hero");
-    const support = html.match(
-      /<article class="home-offer-card home-offer-ambulant">([\s\S]*?)<\/article>/
-    )![1];
-    for (const photo of [hero, support]) {
-      expect(photo).toMatch(/srcSet="[^"]+\.webp 768w, [^"]+\.webp 1536w"/);
-      expect(photo).toMatch(/sizes="\(max-width: \d+px\) 100vw, \d+vw"/);
-    }
+    expect(hero).toMatch(/srcSet="[^"]+\.webp 768w, [^"]+\.webp 1536w"/);
+    expect(hero).toMatch(/sizes="\(max-width: \d+px\) 100vw, \d+vw"/);
     expect(hero.match(/<img /g)).toHaveLength(1);
     expect(hero).toContain('width="1536" height="1024"');
     expect(hero).toContain('fetchPriority="high"');
-    expect(support).toContain('width="1536" height="1152"');
-    expect(support).toContain('loading="lazy"');
-    expect(support).toContain('decoding="async"');
   });
 
   it("replaces detailed recruitment with one exact invitation and preserves all jobs and stages on werken-bij", () => {

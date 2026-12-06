@@ -6,6 +6,15 @@ export const homepageCopy = {
   intro:
     "Bij Zorgkompas Groep bieden we jongeren een veilige woonomgeving en persoonlijke begeleiding. Met aandacht voor vertrouwen, ontwikkeling en zelfstandigheid kijken we samen naar wat iemand nodig heeft.",
   offerHeading: "Waar kunnen we bij helpen?",
+  offerEyebrow: "Onze begeleiding",
+  offerTitleLine1: "De steun die past.",
+  offerTitleLine2: "Op de plek die past.",
+  offerIntro:
+    "Van wonen met begeleiding tot ondersteuning thuis. We kijken naar de jongere, de omgeving en wat er nodig is om verder te komen.",
+  audienceEyebrow: "Een duidelijke ingang",
+  audienceHeading: "Waar zoekt u informatie over?",
+  audienceIntro: "Kies uw ingang en vind de informatie die bij u past.",
+  audiencePrivacy: "Geen persoonlijke of medische gegevens nodig.",
   methodHeading: "Zo begeleiden we",
   methodIntro:
     "Met een vast aanspreekpunt, persoonlijke doelen en afspraken met betrokkenen krijgt begeleiding vorm in het dagelijks leven. We oefenen stap voor stap, op een manier die bij de jongere past.",
@@ -38,17 +47,63 @@ export const homePhotos = {
 export const homeOffer = [
   {
     id: "wonen",
-    title: "Wonen met begeleiding",
-    text: "Persoonlijk en kleinschalig wonen op onze locaties De Linde in Babberich en De Eik in Arnhem.",
+    number: "01",
+    label: "Wonen met begeleiding",
+    title: "24-uursbegeleiding",
+    text: "Een eigen plek in een kleinschalige woonomgeving, met vaste begeleiders en een slaapdienst op locatie.",
+    points: [
+      "Begeleiding dag en nacht dichtbij",
+      "Een vaste, herkenbare basis",
+    ],
     href: "/24-uursbegeleiding",
-    link: "Ontdek wonen met begeleiding",
+    link: "Over 24-uursbegeleiding",
   },
   {
     id: "ambulant",
+    number: "02",
+    label: "In je eigen omgeving",
     title: "Ambulante begeleiding",
-    text: "Persoonlijke ondersteuning in de eigen omgeving, gericht op ontwikkeling en zelfstandigheid.",
+    text: "Ondersteuning thuis of in de wijk. Samen werken aan structuur, overzicht en zelfstandigheid in het dagelijks leven.",
+    points: [
+      "Thuis of in de buurt",
+      "Aansluiten bij jouw eigen doelen",
+    ],
     href: "/ambulante-begeleiding",
-    link: "Ontdek ambulante begeleiding",
+    link: "Over ambulante begeleiding",
+  },
+  {
+    id: "studio",
+    number: "03",
+    label: "Richting zelfstandigheid",
+    title: "Eigen studio’s",
+    text: "Oefenen met zelfstandig wonen in een eigen studio of kamer op onze locaties. Met ruimte voor jezelf en begeleiding wanneer dat nodig is.",
+    points: [
+      "Eigen ruimte met begeleiding dichtbij",
+      "Stap voor stap naar meer eigen regie",
+    ],
+    href: "/wonen-en-studios",
+    link: "Over eigen studio’s",
+  },
+] as const;
+
+export const homeAudiences = [
+  {
+    id: "jongeren",
+    label: "Jongeren",
+    href: "/voor-jongeren",
+    ariaLabel: "Jongeren — bekijk informatie voor jongeren",
+  },
+  {
+    id: "ouders",
+    label: "Ouders",
+    href: "/voor-ouders",
+    ariaLabel: "Ouders — bekijk informatie voor ouders en naasten",
+  },
+  {
+    id: "verwijzers",
+    label: "Verwijzers",
+    href: "/voor-verwijzers",
+    ariaLabel: "Verwijzers — bekijk informatie voor gemeenten en verwijzers",
   },
 ] as const;
 
@@ -74,6 +129,12 @@ export const homeLocationPhotos = {
 
 export const extraHomepageSearchText = [
   ...Object.values(homepageCopy),
-  ...homeOffer.flatMap(item => [item.title, item.text]),
+  ...homeAudiences.map(item => item.label),
+  ...homeOffer.flatMap(item => [
+    item.label,
+    item.title,
+    item.text,
+    ...item.points,
+  ]),
   ...homePrinciples.flatMap(item => [item.title, item.text]),
 ].join(" ");

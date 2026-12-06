@@ -1,5 +1,14 @@
 import React from "react";
-import { ArrowUpRight } from "lucide-react";
+import {
+  ArrowUpRight,
+  Building2,
+  Check,
+  ClipboardList,
+  Compass,
+  HeartHandshake,
+  UserRound,
+  UsersRound,
+} from "lucide-react";
 import { Link } from "wouter";
 import { careAudience, pages } from "../../content/site";
 import { woonlocaties } from "../../content/locations";
@@ -8,14 +17,26 @@ import { firstContactNote, safeContactNote } from "../../content/contact";
 import {
   homepageCopy,
   homePhotos,
+  homeAudiences,
   homeOffer,
   homePrinciples,
   homeLocationPhotos,
 } from "../../content/homepage";
 import { contactIcons } from "./Contact";
-import { HelpGuide } from "./UserJourney";
 import { PartnersSection } from "./Partners";
 import "./HomeRenewal.css";
+
+const audienceIcons = {
+  jongeren: UserRound,
+  ouders: UsersRound,
+  verwijzers: ClipboardList,
+} as const;
+
+const careOfferIcons = {
+  wonen: Building2,
+  ambulant: HeartHandshake,
+  studio: Compass,
+} as const;
 
 function HomeLink({
   href,
@@ -56,7 +77,6 @@ function PhotoCredit({
 export function HomeRenewal() {
   const [firstWord, ...remainingWords] = pages["/"].heading.split(" ");
   const hero = homePhotos.walking;
-  const support = homePhotos.support;
   return (
     <main id="main-content" className="home-page home-renewal" tabIndex={-1}>
       <section className="hero">
@@ -105,59 +125,88 @@ export function HomeRenewal() {
       </section>
 
       <section
+        id="voor-wie"
+        className="zk-help-guide home-audiences"
+        aria-labelledby="help-guide-title"
+      >
+        <div className="container">
+          <div className="zk-journey-heading">
+            <div>
+              <span className="eyebrow">{homepageCopy.audienceEyebrow}</span>
+              <h2 id="help-guide-title">{homepageCopy.audienceHeading}</h2>
+            </div>
+            <p>{homepageCopy.audienceIntro}</p>
+          </div>
+          <div className="zk-help-panel">
+            <div className="zk-help-audiences">
+              {homeAudiences.map(item => {
+                const Icon = audienceIcons[item.id];
+                return (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className={`zk-help-choice home-audience-tile--${item.id}`}
+                    aria-label={item.ariaLabel}
+                  >
+                    <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
+                    <span className="home-audience-label">{item.label}</span>
+                    <ArrowUpRight size={18} aria-hidden="true" />
+                  </Link>
+                );
+              })}
+            </div>
+            <p className="zk-help-privacy">{homepageCopy.audiencePrivacy}</p>
+          </div>
+        </div>
+      </section>
+
+      <section
         id="begeleiding"
-        className="home-offer home-chapter"
+        className="home-offer care-section home-chapter"
         aria-labelledby="care-title"
       >
         <div className="container">
-          <div className="home-chapter-heading">
-            <span className="eyebrow">Ons aanbod</span>
-            <h2 id="care-title">{homepageCopy.offerHeading}</h2>
+          <div className="section-heading home-offer-heading">
+            <div>
+              <span className="eyebrow">{homepageCopy.offerEyebrow}</span>
+              <h2 id="care-title">
+                {homepageCopy.offerTitleLine1}
+                <br />
+                <span>{homepageCopy.offerTitleLine2}</span>
+              </h2>
+            </div>
+            <p>{homepageCopy.offerIntro}</p>
           </div>
-          <div className="home-visual-grid">
-            {homeOffer.map(item => (
-              <article
-                className={`home-offer-card home-offer-${item.id}`}
-                key={item.id}
-              >
-                <figure>
-                  {item.id === "wonen" ? (
-                    <>
-                      <img
-                        src={homeLocationPhotos["de-linde"].src}
-                        width={1280}
-                        height={862}
-                        alt={homeLocationPhotos["de-linde"].alt}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <PhotoCredit photo={homeLocationPhotos["de-linde"]} />
-                    </>
-                  ) : (
-                    <>
-                      <img
-                        src={support.src}
-                        srcSet={`${support.small} 768w, ${support.src} 1536w`}
-                        sizes="(max-width: 700px) 100vw, 50vw"
-                        width={support.width}
-                        height={support.height}
-                        alt={support.alt}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <figcaption className="home-photo-credit">
-                        AI-gegenereerd sfeerbeeld, niet een woonlocatie
-                      </figcaption>
-                    </>
-                  )}
-                </figure>
-                <div className="home-offer-copy">
+          <div className="care-grid home-care-grid">
+            {homeOffer.map(item => {
+              const Icon = careOfferIcons[item.id];
+              return (
+                <article
+                  className={`care-card care-${item.id} home-offer-card home-offer-${item.id}`}
+                  key={item.id}
+                >
+                  <div className="care-top">
+                    <span className="card-number">{item.number}</span>
+                    <Icon size={22} aria-hidden="true" />
+                  </div>
+                  <span className="care-label">{item.label}</span>
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
-                  <HomeLink href={item.href}>{item.link}</HomeLink>
-                </div>
-              </article>
-            ))}
+                  <ul>
+                    {item.points.map(point => (
+                      <li key={point}>
+                        <Check size={15} aria-hidden="true" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href={item.href} className="care-link">
+                    <span>{item.link}</span>
+                    <ArrowUpRight size={17} aria-hidden="true" />
+                  </Link>
+                </article>
+              );
+            })}
           </div>
           <nav
             className="home-useful-links"
@@ -248,8 +297,6 @@ export function HomeRenewal() {
           </nav>
         </div>
       </section>
-
-      <HelpGuide />
 
       <section className="home-jobs" aria-labelledby="home-jobs-title">
         <div className="container home-jobs-inner">
