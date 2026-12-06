@@ -453,10 +453,7 @@ export function QualitySection() {
           SKJ-geregistreerde medewerkers betrokken. BIG- en SKJ-registraties
           zijn persoonsgebonden en gelden voor de betreffende professional, niet
           voor de organisatie als geheel. Jeugdstem is de onafhankelijke organisatie van
-          vertrouwenspersonen in de jeugdhulp (gratis via 088 555 1000). De
-          getoonde logo’s zijn op zichzelf geen verklaring van certificering of
-          aansluiting. Ook registratie en erkenning van Zorgkompas Groep worden
-          hiermee niet aangetoond.
+          vertrouwenspersonen in de jeugdhulp (gratis via 088 555 1000).
         </p>
       </div>
     </section>

@@ -171,7 +171,7 @@ describe("mobile-first refinements without losing care information", () => {
         expect(html).toContain(`/official/quality/clean/${id}.webp`);
       }
       expect(html).toContain(
-        "Ook registratie en erkenning van Zorgkompas Groep worden hiermee niet aangetoond."
+        "persoonsgebonden en gelden voor de betreffende professional, niet voor de organisatie als geheel."
       );
       expect(html.indexOf('class="quality-section"')).toBeLessThan(
         html.indexOf("<footer")

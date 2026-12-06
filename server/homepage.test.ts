@@ -277,7 +277,9 @@ describe("compact homepage", () => {
     expect(html.indexOf('class="quality-section"')).toBeLessThan(
       html.indexOf('<footer class="site-footer"')
     );
-    expect(html).toContain("geen verklaring van certificering of aansluiting");
+    expect(html).toContain(
+      "persoonsgebonden en gelden voor de betreffende professional"
+    );
   });
 
   it("offers only the two requested hero actions before a single large image", () => {
