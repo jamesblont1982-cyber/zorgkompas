@@ -122,6 +122,7 @@ describe("mobile footer disclosures", () => {
       site.tel,
       site.whatsapp,
       `mailto:${site.email}`,
+      site.mapsUrl.replace(/&/g, "&amp;"),
       ...linkPairs(groups[0][3]).map(([href]) => href),
       ...linkPairs(groups[1][3]).map(([href]) => href),
       "/privacy",
@@ -129,8 +130,8 @@ describe("mobile footer disclosures", () => {
       "/toegankelijkheid",
     ]);
     const hrefs = linkPairs(footer).map(([href]) => href);
-    expect(hrefs).toHaveLength(25);
-    expect(new Set(hrefs).size).toBe(25);
+    expect(hrefs).toHaveLength(26);
+    expect(new Set(hrefs).size).toBe(26);
   });
 
   it("keeps contact, address, safety, legal information and all original logos outside disclosures", () => {

@@ -203,7 +203,8 @@
 
 .site-footer .footer-phone,
 .site-footer .footer-whatsapp,
-.site-footer .footer-email {
+.site-footer .footer-email,
+.site-footer .footer-address-link {
   display: flex;
   align-items: center;
   width: max-content;
@@ -227,7 +228,8 @@
 
 .site-footer .footer-phone > span,
 .site-footer .footer-whatsapp > span,
-.site-footer .footer-email > span {
+.site-footer .footer-email > span,
+.site-footer .footer-address-link > span {
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -269,19 +271,22 @@
 }
 
 .site-footer .footer-address {
-  margin: 21px 0 0;
+  margin: 10px 0 0;
   font-style: normal;
   font-size: 13px;
-  line-height: 1.8;
+  line-height: 1.65;
   overflow-wrap: anywhere;
 }
 
-.site-footer .footer-address > span {
-  display: block;
+.site-footer .footer-address-link > svg {
+  width: 18px;
+  height: 18px;
+  color: var(--teal);
 }
 
 .site-footer .footer-visit {
   margin: 3px 0 0;
+  padding-left: 29px;
   color: #526572;
   font-size: 12px;
 }

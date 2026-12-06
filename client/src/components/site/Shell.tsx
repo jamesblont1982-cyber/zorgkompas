@@ -3,6 +3,7 @@ import {
   ChevronDown,
   Linkedin,
   Mail,
+  MapPin,
   MessageCircle,
   Menu,
   X,
@@ -546,10 +547,21 @@ export function Footer() {
               );
             })}
             <address className="footer-address">
-              <span>{site.address}</span>
-              <span>
-                {site.postalCode} {site.city}
-              </span>
+              <a
+                className="footer-address-link"
+                href={site.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${site.address}, ${site.postalCode} ${site.city} openen in Google Maps`}
+              >
+                <MapPin size={18} aria-hidden="true" />
+                <span>
+                  <strong>{site.address}</strong>
+                  <small>
+                    {site.postalCode} {site.city}
+                  </small>
+                </span>
+              </a>
             </address>
             <p className="footer-visit">Bezoek op afspraak</p>
             <p className="footer-contact-note">{safeContactNote}</p>

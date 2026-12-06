@@ -15,6 +15,8 @@ export const site = {
   address: "Dorpsstraat 86",
   postalCode: "6909 AP",
   city: "Babberich",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Dorpsstraat+86+6909+AP+Babberich",
   kvk: "95320938",
   agb: "98108646",
   linkedin: "https://www.linkedin.com/company/zorgkompas-groep/",
