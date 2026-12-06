@@ -1,11 +1,11 @@
 .brand {
   position: relative;
-  isolation: isolate;
 }
 
 .brand img {
   position: relative;
   z-index: 2;
+  mix-blend-mode: multiply;
 }
 
 .brand-compass {
