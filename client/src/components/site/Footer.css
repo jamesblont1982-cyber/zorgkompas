@@ -655,9 +655,10 @@
     font-size: 11px;
   }
 
-  .site-footer .footer-email small {
-    font-size: 10.2px;
-    letter-spacing: -0.015em;
+  .site-footer .footer-contact a.footer-email small {
+    font-size: 9.8px;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
   }
 
   .site-footer .footer-link-group.is-open .footer-link-list {
