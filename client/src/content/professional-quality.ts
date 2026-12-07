@@ -226,9 +226,23 @@ export const professionalsContent = {
         title: "Ruim vóór 18 jaar",
         text: "Bespreek welke ondersteuning nodig blijft, wie het vervolg coördineert en welke nieuwe toestemming, beschikking of leveringsafspraak nodig kan zijn. Jeugdhulp loopt niet automatisch door tot 23 jaar; leeftijd alleen geeft geen recht op een vervolgroute.",
       },
+      {
+        title: "Gemeentelijke contracten en samenwerking",
+        text: "Zorgkompas Groep heeft op dit moment nog geen gemeentelijke contracten afgesloten. We staan open voor gesprekken over toekomstige samenwerkingsmogelijkheden en afspraken met gemeenten en andere verwijzers.",
+      },
+      {
+        title: "Persoonsgebonden budget (PGB)",
+        text: "Aanmelden op basis van een PGB is mogelijk. Iedere aanvraag wordt afzonderlijk beoordeeld op de ondersteuningsvraag, de passendheid van het zorgaanbod en de geldende PGB-voorwaarden. Een PGB-aanvraag leidt niet automatisch tot acceptatie of een start.",
+      },
+      {
+        title: "Tarieven en productinformatie",
+        text: "Tarieven en aanvullende productinformatie verstrekken wij uitsluitend op aanvraag. Er staan daarom geen bedragen of prijslijsten op deze website. Neem contact op voor informatie over de relevante begeleiding, financieringsroute en benodigde productinformatie.",
+      },
     ],
     partnerNote:
       "De partnersectie op de homepage is geen overzicht van geldende zorgcontracten. Controleer de concrete leveringsmogelijkheid voor de gemeente en de jongere vóór de start.",
+    routeNote:
+      "De financieringsroute moet vóór een mogelijke start worden besproken en beoordeeld. Een eerste contact, verwijzing of PGB-aanvraag is geen toezegging over vergoeding, levering, plaatsing of een startdatum.",
     transitionLabel: "18 jaar en dan?",
     sourceNote:
       "Landelijke informatie over toegang en de overgang naar 18+. Deze bronnen bevestigen geen contract of financiering van Zorgkompas.",

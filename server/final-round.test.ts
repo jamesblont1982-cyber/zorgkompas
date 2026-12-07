@@ -121,7 +121,14 @@ describe("targeted publication preparation without publication", () => {
       "Bevestig per route en gemeente de leveringsafspraken",
       "Jeugdhulp loopt niet automatisch door tot 23 jaar",
       "leeftijd alleen geeft geen recht op een vervolgroute",
+      "Zorgkompas Groep heeft op dit moment nog geen gemeentelijke contracten afgesloten",
+      "toekomstige samenwerkingsmogelijkheden en afspraken met gemeenten",
+      "Aanmelden op basis van een PGB is mogelijk",
+      "Een PGB-aanvraag leidt niet automatisch tot acceptatie of een start",
+      "Tarieven en aanvullende productinformatie verstrekken wij uitsluitend op aanvraag",
+      "Er staan daarom geen bedragen of prijslijsten op deze website",
       "partnersectie op de homepage is geen overzicht van geldende zorgcontracten",
+      "Een eerste contact, verwijzing of PGB-aanvraag is geen toezegging",
       "Deze bronnen bevestigen geen contract of financiering van Zorgkompas",
     ])
       expect(funding).toContain(text);

@@ -327,6 +327,9 @@ export function ProfessionalsContent() {
         <p className="zk-pq-note zk-pq-rule-note">
           {professional.funding.partnerNote}
         </p>
+        <p className="zk-pq-note zk-pq-rule-note">
+          {professional.funding.routeNote}
+        </p>
         <TextLink href="/18-jaar-en-dan">
           {professional.funding.transitionLabel}
         </TextLink>
