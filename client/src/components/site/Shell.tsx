@@ -75,12 +75,18 @@ export function Logo() {
           <span className="brand-compass__light" />
         </span>
       )}
-      <img
-        src="/official/zorgkompas-groep-logo.jpg"
-        width="982"
-        height="549"
-        alt="Zorgkompas Groep"
-      />
+      <picture>
+        <source
+          srcSet="/official/zorgkompas-groep-logo-transparent.webp"
+          type="image/webp"
+        />
+        <img
+          src="/official/zorgkompas-groep-logo.jpg"
+          width="982"
+          height="549"
+          alt="Zorgkompas Groep"
+        />
+      </picture>
     </Link>
   );
 }

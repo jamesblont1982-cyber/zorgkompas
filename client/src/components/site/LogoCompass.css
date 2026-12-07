@@ -1,11 +1,23 @@
 .brand {
   position: relative;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.brand picture {
+  position: relative;
+  z-index: 2;
+  display: block;
+  line-height: 0;
+  background: transparent;
 }
 
 .brand img {
   position: relative;
   z-index: 2;
-  mix-blend-mode: multiply;
+  display: block;
+  background: transparent;
+  mix-blend-mode: normal;
 }
 
 .brand-compass {
@@ -36,7 +48,7 @@
   height: 9px;
   border: 2px solid var(--teal);
   border-radius: 50%;
-  background: var(--cream);
+  background: transparent;
   box-shadow: 0 0 0 4px rgba(38, 182, 174, 0.17);
   transform: translate(-50%, -50%);
 }
@@ -120,17 +132,7 @@
 }
 
 .brand-compass__light {
-  position: absolute;
-  inset: 8% 38%;
-  z-index: 5;
-  background: linear-gradient(
-    105deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.9) 48%,
-    transparent 100%
-  );
-  opacity: 0;
-  transform: translateX(-170%) rotate(18deg);
+  display: none;
 }
 
 .brand--compass-active .brand-compass {
@@ -140,10 +142,6 @@
 .brand--compass-active .brand-compass__needle {
   animation: brand-compass-needle 0.92s cubic-bezier(0.22, 1, 0.36, 1) 0.08s
     forwards;
-}
-
-.brand--compass-active .brand-compass__light {
-  animation: brand-compass-light 0.92s ease-out 0.12s forwards;
 }
 
 .brand--compass-active img {
@@ -185,29 +183,51 @@
   }
 }
 
-@keyframes brand-compass-light {
+@keyframes brand-compass-shimmer {
   0% {
-    opacity: 0;
-    transform: translateX(-170%) rotate(18deg);
+    transform: scale(1);
   }
-  22% {
-    opacity: 0.9;
+  38% {
+    transform: scale(1.03);
   }
   100% {
-    opacity: 0;
-    transform: translateX(170%) rotate(18deg);
+    transform: scale(1);
   }
 }
 
-@keyframes brand-compass-shimmer {
-  0% {
-    filter: brightness(1);
+@media (max-width: 1024px) {
+  .brand-compass {
+    inset: -7px -11px;
+    box-shadow:
+      0 0 0 3px rgba(38, 182, 174, 0.12),
+      0 0 14px rgba(38, 182, 174, 0.24);
   }
-  38% {
-    filter: brightness(1.12);
+
+  .brand--compass-active .brand-compass {
+    animation-name: brand-compass-ring-compact;
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-compass {
+    inset: -5px -9px;
+  }
+}
+
+@keyframes brand-compass-ring-compact {
+  0% {
+    opacity: 0;
+    transform: scale(0.78) rotate(-16deg);
+  }
+  18% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 0.94;
   }
   100% {
-    filter: brightness(1);
+    opacity: 0;
+    transform: scale(1.05) rotate(14deg);
   }
 }
 
@@ -225,6 +245,6 @@
 
   .brand--compass-active img {
     animation: none;
-    filter: brightness(1.06);
+    transform: none;
   }
 }

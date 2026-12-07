@@ -227,7 +227,7 @@ main:focus {
 .brand img {
   width: 148px;
   height: auto;
-  mix-blend-mode: multiply;
+  mix-blend-mode: normal;
 }
 .main-nav {
   display: flex;
