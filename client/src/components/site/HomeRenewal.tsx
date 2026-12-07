@@ -478,7 +478,7 @@ export function HomeRenewal() {
               <li>
                 <span>01</span>
                 <strong>Neem contact op</strong>
-                <p>Bel, mail of WhatsApp ons met een algemene vraag.</p>
+                <p>Bel, mail of WhatsApp ons met uw vraag.</p>
               </li>
               <li>
                 <span>02</span>
