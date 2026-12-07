@@ -104,9 +104,7 @@ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
   });
   it("behoudt oorspronkelijke huisstijl, homepagekop, beelden en partneronderdeel", () => {
     const html = render("/").body;
-    expect(pages["/"].heading).toBe(
-      "Kleinschalig wonen of begeleiding thuis voor jongeren van 12 tot 23 jaar"
-    );
+    expect(pages["/"].heading).toBe("Wonen en begeleiding voor jongeren");
     expect(html).toContain("zorgkompas-home-hero-1600.webp");
     expect(html).toContain("home-care-grid");
     expect(html).toContain("Zorgkompas Groep Partners");

@@ -41,14 +41,10 @@ describe("compact homepage", () => {
     const html = markup();
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
     const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1];
-    expect(text(heading)).toBe(
-      "Kleinschalig wonen of begeleiding thuis voor jongeren van 12 tot 23 jaar"
-    );
-    expect(pages["/"].heading).toBe(
-      "Kleinschalig wonen of begeleiding thuis voor jongeren van 12 tot 23 jaar"
-    );
+    expect(text(heading)).toBe("Wonen en begeleiding voor jongeren");
+    expect(pages["/"].heading).toBe("Wonen en begeleiding voor jongeren");
     expect(heading).toContain(
-      '<span class="headline-initial">K</span>leinschalig'
+      '<span class="headline-initial">W</span>onen'
     );
     expect(heading).not.toContain("<br");
     expect(pages["/"].intro).toBe(
