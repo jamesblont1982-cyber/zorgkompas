@@ -716,6 +716,17 @@ function scoreEntry(
   ) {
     score += 24;
   }
+  if (
+    entry.id === "aanmeldprocedure" &&
+    /\b(meld|aanmeld|inschrijf|apply|referral|register|başvuru|kayıt)\b/.test(
+      normalizedQuery
+    ) &&
+    /\b(kind|iemand|mijn|referr|aan|someone|child|çocuk|başvur)\b/.test(
+      normalizedQuery
+    )
+  ) {
+    score += 28;
+  }
 
   return score;
 }
