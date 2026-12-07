@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Building2,
@@ -53,6 +53,114 @@ function HomeLink({
   );
 }
 
+function useCarousel(itemCount: number) {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const updateActiveFromScroll = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const slides = Array.from(track.children) as HTMLElement[];
+    if (!slides.length) return;
+
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (maxScroll <= 1) {
+      setActiveIndex(0);
+      return;
+    }
+
+    if (track.scrollLeft >= maxScroll - 8) {
+      setActiveIndex(slides.length - 1);
+      return;
+    }
+
+    let closestIndex = 0;
+    let closestDistance = Number.POSITIVE_INFINITY;
+    const baseOffset = slides[0].offsetLeft;
+    slides.forEach((slide, index) => {
+      const distance = Math.abs(
+        slide.offsetLeft - baseOffset - track.scrollLeft
+      );
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+    setActiveIndex(Math.min(closestIndex, itemCount - 1));
+  }, [itemCount]);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    let frameId: number | null = null;
+    const handleScroll = () => {
+      if (frameId !== null) return;
+      frameId = window.requestAnimationFrame(() => {
+        frameId = null;
+        updateActiveFromScroll();
+      });
+    };
+    track.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+    return () => {
+      track.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+    };
+  }, [updateActiveFromScroll]);
+
+  const scrollToSlide = useCallback((index: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const slides = Array.from(track.children) as HTMLElement[];
+    const target = slides[index];
+    if (!target) return;
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const baseOffset = slides[0].offsetLeft;
+    track.scrollTo({
+      left: Math.max(0, target.offsetLeft - baseOffset),
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
+    setActiveIndex(index);
+  }, []);
+
+  return { trackRef, activeIndex, scrollToSlide };
+}
+
+function SliderDots({
+  items,
+  activeIndex,
+  onSelect,
+  groupLabel,
+}: {
+  items: readonly string[];
+  activeIndex: number;
+  onSelect: (index: number) => void;
+  groupLabel: string;
+}) {
+  return (
+    <div className="home-slider-dots" role="group" aria-label={groupLabel}>
+      {items.map((title, index) => {
+        const active = index === activeIndex;
+        return (
+          <button
+            key={title}
+            type="button"
+            className={`home-slider-dot${active ? " is-active" : ""}`}
+            aria-label={`Ga naar kaart ${index + 1} van ${items.length}: ${title}`}
+            aria-pressed={active}
+            onClick={() => onSelect(index)}
+          >
+            <span className="home-slider-dot-pill" aria-hidden="true" />
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 function PhotoCredit({
   photo,
 }: {
@@ -77,6 +185,8 @@ function PhotoCredit({
 export function HomeRenewal() {
   const [firstWord, ...remainingWords] = pages["/"].heading.split(" ");
   const hero = homePhotos.walking;
+  const careCarousel = useCarousel(homeOffer.length);
+  const locationsCarousel = useCarousel(woonlocaties.length);
   return (
     <main id="main-content" className="home-page home-renewal" tabIndex={-1}>
       <section className="hero">
@@ -179,7 +289,11 @@ export function HomeRenewal() {
             </div>
             <p>{homepageCopy.offerIntro}</p>
           </div>
-          <div className="care-grid home-care-grid">
+          <div
+            className="care-grid home-care-grid"
+            ref={careCarousel.trackRef}
+            data-carousel="begeleiding"
+          >
             {homeOffer.map(item => {
               const Icon = careOfferIcons[item.id];
               return (
@@ -210,6 +324,12 @@ export function HomeRenewal() {
               );
             })}
           </div>
+          <SliderDots
+            items={homeOffer.map(item => item.title)}
+            activeIndex={careCarousel.activeIndex}
+            onSelect={careCarousel.scrollToSlide}
+            groupLabel="Positie-indicatoren Onze begeleiding"
+          />
           <nav
             className="home-useful-links"
             aria-label="Vragen over de begeleiding"
@@ -230,7 +350,11 @@ export function HomeRenewal() {
             <span className="eyebrow">Onze woonlocaties</span>
             <h2 id="home-locations-title">Twee locaties. Een eigen plek.</h2>
           </div>
-          <div className="home-visual-grid">
+          <div
+            className="home-visual-grid"
+            ref={locationsCarousel.trackRef}
+            data-carousel="woonlocaties"
+          >
             {woonlocaties.map(location => {
               const photo = homeLocationPhotos[location.id];
               return (
@@ -262,6 +386,14 @@ export function HomeRenewal() {
               );
             })}
           </div>
+          <SliderDots
+            items={woonlocaties.map(
+              location => `${location.name} – ${location.city}`
+            )}
+            activeIndex={locationsCarousel.activeIndex}
+            onSelect={locationsCarousel.scrollToSlide}
+            groupLabel="Positie-indicatoren Onze woonlocaties"
+          />
         </div>
       </section>
 

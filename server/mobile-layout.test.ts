@@ -110,8 +110,19 @@ describe("mobile-first refinements without losing care information", () => {
     expect(woonlocaties[1].summary).toMatch(
       /3 kamers.*1 zelfstandige studio.*badkamer en toilet/
     );
-    expect(rule(homePhone, ".home-renewal .home-visual-grid")).toContain(
-      "grid-template-columns: minmax(0, 1fr)"
+    const homeTablet = homeCss.slice(
+      homeCss.indexOf("@media (max-width: 1024px)")
+    );
+    expect(homeTablet).toContain("scroll-snap-type: x mandatory");
+    expect(homeTablet).toContain("overflow-x: auto");
+    expect(rule(homeCss, ".home-renewal .home-care-grid")).toContain(
+      "grid-template-columns: repeat(3, minmax(0, 1fr))"
+    );
+    expect(rule(homeCss, ".home-renewal .home-visual-grid")).toContain(
+      "grid-template-columns: repeat(2, minmax(0, 1fr))"
+    );
+    expect(rule(homeCss, ".home-renewal .home-slider-dots")).toContain(
+      "display: none"
     );
     expect(rule(homeCss, ".home-renewal .home-visual-grid article")).toContain(
       "min-width: 0"

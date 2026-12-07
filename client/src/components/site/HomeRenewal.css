@@ -143,14 +143,14 @@
 .home-renewal .home-care-grid .care-link {
   min-height: 44px;
 }
+.home-renewal .home-slider-dots {
+  display: none;
+}
 @media (max-width: 960px) {
   .home-renewal .home-offer-heading {
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
-  }
-  .home-renewal .home-care-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 .home-renewal .home-chapter {
@@ -432,6 +432,73 @@
 .home-renewal .home-contact-foot .text-link {
   flex-shrink: 0;
 }
+@media (max-width: 1024px) {
+  .home-renewal .home-care-grid,
+  .home-renewal .home-visual-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+  }
+  .home-renewal .home-care-grid::-webkit-scrollbar,
+  .home-renewal .home-visual-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .home-renewal .home-care-grid {
+    gap: 18px;
+  }
+  .home-renewal .home-care-grid .care-card {
+    flex: 0 0 72%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .home-renewal .home-visual-grid {
+    gap: 20px;
+  }
+  .home-renewal .home-visual-grid article {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .home-renewal .home-slider-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 14px;
+  }
+  .home-renewal .home-slider-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .home-renewal .home-slider-dot-pill {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #b9cdd0;
+    transition:
+      width 220ms ease,
+      background-color 220ms ease;
+  }
+  .home-renewal .home-slider-dot.is-active .home-slider-dot-pill {
+    width: 24px;
+    background: var(--teal-dark);
+  }
+}
 @media (max-width: 1000px) {
   .home-renewal .hero-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -489,10 +556,10 @@
     padding-block: 14px 18px;
   }
   .home-renewal .home-care-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: 14px;
   }
   .home-renewal .home-care-grid .care-card {
+    flex: 0 0 84%;
     padding: 24px;
   }
   .home-renewal .home-chapter {
@@ -502,8 +569,10 @@
     margin-bottom: 22px;
   }
   .home-renewal .home-visual-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
+    gap: 16px;
+  }
+  .home-renewal .home-visual-grid article {
+    flex: 0 0 85%;
   }
   .home-renewal .home-offer-copy,
   .home-renewal .home-place-copy {
@@ -633,6 +702,11 @@
   .home-renewal .zk-help-state {
     animation: none;
   }
+  .home-renewal .home-care-grid,
+  .home-renewal .home-visual-grid {
+    scroll-behavior: auto;
+  }
+  .home-renewal .home-slider-dot-pill,
   .home-renewal .zk-help-choice,
   .home-renewal .zk-help-option,
   .home-renewal .home-care-grid .care-card {
