@@ -218,13 +218,21 @@ export function ZorgkompasAssistant() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
-  // Keep welcome screen and Keuzehulp scrolled to top; scroll to bottom once conversation starts
+  // Keep the latest question visible so long answers do not appear detached from it
   useEffect(() => {
     if (!isOpen) return;
     const container = bodyRef.current;
     if (!container) return;
     if (activeTab === "chat" && messages.length > 0) {
-      container.scrollTop = container.scrollHeight;
+      const userMessages = container.querySelectorAll<HTMLElement>(
+        ".zk-assistant-msg--user"
+      );
+      const latestQuestion = userMessages[userMessages.length - 1];
+      if (latestQuestion) {
+        requestAnimationFrame(() => {
+          latestQuestion.scrollIntoView({ block: "start", behavior: "auto" });
+        });
+      }
     } else {
       container.scrollTop = 0;
     }
