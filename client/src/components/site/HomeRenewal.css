@@ -213,6 +213,40 @@
   display: flex;
   flex-direction: column;
 }
+.home-renewal .home-place {
+  padding: 18px;
+  border: 1px solid rgba(18, 59, 99, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.78);
+}
+.home-renewal .home-place-logo-figure {
+  margin: 0;
+}
+.home-renewal .home-place-logo-link {
+  display: block;
+  height: 300px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+.home-renewal .home-place-logo-link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 4px;
+  transition: transform 0.28s ease;
+}
+.home-renewal .home-place-logo-link:hover img,
+.home-renewal .home-place-logo-link:focus-visible img {
+  transform: scale(1.02);
+}
+.home-renewal .home-place-logo-link:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
 .home-renewal .home-visual-grid figure {
   margin: 0;
 }
@@ -241,6 +275,18 @@
   object-fit: cover;
   object-position: center;
   border-radius: 7px;
+}
+.home-renewal .home-place-logo-link {
+  height: auto;
+  aspect-ratio: 1 / 1;
+  overflow: visible;
+}
+.home-renewal .home-place-logo-link img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  object-position: center;
 }
 .home-renewal .home-offer-ambulant img {
   object-position: 50% 42%;
@@ -742,6 +788,13 @@
   }
   .home-renewal .home-visual-grid article {
     flex: 0 0 85%;
+  }
+  .home-renewal .home-place {
+    padding: 14px;
+  }
+  .home-renewal .home-place-logo-link {
+    height: auto;
+    aspect-ratio: 1 / 1;
   }
   .home-renewal .home-offer-copy,
   .home-renewal .home-place-copy {

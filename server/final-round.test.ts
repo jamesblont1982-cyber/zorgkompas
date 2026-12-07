@@ -78,11 +78,24 @@ describe("targeted publication preparation without publication", () => {
 
   it("renders equivalent professional night, plan, network and funding content with one central FAQ and source note", () => {
     const html = main("/voor-verwijzers");
+    expect(html).toContain("Waar wilt u beginnen?");
+    expect(html).toContain(
+      "Kies via de hulpwijzer welke informatie u zoekt"
+    );
+    expect(html).toContain(
+      "In een eerste overleg verkennen wij samen of onze begeleiding passend is"
+    );
+    expect(html).toContain(
+      "wij kijken samen met u of de hulpvraag en benodigde ondersteuning aansluiten op ons aanbod"
+    );
+    expect(html).not.toContain("Eerste overleg verkent passendheid");
     const offer = section(html, "professionals-aanbod");
     expect(offer).toContain("Twee vormen van begeleiding");
     expect(offer).toContain("’s nachts is er een slaapdienst");
     expect(offer).toContain("Dit is geen wakende nachtdienst");
-    expect(offer).toContain("Stem de benodigde ondersteuning, ook in de nacht");
+    expect(offer).toContain(
+      "Bespreek met ons welke ondersteuning, ook in de nacht"
+    );
     expect(offer).toContain("3 kamers beneden en 3 studio’s boven");
     expect(offer).toContain("De studio is één van de 3 kamers van De Eik");
     expect(offer).toContain("niet een extra kamer of afzonderlijk zorgproduct");
@@ -111,14 +124,14 @@ describe("targeted publication preparation without publication", () => {
     expect(beforeStart).toContain("wie mag over de hulp beslissen");
     expect(beforeStart).toContain("afgesproken veilige route");
     expect(beforeStart).toContain(
-      "Bevestig dat Zorgkompas binnen die route kan leveren"
+      "Bespreek eerst of Zorgkompas binnen die route kan leveren"
     );
 
     const funding = section(html, "professionals-financiering");
     for (const text of [
       "Stem de financiering vooraf af",
-      "Controleer wie de zorg betaalt",
-      "Bevestig per route en gemeente de leveringsafspraken",
+      "Stem ook af wie de zorg betaalt",
+      "Stem per route en gemeente met ons af welke leveringsafspraken gelden",
       "Jeugdhulp loopt niet automatisch door tot 23 jaar",
       "leeftijd alleen geeft geen recht op een vervolgroute",
       "Zorgkompas Groep heeft op dit moment nog geen gemeentelijke contracten afgesloten",
@@ -127,9 +140,7 @@ describe("targeted publication preparation without publication", () => {
       "Een PGB-aanvraag leidt niet automatisch tot acceptatie of een start",
       "Tarieven en aanvullende productinformatie verstrekken wij uitsluitend op aanvraag",
       "Er staan daarom geen bedragen of prijslijsten op deze website",
-      "partnersectie op de homepage is geen overzicht van geldende zorgcontracten",
       "Een eerste contact, verwijzing of PGB-aanvraag is geen toezegging",
-      "Deze bronnen bevestigen geen contract of financiering van Zorgkompas",
     ])
       expect(funding).toContain(text);
 
@@ -139,7 +150,7 @@ describe("targeted publication preparation without publication", () => {
       expect(html).toContain(item.answer);
     }
     expect(html).toContain(
-      "moet worden bevestigd of Zorgkompas binnen die route kan leveren"
+      "Wij bespreken ook of Zorgkompas binnen die route kan leveren"
     );
     const sources = html.match(/<p class="source-note">([\s\S]*?)<\/p>/g)!;
     expect(sources).toHaveLength(1);
@@ -149,6 +160,20 @@ describe("targeted publication preparation without publication", () => {
     }
     expect(sources[0]).toContain(
       "Bespreek uw zorgroute met uw gemeente of verwijzer"
+    );
+    const documents = section(html, "professionals-documenten");
+    for (const text of [
+      "Welke informatie en documenten zijn er?",
+      "Openbaar op deze website",
+      "De aanmeldfactsheet (PDF en bewerkbare ODT-bron) is openbaar beschikbaar",
+      "Informatie en route-uitleg",
+      "geen formeel kwaliteitscertificaat of eigen beleidsregeling",
+      "Niet openbaar gepubliceerd",
+      "Vraag ons welke actuele afspraken of documenten op de betreffende begeleiding van toepassing zijn",
+    ])
+      expect(documents).toContain(text);
+    expect(documents).not.toMatch(
+      /HKZ-gecertificeerd|aangesloten bij Klachtenportaal Zorg|eigen meldcode is openbaar beschikbaar/
     );
     // The rich component replaces the old three-card block; no duplicated topics.
     expect(html).not.toContain('class="topic-grid"');
@@ -236,7 +261,7 @@ describe("targeted publication preparation without publication", () => {
   });
 
   it("keeps meaningful route-specific SEO within practical length bounds", () => {
-    expect(publicPaths).toHaveLength(25);
+    expect(publicPaths).toHaveLength(26);
     for (const path of publicPaths) {
       expect(pages[path].title.length, `${path} title`).toBeGreaterThanOrEqual(
         30

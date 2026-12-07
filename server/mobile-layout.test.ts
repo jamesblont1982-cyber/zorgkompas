@@ -161,11 +161,13 @@ describe("mobile-first refinements without losing care information", () => {
     expect(rule(homeCss, ".home-renewal .hero-visual")).toContain(
       "aspect-ratio: 3 / 2"
     );
-    expect(rule(homeCss, ".home-renewal .home-visual-grid img")).toContain(
-      "height: auto"
+    expect(rule(homeCss, ".home-renewal .home-place-logo-link img")).toContain(
+      "height: 100%"
     );
-    expect(rule(homeCss, ".home-renewal .home-visual-grid img")).toContain(
-      "object-fit: cover"
+    expect(
+      rule(homeCss, ".home-renewal .home-place-logo-link img")
+    ).toContain(
+      "object-fit: contain"
     );
     expect(rule(phone, ".environment-photo img")).toContain("height: auto");
     expect(rule(phone, ".environment-photo img")).toContain(
@@ -174,7 +176,7 @@ describe("mobile-first refinements without losing care information", () => {
     expect(rule(css, ".quality-image img")).toContain("object-fit: contain");
     expect(rule(phone, ".quality-image")).toContain("height: 36px");
     expect(rule(phone, ".quality-grid")).toContain("overflow-x: auto");
-    expect(markup()).toContain('class="home-place-photo-link"');
+    expect(markup()).toContain('class="home-place-logo-link"');
     for (const path of publicPaths) {
       const html = markup(path);
       for (const id of ["hkz", "skj", "sbb", "jeugdstem", "klachtenportaal"]) {

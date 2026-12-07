@@ -54,7 +54,7 @@ export const professionalsContent = {
         label: "Wonen op locatie",
         title: "Wonen met 24-uursbegeleiding",
         text: "Kleinschalig wonen in De Linde in Babberich of De Eik in Arnhem. Begeleiding bij het dagelijks leven en persoonlijke doelen; ’s nachts is er een slaapdienst. Dit is geen wakende nachtdienst.",
-        next: "Stem de benodigde ondersteuning, ook in de nacht, af op de concrete woonplek.",
+        next: "Bespreek met ons welke ondersteuning, ook in de nacht, bij de concrete woonplek past.",
         href: "/24-uursbegeleiding",
         linkLabel: "Lees over wonen met begeleiding",
       },
@@ -62,7 +62,7 @@ export const professionalsContent = {
         label: "In de eigen omgeving",
         title: "Ambulante begeleiding",
         text: "Ondersteuning bijvoorbeeld thuis of in de wijk. Jongeren oefenen met structuur, afspraken, praktische vaardigheden en meer zelfstandigheid in hun eigen dagelijks leven.",
-        next: "Bespreek de inzet, frequentie, duur en bereikbaarheid. De slaapdienst bij wonen zegt niets over ambulante bereikbaarheid.",
+        next: "Stem met ons de inzet, frequentie, duur en bereikbaarheid af. De slaapdienst bij wonen zegt niets over ambulante bereikbaarheid.",
         href: "/ambulante-begeleiding",
         linkLabel: "Lees over ambulante begeleiding",
       },
@@ -71,7 +71,7 @@ export const professionalsContent = {
       "De studio is één van de 3 kamers van De Eik, niet een extra kamer of afzonderlijk zorgproduct. Kamergetallen beschrijven de indeling, niet de actuele beschikbaarheid.",
     matching: {
       title: "Een passende match gaat verder dan een woonruimte",
-      text: "We verkennen wat de jongere zelf wil, wat al goed gaat en waar ondersteuning nodig is. Bespreek de benodigde nabijheid en intensiteit van begeleiding, daginvulling, woonomgeving en de rol van bestaande hulp. Zo wordt duidelijk of ons aanbod aansluit of dat aanvullende of andere ondersteuning nodig is.",
+      text: "We verkennen wat de jongere zelf wil, wat al goed gaat en waar ondersteuning nodig is. Bespreek met ons de benodigde nabijheid en intensiteit van begeleiding, daginvulling, woonomgeving en de rol van bestaande hulp. Zo wordt duidelijk of ons aanbod aansluit of dat aanvullende of andere ondersteuning nodig is.",
       note: "De leeftijdsgroep en het aanbod zijn het vertrekpunt; een eerste overleg is geen toelatingsbesluit. Specifieke passendheidsgrenzen en actuele mogelijkheden worden in het overleg afgestemd.",
       linkLabel: "Vergelijk de woonlocaties",
     },
@@ -80,7 +80,7 @@ export const professionalsContent = {
     eyebrow: "Een korte eerste verkenning",
     heading: "Wat helpt bij het eerste overleg?",
     intro:
-      "Bereid een korte hoofdlijn voor. Het gaat eerst om de begeleidingsvraag, niet om het overdragen van een dossier.",
+      "U kunt een korte hoofdlijn voorbereiden. Het gaat eerst om de begeleidingsvraag, niet om het overdragen van een dossier.",
     items: [
       "De leeftijdsgroep en betrokken gemeente, zonder naam of geboortedatum van de jongere.",
       "Gaat het om wonen of begeleiding in de eigen omgeving? Wat wil de jongere kunnen of veranderen?",
@@ -91,7 +91,7 @@ export const professionalsContent = {
     steps: [
       {
         title: "Eerst overleggen",
-        text: "Deel de algemene vraag en bespreek of ons aanbod een zinvolle richting is. Leg vast wie contact houdt over het vervolg.",
+        text: "Deel de algemene vraag en bespreek of ons aanbod een zinvolle richting is. Spreek af wie contact houdt over het vervolg.",
       },
       {
         title: "Kennismaking voorbereiden",
@@ -99,7 +99,7 @@ export const professionalsContent = {
       },
       {
         title: "De mogelijke start afstemmen",
-        text: "Maak passendheid, benodigde begeleiding, beschikbare mogelijkheden en de financierings- en informatieafspraken concreet voordat een start wordt bevestigd.",
+        text: "Bespreek vóór een mogelijke start wat passend is, welke begeleiding nodig is, welke mogelijkheden er zijn en welke financierings- en informatieafspraken gelden.",
       },
     ],
     linkLabel: "Lees de aanmeldstappen",
@@ -110,7 +110,7 @@ export const professionalsContent = {
     text: "Gebruik het algemene contactadres voor een eerste vraag. Spreek in het overleg af wie het vervolg coördineert; er wordt hier geen afzonderlijke verwijzerscontactpersoon toegezegd.",
     label: "Mail ons",
     subject: "Eerste overleg verwijzer — Zorgkompas Groep",
-    body: "Graag overleg ik op hoofdlijnen over wonen of ambulante begeleiding. Mijn algemene vraag is:\n\n\nWilt u met mij afstemmen wat een passende vervolgstap is?",
+    body: "Wilt u met mij afstemmen wat een passende vervolgstap is voor wonen of ambulante begeleiding? Het onderwerp is:\n\n",
     mailNote:
       "Bij ‘Mail ons’ opent uw eigen mailapp. U controleert en verstuurt uw bericht zelf. De website verstuurt niets en bevestigt geen ontvangst.",
     safeNote: safeContactNote,
@@ -125,11 +125,11 @@ export const professionalsContent = {
     eyebrow: "Van verkenning naar afspraken",
     heading: "Dit moet vóór de start duidelijk zijn",
     intro:
-      "Maak deze onderwerpen samen concreet. Een verwijzing of een beschikbare kamer vervangt niet de afstemming over passende begeleiding.",
+      "Bespreek deze onderwerpen samen. Een verwijzing of een beschikbare kamer vervangt niet de afstemming over passende begeleiding.",
     items: [
       {
         title: "Begeleiding en praktische afspraken",
-        text: "Welke inzet en ondersteuning zijn nodig? Bespreek daginvulling, woon- of contactafspraken, de slaapdienst bij wonen en hoe de jongere hulp vraagt. Stem ook aanspreekpunt, vervanging en bereikbaarheid af.",
+        text: "Welke inzet en ondersteuning zijn nodig? Bespreek daginvulling, woon- of contactafspraken, de slaapdienst bij wonen en hoe de jongere hulp vraagt. Spreek ook het aanspreekpunt, vervanging en bereikbaarheid af.",
       },
       {
         title: "Kennismaking en besluitvorming",
@@ -141,7 +141,7 @@ export const professionalsContent = {
       },
       {
         title: "Toegang, levering en start",
-        text: "Welke gemeente of verwijzer is betrokken? Welke verwijzing, toestemming of beschikking en leveringsafspraken zijn nodig? Bevestig dat Zorgkompas binnen die route kan leveren en spreek pas daarna het startmoment af.",
+        text: "Welke gemeente of verwijzer is betrokken? Welke verwijzing, toestemming of beschikking en leveringsafspraken zijn nodig? Bespreek eerst of Zorgkompas binnen die route kan leveren en spreek pas daarna het mogelijke startmoment af.",
       },
     ],
   },
@@ -192,7 +192,7 @@ export const professionalsContent = {
     coordination: [
       {
         title: "Evaluaties en terugkoppeling",
-        text: "Spreek af wie de doelen en afspraken vastlegt, wanneer evaluaties plaatsvinden en hoe de voortgang wordt teruggekoppeld. Leg ook vast wie bijstellingen bewaakt. Er wordt geen vaste rapportagefrequentie, trajectduur of digitaal portaal beloofd.",
+        text: "Spreek samen af wie de doelen en afspraken vastlegt, wanneer evaluaties plaatsvinden en hoe de voortgang wordt teruggekoppeld. Spreek ook af wie bijstellingen bewaakt. Er wordt geen vaste rapportagefrequentie, trajectduur of digitaal portaal beloofd.",
       },
       {
         title: "Samen met ouders en netwerk",
@@ -200,7 +200,7 @@ export const professionalsContent = {
       },
       {
         title: "Team en beroepsregistraties",
-        text: "Binnen Zorgkompas Groep werken SKJ-geregistreerde medewerkers en is een GZ-psycholoog met BIG-registratie betrokken. Registraties zijn persoonsgebonden en gelden voor de betreffende professional, niet voor de organisatie als geheel. Bespreek bij het eerste overleg welke deskundigheid aansluit bij de begeleidingsvraag.",
+        text: "Binnen Zorgkompas Groep werken SKJ-geregistreerde medewerkers en is een GZ-psycholoog met BIG-registratie betrokken. Registraties zijn persoonsgebonden en gelden voor de betreffende professional, niet voor de organisatie als geheel. Bespreek tijdens het eerste overleg welke deskundigheid bij de begeleidingsvraag aansluit.",
       },
     ],
     workingLabel: "Meer over onze werkwijze",
@@ -209,18 +209,18 @@ export const professionalsContent = {
     qualityLabel: "Kwaliteit en ondersteuning",
   },
   funding: {
-    eyebrow: "Controleer de route voor de individuele jongere",
+    eyebrow: "Afstemming over de route voor de individuele jongere",
     heading: "Financiering, werkgebied en contractering",
     intro:
       "Stem de financiering vooraf af met de betrokken gemeente of verwijzer. De doelgroep 12 tot 23 jaar zegt niet welke wettelijke route, vergoeding of leveringsafspraak voor iedere jongere geldt.",
     items: [
       {
         title: "Gemeente en toegang",
-        text: "Bepaal samen wie bevoegd is en welke verwijzing, toestemming, beschikking of andere besluitvorming nodig is. Controleer wie de zorg betaalt, welke omvang en duur zijn afgesproken en of eventuele kosten voor de jongere gelden.",
+        text: "Bespreek samen wie bevoegd is en welke verwijzing, toestemming, beschikking of andere besluitvorming nodig is. Stem ook af wie de zorg betaalt, welke omvang en duur zijn afgesproken en of er eventuele kosten voor de jongere gelden.",
       },
       {
         title: "Levering en werkgebied",
-        text: "De woonlocaties liggen in Babberich en Arnhem. Bespreek afzonderlijk of ambulante begeleiding in de betreffende woonplaats mogelijk is. Bevestig per route en gemeente de leveringsafspraken; hier staat geen lijst met actuele contractregio’s of tarieven.",
+        text: "De woonlocaties liggen in Babberich en Arnhem. Bespreek afzonderlijk of ambulante begeleiding in de betreffende woonplaats mogelijk is. Stem per route en gemeente met ons af welke leveringsafspraken gelden; hier staat geen lijst met actuele contractregio’s of tarieven.",
       },
       {
         title: "Ruim vóór 18 jaar",
@@ -239,13 +239,9 @@ export const professionalsContent = {
         text: "Tarieven en aanvullende productinformatie verstrekken wij uitsluitend op aanvraag. Er staan daarom geen bedragen of prijslijsten op deze website. Neem contact op voor informatie over de relevante begeleiding, financieringsroute en benodigde productinformatie.",
       },
     ],
-    partnerNote:
-      "De partnersectie op de homepage is geen overzicht van geldende zorgcontracten. Controleer de concrete leveringsmogelijkheid voor de gemeente en de jongere vóór de start.",
     routeNote:
       "De financieringsroute moet vóór een mogelijke start worden besproken en beoordeeld. Een eerste contact, verwijzing of PGB-aanvraag is geen toezegging over vergoeding, levering, plaatsing of een startdatum.",
     transitionLabel: "18 jaar en dan?",
-    sourceNote:
-      "Landelijke informatie over toegang en de overgang naar 18+. Deze bronnen bevestigen geen contract of financiering van Zorgkompas.",
   },
   documents: {
     eyebrow: "Praktische gegevens voor uw voorbereiding",
@@ -260,6 +256,21 @@ export const professionalsContent = {
       "De beschikbare factsheet vat begeleiding, woonlocaties en de eerste aanmeldstappen samen. U kunt de PDF openen of downloaden en de bestaande ODT-bron gebruiken.",
     qualityNote:
       "Dit is een aanmeldfactsheet, geen kwaliteitscertificaat of formele beleidsregeling. Vraag afzonderlijk naar actuele kwaliteits- en leveringsafspraken; daarvoor worden hier geen onbevestigde documenten aangeboden.",
+    statusTitle: "Welke informatie en documenten zijn er?",
+    statusItems: [
+      {
+        title: "Openbaar op deze website",
+        text: "De aanmeldfactsheet (PDF en bewerkbare ODT-bron) is openbaar beschikbaar. Ook de pagina’s over kwaliteit, meldcode, klachten en privacy geven openbare informatie en routes.",
+      },
+      {
+        title: "Informatie en route-uitleg",
+        text: "De factsheet en de kwaliteitspagina helpen bij de voorbereiding, maar zijn geen formeel kwaliteitscertificaat of eigen beleidsregeling. De meldcodepagina beschrijft landelijke normuitleg; de klachten- en privacypagina’s beschrijven routes en aandachtspunten.",
+      },
+      {
+        title: "Niet openbaar gepubliceerd",
+        text: "Eigen gedateerde kwaliteits-, veiligheids-, meldcode-, incident-, medicatie- en cliëntveiligheidsdocumenten, protocollen, werkinstructies en verantwoordingsinformatie worden niet als openbare downloads aangeboden. Vraag ons welke actuele afspraken of documenten op de betreffende begeleiding van toepassing zijn en of inzage mogelijk is.",
+      },
+    ],
     downloadLabel: "Download de aanmeldfactsheet (PDF)",
     qualityLabel: "Lees over kwaliteit en actuele afspraken",
   },

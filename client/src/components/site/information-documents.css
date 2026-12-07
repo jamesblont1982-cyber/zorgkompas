@@ -1,0 +1,331 @@
+.zk-information-documents {
+  color: var(--ink);
+}
+
+.zk-information-intro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  padding: 25px 28px;
+  margin-bottom: 22px;
+  background: var(--mint);
+  border: 1px solid #bfd9d4;
+  border-radius: 10px 10px 32px 10px;
+}
+
+.zk-information-intro-mark,
+.zk-information-category-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--teal-dark);
+}
+
+.zk-information-intro h2,
+.zk-information-category h2 {
+  margin: 0 0 9px;
+  font-size: clamp(23px, 2.4vw, 30px);
+  line-height: 1.3;
+}
+
+.zk-information-intro p {
+  max-width: 72ch;
+  margin: 0 0 8px;
+  color: #385864;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.zk-information-intro p:last-child {
+  margin-bottom: 0;
+}
+
+.zk-information-toc {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.zk-information-toc a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 86px;
+  padding: 14px 15px;
+  border: 1px solid #d3e5df;
+  border-radius: 8px;
+  background: var(--mint-light);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.zk-information-toc a:hover,
+.zk-information-toc a:focus-visible {
+  border-color: #8bbab1;
+  background: #e5f1ed;
+}
+
+.zk-information-toc span {
+  color: #3e706e;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.zk-information-category {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 22px 40px;
+  padding: 27px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 140px;
+}
+
+.zk-information-category-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.zk-information-category-icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  background: var(--mint-light);
+}
+
+.zk-information-category-heading .eyebrow {
+  margin-bottom: 8px;
+}
+
+.zk-information-category-heading h2 {
+  font-size: 23px;
+}
+
+.zk-information-category-heading p {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.zk-information-links {
+  display: grid;
+  gap: 10px;
+}
+
+.zk-information-slider-controls,
+.zk-information-slider-dots {
+  display: none;
+}
+
+.zk-information-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  min-width: 0;
+  padding: 17px 20px;
+  border: 1px solid #d3e5df;
+  border-radius: 8px;
+  background: var(--mint-light);
+  color: var(--navy);
+}
+
+.zk-information-card:hover,
+.zk-information-card:focus-visible {
+  border-color: #8bbab1;
+  background: #e5f1ed;
+}
+
+.zk-information-card > div {
+  min-width: 0;
+}
+
+.zk-information-card > svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--teal-dark);
+}
+
+.zk-information-card h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.zk-information-kind {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: #3e706e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.zk-information-card p {
+  margin: 0 0 9px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.zk-information-link-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #9cb8b8;
+  text-underline-offset: 4px;
+}
+
+.zk-information-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 27px;
+  padding: 18px 20px;
+  border-left: 3px solid var(--teal-dark);
+  background: var(--sand);
+  color: #385864;
+}
+
+.zk-information-note svg {
+  flex: none;
+  color: var(--teal-dark);
+}
+
+.zk-information-note p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+@media (max-width: 1100px) {
+  .zk-information-toc {
+    display: flex;
+    gap: 10px;
+    padding-bottom: 5px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: #9cb8b8 transparent;
+    scrollbar-width: thin;
+  }
+
+  .zk-information-toc a {
+    flex: 0 0 44%;
+    scroll-snap-align: start;
+  }
+
+  .zk-information-links {
+    display: flex;
+    gap: 10px;
+    padding-bottom: 5px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: #9cb8b8 transparent;
+    scrollbar-width: thin;
+  }
+
+  .zk-information-slider-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    min-height: 30px;
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .zk-information-slider-controls button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid #b8d1cd;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--teal-dark);
+    cursor: pointer;
+  }
+
+  .zk-information-slider-controls button:hover,
+  .zk-information-slider-controls button:focus-visible {
+    border-color: var(--teal-dark);
+    background: var(--mint-light);
+  }
+
+  .zk-information-slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 9px;
+  }
+
+  .zk-information-slider-dots button {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #b8d1cd;
+    cursor: pointer;
+  }
+
+  .zk-information-slider-dots button.is-active {
+    width: 18px;
+    border-radius: 4px;
+    background: var(--teal-dark);
+  }
+
+  .zk-information-card {
+    flex: 0 0 44%;
+    scroll-snap-align: start;
+  }
+
+  .zk-information-category {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 19px;
+  }
+}
+
+@media (max-width: 560px) {
+  .zk-information-intro {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 21px;
+  }
+
+  .zk-information-toc {
+    margin-right: -21px;
+    padding-right: 21px;
+  }
+
+  .zk-information-toc a {
+    flex-basis: 78%;
+  }
+
+  .zk-information-card {
+    flex-basis: 78%;
+  }
+
+  .zk-information-card {
+    padding: 16px;
+  }
+}

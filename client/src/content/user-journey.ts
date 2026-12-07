@@ -143,6 +143,17 @@ export const journeyLinks = {
   admissionLabel: "Bekijk de aanmeldroute",
 };
 
+export const journeyLinkVariants = {
+  youth: {
+    title: "Waar wil ik beginnen?",
+    text: "Kies via de hulpwijzer welke informatie ik zoek, of bekijk hoe ik contact kan opnemen en me kan aanmelden.",
+  },
+  formal: {
+    title: "Waar wilt u beginnen?",
+    text: "Kies via de hulpwijzer welke informatie u zoekt, of bekijk hoe u contact opneemt en zich kunt aanmelden.",
+  },
+} as const;
+
 const guideText = [
   "Hulpwijzer",
   helpGuide.title,

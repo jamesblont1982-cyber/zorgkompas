@@ -44,7 +44,7 @@ describe("approved benchmark content refinements", () => {
     expect(eik.summary).toContain(
       "waaronder 1 zelfstandige studio met een eigen badkamer en toilet"
     );
-    expect(publicPaths).toHaveLength(25);
+    expect(publicPaths).toHaveLength(26);
     expect(publicPaths).toEqual(
       expect.arrayContaining([
         "/wonen-en-studios",

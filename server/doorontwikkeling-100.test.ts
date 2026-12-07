@@ -17,7 +17,7 @@ const main = (route: string) =>
 
 describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
   it("behoudt alle 23 eerdere routes en voegt alleen dag en team toe", () => {
-    expect(publicPaths).toHaveLength(25);
+    expect(publicPaths).toHaveLength(26);
     expect(publicPaths).toEqual(
       expect.arrayContaining([
         "/een-dag-bij-zorgkompas",
@@ -43,7 +43,7 @@ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
     expect(
       manifest.routes.map((item: { path: string }) => item.path).sort()
     ).toEqual([...publicPaths].sort());
-    expect(renderSitemap().match(/<url>/g)).toHaveLength(25);
+    expect(renderSitemap().match(/<url>/g)).toHaveLength(26);
   });
   it.each(publicPaths)(
     "levert unieke metadata, hoofdinhoud en Preview-noindex op %s",

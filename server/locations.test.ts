@@ -94,9 +94,9 @@ describe("two confirmed residential locations", () => {
     }
   );
 
-  it("retains all 25 routes, including both location details and the new day and team pages, in manifest and sitemap", () => {
-    expect(publicPaths).toHaveLength(25);
-    expect(new Set(publicPaths).size).toBe(25);
+  it("retains all 26 routes, including both location details and the new day and team pages, in manifest and sitemap", () => {
+    expect(publicPaths).toHaveLength(26);
+    expect(new Set(publicPaths).size).toBe(26);
     for (const path of [
       "/locaties",
       "/wonen-en-studios",

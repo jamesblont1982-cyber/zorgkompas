@@ -21,6 +21,7 @@ import {
   admissionSteps,
   admissionRoute,
   journeyLinks,
+  journeyLinkVariants,
   type HelpAudience,
 } from "../../content/user-journey";
 import "./UserJourney.css";
@@ -218,12 +219,17 @@ export function AdmissionRoute() {
   );
 }
 
-export function JourneyLinks() {
+export function JourneyLinks({
+  mode = "formal",
+}: {
+  mode?: "youth" | "formal";
+}) {
+  const copy = journeyLinkVariants[mode];
   return (
     <aside className="zk-journey-links" aria-labelledby="journey-links-title">
       <div>
-        <h2 id="journey-links-title">{journeyLinks.title}</h2>
-        <p>{journeyLinks.text}</p>
+        <h2 id="journey-links-title">{copy.title}</h2>
+        <p>{copy.text}</p>
       </div>
       <nav aria-label="Hulpwijzer en aanmelden">
         <Link href="/#voor-wie" className="text-link">

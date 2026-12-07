@@ -8,7 +8,7 @@ import { guidanceOptions } from "../client/src/content/guidance";
 import {
   homeOffer,
   homePrinciples,
-  homeLocationPhotos,
+  homeLocationLogos,
 } from "../client/src/content/homepage";
 import { contactChannels } from "../client/src/content/contact-channels";
 import {
@@ -294,6 +294,14 @@ describe("compact homepage", () => {
     expect(hero.match(/<img /g)).toHaveLength(1);
   });
 
+  it("uses formal homepage copy and a first-person youth card without informal je/jij text", () => {
+    const html = main(markup());
+    expect(html).toContain("Voor wie zoekt u informatie?");
+    expect(html).toContain("In mijn eigen omgeving");
+    expect(html).toContain("Aansluiten bij mijn eigen doelen");
+    expect(html).not.toMatch(/\b(?:je|jij|jouw)\b/i);
+  });
+
   it("presents two equal visual locations before method content, with exact current room facts and separate detail links", () => {
     const html = main(markup());
     const living = section(html, "home-places");
@@ -330,22 +338,16 @@ describe("compact homepage", () => {
     );
   });
 
-  it("labels real archive and environmental photos as such, not as photos of the residences", () => {
+  it("renders the supplied location logos with equal source dimensions", () => {
     const living = section(main(markup()), "home-places");
-    for (const photo of Object.values(homeLocationPhotos)) {
-      expect(living).toContain(`src="${photo.src}"`);
-      expect(living).toContain(`alt="${escapeHtml(photo.alt)}"`);
-      expect(living).toContain(escapeHtml(photo.caption));
-      expect(living).toContain(`href="${photo.sourceHref}"`);
-      expect(living).toContain(`href="${photo.licenseHref}"`);
-      expect(living).toContain(photo.author);
-      expect(living).toContain(photo.license);
+    for (const logo of Object.values(homeLocationLogos)) {
+      expect(living).toContain(`src="${logo.src}"`);
+      expect(living).toContain(`width="${logo.width}"`);
+      expect(living).toContain(`height="${logo.height}"`);
+      expect(living).toContain(`alt="${escapeHtml(logo.alt)}"`);
     }
-    expect(text(living)).toMatch(/Geen foto van De Linde/);
-    expect(text(living)).toContain(
-      "Arnhemse binnenstad: Jansplaats. Omgevingsbeeld uit 2019."
-    );
-    expect(homeLocationPhotos["de-eik"].src).toContain("arnhem-jansplaats");
+    expect(living).toContain('class="home-place-logo-link"');
+    expect(living).not.toContain('class="home-place-photo-link"');
   });
 
   it("avoids duplicating footer contact channels on the homepage while keeping contact channels in footer and /contact", () => {

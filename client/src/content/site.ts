@@ -600,18 +600,18 @@ export const pages: Record<string, Page> = {
     eyebrow: "Voor verwijzers & gemeenten",
     heading: "Overleg voor verwijzers en gemeenten",
     intro:
-      "Zorgkompas biedt kleinschalige woon- en ambulante begeleiding voor jongeren van 12 tot 23 jaar. Bij 24-uurswoonbegeleiding is er een slaapdienst. Eerste overleg verkent passendheid; het bevestigt geen plaatsing of financiering.",
+      "Zorgkompas biedt kleinschalige woon- en ambulante begeleiding voor jongeren van 12 tot 23 jaar. Bij 24-uurswoonbegeleiding is er een slaapdienst. In een eerste overleg verkennen wij samen of onze begeleiding passend is; dat bevestigt geen plaatsing of financiering.",
     topicsTitle: "Begeleiding, doelen en netwerkafstemming",
     topics: [
       {
         title: "Begeleiding en ondersteuning in de nacht",
-        text: "Vanuit Gentle Teaching en presentie oefenen jongeren in het dagelijks leven. Een mentor of persoonlijk begeleider is het vaste aanspreekpunt. Bij de 24-uurswoonbegeleiding is ’s nachts een slaapdienst aanwezig, geen voortdurend wakkere dienst. Bespreek vooraf of de benodigde ondersteuning daarbij past.",
+        text: "Vanuit Gentle Teaching en presentie begeleiden wij jongeren bij het oefenen in het dagelijks leven. Een mentor of persoonlijk begeleider is het vaste aanspreekpunt. Bij de 24-uurswoonbegeleiding is ’s nachts een slaapdienst aanwezig, geen voortdurend wakkere dienst. Bespreek vooraf met ons of de benodigde ondersteuning daarbij past.",
         href: "/24-uursbegeleiding",
         label: "Over wonen met begeleiding",
       },
       {
         title: "Begeleidingsplan en evaluaties",
-        text: "Doelen, ondersteuning en afspraken worden per jongere afgestemd. Bespreek bij de start wie het plan met de jongere opstelt, wanneer evaluaties plaatsvinden en hoe bijstellingen worden vastgelegd. Er is geen vaste trajectduur voor iedereen.",
+        text: "Wij stemmen doelen, ondersteuning en afspraken per jongere af. Bespreek bij de start met ons wie het plan met de jongere opstelt, wanneer evaluaties plaatsvinden en hoe bijstellingen worden vastgelegd. Er is geen vaste trajectduur voor iedereen.",
         href: "/werkwijze",
         label: "Lees over begeleidingsplan en evaluaties",
       },
@@ -626,12 +626,12 @@ export const pages: Record<string, Page> = {
       {
         question: "Welke informatie is nodig voor de eerste beoordeling?",
         answer:
-          "Voor een eerste overleg helpen leeftijd, woonplaats, woon- of begeleidingsvraag, huidige ondersteuning en gewenste vervolgstap. Vermeld ook de benodigde intensiteit en aandachtspunten voor veiligheid en daginvulling. Vraag daarna welke verwijzing, beschikking of rapportage nodig is en hoe u die beveiligd kunt delen.",
+          "Voor een eerste overleg ontvangen wij graag de leeftijd, woonplaats, woon- of begeleidingsvraag, huidige ondersteuning en gewenste vervolgstap. Bespreek ook met ons de benodigde intensiteit en aandachtspunten voor veiligheid en daginvulling. Wij geven daarna aan welke verwijzing, beschikking of rapportage nodig is en hoe u die veilig kunt delen.",
       },
       {
         question: "Hoe worden passendheid en financiering afgestemd?",
         answer:
-          "Een beschikbare plek is niet voldoende: de hulpvraag en benodigde ondersteuning moeten aansluiten op het aanbod en de concrete woonomgeving. Stem vóór de start de bevoegde financieringsroute, benodigde toestemming of besluitvorming en het moment van starten af. Ook moet worden bevestigd of Zorgkompas binnen die route kan leveren. Een eerste overleg is nog geen bevestiging van plaatsing of financiering.",
+          "Een beschikbare plek is niet voldoende: wij kijken samen met u of de hulpvraag en benodigde ondersteuning aansluiten op ons aanbod en de concrete woonomgeving. Bespreek vóór de start de bevoegde financieringsroute, benodigde toestemming of besluitvorming en het mogelijke startmoment. Wij bespreken ook of Zorgkompas binnen die route kan leveren. Een eerste overleg is nog geen bevestiging van plaatsing of financiering.",
       },
       {
         question: "Wat verdient aandacht bij de overgang naar 18+?",
@@ -866,12 +866,12 @@ export const pages: Record<string, Page> = {
         label: "Open een mailconcept voor een privacyvraag",
       },
       {
-        title: "Wat doen de eigen zoek- en leesfuncties?",
-        text: "De eigen zoekfunctie en FAQ-hulp verwerken zoekwoorden alleen tijdelijk op uw toestel; deze functies sturen de woorden niet naar een zoek- of AI-dienst en bewaren ze niet. Typ toch geen persoonlijke zorggegevens. Leesinstellingen worden alleen in werkgeheugen bewaard tot herladen. Voorlezen gebruikt uitsluitend een beschikbare lokale Nederlandse toestelstem en leest geen formulierinvoer. De werking van een stem kan per browser en toestel verschillen.",
+        title: "Wat doen de zoek-, lees- en assistentfuncties?",
+        text: "De eigen zoekfunctie en FAQ-hulp verwerken zoekwoorden lokaal op uw toestel. De zoekwoorden worden niet naar een zoek- of AI-dienst gestuurd en worden door deze functies niet bewaard. De digitale AI-assistent werkt eveneens lokaal in uw browser met gecontroleerde informatie uit de websitekennisbank. Uw vraag wordt niet naar ChatGPT, OpenAI, Manus AI of een andere externe AI-dienst gestuurd. Om de chat tijdens het wisselen van pagina’s binnen dezelfde browsersessie te behouden, kan de assistent vragen en antwoorden tijdelijk in de sessieopslag van uw browser bewaren. U kunt deze chatsessie wissen met de resetknop of door uw browsersessie te beëindigen. Deel geen naam, BSN, dossierinformatie, medische informatie of andere persoonlijke zorggegevens in de zoekfunctie of AI-assistent. Automatische herkenning van gevoelige informatie is geen garantie; deel daarom zelf geen gevoelige gegevens. Leesinstellingen worden alleen in werkgeheugen bewaard tot herladen. Voorlezen gebruikt uitsluitend een beschikbare lokale Nederlandse toestelstem en leest geen formulierinvoer. De werking van een stem kan per browser en toestel verschillen.",
       },
       {
         title: "Gebruikt de website bezoekersstatistieken?",
-        text: "Voor deze website is de analyticsfunctie van het hostingplatform ingeschakeld voor bezoekersstatistieken. Deze platformverwerking staat los van de tijdelijke verwerking door onze eigen zoek- en leesfuncties. Die lokale functies betekenen dus niet dat alle websitegegevens alleen op uw toestel blijven. Vraag ons naar de precieze platformgegevens, de toepasselijke grondslag, bewaartermijn en overige websiteverwerkingen. Gebruik voor uw privacyvraag info@zorgkompasgroep.nl.",
+        text: "Het hostingplatform kan technische gegevens, technische foutmeldingen en bezoekersstatistieken verwerken. Deze platformverwerking staat los van de lokale verwerking door onze eigen zoek-, lees-, FAQ- en assistentfuncties. De precieze gegevens, grondslag, bewaartermijn en eventuele cookies of vergelijkbare technieken zijn afhankelijk van de actuele platformconfiguratie. Vraag ons via info@zorgkompasgroep.nl naar de actuele informatie. Gebruik dit adres ook voor een andere privacyvraag.",
       },
       {
         title: "Wat gebeurt er bij externe links?",
@@ -998,6 +998,15 @@ export const pages: Record<string, Page> = {
     heading: "Kennisplein: wonen, begeleiding en 18 jaar worden",
     intro:
       "Een wegwijzer naar uitleg op onze website, voor jongeren, ouders, naasten en verwijzers. Zorgkompas biedt woon- en ambulante begeleiding voor 12–23 jaar. Kies het onderwerp dat bij uw vraag past en lees verder.",
+  },
+  "/informatie-documenten": {
+    title: "Informatie & documenten | Zorgkompas Groep",
+    description:
+      "Betrouwbare informatie voor jongeren, ouders en familie over jeugdhulp, rechten, veiligheid, privacy en ondersteuning. Bekijk Zorgkompas-documenten.",
+    eyebrow: "Informatie & documenten",
+    heading: "Informatie & documenten",
+    intro:
+      "Een overzichtelijke wegwijzer naar betrouwbare informatie van onafhankelijke organisaties, officiële instanties en Zorgkompas Groep.",
   },
   "/zoeken": {
     title: "Zoek informatie op de website | Zorgkompas Groep",

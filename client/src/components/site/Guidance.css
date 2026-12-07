@@ -93,10 +93,27 @@
 .zk-guidance-fit > .button {
   flex: 0 1 255px;
 }
+@media (max-width: 1024px) {
+  .zk-guidance-options {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding: 2px 0 10px;
+  }
+  .zk-guidance-options::-webkit-scrollbar {
+    display: none;
+  }
+  .zk-guidance-option {
+    flex: 0 0 min(82vw, 520px);
+    scroll-snap-align: start;
+  }
+}
 @media (max-width: 760px) {
   .zk-guidance-options {
-    flex-direction: column;
-    gap: 20px;
+    gap: 16px;
   }
   .zk-guidance-fit {
     flex-direction: column;

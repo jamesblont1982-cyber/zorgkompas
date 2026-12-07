@@ -1,0 +1,1608 @@
+diff --git a/client/public/manus-routes.json b/client/public/manus-routes.json
+index fb9d97c..b599523 100644
+--- a/client/public/manus-routes.json
++++ b/client/public/manus-routes.json
+@@ -88,6 +88,10 @@
+       "path": "/kennisplein",
+       "title": "Kennisplein: wonen, begeleiding en 18+ | Zorgkompas Groep"
+     },
++    {
++      "path": "/informatie-documenten",
++      "title": "Informatie & documenten | Zorgkompas Groep"
++    },
+     {
+       "path": "/zoeken",
+       "title": "Zoek informatie op de website | Zorgkompas Groep"
+diff --git a/client/src/components/site/Guidance.css b/client/src/components/site/Guidance.css
+index be6767a..a46903e 100644
+--- a/client/src/components/site/Guidance.css
++++ b/client/src/components/site/Guidance.css
+@@ -93,10 +93,27 @@
+ .zk-guidance-fit > .button {
+   flex: 0 1 255px;
+ }
++@media (max-width: 1024px) {
++  .zk-guidance-options {
++    flex-wrap: nowrap;
++    overflow-x: auto;
++    overscroll-behavior-x: contain;
++    -webkit-overflow-scrolling: touch;
++    scroll-snap-type: x proximity;
++    scrollbar-width: none;
++    padding: 2px 0 10px;
++  }
++  .zk-guidance-options::-webkit-scrollbar {
++    display: none;
++  }
++  .zk-guidance-option {
++    flex: 0 0 min(82vw, 520px);
++    scroll-snap-align: start;
++  }
++}
+ @media (max-width: 760px) {
+   .zk-guidance-options {
+-    flex-direction: column;
+-    gap: 20px;
++    gap: 16px;
+   }
+   .zk-guidance-fit {
+     flex-direction: column;
+diff --git a/client/src/components/site/HomeRenewal.css b/client/src/components/site/HomeRenewal.css
+index c5d5c64..439383c 100644
+--- a/client/src/components/site/HomeRenewal.css
++++ b/client/src/components/site/HomeRenewal.css
+@@ -213,6 +213,40 @@
+   display: flex;
+   flex-direction: column;
+ }
++.home-renewal .home-place {
++  padding: 18px;
++  border: 1px solid rgba(18, 59, 99, 0.1);
++  border-radius: 12px;
++  background: rgba(255, 255, 255, 0.78);
++}
++.home-renewal .home-place-logo-figure {
++  margin: 0;
++}
++.home-renewal .home-place-logo-link {
++  display: block;
++  height: 300px;
++  padding: 12px;
++  border-radius: 8px;
++  background: #fff;
++  cursor: pointer;
++}
++.home-renewal .home-place-logo-link img {
++  display: block;
++  width: 100%;
++  height: 100%;
++  object-fit: contain;
++  object-position: center;
++  border-radius: 4px;
++  transition: transform 0.28s ease;
++}
++.home-renewal .home-place-logo-link:hover img,
++.home-renewal .home-place-logo-link:focus-visible img {
++  transform: scale(1.02);
++}
++.home-renewal .home-place-logo-link:focus-visible {
++  outline: 3px solid var(--navy);
++  outline-offset: 2px;
++}
+ .home-renewal .home-visual-grid figure {
+   margin: 0;
+ }
+@@ -242,6 +276,18 @@
+   object-position: center;
+   border-radius: 7px;
+ }
++.home-renewal .home-place-logo-link {
++  height: auto;
++  aspect-ratio: 1 / 1;
++  overflow: visible;
++}
++.home-renewal .home-place-logo-link img {
++  width: 100%;
++  height: 100%;
++  aspect-ratio: 1 / 1;
++  object-fit: contain;
++  object-position: center;
++}
+ .home-renewal .home-offer-ambulant img {
+   object-position: 50% 42%;
+ }
+@@ -743,6 +789,13 @@
+   .home-renewal .home-visual-grid article {
+     flex: 0 0 85%;
+   }
++  .home-renewal .home-place {
++    padding: 14px;
++  }
++  .home-renewal .home-place-logo-link {
++    height: auto;
++    aspect-ratio: 1 / 1;
++  }
+   .home-renewal .home-offer-copy,
+   .home-renewal .home-place-copy {
+     padding-top: 17px;
+diff --git a/client/src/components/site/HomeRenewal.tsx b/client/src/components/site/HomeRenewal.tsx
+index 0fe9370..ca434d0 100644
+--- a/client/src/components/site/HomeRenewal.tsx
++++ b/client/src/components/site/HomeRenewal.tsx
+@@ -23,7 +23,7 @@ import {
+   homeAudiences,
+   homeOffer,
+   homePrinciples,
+-  homeLocationPhotos,
++  homeLocationLogos,
+ } from "../../content/homepage";
+ import { PartnersSection } from "./Partners";
+ import "./HomeRenewal.css";
+@@ -171,27 +171,6 @@ function SliderDots({
+   );
+ }
+
+-function PhotoCredit({
+-  photo,
+-}: {
+-  photo: (typeof homeLocationPhotos)["de-linde"];
+-}) {
+-  return (
+-    <figcaption className="home-photo-credit">
+-      <span>{photo.caption}</span>
+-      <span>
+-        <a href={photo.sourceHref} target="_blank" rel="noopener noreferrer">
+-          {photo.author}
+-        </a>
+-        {" · "}
+-        <a href={photo.licenseHref} target="_blank" rel="noopener noreferrer">
+-          {photo.license}
+-        </a>
+-      </span>
+-    </figcaption>
+-  );
+-}
+-
+ export function HomeRenewal() {
+   const [firstWord, ...remainingWords] = pages["/"].heading.split(" ");
+   const [offerFirstWord, ...offerRemainingWords] =
+@@ -463,28 +442,27 @@ export function HomeRenewal() {
+             data-carousel="woonlocaties"
+           >
+             {woonlocaties.map(location => {
+-              const photo = homeLocationPhotos[location.id];
++              const logo = homeLocationLogos[location.id];
+               return (
+                 <article
+                   className={`home-place home-place-${location.id}`}
+                   key={location.id}
+                 >
+-                  <figure>
++                  <figure className="home-place-logo-figure">
+                     <Link
+                       href={location.href}
+-                      className="home-place-photo-link"
++                      className="home-place-logo-link"
+                       aria-label={`${location.name} – ${location.city} bekijken`}
+                     >
+                       <img
+-                        src={photo.src}
+-                        width={photo.width}
+-                        height={photo.height}
+-                        alt={photo.alt}
++                        src={logo.src}
++                        width={logo.width}
++                        height={logo.height}
++                        alt={logo.alt}
+                         loading="lazy"
+                         decoding="async"
+                       />
+                     </Link>
+-                    <PhotoCredit photo={photo} />
+                   </figure>
+                   <div className="home-place-copy">
+                     <h3>
+diff --git a/client/src/components/site/LocationGallery.css b/client/src/components/site/LocationGallery.css
+index 4bc2a35..789b3ad 100644
+--- a/client/src/components/site/LocationGallery.css
++++ b/client/src/components/site/LocationGallery.css
+@@ -48,6 +48,35 @@
+   flex: none;
+ }
+
++@media (min-width: 768px) and (max-width: 1024px) {
++  .location-grid--swipe {
++    display: grid;
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++    gap: 16px;
++    padding: 2px 0 10px;
++  }
++
++  .location-grid--swipe .location-card {
++    width: 100%;
++    min-width: 0;
++  }
++}
++
++@media (max-width: 767px) {
++  .location-grid--swipe {
++    display: grid;
++    grid-template-columns: minmax(0, 1fr);
++    gap: 16px;
++    padding: 2px 0 10px;
++    overflow: visible;
++  }
++
++  .location-grid--swipe .location-card {
++    width: 100%;
++    min-width: 0;
++  }
++}
++
+ .location-comparison-heading {
+   margin: 0 0 20px;
+   font-size: clamp(25px, 2.7vw, 32px);
+@@ -207,6 +236,13 @@
+   border-top: 1px solid var(--line);
+ }
+
++.location-gallery-top {
++  margin-top: 0;
++  padding-top: 0;
++  border-top: 0;
++  padding-bottom: 44px;
++}
++
+ .location-gallery-heading {
+   display: flex;
+   justify-content: space-between;
+@@ -330,6 +366,105 @@
+   text-underline-offset: 3px;
+ }
+
++.location-carousel {
++  width: 100%;
++}
++
++.location-carousel-viewport {
++  position: relative;
++  overflow: hidden;
++  border: 1px solid #d7dfda;
++  border-radius: 8px 8px 28px 8px;
++  background: #eef1ec;
++  touch-action: pan-y;
++}
++
++.location-carousel-track {
++  display: flex;
++  transition: transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
++  will-change: transform;
++}
++
++.location-carousel-slide {
++  flex: 0 0 100%;
++  min-width: 100%;
++}
++
++.location-carousel .location-gallery-photo {
++  margin: 0;
++}
++
++.location-carousel .location-gallery-image {
++  border: 0;
++  border-radius: 0;
++  background: transparent;
++}
++
++.location-carousel .location-gallery-image img {
++  width: 100%;
++  aspect-ratio: 16 / 9;
++  object-fit: cover;
++  object-position: center;
++}
++
++.location-carousel figcaption {
++  padding: 14px 18px 17px;
++  background: #fff;
++}
++
++.location-carousel-control {
++  position: absolute;
++  top: 50%;
++  z-index: 1;
++  display: grid;
++  width: 42px;
++  height: 42px;
++  place-items: center;
++  border: 1px solid rgba(255, 255, 255, 0.78);
++  border-radius: 50%;
++  background: rgba(20, 50, 55, 0.82);
++  color: #fff;
++  transform: translateY(-50%);
++  transition: background 180ms ease, transform 180ms ease;
++}
++
++.location-carousel-control:hover,
++.location-carousel-control:focus-visible {
++  background: #287671;
++  transform: translateY(-50%) scale(1.04);
++}
++
++.location-carousel-control-prev {
++  left: 18px;
++}
++
++.location-carousel-control-next {
++  right: 18px;
++}
++
++.location-carousel-dots {
++  display: flex;
++  justify-content: center;
++  gap: 8px;
++  margin-top: 15px;
++}
++
++.location-carousel-dot {
++  width: 8px;
++  height: 8px;
++  padding: 0;
++  border: 0;
++  border-radius: 50%;
++  background: #b8c8c3;
++  transition: width 180ms ease, background 180ms ease;
++}
++
++.location-carousel-dot.is-active {
++  width: 24px;
++  border-radius: 999px;
++  background: #287671;
++}
++
+ @media (max-width: 900px) {
+   .location-guidance-heading {
+     gap: 24px;
+@@ -373,6 +508,19 @@
+     grid-column: 1 / -1;
+     max-width: 560px;
+   }
++
++  .location-carousel .location-carousel-control {
++    width: 38px;
++    height: 38px;
++  }
++
++  .location-carousel-control-prev {
++    left: 12px;
++  }
++
++  .location-carousel-control-next {
++    right: 12px;
++  }
+ }
+
+ @media (max-width: 680px) {
+@@ -438,4 +586,29 @@
+   .location-gallery-notice {
+     font-size: 12px;
+   }
++
++  .location-gallery-top {
++    padding-bottom: 30px;
++  }
++
++  .location-carousel .location-gallery-image img {
++    aspect-ratio: 4 / 3;
++  }
++
++  .location-carousel figcaption {
++    padding: 12px 14px 15px;
++  }
++
++  .location-carousel .location-carousel-control {
++    width: 34px;
++    height: 34px;
++  }
++
++  .location-carousel-control-prev {
++    left: 9px;
++  }
++
++  .location-carousel-control-next {
++    right: 9px;
++  }
+ }
+diff --git a/client/src/components/site/LocationGallery.tsx b/client/src/components/site/LocationGallery.tsx
+index 291e210..9198195 100644
+--- a/client/src/components/site/LocationGallery.tsx
++++ b/client/src/components/site/LocationGallery.tsx
+@@ -1,4 +1,5 @@
+-import React from "react";
++import React, { useRef, useState } from "react";
++import { ChevronLeft, ChevronRight } from "lucide-react";
+ import type { Woonlocatie } from "../../content/locations";
+ import {
+   locationGalleries,
+@@ -7,69 +8,191 @@ import {
+ } from "../../content/location-gallery";
+ import "./LocationGallery.css";
+
++function GalleryPhoto({
++  image,
++  index,
++  total,
++  showPosition = false,
++}: {
++  image: (typeof locationGalleries)[Woonlocatie["id"]]["images"][number];
++  index: number;
++  total: number;
++  showPosition?: boolean;
++}) {
++  return (
++    <figure className="location-gallery-photo">
++      <div className="location-gallery-image">
++        <img
++          src={image.src}
++          width={image.width}
++          height={image.height}
++          alt={image.alt}
++          loading={showPosition && index === 0 ? "eager" : "lazy"}
++          decoding="async"
++        />
++      </div>
++      <figcaption>
++        <span className="location-gallery-caption">
++          {image.caption}
++          {showPosition && ` (${index + 1} van ${total})`}
++        </span>
++        <span className="location-gallery-credit">
++          Foto:{" "}
++          <a
++            href={image.sourceHref}
++            target="_blank"
++            rel="noopener noreferrer"
++          >
++            {image.author}
++          </a>
++          {" · "}
++          <a
++            href={image.licenseHref}
++            target="_blank"
++            rel="noopener noreferrer"
++          >
++            {image.license}
++          </a>
++        </span>
++      </figcaption>
++    </figure>
++  );
++}
++
++function LocationCarousel({
++  images,
++  title,
++}: {
++  images: (typeof locationGalleries)[Woonlocatie["id"]]["images"];
++  title: string;
++}) {
++  const [activeIndex, setActiveIndex] = useState(0);
++  const touchStartX = useRef<number | null>(null);
++
++  const goTo = (nextIndex: number) => {
++    setActiveIndex((nextIndex + images.length) % images.length);
++  };
++
++  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
++    touchStartX.current = event.touches[0]?.clientX ?? null;
++  };
++
++  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
++    if (touchStartX.current === null) return;
++    const touchEndX = event.changedTouches[0]?.clientX ?? touchStartX.current;
++    const distance = touchStartX.current - touchEndX;
++    touchStartX.current = null;
++    if (Math.abs(distance) < 45) return;
++    goTo(activeIndex + (distance > 0 ? 1 : -1));
++  };
++
++  return (
++    <div className="location-carousel">
++      <div
++        className="location-carousel-viewport"
++        aria-live="polite"
++        onTouchStart={handleTouchStart}
++        onTouchEnd={handleTouchEnd}
++      >
++        <div
++          className="location-carousel-track"
++          style={{ transform: `translateX(-${activeIndex * 100}%)` }}
++        >
++          {images.map((image, index) => (
++            <div
++              className="location-carousel-slide"
++              key={image.id}
++              aria-hidden={index !== activeIndex}
++            >
++              <GalleryPhoto
++                image={image}
++                index={index}
++                total={images.length}
++                showPosition
++              />
++            </div>
++          ))}
++        </div>
++        <button
++          className="location-carousel-control location-carousel-control-prev"
++          type="button"
++          onClick={() => goTo(activeIndex - 1)}
++          aria-label={`Vorige foto van ${title}`}
++        >
++          <ChevronLeft size={22} aria-hidden="true" />
++        </button>
++        <button
++          className="location-carousel-control location-carousel-control-next"
++          type="button"
++          onClick={() => goTo(activeIndex + 1)}
++          aria-label={`Volgende foto van ${title}`}
++        >
++          <ChevronRight size={22} aria-hidden="true" />
++        </button>
++      </div>
++      <div
++        className="location-carousel-dots"
++        role="tablist"
++        aria-label={`Foto’s van ${title}`}
++      >
++        {images.map((image, index) => (
++          <button
++            key={image.id}
++            className={`location-carousel-dot${index === activeIndex ? " is-active" : ""}`}
++            type="button"
++            role="tab"
++            aria-selected={index === activeIndex}
++            aria-label={`Foto ${index + 1} van ${images.length}`}
++            onClick={() => goTo(index)}
++          />
++        ))}
++      </div>
++    </div>
++  );
++}
++
+ export function LocationGallery({ location }: { location: Woonlocatie }) {
+   const gallery = locationGalleries[location.id];
+   const titleId = `${location.id}-gallery-title`;
+   const noteId = `${location.id}-gallery-note`;
++  const isCarousel = location.id === "de-linde" || location.id === "de-eik";
+
+   return (
+     <section
+-      className={`location-gallery location-gallery-${gallery.layout}`}
++      className={`location-gallery location-gallery-${gallery.layout}${isCarousel ? " location-gallery-top" : ""}`}
+       aria-labelledby={titleId}
+-      aria-describedby={noteId}
++      aria-describedby={locationGalleryNote ? noteId : undefined}
+     >
+       <div className="location-gallery-heading">
+         <div>
+           <span className="eyebrow">Tijdelijke voorbeeldfotografie</span>
+           <h2 id={titleId}>Fotopresentatie bij {location.name}</h2>
+         </div>
+-        <p className="location-gallery-notice" id={noteId}>
+-          {locationGalleryNote}
+-        </p>
+-      </div>
+-      <p className="location-gallery-explanation">
+-        {locationGalleryExplanation}
+-      </p>
+-      <div className="location-gallery-grid">
+-        {gallery.images.map((image, index) => (
+-          <figure
+-            className={`location-gallery-photo location-gallery-photo-${index + 1}`}
+-            key={image.id}
+-          >
+-            <div className="location-gallery-image">
+-              <img
+-                src={image.src}
+-                width={image.width}
+-                height={image.height}
+-                alt={image.alt}
+-                loading="lazy"
+-                decoding="async"
+-              />
+-            </div>
+-            <figcaption>
+-              <span className="location-gallery-caption">{image.caption}</span>
+-              <span className="location-gallery-credit">
+-                Foto:{" "}
+-                <a
+-                  href={image.sourceHref}
+-                  target="_blank"
+-                  rel="noopener noreferrer"
+-                >
+-                  {image.author}
+-                </a>
+-                {" · "}
+-                <a
+-                  href={image.licenseHref}
+-                  target="_blank"
+-                  rel="noopener noreferrer"
+-                >
+-                  {image.license}
+-                </a>
+-              </span>
+-            </figcaption>
+-          </figure>
+-        ))}
++        {locationGalleryNote && (
++          <p className="location-gallery-notice" id={noteId}>
++            {locationGalleryNote}
++          </p>
++        )}
+       </div>
++      {locationGalleryExplanation && (
++        <p className="location-gallery-explanation">
++          {locationGalleryExplanation}
++        </p>
++      )}
++      {isCarousel ? (
++        <LocationCarousel images={gallery.images} title={location.name} />
++      ) : (
++        <div className="location-gallery-grid">
++          {gallery.images.map((image, index) => (
++            <GalleryPhoto
++              key={image.id}
++              image={image}
++              index={index}
++              total={gallery.images.length}
++            />
++          ))}
++        </div>
++      )}
+     </section>
+   );
+ }
+diff --git a/client/src/components/site/Locations.tsx b/client/src/components/site/Locations.tsx
+index 2e6f500..70b5825 100644
+--- a/client/src/components/site/Locations.tsx
++++ b/client/src/components/site/Locations.tsx
+@@ -29,9 +29,17 @@ function LocationGuidanceLinks() {
+   );
+ }
+
+-export function LocationCards() {
++export function LocationCards({
++  swipeOnSmallScreens = false,
++}: {
++  swipeOnSmallScreens?: boolean;
++} = {}) {
+   return (
+-    <div className="location-grid location-editorial-cards">
++    <div
++      className={`location-grid location-editorial-cards${
++        swipeOnSmallScreens ? " location-grid--swipe" : ""
++      }`}
++    >
+       {woonlocaties.map(location => (
+         <article
+           className={`location-card location-${location.id}`}
+@@ -99,7 +107,7 @@ export function LocationsOverview() {
+         >
+           {copy.comparisonHeading}
+         </h2>
+-        <LocationCards />
++        <LocationCards swipeOnSmallScreens />
+       </section>
+       <div className="location-visit-note">
+         <MapPin size={23} aria-hidden="true" />
+@@ -126,6 +134,7 @@ export function LocationDetail({ location }: { location: Location }) {
+
+   return (
+     <>
++      <LocationGallery location={location} />
+       <section className="location-guidance" aria-labelledby={guidanceId}>
+         <div className="location-guidance-heading">
+           <div>
+@@ -186,7 +195,6 @@ export function LocationDetail({ location }: { location: Location }) {
+           <p className="small-note">{safeContactNote}</p>
+         </aside>
+       </div>
+-      <LocationGallery location={location} />
+       {location.id === "de-linde" && <BabberichEnvironment />}
+       {location.id === "de-eik" && <ArnhemEnvironment />}
+       <div className="location-other">
+diff --git a/client/src/components/site/ProfessionalQuality.css b/client/src/components/site/ProfessionalQuality.css
+index 9579dd0..f44d463 100644
+--- a/client/src/components/site/ProfessionalQuality.css
++++ b/client/src/components/site/ProfessionalQuality.css
+@@ -437,6 +437,19 @@
+   margin-top: 24px;
+ }
+
++.zk-pq .zk-pq-funding-links {
++  display: flex;
++  flex-direction: column;
++  align-items: flex-start;
++  gap: 2px;
++  margin-top: 10px;
++}
++
++.zk-pq .zk-pq-funding-links > .zk-pq-link,
++.zk-pq .zk-pq-funding-links .zk-pq-sources .zk-pq-link {
++  min-height: 32px;
++}
++
+ .zk-pq .zk-pq-sources {
+   margin-top: 24px;
+   padding-top: 18px;
+@@ -447,6 +460,13 @@
+   gap: 6px;
+ }
+
++.zk-pq .zk-pq-funding-links .zk-pq-sources {
++  margin-top: 0;
++  padding-top: 0;
++  border-top: 0;
++  gap: 2px;
++}
++
+ .zk-pq .zk-pq-sources p {
+   margin-bottom: 4px;
+ }
+@@ -669,6 +689,29 @@
+   }
+ }
+
++@media (max-width: 1024px) {
++  .zk-pq .zk-pq-grid--swipe-small {
++    display: flex;
++    grid-template-columns: none;
++    overflow-x: auto;
++    overscroll-behavior-x: contain;
++    -webkit-overflow-scrolling: touch;
++    scroll-snap-type: x proximity;
++    scrollbar-width: none;
++    gap: 16px;
++    padding: 2px 0 10px;
++  }
++
++  .zk-pq .zk-pq-grid--swipe-small::-webkit-scrollbar {
++    display: none;
++  }
++
++  .zk-pq .zk-pq-grid--swipe-small > * {
++    flex: 0 0 min(82vw, 520px);
++    scroll-snap-align: start;
++  }
++}
++
+ @media print {
+   .zk-pq .zk-pq-overview,
+   .zk-pq .zk-pq-contact .zk-pq-mail,
+diff --git a/client/src/components/site/ProfessionalQuality.tsx b/client/src/components/site/ProfessionalQuality.tsx
+index 22dd947..103dbb2 100644
+--- a/client/src/components/site/ProfessionalQuality.tsx
++++ b/client/src/components/site/ProfessionalQuality.tsx
+@@ -160,7 +160,7 @@ export function ProfessionalsContent() {
+           </h2>
+           <p>{professional.offer.intro}</p>
+         </div>
+-        <div className="zk-pq-grid zk-pq-grid--two">
++        <div className="zk-pq-grid zk-pq-grid--two zk-pq-grid--swipe-small">
+           {professional.offer.items.map(item => (
+             <article className="zk-pq-card zk-pq-offer" key={item.title}>
+               <span className="zk-pq-eyebrow">{item.label}</span>
+@@ -171,7 +171,7 @@ export function ProfessionalsContent() {
+             </article>
+           ))}
+         </div>
+-        <div className="zk-pq-locations">
++        <div className="zk-pq-locations zk-pq-grid--swipe-small">
+           {woonlocaties.map(location => (
+             <article key={location.id}>
+               <h3>
+@@ -269,7 +269,7 @@ export function ProfessionalsContent() {
+         </div>
+         <h3 className="zk-pq-subheading">{professional.plan.examplesTitle}</h3>
+         <p className="zk-pq-note">{professional.plan.examplesNote}</p>
+-        <div className="zk-pq-grid zk-pq-grid--three zk-pq-examples">
++        <div className="zk-pq-grid zk-pq-grid--three zk-pq-examples zk-pq-grid--swipe-small">
+           {professional.plan.examples.map(example => (
+             <article className="zk-pq-card" key={example.title}>
+               <h3>{example.title}</h3>
+@@ -324,19 +324,17 @@ export function ProfessionalsContent() {
+             </article>
+           ))}
+         </div>
+-        <p className="zk-pq-note zk-pq-rule-note">
+-          {professional.funding.partnerNote}
+-        </p>
+         <p className="zk-pq-note zk-pq-rule-note">
+           {professional.funding.routeNote}
+         </p>
+-        <TextLink href="/18-jaar-en-dan">
+-          {professional.funding.transitionLabel}
+-        </TextLink>
+-        <div className="zk-pq-sources">
+-          <p className="zk-pq-note">{professional.funding.sourceNote}</p>
+-          <SourceLink source={sources.toegang} />
+-          <SourceLink source={sources.achttien} />
++        <div className="zk-pq-funding-links">
++          <TextLink href="/18-jaar-en-dan">
++            {professional.funding.transitionLabel}
++          </TextLink>
++          <div className="zk-pq-sources">
++            <SourceLink source={sources.toegang} />
++            <SourceLink source={sources.achttien} />
++          </div>
+         </div>
+       </section>
+
+@@ -374,6 +372,17 @@ export function ProfessionalsContent() {
+         <p>{professional.documents.downloadsText}</p>
+         <DownloadLibrary />
+         <p className="zk-pq-note">{professional.documents.qualityNote}</p>
++        <h3 className="zk-pq-subheading">
++          {professional.documents.statusTitle}
++        </h3>
++        <div className="zk-pq-grid zk-pq-grid--three zk-pq-grid--plain">
++          {professional.documents.statusItems.map(item => (
++            <article className="zk-pq-topic" key={item.title}>
++              <h4>{item.title}</h4>
++              <p>{item.text}</p>
++            </article>
++          ))}
++        </div>
+         <TextLink href="/kwaliteit#kwaliteit-afspraken">
+           {professional.documents.qualityLabel}
+         </TextLink>
+diff --git a/client/src/components/site/Shell.tsx b/client/src/components/site/Shell.tsx
+index b287d7a..89de278 100644
+--- a/client/src/components/site/Shell.tsx
++++ b/client/src/components/site/Shell.tsx
+@@ -605,6 +605,7 @@ export function Footer() {
+             <Link href="/voor-verwijzers">Verwijzers & gemeenten</Link>
+             <Link href="/18-jaar-en-dan">18 jaar en dan?</Link>
+             <Link href="/kennisplein">Kennis & downloads</Link>
++            <Link href="/informatie-documenten">Informatie & documenten</Link>
+             <Link href="/aanmelden">Aanmelden</Link>
+             <Link href="/kwaliteit">Kwaliteit</Link>
+           </FooterLinkGroup>
+diff --git a/client/src/components/site/UserJourney.tsx b/client/src/components/site/UserJourney.tsx
+index 683831c..831a9f7 100644
+--- a/client/src/components/site/UserJourney.tsx
++++ b/client/src/components/site/UserJourney.tsx
+@@ -21,6 +21,7 @@ import {
+   admissionSteps,
+   admissionRoute,
+   journeyLinks,
++  journeyLinkVariants,
+   type HelpAudience,
+ } from "../../content/user-journey";
+ import "./UserJourney.css";
+@@ -218,12 +219,17 @@ export function AdmissionRoute() {
+   );
+ }
+
+-export function JourneyLinks() {
++export function JourneyLinks({
++  mode = "formal",
++}: {
++  mode?: "youth" | "formal";
++}) {
++  const copy = journeyLinkVariants[mode];
+   return (
+     <aside className="zk-journey-links" aria-labelledby="journey-links-title">
+       <div>
+-        <h2 id="journey-links-title">{journeyLinks.title}</h2>
+-        <p>{journeyLinks.text}</p>
++        <h2 id="journey-links-title">{copy.title}</h2>
++        <p>{copy.text}</p>
+       </div>
+       <nav aria-label="Hulpwijzer en aanmelden">
+         <Link href="/#voor-wie" className="text-link">
+diff --git a/client/src/content/homepage.ts b/client/src/content/homepage.ts
+index 9538b38..7b7627d 100644
+--- a/client/src/content/homepage.ts
++++ b/client/src/content/homepage.ts
+@@ -61,12 +61,12 @@ export const homeOffer = [
+   {
+     id: "ambulant",
+     number: "02",
+-    label: "In je eigen omgeving",
++    label: "In mijn eigen omgeving",
+     title: "Ambulante begeleiding",
+     text: "Ondersteuning thuis of in de wijk. Samen werken aan structuur, overzicht en zelfstandigheid in het dagelijks leven.",
+     points: [
+       "Thuis of in de buurt",
+-      "Aansluiten bij jouw eigen doelen",
++      "Aansluiten bij mijn eigen doelen",
+     ],
+     href: "/ambulante-begeleiding",
+     link: "Over ambulante begeleiding",
+@@ -130,6 +130,21 @@ export const homeLocationPhotos = {
+   "de-eik": arnhemEnvironment.photos.city,
+ };
+
++export const homeLocationLogos = {
++  "de-linde": {
++    src: "/images/locations/de-linde-logo.jpeg",
++    width: 1254,
++    height: 1254,
++    alt: "Logo van De Linde in Babberich met een lindeboom en twee jongeren in gesprek",
++  },
++  "de-eik": {
++    src: "/images/locations/de-eik-logo.jpeg",
++    width: 1254,
++    height: 1254,
++    alt: "Logo van De Eik in Arnhem met een eikenboom en een wandelende jongere met rugzak",
++  },
++} as const;
++
+ export const extraHomepageSearchText = [
+   ...Object.values(homepageCopy),
+   ...homeAudiences.flatMap(item => [item.label, item.subtitle]),
+diff --git a/client/src/content/location-gallery.ts b/client/src/content/location-gallery.ts
+index a44669d..bbbef11 100644
+--- a/client/src/content/location-gallery.ts
++++ b/client/src/content/location-gallery.ts
+@@ -113,11 +113,9 @@ export const locationGalleries: Record<
+   },
+ };
+
+-export const locationGalleryNote =
+-  "Opmaakvoorbeeld – geen foto’s van deze locatie";
++export const locationGalleryNote = "";
+
+-export const locationGalleryExplanation =
+-  "Eigen locatiefoto’s zijn nog niet beschikbaar. Deze vier voorbeeldfoto’s laten alleen de fotopresentatie zien. Ze geven geen informatie over de werkelijke kamers, keuken, gemeenschappelijke ruimtes of voorzieningen van deze woonlocatie.";
++export const locationGalleryExplanation = "";
+
+ export const locationPresentation = {
+   overview: {
+diff --git a/client/src/content/navigation.ts b/client/src/content/navigation.ts
+index 2c301b8..683a111 100644
+--- a/client/src/content/navigation.ts
++++ b/client/src/content/navigation.ts
+@@ -63,6 +63,7 @@ export const navigation: NavigationItem[] = [
+       { label: "Ons team & deskundigheid", href: "/ons-team" },
+       { label: "Kwaliteit & ondersteuning", href: "/kwaliteit" },
+       { label: "Kennis & downloads", href: "/kennisplein" },
++      { label: "Informatie & documenten", href: "/informatie-documenten" },
+       { label: "Klachten", href: "/klachten" },
+       { label: "Vacatures", href: "/werken-bij#vacancies-title" },
+       { label: "Stages (MBO & HBO)", href: "/werken-bij#stages" },
+diff --git a/client/src/content/professional-quality.ts b/client/src/content/professional-quality.ts
+index 29881b0..ede33e6 100644
+--- a/client/src/content/professional-quality.ts
++++ b/client/src/content/professional-quality.ts
+@@ -54,7 +54,7 @@ export const professionalsContent = {
+         label: "Wonen op locatie",
+         title: "Wonen met 24-uursbegeleiding",
+         text: "Kleinschalig wonen in De Linde in Babberich of De Eik in Arnhem. Begeleiding bij het dagelijks leven en persoonlijke doelen; ’s nachts is er een slaapdienst. Dit is geen wakende nachtdienst.",
+-        next: "Stem de benodigde ondersteuning, ook in de nacht, af op de concrete woonplek.",
++        next: "Bespreek met ons welke ondersteuning, ook in de nacht, bij de concrete woonplek past.",
+         href: "/24-uursbegeleiding",
+         linkLabel: "Lees over wonen met begeleiding",
+       },
+@@ -62,7 +62,7 @@ export const professionalsContent = {
+         label: "In de eigen omgeving",
+         title: "Ambulante begeleiding",
+         text: "Ondersteuning bijvoorbeeld thuis of in de wijk. Jongeren oefenen met structuur, afspraken, praktische vaardigheden en meer zelfstandigheid in hun eigen dagelijks leven.",
+-        next: "Bespreek de inzet, frequentie, duur en bereikbaarheid. De slaapdienst bij wonen zegt niets over ambulante bereikbaarheid.",
++        next: "Stem met ons de inzet, frequentie, duur en bereikbaarheid af. De slaapdienst bij wonen zegt niets over ambulante bereikbaarheid.",
+         href: "/ambulante-begeleiding",
+         linkLabel: "Lees over ambulante begeleiding",
+       },
+@@ -71,7 +71,7 @@ export const professionalsContent = {
+       "De studio is één van de 3 kamers van De Eik, niet een extra kamer of afzonderlijk zorgproduct. Kamergetallen beschrijven de indeling, niet de actuele beschikbaarheid.",
+     matching: {
+       title: "Een passende match gaat verder dan een woonruimte",
+-      text: "We verkennen wat de jongere zelf wil, wat al goed gaat en waar ondersteuning nodig is. Bespreek de benodigde nabijheid en intensiteit van begeleiding, daginvulling, woonomgeving en de rol van bestaande hulp. Zo wordt duidelijk of ons aanbod aansluit of dat aanvullende of andere ondersteuning nodig is.",
++      text: "We verkennen wat de jongere zelf wil, wat al goed gaat en waar ondersteuning nodig is. Bespreek met ons de benodigde nabijheid en intensiteit van begeleiding, daginvulling, woonomgeving en de rol van bestaande hulp. Zo wordt duidelijk of ons aanbod aansluit of dat aanvullende of andere ondersteuning nodig is.",
+       note: "De leeftijdsgroep en het aanbod zijn het vertrekpunt; een eerste overleg is geen toelatingsbesluit. Specifieke passendheidsgrenzen en actuele mogelijkheden worden in het overleg afgestemd.",
+       linkLabel: "Vergelijk de woonlocaties",
+     },
+@@ -80,7 +80,7 @@ export const professionalsContent = {
+     eyebrow: "Een korte eerste verkenning",
+     heading: "Wat helpt bij het eerste overleg?",
+     intro:
+-      "Bereid een korte hoofdlijn voor. Het gaat eerst om de begeleidingsvraag, niet om het overdragen van een dossier.",
++      "U kunt een korte hoofdlijn voorbereiden. Het gaat eerst om de begeleidingsvraag, niet om het overdragen van een dossier.",
+     items: [
+       "De leeftijdsgroep en betrokken gemeente, zonder naam of geboortedatum van de jongere.",
+       "Gaat het om wonen of begeleiding in de eigen omgeving? Wat wil de jongere kunnen of veranderen?",
+@@ -91,7 +91,7 @@ export const professionalsContent = {
+     steps: [
+       {
+         title: "Eerst overleggen",
+-        text: "Deel de algemene vraag en bespreek of ons aanbod een zinvolle richting is. Leg vast wie contact houdt over het vervolg.",
++        text: "Deel de algemene vraag en bespreek of ons aanbod een zinvolle richting is. Spreek af wie contact houdt over het vervolg.",
+       },
+       {
+         title: "Kennismaking voorbereiden",
+@@ -99,7 +99,7 @@ export const professionalsContent = {
+       },
+       {
+         title: "De mogelijke start afstemmen",
+-        text: "Maak passendheid, benodigde begeleiding, beschikbare mogelijkheden en de financierings- en informatieafspraken concreet voordat een start wordt bevestigd.",
++        text: "Bespreek vóór een mogelijke start wat passend is, welke begeleiding nodig is, welke mogelijkheden er zijn en welke financierings- en informatieafspraken gelden.",
+       },
+     ],
+     linkLabel: "Lees de aanmeldstappen",
+@@ -110,7 +110,7 @@ export const professionalsContent = {
+     text: "Gebruik het algemene contactadres voor een eerste vraag. Spreek in het overleg af wie het vervolg coördineert; er wordt hier geen afzonderlijke verwijzerscontactpersoon toegezegd.",
+     label: "Mail ons",
+     subject: "Eerste overleg verwijzer — Zorgkompas Groep",
+-    body: "Graag overleg ik op hoofdlijnen over wonen of ambulante begeleiding. Mijn algemene vraag is:\n\n\nWilt u met mij afstemmen wat een passende vervolgstap is?",
++    body: "Wilt u met mij afstemmen wat een passende vervolgstap is voor wonen of ambulante begeleiding? Het onderwerp is:\n\n",
+     mailNote:
+       "Bij ‘Mail ons’ opent uw eigen mailapp. U controleert en verstuurt uw bericht zelf. De website verstuurt niets en bevestigt geen ontvangst.",
+     safeNote: safeContactNote,
+@@ -125,11 +125,11 @@ export const professionalsContent = {
+     eyebrow: "Van verkenning naar afspraken",
+     heading: "Dit moet vóór de start duidelijk zijn",
+     intro:
+-      "Maak deze onderwerpen samen concreet. Een verwijzing of een beschikbare kamer vervangt niet de afstemming over passende begeleiding.",
++      "Bespreek deze onderwerpen samen. Een verwijzing of een beschikbare kamer vervangt niet de afstemming over passende begeleiding.",
+     items: [
+       {
+         title: "Begeleiding en praktische afspraken",
+-        text: "Welke inzet en ondersteuning zijn nodig? Bespreek daginvulling, woon- of contactafspraken, de slaapdienst bij wonen en hoe de jongere hulp vraagt. Stem ook aanspreekpunt, vervanging en bereikbaarheid af.",
++        text: "Welke inzet en ondersteuning zijn nodig? Bespreek daginvulling, woon- of contactafspraken, de slaapdienst bij wonen en hoe de jongere hulp vraagt. Spreek ook het aanspreekpunt, vervanging en bereikbaarheid af.",
+       },
+       {
+         title: "Kennismaking en besluitvorming",
+@@ -141,7 +141,7 @@ export const professionalsContent = {
+       },
+       {
+         title: "Toegang, levering en start",
+-        text: "Welke gemeente of verwijzer is betrokken? Welke verwijzing, toestemming of beschikking en leveringsafspraken zijn nodig? Bevestig dat Zorgkompas binnen die route kan leveren en spreek pas daarna het startmoment af.",
++        text: "Welke gemeente of verwijzer is betrokken? Welke verwijzing, toestemming of beschikking en leveringsafspraken zijn nodig? Bespreek eerst of Zorgkompas binnen die route kan leveren en spreek pas daarna het mogelijke startmoment af.",
+       },
+     ],
+   },
+@@ -192,7 +192,7 @@ export const professionalsContent = {
+     coordination: [
+       {
+         title: "Evaluaties en terugkoppeling",
+-        text: "Spreek af wie de doelen en afspraken vastlegt, wanneer evaluaties plaatsvinden en hoe de voortgang wordt teruggekoppeld. Leg ook vast wie bijstellingen bewaakt. Er wordt geen vaste rapportagefrequentie, trajectduur of digitaal portaal beloofd.",
++        text: "Spreek samen af wie de doelen en afspraken vastlegt, wanneer evaluaties plaatsvinden en hoe de voortgang wordt teruggekoppeld. Spreek ook af wie bijstellingen bewaakt. Er wordt geen vaste rapportagefrequentie, trajectduur of digitaal portaal beloofd.",
+       },
+       {
+         title: "Samen met ouders en netwerk",
+@@ -200,7 +200,7 @@ export const professionalsContent = {
+       },
+       {
+         title: "Team en beroepsregistraties",
+-        text: "Binnen Zorgkompas Groep werken SKJ-geregistreerde medewerkers en is een GZ-psycholoog met BIG-registratie betrokken. Registraties zijn persoonsgebonden en gelden voor de betreffende professional, niet voor de organisatie als geheel. Bespreek bij het eerste overleg welke deskundigheid aansluit bij de begeleidingsvraag.",
++        text: "Binnen Zorgkompas Groep werken SKJ-geregistreerde medewerkers en is een GZ-psycholoog met BIG-registratie betrokken. Registraties zijn persoonsgebonden en gelden voor de betreffende professional, niet voor de organisatie als geheel. Bespreek tijdens het eerste overleg welke deskundigheid bij de begeleidingsvraag aansluit.",
+       },
+     ],
+     workingLabel: "Meer over onze werkwijze",
+@@ -209,18 +209,18 @@ export const professionalsContent = {
+     qualityLabel: "Kwaliteit en ondersteuning",
+   },
+   funding: {
+-    eyebrow: "Controleer de route voor de individuele jongere",
++    eyebrow: "Afstemming over de route voor de individuele jongere",
+     heading: "Financiering, werkgebied en contractering",
+     intro:
+       "Stem de financiering vooraf af met de betrokken gemeente of verwijzer. De doelgroep 12 tot 23 jaar zegt niet welke wettelijke route, vergoeding of leveringsafspraak voor iedere jongere geldt.",
+     items: [
+       {
+         title: "Gemeente en toegang",
+-        text: "Bepaal samen wie bevoegd is en welke verwijzing, toestemming, beschikking of andere besluitvorming nodig is. Controleer wie de zorg betaalt, welke omvang en duur zijn afgesproken en of eventuele kosten voor de jongere gelden.",
++        text: "Bespreek samen wie bevoegd is en welke verwijzing, toestemming, beschikking of andere besluitvorming nodig is. Stem ook af wie de zorg betaalt, welke omvang en duur zijn afgesproken en of er eventuele kosten voor de jongere gelden.",
+       },
+       {
+         title: "Levering en werkgebied",
+-        text: "De woonlocaties liggen in Babberich en Arnhem. Bespreek afzonderlijk of ambulante begeleiding in de betreffende woonplaats mogelijk is. Bevestig per route en gemeente de leveringsafspraken; hier staat geen lijst met actuele contractregio’s of tarieven.",
++        text: "De woonlocaties liggen in Babberich en Arnhem. Bespreek afzonderlijk of ambulante begeleiding in de betreffende woonplaats mogelijk is. Stem per route en gemeente met ons af welke leveringsafspraken gelden; hier staat geen lijst met actuele contractregio’s of tarieven.",
+       },
+       {
+         title: "Ruim vóór 18 jaar",
+@@ -239,13 +239,9 @@ export const professionalsContent = {
+         text: "Tarieven en aanvullende productinformatie verstrekken wij uitsluitend op aanvraag. Er staan daarom geen bedragen of prijslijsten op deze website. Neem contact op voor informatie over de relevante begeleiding, financieringsroute en benodigde productinformatie.",
+       },
+     ],
+-    partnerNote:
+-      "De partnersectie op de homepage is geen overzicht van geldende zorgcontracten. Controleer de concrete leveringsmogelijkheid voor de gemeente en de jongere vóór de start.",
+     routeNote:
+       "De financieringsroute moet vóór een mogelijke start worden besproken en beoordeeld. Een eerste contact, verwijzing of PGB-aanvraag is geen toezegging over vergoeding, levering, plaatsing of een startdatum.",
+     transitionLabel: "18 jaar en dan?",
+-    sourceNote:
+-      "Landelijke informatie over toegang en de overgang naar 18+. Deze bronnen bevestigen geen contract of financiering van Zorgkompas.",
+   },
+   documents: {
+     eyebrow: "Praktische gegevens voor uw voorbereiding",
+@@ -260,6 +256,21 @@ export const professionalsContent = {
+       "De beschikbare factsheet vat begeleiding, woonlocaties en de eerste aanmeldstappen samen. U kunt de PDF openen of downloaden en de bestaande ODT-bron gebruiken.",
+     qualityNote:
+       "Dit is een aanmeldfactsheet, geen kwaliteitscertificaat of formele beleidsregeling. Vraag afzonderlijk naar actuele kwaliteits- en leveringsafspraken; daarvoor worden hier geen onbevestigde documenten aangeboden.",
++    statusTitle: "Welke informatie en documenten zijn er?",
++    statusItems: [
++      {
++        title: "Openbaar op deze website",
++        text: "De aanmeldfactsheet (PDF en bewerkbare ODT-bron) is openbaar beschikbaar. Ook de pagina’s over kwaliteit, meldcode, klachten en privacy geven openbare informatie en routes.",
++      },
++      {
++        title: "Informatie en route-uitleg",
++        text: "De factsheet en de kwaliteitspagina helpen bij de voorbereiding, maar zijn geen formeel kwaliteitscertificaat of eigen beleidsregeling. De meldcodepagina beschrijft landelijke normuitleg; de klachten- en privacypagina’s beschrijven routes en aandachtspunten.",
++      },
++      {
++        title: "Niet openbaar gepubliceerd",
++        text: "Eigen gedateerde kwaliteits-, veiligheids-, meldcode-, incident-, medicatie- en cliëntveiligheidsdocumenten, protocollen, werkinstructies en verantwoordingsinformatie worden niet als openbare downloads aangeboden. Vraag ons welke actuele afspraken of documenten op de betreffende begeleiding van toepassing zijn en of inzage mogelijk is.",
++      },
++    ],
+     downloadLabel: "Download de aanmeldfactsheet (PDF)",
+     qualityLabel: "Lees over kwaliteit en actuele afspraken",
+   },
+diff --git a/client/src/content/site.ts b/client/src/content/site.ts
+index c297cb4..0bc8078 100644
+--- a/client/src/content/site.ts
++++ b/client/src/content/site.ts
+@@ -600,18 +600,18 @@ export const pages: Record<string, Page> = {
+     eyebrow: "Voor verwijzers & gemeenten",
+     heading: "Overleg voor verwijzers en gemeenten",
+     intro:
+-      "Zorgkompas biedt kleinschalige woon- en ambulante begeleiding voor jongeren van 12 tot 23 jaar. Bij 24-uurswoonbegeleiding is er een slaapdienst. Eerste overleg verkent passendheid; het bevestigt geen plaatsing of financiering.",
++      "Zorgkompas biedt kleinschalige woon- en ambulante begeleiding voor jongeren van 12 tot 23 jaar. Bij 24-uurswoonbegeleiding is er een slaapdienst. In een eerste overleg verkennen wij samen of onze begeleiding passend is; dat bevestigt geen plaatsing of financiering.",
+     topicsTitle: "Begeleiding, doelen en netwerkafstemming",
+     topics: [
+       {
+         title: "Begeleiding en ondersteuning in de nacht",
+-        text: "Vanuit Gentle Teaching en presentie oefenen jongeren in het dagelijks leven. Een mentor of persoonlijk begeleider is het vaste aanspreekpunt. Bij de 24-uurswoonbegeleiding is ’s nachts een slaapdienst aanwezig, geen voortdurend wakkere dienst. Bespreek vooraf of de benodigde ondersteuning daarbij past.",
++        text: "Vanuit Gentle Teaching en presentie begeleiden wij jongeren bij het oefenen in het dagelijks leven. Een mentor of persoonlijk begeleider is het vaste aanspreekpunt. Bij de 24-uurswoonbegeleiding is ’s nachts een slaapdienst aanwezig, geen voortdurend wakkere dienst. Bespreek vooraf met ons of de benodigde ondersteuning daarbij past.",
+         href: "/24-uursbegeleiding",
+         label: "Over wonen met begeleiding",
+       },
+       {
+         title: "Begeleidingsplan en evaluaties",
+-        text: "Doelen, ondersteuning en afspraken worden per jongere afgestemd. Bespreek bij de start wie het plan met de jongere opstelt, wanneer evaluaties plaatsvinden en hoe bijstellingen worden vastgelegd. Er is geen vaste trajectduur voor iedereen.",
++        text: "Wij stemmen doelen, ondersteuning en afspraken per jongere af. Bespreek bij de start met ons wie het plan met de jongere opstelt, wanneer evaluaties plaatsvinden en hoe bijstellingen worden vastgelegd. Er is geen vaste trajectduur voor iedereen.",
+         href: "/werkwijze",
+         label: "Lees over begeleidingsplan en evaluaties",
+       },
+@@ -626,12 +626,12 @@ export const pages: Record<string, Page> = {
+       {
+         question: "Welke informatie is nodig voor de eerste beoordeling?",
+         answer:
+-          "Voor een eerste overleg helpen leeftijd, woonplaats, woon- of begeleidingsvraag, huidige ondersteuning en gewenste vervolgstap. Vermeld ook de benodigde intensiteit en aandachtspunten voor veiligheid en daginvulling. Vraag daarna welke verwijzing, beschikking of rapportage nodig is en hoe u die beveiligd kunt delen.",
++          "Voor een eerste overleg ontvangen wij graag de leeftijd, woonplaats, woon- of begeleidingsvraag, huidige ondersteuning en gewenste vervolgstap. Bespreek ook met ons de benodigde intensiteit en aandachtspunten voor veiligheid en daginvulling. Wij geven daarna aan welke verwijzing, beschikking of rapportage nodig is en hoe u die veilig kunt delen.",
+       },
+       {
+         question: "Hoe worden passendheid en financiering afgestemd?",
+         answer:
+-          "Een beschikbare plek is niet voldoende: de hulpvraag en benodigde ondersteuning moeten aansluiten op het aanbod en de concrete woonomgeving. Stem vóór de start de bevoegde financieringsroute, benodigde toestemming of besluitvorming en het moment van starten af. Ook moet worden bevestigd of Zorgkompas binnen die route kan leveren. Een eerste overleg is nog geen bevestiging van plaatsing of financiering.",
++          "Een beschikbare plek is niet voldoende: wij kijken samen met u of de hulpvraag en benodigde ondersteuning aansluiten op ons aanbod en de concrete woonomgeving. Bespreek vóór de start de bevoegde financieringsroute, benodigde toestemming of besluitvorming en het mogelijke startmoment. Wij bespreken ook of Zorgkompas binnen die route kan leveren. Een eerste overleg is nog geen bevestiging van plaatsing of financiering.",
+       },
+       {
+         question: "Wat verdient aandacht bij de overgang naar 18+?",
+@@ -866,12 +866,12 @@ export const pages: Record<string, Page> = {
+         label: "Open een mailconcept voor een privacyvraag",
+       },
+       {
+-        title: "Wat doen de eigen zoek- en leesfuncties?",
+-        text: "De eigen zoekfunctie en FAQ-hulp verwerken zoekwoorden alleen tijdelijk op uw toestel; deze functies sturen de woorden niet naar een zoek- of AI-dienst en bewaren ze niet. Typ toch geen persoonlijke zorggegevens. Leesinstellingen worden alleen in werkgeheugen bewaard tot herladen. Voorlezen gebruikt uitsluitend een beschikbare lokale Nederlandse toestelstem en leest geen formulierinvoer. De werking van een stem kan per browser en toestel verschillen.",
++        title: "Wat doen de zoek-, lees- en assistentfuncties?",
++        text: "De eigen zoekfunctie en FAQ-hulp verwerken zoekwoorden lokaal op uw toestel. De zoekwoorden worden niet naar een zoek- of AI-dienst gestuurd en worden door deze functies niet bewaard. De digitale AI-assistent werkt eveneens lokaal in uw browser met gecontroleerde informatie uit de websitekennisbank. Uw vraag wordt niet naar ChatGPT, OpenAI, Manus AI of een andere externe AI-dienst gestuurd. Om de chat tijdens het wisselen van pagina’s binnen dezelfde browsersessie te behouden, kan de assistent vragen en antwoorden tijdelijk in de sessieopslag van uw browser bewaren. U kunt deze chatsessie wissen met de resetknop of door uw browsersessie te beëindigen. Deel geen naam, BSN, dossierinformatie, medische informatie of andere persoonlijke zorggegevens in de zoekfunctie of AI-assistent. Automatische herkenning van gevoelige informatie is geen garantie; deel daarom zelf geen gevoelige gegevens. Leesinstellingen worden alleen in werkgeheugen bewaard tot herladen. Voorlezen gebruikt uitsluitend een beschikbare lokale Nederlandse toestelstem en leest geen formulierinvoer. De werking van een stem kan per browser en toestel verschillen.",
+       },
+       {
+         title: "Gebruikt de website bezoekersstatistieken?",
+-        text: "Voor deze website is de analyticsfunctie van het hostingplatform ingeschakeld voor bezoekersstatistieken. Deze platformverwerking staat los van de tijdelijke verwerking door onze eigen zoek- en leesfuncties. Die lokale functies betekenen dus niet dat alle websitegegevens alleen op uw toestel blijven. Vraag ons naar de precieze platformgegevens, de toepasselijke grondslag, bewaartermijn en overige websiteverwerkingen. Gebruik voor uw privacyvraag info@zorgkompasgroep.nl.",
++        text: "Het hostingplatform kan technische gegevens, technische foutmeldingen en bezoekersstatistieken verwerken. Deze platformverwerking staat los van de lokale verwerking door onze eigen zoek-, lees-, FAQ- en assistentfuncties. De precieze gegevens, grondslag, bewaartermijn en eventuele cookies of vergelijkbare technieken zijn afhankelijk van de actuele platformconfiguratie. Vraag ons via info@zorgkompasgroep.nl naar de actuele informatie. Gebruik dit adres ook voor een andere privacyvraag.",
+       },
+       {
+         title: "Wat gebeurt er bij externe links?",
+@@ -999,6 +999,15 @@ export const pages: Record<string, Page> = {
+     intro:
+       "Een wegwijzer naar uitleg op onze website, voor jongeren, ouders, naasten en verwijzers. Zorgkompas biedt woon- en ambulante begeleiding voor 12–23 jaar. Kies het onderwerp dat bij uw vraag past en lees verder.",
+   },
++  "/informatie-documenten": {
++    title: "Informatie & documenten | Zorgkompas Groep",
++    description:
++      "Betrouwbare informatie voor jongeren, ouders en familie over jeugdhulp, rechten, veiligheid, privacy en ondersteuning. Bekijk Zorgkompas-documenten.",
++    eyebrow: "Informatie & documenten",
++    heading: "Informatie & documenten",
++    intro:
++      "Een overzichtelijke wegwijzer naar betrouwbare informatie van onafhankelijke organisaties, officiële instanties en Zorgkompas Groep.",
++  },
+   "/zoeken": {
+     title: "Zoek informatie op de website | Zorgkompas Groep",
+     description:
+diff --git a/client/src/content/user-journey.ts b/client/src/content/user-journey.ts
+index 49d4a7f..c58a7ce 100644
+--- a/client/src/content/user-journey.ts
++++ b/client/src/content/user-journey.ts
+@@ -143,6 +143,17 @@ export const journeyLinks = {
+   admissionLabel: "Bekijk de aanmeldroute",
+ };
+
++export const journeyLinkVariants = {
++  youth: {
++    title: "Waar wil ik beginnen?",
++    text: "Kies via de hulpwijzer welke informatie ik zoek, of bekijk hoe ik contact kan opnemen en me kan aanmelden.",
++  },
++  formal: {
++    title: "Waar wilt u beginnen?",
++    text: "Kies via de hulpwijzer welke informatie u zoekt, of bekijk hoe u contact opneemt en zich kunt aanmelden.",
++  },
++} as const;
++
+ const guideText = [
+   "Hulpwijzer",
+   helpGuide.title,
+diff --git a/client/src/pages/Home.tsx b/client/src/pages/Home.tsx
+index 3eef529..fd08b32 100644
+--- a/client/src/pages/Home.tsx
++++ b/client/src/pages/Home.tsx
+@@ -14,6 +14,7 @@ import {
+   KnowledgeContent,
+ } from "../components/site/Knowledge";
+ import { DownloadLibrary, FactsheetLink } from "../components/site/Downloads";
++import { InformationDocumentsContent } from "../components/site/InformationDocuments";
+ import { ContactContent } from "../components/site/Contact";
+ import { CareComparison } from "../components/site/Guidance";
+ import { DayContent, TeamContent } from "../components/site/Experience";
+@@ -191,7 +192,8 @@ function StandardContent({ page, path }: { page: Page; path: string }) {
+   };
+   return (
+     <>
+-      {["/voor-jongeren", "/voor-ouders"].includes(path) && <JourneyLinks />}
++      {path === "/voor-jongeren" && <JourneyLinks mode="youth" />}
++      {path === "/voor-ouders" && <JourneyLinks mode="formal" />}
+       {path === "/aanmelden" && <AdmissionRoute />}
+       {page.bodyTitle && (
+         <div className="body-intro">
+@@ -364,9 +366,11 @@ function Subpage({ page, path }: { page: Page; path: string }) {
+           <EighteenContent />
+         ) : path === "/kennisplein" ? (
+           <KnowledgeContent documents={<DownloadLibrary />} />
++        ) : path === "/informatie-documenten" ? (
++          <InformationDocumentsContent />
+         ) : path === "/voor-verwijzers" ? (
+           <>
+-            <JourneyLinks />
++            <JourneyLinks mode="formal" />
+             <ProfessionalsContent />
+             {page.faq && <Faq items={page.faq} formal />}
+             <SourceLinks sources={page.sources} formal />
+diff --git a/server/benchmark-content.test.ts b/server/benchmark-content.test.ts
+index 0e59800..c7900d1 100644
+--- a/server/benchmark-content.test.ts
++++ b/server/benchmark-content.test.ts
+@@ -44,7 +44,7 @@ describe("approved benchmark content refinements", () => {
+     expect(eik.summary).toContain(
+       "waaronder 1 zelfstandige studio met een eigen badkamer en toilet"
+     );
+-    expect(publicPaths).toHaveLength(25);
++    expect(publicPaths).toHaveLength(26);
+     expect(publicPaths).toEqual(
+       expect.arrayContaining([
+         "/wonen-en-studios",
+diff --git a/server/content.test.ts b/server/content.test.ts
+index 7ce11e6..3d41676 100644
+--- a/server/content.test.ts
++++ b/server/content.test.ts
+@@ -71,11 +71,12 @@ describe("source-based care content", () => {
+       "/toegankelijkheid",
+       "/18-jaar-en-dan",
+       "/kennisplein",
++      "/informatie-documenten",
+       "/zoeken",
+     ];
+-    expect(retainedPaths).toHaveLength(23);
+-    expect(publicPaths).toHaveLength(25);
+-    expect(new Set(publicPaths).size).toBe(25);
++    expect(retainedPaths).toHaveLength(24);
++    expect(publicPaths).toHaveLength(26);
++    expect(new Set(publicPaths).size).toBe(26);
+     expect([...publicPaths].sort()).toEqual(
+       [...retainedPaths, "/een-dag-bij-zorgkompas", "/ons-team"].sort()
+     );
+diff --git a/server/doorontwikkeling-100.test.ts b/server/doorontwikkeling-100.test.ts
+index c093001..b045f0a 100644
+--- a/server/doorontwikkeling-100.test.ts
++++ b/server/doorontwikkeling-100.test.ts
+@@ -17,7 +17,7 @@ const main = (route: string) =>
+
+ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
+   it("behoudt alle 23 eerdere routes en voegt alleen dag en team toe", () => {
+-    expect(publicPaths).toHaveLength(25);
++    expect(publicPaths).toHaveLength(26);
+     expect(publicPaths).toEqual(
+       expect.arrayContaining([
+         "/een-dag-bij-zorgkompas",
+@@ -43,7 +43,7 @@ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
+     expect(
+       manifest.routes.map((item: { path: string }) => item.path).sort()
+     ).toEqual([...publicPaths].sort());
+-    expect(renderSitemap().match(/<url>/g)).toHaveLength(25);
++    expect(renderSitemap().match(/<url>/g)).toHaveLength(26);
+   });
+   it.each(publicPaths)(
+     "levert unieke metadata, hoofdinhoud en Preview-noindex op %s",
+diff --git a/server/final-round.test.ts b/server/final-round.test.ts
+index 5bffd2f..d9d54d1 100644
+--- a/server/final-round.test.ts
++++ b/server/final-round.test.ts
+@@ -78,11 +78,24 @@ describe("targeted publication preparation without publication", () => {
+
+   it("renders equivalent professional night, plan, network and funding content with one central FAQ and source note", () => {
+     const html = main("/voor-verwijzers");
++    expect(html).toContain("Waar wilt u beginnen?");
++    expect(html).toContain(
++      "Kies via de hulpwijzer welke informatie u zoekt"
++    );
++    expect(html).toContain(
++      "In een eerste overleg verkennen wij samen of onze begeleiding passend is"
++    );
++    expect(html).toContain(
++      "wij kijken samen met u of de hulpvraag en benodigde ondersteuning aansluiten op ons aanbod"
++    );
++    expect(html).not.toContain("Eerste overleg verkent passendheid");
+     const offer = section(html, "professionals-aanbod");
+     expect(offer).toContain("Twee vormen van begeleiding");
+     expect(offer).toContain("’s nachts is er een slaapdienst");
+     expect(offer).toContain("Dit is geen wakende nachtdienst");
+-    expect(offer).toContain("Stem de benodigde ondersteuning, ook in de nacht");
++    expect(offer).toContain(
++      "Bespreek met ons welke ondersteuning, ook in de nacht"
++    );
+     expect(offer).toContain("3 kamers beneden en 3 studio’s boven");
+     expect(offer).toContain("De studio is één van de 3 kamers van De Eik");
+     expect(offer).toContain("niet een extra kamer of afzonderlijk zorgproduct");
+@@ -111,14 +124,14 @@ describe("targeted publication preparation without publication", () => {
+     expect(beforeStart).toContain("wie mag over de hulp beslissen");
+     expect(beforeStart).toContain("afgesproken veilige route");
+     expect(beforeStart).toContain(
+-      "Bevestig dat Zorgkompas binnen die route kan leveren"
++      "Bespreek eerst of Zorgkompas binnen die route kan leveren"
+     );
+
+     const funding = section(html, "professionals-financiering");
+     for (const text of [
+       "Stem de financiering vooraf af",
+-      "Controleer wie de zorg betaalt",
+-      "Bevestig per route en gemeente de leveringsafspraken",
++      "Stem ook af wie de zorg betaalt",
++      "Stem per route en gemeente met ons af welke leveringsafspraken gelden",
+       "Jeugdhulp loopt niet automatisch door tot 23 jaar",
+       "leeftijd alleen geeft geen recht op een vervolgroute",
+       "Zorgkompas Groep heeft op dit moment nog geen gemeentelijke contracten afgesloten",
+@@ -127,9 +140,7 @@ describe("targeted publication preparation without publication", () => {
+       "Een PGB-aanvraag leidt niet automatisch tot acceptatie of een start",
+       "Tarieven en aanvullende productinformatie verstrekken wij uitsluitend op aanvraag",
+       "Er staan daarom geen bedragen of prijslijsten op deze website",
+-      "partnersectie op de homepage is geen overzicht van geldende zorgcontracten",
+       "Een eerste contact, verwijzing of PGB-aanvraag is geen toezegging",
+-      "Deze bronnen bevestigen geen contract of financiering van Zorgkompas",
+     ])
+       expect(funding).toContain(text);
+
+@@ -139,7 +150,7 @@ describe("targeted publication preparation without publication", () => {
+       expect(html).toContain(item.answer);
+     }
+     expect(html).toContain(
+-      "moet worden bevestigd of Zorgkompas binnen die route kan leveren"
++      "Wij bespreken ook of Zorgkompas binnen die route kan leveren"
+     );
+     const sources = html.match(/<p class="source-note">([\s\S]*?)<\/p>/g)!;
+     expect(sources).toHaveLength(1);
+@@ -150,6 +161,20 @@ describe("targeted publication preparation without publication", () => {
+     expect(sources[0]).toContain(
+       "Bespreek uw zorgroute met uw gemeente of verwijzer"
+     );
++    const documents = section(html, "professionals-documenten");
++    for (const text of [
++      "Welke informatie en documenten zijn er?",
++      "Openbaar op deze website",
++      "De aanmeldfactsheet (PDF en bewerkbare ODT-bron) is openbaar beschikbaar",
++      "Informatie en route-uitleg",
++      "geen formeel kwaliteitscertificaat of eigen beleidsregeling",
++      "Niet openbaar gepubliceerd",
++      "Vraag ons welke actuele afspraken of documenten op de betreffende begeleiding van toepassing zijn",
++    ])
++      expect(documents).toContain(text);
++    expect(documents).not.toMatch(
++      /HKZ-gecertificeerd|aangesloten bij Klachtenportaal Zorg|eigen meldcode is openbaar beschikbaar/
++    );
+     // The rich component replaces the old three-card block; no duplicated topics.
+     expect(html).not.toContain('class="topic-grid"');
+   });
+@@ -236,7 +261,7 @@ describe("targeted publication preparation without publication", () => {
+   });
+
+   it("keeps meaningful route-specific SEO within practical length bounds", () => {
+-    expect(publicPaths).toHaveLength(25);
++    expect(publicPaths).toHaveLength(26);
+     for (const path of publicPaths) {
+       expect(pages[path].title.length, `${path} title`).toBeGreaterThanOrEqual(
+         30
+diff --git a/server/footer.test.ts b/server/footer.test.ts
+index 994151f..df173f5 100644
+--- a/server/footer.test.ts
++++ b/server/footer.test.ts
+@@ -70,7 +70,7 @@ describe("approved light footer variant B", () => {
+   it("keeps all unique link destinations and uses the approved shorter labels", () => {
+     const html = footer();
+     const hrefs = [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]);
+-    expect(hrefs).toHaveLength(26);
++    expect(hrefs).toHaveLength(27);
+     expect(new Set(hrefs).size).toBe(hrefs.length);
+     expect(hrefs).toEqual([
+       "/",
+@@ -94,6 +94,7 @@ describe("approved light footer variant B", () => {
+       "/voor-verwijzers",
+       "/18-jaar-en-dan",
+       "/kennisplein",
++      "/informatie-documenten",
+       "/aanmelden",
+       "/kwaliteit",
+       "/privacy",
+@@ -107,6 +108,7 @@ describe("approved light footer variant B", () => {
+       "De Linde – Babberich",
+       "De Eik – Arnhem",
+       "Stages",
++      "Informatie &amp; documenten",
+       "Privacyverklaring",
+       "Klachtenregeling",
+     ]) {
+diff --git a/server/homepage.test.ts b/server/homepage.test.ts
+index d09cb4e..46ba823 100644
+--- a/server/homepage.test.ts
++++ b/server/homepage.test.ts
+@@ -8,7 +8,7 @@ import { guidanceOptions } from "../client/src/content/guidance";
+ import {
+   homeOffer,
+   homePrinciples,
+-  homeLocationPhotos,
++  homeLocationLogos,
+ } from "../client/src/content/homepage";
+ import { contactChannels } from "../client/src/content/contact-channels";
+ import {
+@@ -294,6 +294,14 @@ describe("compact homepage", () => {
+     expect(hero.match(/<img /g)).toHaveLength(1);
+   });
+
++  it("uses formal homepage copy and a first-person youth card without informal je/jij text", () => {
++    const html = main(markup());
++    expect(html).toContain("Voor wie zoekt u informatie?");
++    expect(html).toContain("In mijn eigen omgeving");
++    expect(html).toContain("Aansluiten bij mijn eigen doelen");
++    expect(html).not.toMatch(/\b(?:je|jij|jouw)\b/i);
++  });
++
+   it("presents two equal visual locations before method content, with exact current room facts and separate detail links", () => {
+     const html = main(markup());
+     const living = section(html, "home-places");
+@@ -330,22 +338,16 @@ describe("compact homepage", () => {
+     );
+   });
+
+-  it("labels real archive and environmental photos as such, not as photos of the residences", () => {
++  it("renders the supplied location logos with equal source dimensions", () => {
+     const living = section(main(markup()), "home-places");
+-    for (const photo of Object.values(homeLocationPhotos)) {
+-      expect(living).toContain(`src="${photo.src}"`);
+-      expect(living).toContain(`alt="${escapeHtml(photo.alt)}"`);
+-      expect(living).toContain(escapeHtml(photo.caption));
+-      expect(living).toContain(`href="${photo.sourceHref}"`);
+-      expect(living).toContain(`href="${photo.licenseHref}"`);
+-      expect(living).toContain(photo.author);
+-      expect(living).toContain(photo.license);
++    for (const logo of Object.values(homeLocationLogos)) {
++      expect(living).toContain(`src="${logo.src}"`);
++      expect(living).toContain(`width="${logo.width}"`);
++      expect(living).toContain(`height="${logo.height}"`);
++      expect(living).toContain(`alt="${escapeHtml(logo.alt)}"`);
+     }
+-    expect(text(living)).toMatch(/Geen foto van De Linde/);
+-    expect(text(living)).toContain(
+-      "Arnhemse binnenstad: Jansplaats. Omgevingsbeeld uit 2019."
+-    );
+-    expect(homeLocationPhotos["de-eik"].src).toContain("arnhem-jansplaats");
++    expect(living).toContain('class="home-place-logo-link"');
++    expect(living).not.toContain('class="home-place-photo-link"');
+   });
+
+   it("avoids duplicating footer contact channels on the homepage while keeping contact channels in footer and /contact", () => {
+diff --git a/server/locations.test.ts b/server/locations.test.ts
+index 54518e7..4d87f10 100644
+--- a/server/locations.test.ts
++++ b/server/locations.test.ts
+@@ -94,9 +94,9 @@ describe("two confirmed residential locations", () => {
+     }
+   );
+
+-  it("retains all 25 routes, including both location details and the new day and team pages, in manifest and sitemap", () => {
+-    expect(publicPaths).toHaveLength(25);
+-    expect(new Set(publicPaths).size).toBe(25);
++  it("retains all 26 routes, including both location details and the new day and team pages, in manifest and sitemap", () => {
++    expect(publicPaths).toHaveLength(26);
++    expect(new Set(publicPaths).size).toBe(26);
+     for (const path of [
+       "/locaties",
+       "/wonen-en-studios",
+diff --git a/server/mobile-layout.test.ts b/server/mobile-layout.test.ts
+index 88ecea6..68c4b93 100644
+--- a/server/mobile-layout.test.ts
++++ b/server/mobile-layout.test.ts
+@@ -161,11 +161,13 @@ describe("mobile-first refinements without losing care information", () => {
+     expect(rule(homeCss, ".home-renewal .hero-visual")).toContain(
+       "aspect-ratio: 3 / 2"
+     );
+-    expect(rule(homeCss, ".home-renewal .home-visual-grid img")).toContain(
+-      "height: auto"
++    expect(rule(homeCss, ".home-renewal .home-place-logo-link img")).toContain(
++      "height: 100%"
+     );
+-    expect(rule(homeCss, ".home-renewal .home-visual-grid img")).toContain(
+-      "object-fit: cover"
++    expect(
++      rule(homeCss, ".home-renewal .home-place-logo-link img")
++    ).toContain(
++      "object-fit: contain"
+     );
+     expect(rule(phone, ".environment-photo img")).toContain("height: auto");
+     expect(rule(phone, ".environment-photo img")).toContain(
+@@ -174,7 +176,7 @@ describe("mobile-first refinements without losing care information", () => {
+     expect(rule(css, ".quality-image img")).toContain("object-fit: contain");
+     expect(rule(phone, ".quality-image")).toContain("height: 36px");
+     expect(rule(phone, ".quality-grid")).toContain("overflow-x: auto");
+-    expect(markup()).toContain('class="home-place-photo-link"');
++    expect(markup()).toContain('class="home-place-logo-link"');
+     for (const path of publicPaths) {
+       const html = markup(path);
+       for (const id of ["hkz", "skj", "sbb", "jeugdstem", "klachtenportaal"]) {
+diff --git a/server/mobile-navigation.test.ts b/server/mobile-navigation.test.ts
+index 14dafa9..34a2e7a 100644
+--- a/server/mobile-navigation.test.ts
++++ b/server/mobile-navigation.test.ts
+@@ -111,6 +111,7 @@ describe("mobile footer disclosures", () => {
+       ["/voor-verwijzers", "Verwijzers & gemeenten"],
+       ["/18-jaar-en-dan", "18 jaar en dan?"],
+       ["/kennisplein", "Kennis & downloads"],
++      ["/informatie-documenten", "Informatie & documenten"],
+       ["/aanmelden", "Aanmelden"],
+       ["/kwaliteit", "Kwaliteit"],
+     ]);
+@@ -130,8 +131,8 @@ describe("mobile footer disclosures", () => {
+       "/toegankelijkheid",
+     ]);
+     const hrefs = linkPairs(footer).map(([href]) => href);
+-    expect(hrefs).toHaveLength(26);
+-    expect(new Set(hrefs).size).toBe(26);
++    expect(hrefs).toHaveLength(27);
++    expect(new Set(hrefs).size).toBe(27);
+   });
+
+   it("keeps contact, address, safety, legal information and all original logos outside disclosures", () => {
+diff --git a/server/text-refinement.test.ts b/server/text-refinement.test.ts
+index a499f4b..fda50ef 100644
+--- a/server/text-refinement.test.ts
++++ b/server/text-refinement.test.ts
+@@ -294,7 +294,7 @@ describe("concise, provider-specific care copy", () => {
+   });
+
+   it("does not import competitors' care offers or clinical criteria", () => {
+-    expect(publicPaths).toHaveLength(25);
++    expect(publicPaths).toHaveLength(26);
+     const actual = JSON.stringify(Object.values(pages));
+     expect(actual).not.toMatch(
+       /Pluryn|Pactum|Next Level|buitenhuizen|JeugdzorgPlus|Jeugdzorg Plus|zak- en kleedgeld/
+diff --git a/server/user-journey.test.ts b/server/user-journey.test.ts
+index 2025a48..3b9aa29 100644
+--- a/server/user-journey.test.ts
++++ b/server/user-journey.test.ts
+@@ -47,7 +47,7 @@ describe("hulpwijzer en visuele aanmeldroute", () => {
+     ]);
+     for (const link of [...helpAudiences, ...helpOptions])
+       expect(pages[link.href]).toBeDefined();
+-    expect(publicPaths).toHaveLength(25);
++    expect(publicPaths).toHaveLength(26);
+   });
+   it("vervangt de oude homepagekeuzebalk met één zichtbare hulpwijzer en behoudt het fragment", () => {
+     const html = main("/");

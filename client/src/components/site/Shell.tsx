@@ -605,6 +605,7 @@ export function Footer() {
             <Link href="/voor-verwijzers">Verwijzers & gemeenten</Link>
             <Link href="/18-jaar-en-dan">18 jaar en dan?</Link>
             <Link href="/kennisplein">Kennis & downloads</Link>
+            <Link href="/informatie-documenten">Informatie & documenten</Link>
             <Link href="/aanmelden">Aanmelden</Link>
             <Link href="/kwaliteit">Kwaliteit</Link>
           </FooterLinkGroup>

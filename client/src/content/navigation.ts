@@ -63,6 +63,7 @@ export const navigation: NavigationItem[] = [
       { label: "Ons team & deskundigheid", href: "/ons-team" },
       { label: "Kwaliteit & ondersteuning", href: "/kwaliteit" },
       { label: "Kennis & downloads", href: "/kennisplein" },
+      { label: "Informatie & documenten", href: "/informatie-documenten" },
       { label: "Klachten", href: "/klachten" },
       { label: "Vacatures", href: "/werken-bij#vacancies-title" },
       { label: "Stages (MBO & HBO)", href: "/werken-bij#stages" },

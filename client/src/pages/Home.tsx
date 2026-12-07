@@ -14,6 +14,7 @@ import {
   KnowledgeContent,
 } from "../components/site/Knowledge";
 import { DownloadLibrary, FactsheetLink } from "../components/site/Downloads";
+import { InformationDocumentsContent } from "../components/site/InformationDocuments";
 import { ContactContent } from "../components/site/Contact";
 import { CareComparison } from "../components/site/Guidance";
 import { DayContent, TeamContent } from "../components/site/Experience";
@@ -191,7 +192,8 @@ function StandardContent({ page, path }: { page: Page; path: string }) {
   };
   return (
     <>
-      {["/voor-jongeren", "/voor-ouders"].includes(path) && <JourneyLinks />}
+      {path === "/voor-jongeren" && <JourneyLinks mode="youth" />}
+      {path === "/voor-ouders" && <JourneyLinks mode="formal" />}
       {path === "/aanmelden" && <AdmissionRoute />}
       {page.bodyTitle && (
         <div className="body-intro">
@@ -364,9 +366,11 @@ function Subpage({ page, path }: { page: Page; path: string }) {
           <EighteenContent />
         ) : path === "/kennisplein" ? (
           <KnowledgeContent documents={<DownloadLibrary />} />
+        ) : path === "/informatie-documenten" ? (
+          <InformationDocumentsContent />
         ) : path === "/voor-verwijzers" ? (
           <>
-            <JourneyLinks />
+            <JourneyLinks mode="formal" />
             <ProfessionalsContent />
             {page.faq && <Faq items={page.faq} formal />}
             <SourceLinks sources={page.sources} formal />

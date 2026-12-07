@@ -113,11 +113,9 @@ export const locationGalleries: Record<
   },
 };
 
-export const locationGalleryNote =
-  "Opmaakvoorbeeld – geen foto’s van deze locatie";
+export const locationGalleryNote = "";
 
-export const locationGalleryExplanation =
-  "Eigen locatiefoto’s zijn nog niet beschikbaar. Deze vier voorbeeldfoto’s laten alleen de fotopresentatie zien. Ze geven geen informatie over de werkelijke kamers, keuken, gemeenschappelijke ruimtes of voorzieningen van deze woonlocatie.";
+export const locationGalleryExplanation = "";
 
 export const locationPresentation = {
   overview: {

@@ -160,7 +160,7 @@ export function ProfessionalsContent() {
           </h2>
           <p>{professional.offer.intro}</p>
         </div>
-        <div className="zk-pq-grid zk-pq-grid--two">
+        <div className="zk-pq-grid zk-pq-grid--two zk-pq-grid--swipe-small">
           {professional.offer.items.map(item => (
             <article className="zk-pq-card zk-pq-offer" key={item.title}>
               <span className="zk-pq-eyebrow">{item.label}</span>
@@ -171,7 +171,7 @@ export function ProfessionalsContent() {
             </article>
           ))}
         </div>
-        <div className="zk-pq-locations">
+        <div className="zk-pq-locations zk-pq-grid--swipe-small">
           {woonlocaties.map(location => (
             <article key={location.id}>
               <h3>
@@ -269,7 +269,7 @@ export function ProfessionalsContent() {
         </div>
         <h3 className="zk-pq-subheading">{professional.plan.examplesTitle}</h3>
         <p className="zk-pq-note">{professional.plan.examplesNote}</p>
-        <div className="zk-pq-grid zk-pq-grid--three zk-pq-examples">
+        <div className="zk-pq-grid zk-pq-grid--three zk-pq-examples zk-pq-grid--swipe-small">
           {professional.plan.examples.map(example => (
             <article className="zk-pq-card" key={example.title}>
               <h3>{example.title}</h3>
@@ -325,18 +325,16 @@ export function ProfessionalsContent() {
           ))}
         </div>
         <p className="zk-pq-note zk-pq-rule-note">
-          {professional.funding.partnerNote}
-        </p>
-        <p className="zk-pq-note zk-pq-rule-note">
           {professional.funding.routeNote}
         </p>
-        <TextLink href="/18-jaar-en-dan">
-          {professional.funding.transitionLabel}
-        </TextLink>
-        <div className="zk-pq-sources">
-          <p className="zk-pq-note">{professional.funding.sourceNote}</p>
-          <SourceLink source={sources.toegang} />
-          <SourceLink source={sources.achttien} />
+        <div className="zk-pq-funding-links">
+          <TextLink href="/18-jaar-en-dan">
+            {professional.funding.transitionLabel}
+          </TextLink>
+          <div className="zk-pq-sources">
+            <SourceLink source={sources.toegang} />
+            <SourceLink source={sources.achttien} />
+          </div>
         </div>
       </section>
 
@@ -374,6 +372,17 @@ export function ProfessionalsContent() {
         <p>{professional.documents.downloadsText}</p>
         <DownloadLibrary />
         <p className="zk-pq-note">{professional.documents.qualityNote}</p>
+        <h3 className="zk-pq-subheading">
+          {professional.documents.statusTitle}
+        </h3>
+        <div className="zk-pq-grid zk-pq-grid--three zk-pq-grid--plain">
+          {professional.documents.statusItems.map(item => (
+            <article className="zk-pq-topic" key={item.title}>
+              <h4>{item.title}</h4>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
         <TextLink href="/kwaliteit#kwaliteit-afspraken">
           {professional.documents.qualityLabel}
         </TextLink>

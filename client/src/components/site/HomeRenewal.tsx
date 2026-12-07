@@ -23,7 +23,7 @@ import {
   homeAudiences,
   homeOffer,
   homePrinciples,
-  homeLocationPhotos,
+  homeLocationLogos,
 } from "../../content/homepage";
 import { PartnersSection } from "./Partners";
 import "./HomeRenewal.css";
@@ -168,27 +168,6 @@ function SliderDots({
         );
       })}
     </div>
-  );
-}
-
-function PhotoCredit({
-  photo,
-}: {
-  photo: (typeof homeLocationPhotos)["de-linde"];
-}) {
-  return (
-    <figcaption className="home-photo-credit">
-      <span>{photo.caption}</span>
-      <span>
-        <a href={photo.sourceHref} target="_blank" rel="noopener noreferrer">
-          {photo.author}
-        </a>
-        {" · "}
-        <a href={photo.licenseHref} target="_blank" rel="noopener noreferrer">
-          {photo.license}
-        </a>
-      </span>
-    </figcaption>
   );
 }
 
@@ -463,28 +442,27 @@ export function HomeRenewal() {
             data-carousel="woonlocaties"
           >
             {woonlocaties.map(location => {
-              const photo = homeLocationPhotos[location.id];
+              const logo = homeLocationLogos[location.id];
               return (
                 <article
                   className={`home-place home-place-${location.id}`}
                   key={location.id}
                 >
-                  <figure>
+                  <figure className="home-place-logo-figure">
                     <Link
                       href={location.href}
-                      className="home-place-photo-link"
+                      className="home-place-logo-link"
                       aria-label={`${location.name} – ${location.city} bekijken`}
                     >
                       <img
-                        src={photo.src}
-                        width={photo.width}
-                        height={photo.height}
-                        alt={photo.alt}
+                        src={logo.src}
+                        width={logo.width}
+                        height={logo.height}
+                        alt={logo.alt}
                         loading="lazy"
                         decoding="async"
                       />
                     </Link>
-                    <PhotoCredit photo={photo} />
                   </figure>
                   <div className="home-place-copy">
                     <h3>

@@ -71,11 +71,12 @@ describe("source-based care content", () => {
       "/toegankelijkheid",
       "/18-jaar-en-dan",
       "/kennisplein",
+      "/informatie-documenten",
       "/zoeken",
     ];
-    expect(retainedPaths).toHaveLength(23);
-    expect(publicPaths).toHaveLength(25);
-    expect(new Set(publicPaths).size).toBe(25);
+    expect(retainedPaths).toHaveLength(24);
+    expect(publicPaths).toHaveLength(26);
+    expect(new Set(publicPaths).size).toBe(26);
     expect([...publicPaths].sort()).toEqual(
       [...retainedPaths, "/een-dag-bij-zorgkompas", "/ons-team"].sort()
     );

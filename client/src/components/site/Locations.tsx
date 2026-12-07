@@ -29,9 +29,17 @@ function LocationGuidanceLinks() {
   );
 }
 
-export function LocationCards() {
+export function LocationCards({
+  swipeOnSmallScreens = false,
+}: {
+  swipeOnSmallScreens?: boolean;
+} = {}) {
   return (
-    <div className="location-grid location-editorial-cards">
+    <div
+      className={`location-grid location-editorial-cards${
+        swipeOnSmallScreens ? " location-grid--swipe" : ""
+      }`}
+    >
       {woonlocaties.map(location => (
         <article
           className={`location-card location-${location.id}`}
@@ -99,7 +107,7 @@ export function LocationsOverview() {
         >
           {copy.comparisonHeading}
         </h2>
-        <LocationCards />
+        <LocationCards swipeOnSmallScreens />
       </section>
       <div className="location-visit-note">
         <MapPin size={23} aria-hidden="true" />
@@ -126,6 +134,7 @@ export function LocationDetail({ location }: { location: Location }) {
 
   return (
     <>
+      <LocationGallery location={location} />
       <section className="location-guidance" aria-labelledby={guidanceId}>
         <div className="location-guidance-heading">
           <div>
@@ -186,7 +195,6 @@ export function LocationDetail({ location }: { location: Location }) {
           <p className="small-note">{safeContactNote}</p>
         </aside>
       </div>
-      <LocationGallery location={location} />
       {location.id === "de-linde" && <BabberichEnvironment />}
       {location.id === "de-eik" && <ArnhemEnvironment />}
       <div className="location-other">

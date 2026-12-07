@@ -61,12 +61,12 @@ export const homeOffer = [
   {
     id: "ambulant",
     number: "02",
-    label: "In je eigen omgeving",
+    label: "In mijn eigen omgeving",
     title: "Ambulante begeleiding",
     text: "Ondersteuning thuis of in de wijk. Samen werken aan structuur, overzicht en zelfstandigheid in het dagelijks leven.",
     points: [
       "Thuis of in de buurt",
-      "Aansluiten bij jouw eigen doelen",
+      "Aansluiten bij mijn eigen doelen",
     ],
     href: "/ambulante-begeleiding",
     link: "Over ambulante begeleiding",
@@ -129,6 +129,21 @@ export const homeLocationPhotos = {
   "de-linde": babberichEnvironment.photos.village,
   "de-eik": arnhemEnvironment.photos.city,
 };
+
+export const homeLocationLogos = {
+  "de-linde": {
+    src: "/images/locations/de-linde-logo.jpeg",
+    width: 1254,
+    height: 1254,
+    alt: "Logo van De Linde in Babberich met een lindeboom en twee jongeren in gesprek",
+  },
+  "de-eik": {
+    src: "/images/locations/de-eik-logo.jpeg",
+    width: 1254,
+    height: 1254,
+    alt: "Logo van De Eik in Arnhem met een eikenboom en een wandelende jongere met rugzak",
+  },
+} as const;
 
 export const extraHomepageSearchText = [
   ...Object.values(homepageCopy),
