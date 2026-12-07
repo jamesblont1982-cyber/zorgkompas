@@ -16,6 +16,10 @@ const validInternalPaths = new Set<string>([
 ]);
 
 const entryIds = new Set(knowledgeEntries.map(entry => entry.id));
+const isApprovedExternalSource = (value: string) =>
+  /^https:\/\/(www\.)?(rijksoverheid\.nl|regelhulp\.nl|nji\.nl|veiligthuis\.nl|jeugdstem\.nl|igj\.nl)\//.test(
+    value
+  );
 
 const requiredSection4Paths = [
   "/",
@@ -74,14 +78,14 @@ describe("Zorgkompas AI-assistent – Fase 2 gecontroleerde kennisbank", () => {
       expect(entry.sourcePaths.length).toBeGreaterThan(0);
       for (const sourcePath of entry.sourcePaths) {
         expect(
-          validInternalPaths.has(sourcePath),
+          validInternalPaths.has(sourcePath) || isApprovedExternalSource(sourcePath),
           `Ongeldig sourcePath '${sourcePath}' in item '${entry.id}'`
         ).toBe(true);
       }
       expect(entry.links.length).toBeGreaterThan(0);
       for (const link of entry.links) {
         expect(
-          validInternalPaths.has(link.href),
+          validInternalPaths.has(link.href) || isApprovedExternalSource(link.href),
           `Ongeldige link '${link.href}' in item '${entry.id}'`
         ).toBe(true);
       }

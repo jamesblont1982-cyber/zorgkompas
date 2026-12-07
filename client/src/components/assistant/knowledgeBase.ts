@@ -1,4 +1,5 @@
 import type { KnowledgeEntry, VerifiedSourceRecord } from "./knowledgeTypes";
+import { generalYouthCareKnowledge } from "./generalYouthCareKnowledge";
 
 export const KNOWLEDGE_BASE_VERSION = "2026.12.07-v1";
 export const KNOWLEDGE_LAST_VERIFIED = "2026-12-07";
@@ -1780,6 +1781,8 @@ export const knowledgeEntries: readonly KnowledgeEntry[] = [
       "Kan ik de tekst groter maken of laten voorlezen?",
     ],
   },
+  // Algemene jeugdzorginformatie blijft als herkenbare, aparte laag achteraan staan.
+  ...generalYouthCareKnowledge,
 ];
 
 /**

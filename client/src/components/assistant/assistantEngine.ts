@@ -205,8 +205,14 @@ function checkGuardrails(
     /\b(mag ik|privacy|privacyverklaring|kwaliteit|meldcode|veilig medicatie)\b/.test(
       normalized
     ) && !containsLikelyBsn(rawQuery);
+  const isGeneralPrivacyQuestion =
+    /\b(wie mag|kan ik|wat zijn|hoe werkt|wat betekent)\b/.test(normalized) &&
+    /\b(dossier|privacy|toestemming|gegevens)\b/.test(normalized);
 
-  if (containsLikelyBsn(rawQuery) || (hasSensitiveKeyword && !isGeneralPolicyQuestion)) {
+  if (
+    containsLikelyBsn(rawQuery) ||
+    (hasSensitiveKeyword && !isGeneralPolicyQuestion && !isGeneralPrivacyQuestion)
+  ) {
     return {
       kind: "guardrail",
       guardrailId: "sensitive-data",
@@ -260,8 +266,12 @@ function checkGuardrails(
   const medicalGuardrail = getGuardrail("medical-diagnosis");
   const isAmbulantVsTreatmentFaq =
     /\bambulant/.test(normalized) && /\bbehandeling\b/.test(normalized);
+  const isGeneralCareTermsQuestion =
+    /\b(wat is|wat betekent|verschil tussen|wat houdt)\b/.test(normalized) &&
+    /\b(begeleiding|behandeling|verblijf|jeugdhulp|jeugdzorg)\b/.test(normalized);
   if (
     !isAmbulantVsTreatmentFaq &&
+    !isGeneralCareTermsQuestion &&
     medicalGuardrail.triggerKeywords.some(kw =>
       normalized.includes(normalizeText(kw))
     )
@@ -293,7 +303,12 @@ function checkGuardrails(
 
   // 6. Tarieven, prijzen of vergoedingstoezeggingen
   const tariffsGuardrail = getGuardrail("tariffs-funding");
+  const isGeneralAccessQuestion =
+    /\b(hoe werkt|wat is|wie regelt|waar begint)\b/.test(normalized) &&
+    /\b(toegang|jeugdhulp|jeugdzorg|verwijzing|gemeente)\b/.test(normalized) &&
+    !/\b(mijn|ons|onze|kosten|prijs|vergoeding|betaalt|contractering)\b/.test(normalized);
   if (
+    !isGeneralAccessQuestion &&
     tariffsGuardrail.triggerKeywords.some(kw =>
       normalized.includes(normalizeText(kw))
     )
@@ -474,6 +489,13 @@ function getFollowUpSuggestions(
 ): string[] {
   if (lang === "en") {
     const enMap: Record<string, string[]> = {
+      "algemeen-wat-is-jeugdhulp": ["Who is responsible for youth care?", "What happens around age 18?"],
+      "algemeen-toegang-en-verwijzing": ["What happens around age 18?", "What is the difference between guidance and treatment?"],
+      "algemeen-18-jaar-overgang": ["Who can help make a transition plan?", "What is the Wmo?"],
+      "algemeen-privacy-en-dossier": ["Who can access a record?", "What information should I not share online?"],
+      "algemeen-crisis-en-veiligheid": ["What is Veilig Thuis?", "Is Zorgkompas an emergency service?"],
+      "algemeen-begrippen-zorg": ["What does an indication mean?", "What is appropriate support?"],
+      "algemeen-klachten-en-inspraak": ["What does Jeugdstem do?", "How can I make a complaint?"],
       "locaties-vergelijking": [
         "Does a young person get their own room?",
         "Is there guidance at night?",
@@ -496,6 +518,9 @@ function getFollowUpSuggestions(
   }
 
   if (lang === "ar") {
+    if (entryId.startsWith("algemeen-")) {
+      return ["ما هي المساعدة المناسبة؟", "كيف أتواصل مع الجهة الرسمية؟"];
+    }
     return [
       "ما الفرق بين De Linde وDe Eik؟",
       "هل يوجد إرشاد في الليل؟",
@@ -503,6 +528,9 @@ function getFollowUpSuggestions(
   }
 
   if (lang === "tr") {
+    if (entryId.startsWith("algemeen-")) {
+      return ["Uygun destek nedir?", "Yetkili kuruma nasıl ulaşabilirim?"];
+    }
     return [
       "De Linde ve De Eik arasındaki fark nedir?",
       "Gece rehberlik var mı?",
@@ -510,6 +538,13 @@ function getFollowUpSuggestions(
   }
 
   const nlMap: Record<string, string[]> = {
+    "algemeen-wat-is-jeugdhulp": ["Wie regelt jeugdhulp?", "Wat verandert er rond 18 jaar?"],
+    "algemeen-toegang-en-verwijzing": ["Wat verandert er rond 18 jaar?", "Wat is het verschil tussen begeleiding en behandeling?"],
+    "algemeen-18-jaar-overgang": ["Wie kan helpen met een overgangsplan?", "Wat is de Wmo?"],
+    "algemeen-privacy-en-dossier": ["Wie mag een dossier inzien?", "Welke informatie kan ik beter niet online delen?"],
+    "algemeen-crisis-en-veiligheid": ["Wat is Veilig Thuis?", "Is Zorgkompas een crisisdienst?"],
+    "algemeen-begrippen-zorg": ["Wat betekent indicatie?", "Wat is passende hulp?"],
+    "algemeen-klachten-en-inspraak": ["Wat doet Jeugdstem?", "Hoe dien ik een klacht in?"],
     "over-zorgkompas": [
       "Wat is het verschil tussen De Linde en De Eik?",
       "Hoe kan ik iemand aanmelden?",
@@ -707,6 +742,22 @@ function scoreEntry(
     )
   ) {
     score += 26;
+  }
+  if (
+    entry.id === "algemeen-18-jaar-overgang" &&
+    /\b(wet|wetten|wettelijk|jeugdwet|wmo|zvw|wlz|legal framework)\b/.test(
+      normalizedQuery
+    )
+  ) {
+    score += 32;
+  }
+  if (
+    entry.id === "algemeen-klachten-en-inspraak" &&
+    /\b(jeugdstem|igj|inspraak|vertrouwenspersoon|klachtenregeling)\b/.test(
+      normalizedQuery
+    )
+  ) {
+    score += 32;
   }
   if (
     entry.id === "een-dag-bij-zorgkompas" &&
@@ -935,12 +986,22 @@ export function answerAssistantQuestion(
     return buildFallbackReply(effectiveLang, normalized);
   }
 
+  const isGeneralKnowledge = bestEntry.id.startsWith("algemeen-");
+  const generalLabel: Record<AssistantLanguage, string> = {
+    nl: "**Algemene informatie (niet Zorgkompas-specifiek):**\n\n",
+    en: "**General information (not specific to Zorgkompas):**\n\n",
+    ar: "**معلومات عامة (وليست معلومات خاصة بـ Zorgkompas):**\n\n",
+    tr: "**Genel bilgi (Zorgkompas'a özel değildir):**\n\n",
+  };
+
   return {
     kind: "knowledge",
     language: effectiveLang,
     matchedEntryId: bestEntry.id,
     detectedAudience,
-    text: bestEntry.answer[effectiveLang],
+    text: isGeneralKnowledge
+      ? `${generalLabel[effectiveLang]}${bestEntry.answer[effectiveLang]}`
+      : bestEntry.answer[effectiveLang],
     links: localizeLinks(bestEntry.links, effectiveLang),
     suggestions: getFollowUpSuggestions(bestEntry.id, effectiveLang),
   };

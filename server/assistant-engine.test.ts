@@ -180,4 +180,43 @@ describe("Zorgkompas AI-assistent – Fase 3 vraagbeantwoording, meertaligheid &
     expect(unknown.links.some(l => l.href.startsWith("tel:"))).toBe(true);
     expect(unknown.text.toLowerCase()).not.toContain("binnen 24 uur");
   });
+
+  it("beantwoordt algemene jeugdzorgvragen vanuit de aparte, gemarkeerde kennislaag", () => {
+    const cases = [
+      ["Wat is jeugdhulp?", "algemeen-wat-is-jeugdhulp"],
+      ["Wat is het verschil tussen begeleiding, behandeling en verblijf?", "algemeen-wat-is-jeugdhulp"],
+      ["Hoe werkt toegang tot jeugdhulp en verwijzing?", "algemeen-toegang-en-verwijzing"],
+      ["Welke wetten kunnen rond 18 jaar gelden?", "algemeen-18-jaar-overgang"],
+      ["Wie mag mijn dossier inzien?", "algemeen-privacy-en-dossier"],
+      ["Wat is Veilig Thuis?", "algemeen-crisis-en-veiligheid"],
+      ["Waar kan ik terecht met een klacht en wat doet Jeugdstem?", "algemeen-klachten-en-inspraak"],
+    ] as const;
+
+    for (const [question, expectedId] of cases) {
+      const reply = answerAssistantQuestion(question, { language: "nl" });
+      expect(reply.kind, question).toBe("knowledge");
+      expect(reply.matchedEntryId, question).toBe(expectedId);
+      expect(reply.text, question).toContain("Algemene informatie");
+      expect(reply.links.every(link => link.href.startsWith("https://")), question).toBe(true);
+    }
+  });
+
+  it("houdt algemene vragen veilig begrensd en ondersteunt de nieuwe talen", () => {
+    const individual = answerAssistantQuestion(
+      "Welke indicatie past bij mijn kind?",
+      { language: "nl" }
+    );
+    expect(individual.kind).toBe("guardrail");
+    expect(individual.guardrailId).toBe("medical-diagnosis");
+
+    const en = answerAssistantQuestion("What is youth care?", { language: "nl" });
+    expect(en.language).toBe("en");
+    expect(en.matchedEntryId).toBe("algemeen-wat-is-jeugdhulp");
+    expect(en.text).toContain("General information");
+
+    const tr = answerAssistantQuestion("Gençlik desteği nedir?", { language: "nl" });
+    expect(tr.language).toBe("tr");
+    expect(tr.matchedEntryId).toBe("algemeen-wat-is-jeugdhulp");
+    expect(tr.text).toContain("Genel bilgi");
+  });
 });
