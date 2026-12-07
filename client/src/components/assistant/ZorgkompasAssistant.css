@@ -31,7 +31,10 @@
   transition:
     transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 180ms ease,
-    border-color 180ms ease;
+    border-color 180ms ease,
+    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  touch-action: pan-y;
 }
 
 .zk-assistant-launcher:hover {
@@ -62,13 +65,48 @@
 
 .zk-assistant-compass-icon {
   fill: none;
-  stroke: currentColor;
-  stroke-width: 2.15;
   filter: drop-shadow(0 1px 2px rgba(6, 38, 66, 0.2));
 }
 
-.zk-assistant-compass-icon path {
+.zk-assistant-compass-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.zk-assistant-compass-ring--inner {
+  stroke: rgba(94, 226, 217, 0.68);
+  stroke-width: 1.15;
+}
+
+.zk-assistant-compass-ticks {
+  fill: none;
+  stroke: #ffffff;
+  stroke-linecap: round;
+  stroke-width: 1.6;
+  opacity: 0.82;
+}
+
+.zk-assistant-compass-needle-back {
+  fill: rgba(255, 255, 255, 0.86);
+  stroke: rgba(255, 255, 255, 0.95);
+  stroke-linejoin: round;
+  stroke-width: 1;
+}
+
+.zk-assistant-compass-needle-main {
   fill: var(--teal);
+  stroke: #8af1e7;
+  stroke-linejoin: round;
+  stroke-width: 1;
+  transform: rotate(180deg);
+  transform-origin: 24px 24px;
+}
+
+.zk-assistant-compass-center {
+  fill: #ffffff;
+  stroke: var(--navy);
+  stroke-width: 1.2;
 }
 
 .zk-assistant-launcher-dot {
@@ -84,6 +122,20 @@
 
 .zk-assistant-launcher-label {
   white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .zk-assistant-launcher.is-collapsed {
+    width: 54px;
+    min-width: 54px;
+    padding: 7px;
+    gap: 0;
+    justify-content: center;
+  }
+
+  .zk-assistant-launcher.is-collapsed .zk-assistant-launcher-label {
+    display: none;
+  }
 }
 
 .zk-assistant-panel {

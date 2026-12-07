@@ -168,6 +168,7 @@ export function ZorgkompasAssistant() {
   const [draft, setDraft] = useState("");
   const [hydrated, setHydrated] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
+  const [launcherCollapsed, setLauncherCollapsed] = useState(false);
 
   const panelId = useId();
   const titleId = useId();
@@ -175,6 +176,8 @@ export function ZorgkompasAssistant() {
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const typingTimerRef = useRef<number | null>(null);
+  const launcherPointerStartRef = useRef<number | null>(null);
+  const suppressLauncherClickRef = useRef(false);
 
   const copy = assistantUiCopy[language];
 
@@ -251,6 +254,31 @@ export function ZorgkompasAssistant() {
   const handleClose = () => {
     setIsOpen(false);
     launcherRef.current?.focus();
+  };
+
+  const handleLauncherPointerDown = (
+    event: React.PointerEvent<HTMLButtonElement>
+  ) => {
+    if (isOpen || typeof window === "undefined") return;
+    if (window.matchMedia("(max-width: 1024px)").matches) {
+      launcherPointerStartRef.current = event.clientX;
+      event.currentTarget.setPointerCapture?.(event.pointerId);
+    }
+  };
+
+  const handleLauncherPointerUp = (
+    event: React.PointerEvent<HTMLButtonElement>
+  ) => {
+    const startX = launcherPointerStartRef.current;
+    launcherPointerStartRef.current = null;
+    if (startX === null) return;
+
+    const distance = event.clientX - startX;
+    if (Math.abs(distance) < 48) return;
+
+    suppressLauncherClickRef.current = true;
+    // Een veeg naar links of rechts wisselt tussen compacte en volledige vorm.
+    setLauncherCollapsed(prev => !prev);
   };
 
   const handleReset = () => {
@@ -710,11 +738,22 @@ export function ZorgkompasAssistant() {
       <button
         ref={launcherRef}
         type="button"
-        className="zk-assistant-launcher"
+        className={`zk-assistant-launcher${launcherCollapsed ? " is-collapsed" : ""}`}
         aria-expanded={isOpen}
         aria-controls={panelId}
         aria-label={isOpen ? copy.launcherAriaClose : copy.launcherAriaOpen}
-        onClick={() => setIsOpen(prev => !prev)}
+        onPointerDown={handleLauncherPointerDown}
+        onPointerUp={handleLauncherPointerUp}
+        onPointerCancel={() => {
+          launcherPointerStartRef.current = null;
+        }}
+        onClick={() => {
+          if (suppressLauncherClickRef.current) {
+            suppressLauncherClickRef.current = false;
+            return;
+          }
+          setIsOpen(prev => !prev);
+        }}
       >
         <span className="zk-assistant-launcher-icon" aria-hidden="true">
           {isOpen ? (
@@ -727,9 +766,12 @@ export function ZorgkompasAssistant() {
               height="21"
               aria-hidden="true"
             >
-              <circle cx="24" cy="24" r="18" />
-              <circle cx="24" cy="24" r="12" />
-              <path d="m28 16-4 8-8 4 4-8z" />
+              <circle className="zk-assistant-compass-ring" cx="24" cy="24" r="18" />
+              <circle className="zk-assistant-compass-ring zk-assistant-compass-ring--inner" cx="24" cy="24" r="12" />
+              <path className="zk-assistant-compass-ticks" d="M24 5v5M24 38v5M5 24h5M38 24h5" />
+              <path className="zk-assistant-compass-needle-back" d="m29.5 14.5-5.1 9.7-9.7 5.1 5.1-9.7z" />
+              <path className="zk-assistant-compass-needle-main" d="m29.5 14.5-5.1 9.7-9.7 5.1 5.1-9.7z" />
+              <circle className="zk-assistant-compass-center" cx="24" cy="24" r="2.5" />
             </svg>
           )}
           {!isOpen && <span className="zk-assistant-launcher-dot" />}
