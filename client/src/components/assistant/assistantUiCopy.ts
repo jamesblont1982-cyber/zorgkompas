@@ -74,7 +74,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
     shortLabel: "NL",
     nativeLabel: "Nederlands",
     dir: "ltr",
-    launcherLabel: "Vraag stellen",
+    launcherLabel: "Chat met onze AI-assistent",
     launcherAriaOpen: "Open de digitale assistent van Zorgkompas Groep",
     launcherAriaClose: "Sluit de digitale assistent van Zorgkompas Groep",
     headerTitle: "Zorgkompas Assistent",
