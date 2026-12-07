@@ -283,6 +283,83 @@ export function HomeRenewal() {
         </div>
       </section>
 
+      <section className="home-contact home-chapter" aria-labelledby="home-contact-title">
+        <div className="container">
+          <div className="home-contact-heading">
+            <div>
+              <span className="eyebrow">Eerste contact</span>
+              <h2 id="home-contact-title">{homepageCopy.contactHeading}</h2>
+            </div>
+            <p>{homepageCopy.contactIntro}</p>
+          </div>
+
+          <div className="home-contact-path" aria-labelledby="home-contact-path-title">
+            <div className="home-contact-path-heading">
+              <h3 id="home-contact-path-title">Hoe werkt een eerste contact?</h3>
+              <p>U hoeft nog geen dossier te sturen. We beginnen met de hoofdlijnen.</p>
+            </div>
+            <ol className="home-contact-steps">
+              <li>
+                <span>01</span>
+                <strong>Neem contact op</strong>
+                <p>Bel, mail of WhatsApp ons met uw vraag.</p>
+              </li>
+              <li>
+                <span>02</span>
+                <strong>Bespreek de hulpvraag</strong>
+                <p>We bespreken op hoofdlijnen wat er nodig is en wie betrokken zijn.</p>
+              </li>
+              <li>
+                <span>03</span>
+                <strong>Kijk wat passend is</strong>
+                <p>We verkennen samen welke begeleiding en route kunnen aansluiten.</p>
+              </li>
+              <li>
+                <span>04</span>
+                <strong>Spreek het vervolg af</strong>
+                <p>Pas daarna maken we afspraken over een mogelijke volgende stap.</p>
+              </li>
+            </ol>
+          </div>
+
+          <nav className="home-contact-channels" aria-label="Neem contact op met Zorgkompas Groep">
+            {contactChannels.map(channel => {
+              const Icon = contactChannelIcons[channel.id];
+              return (
+                <a
+                  key={channel.id}
+                  href={channel.href}
+                  data-contact-channel={channel.id}
+                  target={channel.external ? "_blank" : undefined}
+                  rel={channel.external ? "noopener noreferrer" : undefined}
+                >
+                  <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
+                  <span>
+                    <strong>{channel.label}</strong>
+                    <small>{channel.detail}</small>
+                  </span>
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </a>
+              );
+            })}
+          </nav>
+
+          <div className="home-contact-foot">
+            <p>
+              {firstContactNote} {safeContactNote}
+            </p>
+            <div className="home-contact-links">
+              <Link href="/aanmelden" className="text-link">
+                Bekijk de aanmeldroute <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+              <Link href="/contact" className="text-link">
+                Alle contactgegevens <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section
         id="begeleiding"
         className="home-offer care-section home-chapter"
@@ -456,83 +533,6 @@ export function HomeRenewal() {
               Een dag bij Zorgkompas
             </HomeLink>
           </nav>
-        </div>
-      </section>
-
-      <section className="home-contact home-chapter" aria-labelledby="home-contact-title">
-        <div className="container">
-          <div className="home-contact-heading">
-            <div>
-              <span className="eyebrow">Eerste contact</span>
-              <h2 id="home-contact-title">{homepageCopy.contactHeading}</h2>
-            </div>
-            <p>{homepageCopy.contactIntro}</p>
-          </div>
-
-          <div className="home-contact-path" aria-labelledby="home-contact-path-title">
-            <div className="home-contact-path-heading">
-              <h3 id="home-contact-path-title">Hoe werkt een eerste contact?</h3>
-              <p>U hoeft nog geen dossier te sturen. We beginnen met de hoofdlijnen.</p>
-            </div>
-            <ol className="home-contact-steps">
-              <li>
-                <span>01</span>
-                <strong>Neem contact op</strong>
-                <p>Bel, mail of WhatsApp ons met uw vraag.</p>
-              </li>
-              <li>
-                <span>02</span>
-                <strong>Bespreek de hulpvraag</strong>
-                <p>We bespreken op hoofdlijnen wat er nodig is en wie betrokken zijn.</p>
-              </li>
-              <li>
-                <span>03</span>
-                <strong>Kijk wat passend is</strong>
-                <p>We verkennen samen welke begeleiding en route kunnen aansluiten.</p>
-              </li>
-              <li>
-                <span>04</span>
-                <strong>Spreek het vervolg af</strong>
-                <p>Pas daarna maken we afspraken over een mogelijke volgende stap.</p>
-              </li>
-            </ol>
-          </div>
-
-          <nav className="home-contact-channels" aria-label="Neem contact op met Zorgkompas Groep">
-            {contactChannels.map(channel => {
-              const Icon = contactChannelIcons[channel.id];
-              return (
-                <a
-                  key={channel.id}
-                  href={channel.href}
-                  data-contact-channel={channel.id}
-                  target={channel.external ? "_blank" : undefined}
-                  rel={channel.external ? "noopener noreferrer" : undefined}
-                >
-                  <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
-                  <span>
-                    <strong>{channel.label}</strong>
-                    <small>{channel.detail}</small>
-                  </span>
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </a>
-              );
-            })}
-          </nav>
-
-          <div className="home-contact-foot">
-            <p>
-              {firstContactNote} {safeContactNote}
-            </p>
-            <div className="home-contact-links">
-              <Link href="/aanmelden" className="text-link">
-                Bekijk de aanmeldroute <ArrowUpRight size={17} aria-hidden="true" />
-              </Link>
-              <Link href="/contact" className="text-link">
-                Alle contactgegevens <ArrowUpRight size={17} aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
 
