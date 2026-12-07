@@ -35,6 +35,7 @@ export interface AssistantUiBundle {
   nativeLabel: string;
   dir: "ltr" | "rtl";
   launcherLabel: string;
+  typingLabel: string;
   launcherAriaOpen: string;
   launcherAriaClose: string;
   headerTitle: string;
@@ -75,6 +76,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
     nativeLabel: "Nederlands",
     dir: "ltr",
     launcherLabel: "Chat met onze AI-assistent",
+    typingLabel: "AI-assistent typt",
     launcherAriaOpen: "Open de digitale assistent van Zorgkompas Groep",
     launcherAriaClose: "Sluit de digitale assistent van Zorgkompas Groep",
     headerTitle: "Zorgkompas Assistent",
@@ -218,6 +220,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
     nativeLabel: "English",
     dir: "ltr",
     launcherLabel: "Ask a question",
+    typingLabel: "AI assistant is typing",
     launcherAriaOpen: "Open the Zorgkompas Groep digital assistant",
     launcherAriaClose: "Close the Zorgkompas Groep digital assistant",
     headerTitle: "Zorgkompas Assistant",
@@ -361,6 +364,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
     nativeLabel: "العربية",
     dir: "rtl",
     launcherLabel: "اطرح سؤالاً",
+    typingLabel: "المساعد يكتب الآن",
     launcherAriaOpen: "افتح المساعد الرقمي لمؤسسة Zorgkompas Groep",
     launcherAriaClose: "أغلق المساعد الرقمي لمؤسسة Zorgkompas Groep",
     headerTitle: "مساعد Zorgkompas",
@@ -502,6 +506,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
     nativeLabel: "Türkçe",
     dir: "ltr",
     launcherLabel: "Soru sor",
+    typingLabel: "Yapay asistan yazıyor",
     launcherAriaOpen: "Zorgkompas Groep dijital asistanını aç",
     launcherAriaClose: "Zorgkompas Groep dijital asistanını kapat",
     headerTitle: "Zorgkompas Asistan",

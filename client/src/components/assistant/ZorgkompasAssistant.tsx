@@ -167,14 +167,24 @@ export function ZorgkompasAssistant() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [hydrated, setHydrated] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
 
   const panelId = useId();
   const titleId = useId();
   const launcherRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const bodyRef = useRef<HTMLDivElement | null>(null);
+  const typingTimerRef = useRef<number | null>(null);
 
   const copy = assistantUiCopy[language];
+
+  useEffect(() => {
+    return () => {
+      if (typingTimerRef.current !== null) {
+        window.clearTimeout(typingTimerRef.current);
+      }
+    };
+  }, []);
 
   // Hydrate session state only on the client so SSR remains deterministic
   useEffect(() => {
@@ -244,6 +254,11 @@ export function ZorgkompasAssistant() {
   };
 
   const handleReset = () => {
+    if (typingTimerRef.current !== null) {
+      window.clearTimeout(typingTimerRef.current);
+      typingTimerRef.current = null;
+    }
+    setIsTyping(false);
     setMessages([]);
     setAudience(null);
     setDraft("");
@@ -286,6 +301,7 @@ export function ZorgkompasAssistant() {
   };
 
   const handleStarterChoice = (choice: StarterChoice) => {
+    if (isTyping) return;
     const stamp = Date.now();
     const nextAudience = starterChoiceToAudience(choice.id);
     if (nextAudience) {
@@ -299,20 +315,32 @@ export function ZorgkompasAssistant() {
         role: "user",
         text: choice.label,
       },
-      {
-        id: `b-${stamp + 1}`,
-        role: "bot",
-        kind: "audience-guide",
-        text: choice.previewReply,
-        links: choice.links,
-        suggestions: starterChoiceSuggestions(choice.id, language),
-      },
     ]);
+    setIsTyping(true);
+    const typingDelay = Math.min(
+      1500,
+      Math.max(650, 420 + choice.previewReply.length * 5)
+    );
+    typingTimerRef.current = window.setTimeout(() => {
+      setMessages(prev => [
+        ...prev,
+        {
+          id: `b-${stamp + 1}`,
+          role: "bot",
+          kind: "audience-guide",
+          text: choice.previewReply,
+          links: choice.links,
+          suggestions: starterChoiceSuggestions(choice.id, language),
+        },
+      ]);
+      setIsTyping(false);
+      typingTimerRef.current = null;
+    }, typingDelay);
   };
 
   const submitQuestion = (rawText: string) => {
     const trimmed = rawText.trim();
-    if (!trimmed) return;
+    if (!trimmed || isTyping) return;
     const stamp = Date.now();
     const reply = answerAssistantQuestion(trimmed, {
       language,
@@ -338,16 +366,28 @@ export function ZorgkompasAssistant() {
         role: "user",
         text: safeUserText,
       },
-      {
-        id: `b-${stamp + 1}`,
-        role: "bot",
-        kind: reply.kind,
-        text: reply.text,
-        links: reply.links,
-        suggestions: reply.suggestions,
-      },
     ]);
     setDraft("");
+    setIsTyping(true);
+
+    // Een korte, begrensde vertraging maakt het antwoord menselijker zonder
+    // de chat traag te maken: langere antwoorden krijgen iets meer leestijd.
+    const typingDelay = Math.min(1500, Math.max(650, 420 + reply.text.length * 5));
+    typingTimerRef.current = window.setTimeout(() => {
+      setMessages(prev => [
+        ...prev,
+        {
+          id: `b-${stamp + 1}`,
+          role: "bot",
+          kind: reply.kind,
+          text: reply.text,
+          links: reply.links,
+          suggestions: reply.suggestions,
+        },
+      ]);
+      setIsTyping(false);
+      typingTimerRef.current = null;
+    }, typingDelay);
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -516,8 +556,7 @@ export function ZorgkompasAssistant() {
                     </div>
                   )}
 
-                  {messages.map((msg, msgIndex) => {
-                    const isLatest = msgIndex === messages.length - 1;
+                  {messages.map(msg => {
                     return (
                       <div
                         key={msg.id}
@@ -562,26 +601,29 @@ export function ZorgkompasAssistant() {
                           </div>
                         )}
 
-                        {isLatest &&
-                          msg.role === "bot" &&
-                          msg.suggestions &&
-                          msg.suggestions.length > 0 && (
-                            <div className="zk-assistant-suggestions">
-                              {msg.suggestions.map(suggestion => (
-                                <button
-                                  key={suggestion}
-                                  type="button"
-                                  className="zk-assistant-suggestion-btn"
-                                  onClick={() => submitQuestion(suggestion)}
-                                >
-                                  {suggestion}
-                                </button>
-                              ))}
-                            </div>
-                          )}
                       </div>
                     );
                   })}
+
+                  {isTyping && (
+                    <div
+                      className="zk-assistant-msg zk-assistant-msg--bot zk-assistant-typing"
+                      role="status"
+                      aria-live="polite"
+                      aria-label={copy.typingLabel}
+                    >
+                      <div className="zk-assistant-bubble zk-assistant-typing-bubble">
+                        <span className="zk-assistant-typing-label">
+                          {copy.typingLabel}
+                        </span>
+                        <span className="zk-assistant-typing-dots" aria-hidden="true">
+                          <span />
+                          <span />
+                          <span />
+                        </span>
+                      </div>
+                    </div>
+                  )}
                 </>
               ) : (
                 <div className="zk-assistant-guide">
@@ -630,12 +672,13 @@ export function ZorgkompasAssistant() {
                   placeholder={copy.inputPlaceholder}
                   maxLength={400}
                   autoComplete="off"
+                  disabled={isTyping}
                 />
                 <button
                   type="submit"
                   className="zk-assistant-send"
                   aria-label={copy.sendLabel}
-                  disabled={!draft.trim()}
+                  disabled={!draft.trim() || isTyping}
                 >
                   <Send size={17} aria-hidden="true" />
                 </button>

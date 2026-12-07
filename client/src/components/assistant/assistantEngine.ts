@@ -884,43 +884,7 @@ function buildGreetingReply(lang: AssistantLanguage): AssistantReply {
     kind: "greeting",
     language: lang,
     text: greetings[lang],
-    links: [
-      {
-        href: "/zorg-en-begeleiding",
-        label:
-          lang === "nl"
-            ? "Ons zorgaanbod"
-            : lang === "en"
-              ? "Our care services"
-              : lang === "ar"
-                ? "خدمات الرعاية"
-                : "Bakım hizmetlerimiz",
-      },
-      {
-        href: "/locaties",
-        label:
-          lang === "nl"
-            ? "Woonlocaties"
-            : lang === "en"
-              ? "Locations"
-              : lang === "ar"
-                ? "مواقع السكن"
-                : "Lokasyonlar",
-      },
-    ],
-    suggestions:
-      lang === "nl"
-        ? [
-            "Wat is het verschil tussen De Linde en De Eik?",
-            "Hoe ziet een dag bij Zorgkompas eruit?",
-            "Hoe kan ik iemand aanmelden?",
-          ]
-        : lang === "en"
-          ? [
-              "What is the difference between De Linde and De Eik?",
-              "Is there guidance at night?",
-            ]
-          : undefined,
+    links: [],
   };
 }
 
