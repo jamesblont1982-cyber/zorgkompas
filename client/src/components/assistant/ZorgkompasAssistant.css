@@ -60,6 +60,11 @@
   flex-shrink: 0;
 }
 
+.zk-assistant-compass-icon {
+  stroke-width: 2.15;
+  filter: drop-shadow(0 1px 2px rgba(6, 38, 66, 0.2));
+}
+
 .zk-assistant-launcher-dot {
   position: absolute;
   top: 2px;

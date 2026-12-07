@@ -666,7 +666,11 @@ export function ZorgkompasAssistant() {
         onClick={() => setIsOpen(prev => !prev)}
       >
         <span className="zk-assistant-launcher-icon" aria-hidden="true">
-          {isOpen ? <X size={19} /> : <MessageCircle size={19} />}
+          {isOpen ? (
+            <X size={19} />
+          ) : (
+            <Compass className="zk-assistant-compass-icon" size={21} />
+          )}
           {!isOpen && <span className="zk-assistant-launcher-dot" />}
         </span>
         <span className="zk-assistant-launcher-label">
