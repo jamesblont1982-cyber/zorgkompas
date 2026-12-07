@@ -50,8 +50,10 @@ function HomeLink({
   );
 }
 
-function useCarousel(itemCount: number) {
-  const trackRef = useRef<HTMLDivElement | null>(null);
+function useCarousel<T extends HTMLElement = HTMLDivElement>(
+  itemCount: number
+) {
+  const trackRef = useRef<T | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const updateActiveFromScroll = useCallback(() => {
@@ -184,6 +186,7 @@ export function HomeRenewal() {
   const hero = homePhotos.walking;
   const careCarousel = useCarousel(homeOffer.length);
   const locationsCarousel = useCarousel(woonlocaties.length);
+  const methodCarousel = useCarousel<HTMLOListElement>(homePrinciples.length);
   return (
     <main id="main-content" className="home-page home-renewal" tabIndex={-1}>
       <section className="hero">
@@ -412,7 +415,11 @@ export function HomeRenewal() {
             </div>
             <p>{homepageCopy.methodIntro}</p>
           </div>
-          <ol className="home-principles">
+          <ol
+            className="home-principles"
+            ref={methodCarousel.trackRef}
+            data-carousel="werkwijze"
+          >
             {homePrinciples.map((principle, index) => (
               <li key={principle.title}>
                 <span className="home-principle-number" aria-hidden="true">
@@ -423,6 +430,12 @@ export function HomeRenewal() {
               </li>
             ))}
           </ol>
+          <SliderDots
+            items={homePrinciples.map(principle => principle.title)}
+            activeIndex={methodCarousel.activeIndex}
+            onSelect={methodCarousel.scrollToSlide}
+            groupLabel="Positie-indicatoren Zo begeleiden we"
+          />
           <nav
             className="home-useful-links"
             aria-label="Meer over onze werkwijze"

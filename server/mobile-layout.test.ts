@@ -69,8 +69,8 @@ describe("mobile-first refinements without losing care information", () => {
     expect(hero).toContain("Voor jongeren van 12 tot 23 jaar");
     expect(hero).toContain(pages["/"].intro);
     expect(principles).toHaveLength(3);
-    expect(rule(homePhone, ".home-renewal .home-principles")).toContain(
-      "flex-direction: column"
+    expect(rule(homePhone, ".home-renewal .home-principles li")).toContain(
+      "flex: 0 0 84%"
     );
   });
 
