@@ -365,63 +365,19 @@
   overflow-wrap: anywhere;
 }
 
-@media (min-width: 641px) and (max-width: 1100px) {
+@media (min-width: 1025px) and (max-width: 1180px) {
   .site-footer .container {
-    width: calc(100% - 100px);
+    width: calc(100% - 80px);
   }
 
   .site-footer .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas: "brand contact" "discover audience";
-    column-gap: 70px;
-    padding-block: 44px 32px;
-  }
-
-  .site-footer .footer-brand,
-  .site-footer .footer-contact {
-    padding-bottom: 32px;
-  }
-
-  .site-footer .footer-slogan {
-    margin-top: 15px;
-  }
-
-  .site-footer .linkedin-link {
-    margin-top: 16px;
-  }
-
-  .site-footer .footer-link-group {
-    padding-top: 32px;
-    border-top: 1px solid var(--footer-hairline);
-  }
-
-  .site-footer .footer-link-group h2::before {
-    top: -13px;
-  }
-
-  .site-footer .footer-bottom {
-    padding-block: 22px;
-  }
-
-  .site-footer .footer-details {
-    align-items: flex-start;
-    gap: 16px;
-  }
-
-  .site-footer .footer-identifiers {
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .site-footer .footer-legal {
-    flex: 1 1 280px;
-    gap: 7px;
+    column-gap: 32px;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 1024px) {
   .site-footer .container {
-    width: calc(100% - 52px);
+    width: calc(100% - 64px);
     max-width: none;
   }
 
@@ -433,74 +389,141 @@
   }
 
   .site-footer .footer-brand {
-    padding: 30px 0 27px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+    padding: 20px 0 16px;
     border-bottom: 1px solid var(--footer-hairline);
   }
 
   .site-footer .footer-brand > .brand {
-    width: 174px;
+    width: 136px;
     min-height: 44px;
   }
 
   .site-footer .footer-slogan {
-    max-width: 260px;
-    margin-top: 18px;
-    font-size: 16px;
-    line-height: 1.6;
-    letter-spacing: -0.025em;
+    max-width: none;
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.45;
+    letter-spacing: -0.02em;
+  }
+
+  .site-footer .footer-slogan br {
+    content: "";
+    display: inline-block;
+    width: 0.28em;
   }
 
   .site-footer .linkedin-link {
-    margin-top: 9px;
-    min-height: 44px;
+    margin-top: 0;
+    min-height: 40px;
+    font-size: 12px;
   }
 
   .site-footer .linkedin-link > svg:first-child {
-    width: 17px;
-    height: 17px;
+    width: 16px;
+    height: 16px;
   }
 
   .site-footer .footer-contact {
-    padding-block: 29px 27px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding-block: 18px 16px;
   }
 
   .site-footer .footer-contact h2 {
-    min-height: 21px;
-    margin-bottom: 12px;
-    font-size: 14px;
-  }
-
-  .site-footer .footer-phone {
-    min-height: 46px;
-    font-size: 23px;
-  }
-
-  .site-footer .footer-email {
-    min-height: 44px;
-    margin-top: 0;
-    font-size: 14px;
-  }
-
-  .site-footer .footer-email > svg {
-    width: 18px;
-    height: 18px;
+    grid-column: 1 / -1;
+    min-height: 20px;
+    margin-bottom: 2px;
+    font-size: 13px;
   }
 
   .site-footer .footer-address {
-    margin-top: 13px;
-    font-size: 14px;
-    line-height: 1.65;
+    display: flex;
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .site-footer .footer-phone,
+  .site-footer .footer-whatsapp,
+  .site-footer .footer-email,
+  .site-footer .footer-address-link {
+    align-items: flex-start;
+    width: 100%;
+    height: 100%;
+    min-height: 54px;
+    margin: 0;
+    padding: 11px 12px;
+    gap: 10px;
+    border: 1px solid #d7e5e5;
+    border-radius: 10px;
+    background: #f5f9f9;
+    font-size: 13px;
+    letter-spacing: 0;
+    transition:
+      border-color 160ms ease,
+      background-color 160ms ease;
+  }
+
+  .site-footer .footer-phone:hover,
+  .site-footer .footer-whatsapp:hover,
+  .site-footer .footer-email:hover,
+  .site-footer .footer-address-link:hover {
+    text-decoration: none;
+    border-color: var(--teal);
+    background: var(--mint-light);
+  }
+
+  .site-footer .footer-phone > svg,
+  .site-footer .footer-whatsapp > svg,
+  .site-footer .footer-email > svg,
+  .site-footer .footer-address-link > svg {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+  }
+
+  .site-footer .footer-contact a strong {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .site-footer .footer-contact a small,
+  .site-footer .footer-phone small {
+    color: #40576a;
+    font: 400 12px/1.4 var(--body);
+    letter-spacing: 0;
+  }
+
+  .site-footer .footer-whatsapp {
+    align-items: center;
+  }
+
+  .site-footer .footer-whatsapp > svg {
+    margin-top: 0;
   }
 
   .site-footer .footer-visit {
-    margin-top: 6px;
+    grid-column: 1 / -1;
+    margin: 2px 0 0;
+    padding-left: 0;
+    font-size: 11.5px;
   }
 
   .site-footer .footer-contact-note {
+    grid-column: 1 / -1;
     max-width: none;
-    margin-top: 19px;
-    padding-top: 15px;
-    line-height: 1.75;
+    margin: 0;
+    padding-top: 0;
+    border-top: 0;
+    font-size: 11.5px;
+    line-height: 1.55;
   }
 
   .site-footer .footer-link-group {
@@ -525,15 +548,15 @@
     justify-content: space-between;
     width: 100%;
     min-width: 0;
-    min-height: 65px;
+    min-height: 50px;
     gap: 16px;
     margin: 0;
-    padding: 15px 0;
+    padding: 12px 0;
     border: 0;
     border-radius: 0;
     background: transparent;
     color: var(--navy);
-    font: 600 14px/1.5 var(--head);
+    font: 600 14px/1.45 var(--head);
     letter-spacing: -0.02em;
     text-align: left;
     cursor: pointer;
@@ -561,43 +584,111 @@
   }
 
   .site-footer .footer-link-group.is-open .footer-link-list {
-    display: flex;
-    padding-bottom: 15px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 16px;
+    padding-bottom: 14px;
   }
 
   .site-footer .footer-link-list a {
     width: 100%;
-    min-height: 44px;
-    padding-block: 8px;
-    font-size: 14px;
+    min-height: 40px;
+    padding-block: 6px;
+    font-size: 13.5px;
   }
 
   .site-footer .footer-bottom {
-    padding-block: 24px 19px;
+    padding-block: 16px 14px;
+  }
+
+  .site-footer .footer-details {
+    align-items: center;
+    gap: 10px 20px;
+  }
+
+  .site-footer .footer-legal {
+    margin-left: 0;
+    justify-content: flex-start;
+    gap: 6px 18px;
+  }
+
+  .site-footer .footer-legal nav {
+    justify-content: flex-start;
+    gap: 2px 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer .container {
+    width: calc(100% - 36px);
+    max-width: none;
+  }
+
+  .site-footer .footer-brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 18px 0 14px;
+  }
+
+  .site-footer .footer-brand > .brand {
+    width: 124px;
+    min-height: 44px;
+  }
+
+  .site-footer .footer-contact {
+    gap: 8px;
+    padding-block: 16px 14px;
+  }
+
+  .site-footer .footer-phone,
+  .site-footer .footer-whatsapp,
+  .site-footer .footer-email,
+  .site-footer .footer-address-link {
+    padding: 10px 10px;
+    gap: 8px;
+    min-height: 52px;
+  }
+
+  .site-footer .footer-contact a small,
+  .site-footer .footer-phone small {
+    font-size: 11px;
+  }
+
+  .site-footer .footer-email small {
+    font-size: 10.2px;
+    letter-spacing: -0.015em;
+  }
+
+  .site-footer .footer-link-group.is-open .footer-link-list {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 12px;
+  }
+
+  .site-footer .footer-link-list a {
+    min-height: 44px;
   }
 
   .site-footer .footer-details {
     flex-direction: column;
     align-items: flex-start;
-    gap: 15px;
+    gap: 8px;
   }
 
   .site-footer .footer-identifiers {
-    gap: 0 22px;
+    gap: 0 18px;
   }
 
   .site-footer .footer-legal {
     flex-direction: column;
     align-items: flex-start;
-    justify-content: flex-start;
     width: 100%;
-    margin-left: 0;
-    gap: 6px;
+    gap: 2px;
   }
 
   .site-footer .footer-legal nav {
-    justify-content: flex-start;
-    gap: 4px 20px;
+    gap: 0 16px;
   }
 
   .site-footer .footer-legal a {

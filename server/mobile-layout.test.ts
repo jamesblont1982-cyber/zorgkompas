@@ -175,7 +175,9 @@ describe("mobile-first refinements without losing care information", () => {
       "max-height: 200px"
     );
     expect(rule(css, ".quality-image img")).toContain("object-fit: contain");
-    expect(rule(phone, ".quality-image")).toContain("height: 84px");
+    expect(rule(phone, ".quality-image")).toContain("height: 36px");
+    expect(rule(phone, ".quality-grid")).toContain("overflow-x: auto");
+    expect(markup()).toContain('class="home-place-photo-link"');
     for (const path of publicPaths) {
       const html = markup(path);
       for (const id of ["hkz", "skj", "sbb", "jeugdstem", "klachtenportaal"]) {

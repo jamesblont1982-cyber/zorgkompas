@@ -182,6 +182,24 @@
 .home-renewal .home-visual-grid figure {
   margin: 0;
 }
+.home-renewal .home-place-photo-link {
+  display: block;
+  border-radius: 7px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.home-renewal .home-place-photo-link img {
+  display: block;
+  transition: transform 0.28s ease;
+}
+.home-renewal .home-place-photo-link:hover img,
+.home-renewal .home-place-photo-link:focus-visible img {
+  transform: scale(1.02);
+}
+.home-renewal .home-place-photo-link:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
 .home-renewal .home-visual-grid img {
   width: 100%;
   height: auto;

@@ -363,14 +363,20 @@ export function HomeRenewal() {
                   key={location.id}
                 >
                   <figure>
-                    <img
-                      src={photo.src}
-                      width={photo.width}
-                      height={photo.height}
-                      alt={photo.alt}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <Link
+                      href={location.href}
+                      className="home-place-photo-link"
+                      aria-label={`${location.name} – ${location.city} bekijken`}
+                    >
+                      <img
+                        src={photo.src}
+                        width={photo.width}
+                        height={photo.height}
+                        alt={photo.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </Link>
                     <PhotoCredit photo={photo} />
                   </figure>
                   <div className="home-place-copy">
