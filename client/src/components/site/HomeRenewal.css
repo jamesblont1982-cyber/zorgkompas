@@ -251,6 +251,9 @@
 .home-renewal .home-place h3 span {
   font-weight: 400;
 }
+.home-renewal .home-method {
+  background: var(--blue-light);
+}
 .home-renewal .home-method-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -267,7 +270,7 @@
 }
 .home-renewal .home-principles {
   display: flex;
-  gap: 34px;
+  gap: 22px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -275,14 +278,25 @@
 .home-renewal .home-principles li {
   flex: 1;
   min-width: 0;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+  padding: 22px 22px 24px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(18, 59, 99, 0.1);
+  border-top: 3px solid var(--teal);
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(18, 59, 99, 0.05);
 }
 .home-renewal .home-principle-number {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--mint-light);
   color: #136c67;
   font-size: 12px;
-  margin-bottom: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
 }
 .home-renewal .home-principles h3 {
   color: var(--navy);
@@ -357,8 +371,10 @@
   font-size: 12px;
 }
 .home-renewal .home-jobs {
-  padding-block: 30px;
-  border-top: 1px solid var(--line);
+  padding-block: 40px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+  border-top: 3px solid var(--teal);
+  color: #ffffff;
 }
 .home-renewal .home-jobs-inner {
   display: flex;
@@ -369,15 +385,28 @@
 .home-renewal .home-jobs h2 {
   font-size: clamp(23px, 2.1vw, 29px);
   margin-bottom: 9px;
+  color: #ffffff;
 }
 .home-renewal .home-jobs p {
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.88);
   font-size: 15px;
   line-height: 1.7;
   margin: 0;
 }
 .home-renewal .home-jobs .button {
   flex-shrink: 0;
+  background: #ffffff;
+  color: var(--navy);
+  border-color: #ffffff;
+}
+.home-renewal .home-jobs .button:hover {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: var(--navy);
+}
+.home-renewal .home-jobs .button:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
 }
 .home-renewal .home-contact {
   padding-block: 42px;
