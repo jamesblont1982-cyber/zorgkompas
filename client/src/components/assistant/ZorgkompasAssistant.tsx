@@ -669,7 +669,17 @@ export function ZorgkompasAssistant() {
           {isOpen ? (
             <X size={19} />
           ) : (
-            <Compass className="zk-assistant-compass-icon" size={21} />
+            <svg
+              className="zk-assistant-compass-icon"
+              viewBox="0 0 48 48"
+              width="21"
+              height="21"
+              aria-hidden="true"
+            >
+              <circle cx="24" cy="24" r="18" />
+              <circle cx="24" cy="24" r="12" />
+              <path d="m28 16-4 8-8 4 4-8z" />
+            </svg>
           )}
           {!isOpen && <span className="zk-assistant-launcher-dot" />}
         </span>
