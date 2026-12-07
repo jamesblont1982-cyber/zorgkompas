@@ -105,7 +105,7 @@ export const homeFaq = [
 
 export const pages: Record<string, Page> = {
   "/": {
-    title: "Wonen en begeleiding voor jongeren | Zorgkompas Groep",
+    title: "Zorg met richting, samen voor jongeren",
     description:
       "Kleinschalig wonen en ambulante begeleiding voor jongeren van 12 tot 23 jaar. Woonlocaties in Babberich en Arnhem, Gelderland. Samen werken aan zelfstandigheid.",
     eyebrow: "Kleinschalige jeugdhulp · 12 tot 23 jaar",
