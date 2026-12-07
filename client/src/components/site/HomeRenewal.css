@@ -64,19 +64,28 @@
 .home-renewal .zk-help-guide.home-audiences {
   padding-block: 22px 18px;
 }
+.home-renewal .home-audiences .zk-help-audiences {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
 .home-renewal .home-audiences a.zk-help-choice {
+  width: 100%;
+  min-width: 0;
   text-decoration: none;
   cursor: pointer;
   border: 1px solid #d0dfdb;
   align-items: flex-start;
-  padding: 18px 20px;
+  justify-content: flex-start;
+  padding: 16px 18px;
 }
 .home-renewal .home-audience-copy {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  flex: 1;
+  flex: 1 1 0;
   min-width: 0;
+  overflow-wrap: break-word;
 }
 .home-renewal .home-audience-label {
   display: block;
@@ -441,6 +450,15 @@
     max-width: 760px;
   }
 }
+@media (max-width: 900px) {
+  .home-renewal .home-audiences .zk-help-audiences {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .home-renewal .home-audiences a.zk-help-choice {
+    padding: 15px 16px;
+  }
+}
 @media (max-width: 700px) {
   .home-renewal .hero {
     padding-block: 28px 12px;
@@ -527,6 +545,9 @@
   .home-renewal .zk-help-audiences {
     gap: 7px;
   }
+  .home-renewal .home-audiences .zk-help-audiences {
+    gap: 10px;
+  }
   .home-renewal .zk-help-choice {
     min-height: 54px;
     justify-content: center;
@@ -534,16 +555,38 @@
     font-size: 13px;
     gap: 6px;
   }
+  .home-renewal .home-audiences a.zk-help-choice {
+    min-height: 64px;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 14px 16px;
+    gap: 12px;
+  }
   .home-renewal .zk-help-choice > svg {
     width: 17px;
     height: 17px;
     margin: 0;
   }
+  .home-renewal .home-audiences a.zk-help-choice > svg {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+  }
   .home-renewal .zk-help-choice > span {
     flex: none;
   }
+  .home-renewal .home-audiences a.zk-help-choice > span {
+    flex: 1 1 0;
+    min-width: 0;
+  }
   .home-renewal .zk-help-choice > svg:last-child {
     display: none;
+  }
+  .home-renewal .home-audiences a.zk-help-choice > svg:last-child {
+    display: block;
+    width: 17px;
+    height: 17px;
+    margin-top: 3px;
   }
   .home-renewal .zk-help-options {
     grid-template-columns: minmax(0, 1fr);
