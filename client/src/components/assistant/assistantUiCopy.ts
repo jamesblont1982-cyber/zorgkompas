@@ -55,6 +55,7 @@ export interface AssistantUiBundle {
   inputLabel: string;
   sendLabel: string;
   privacyHint: string;
+  privacyLinkLabel: string;
   handoverButton: string;
   phase1FreeTextReply: string;
   phase1FreeTextLinks: AssistantLink[];
@@ -201,6 +202,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
     inputLabel: "Typ uw vraag aan de digitale assistent",
     sendLabel: "Verstuur bericht",
     privacyHint: "Deel geen BSN, medische gegevens of cliëntdossiers.",
+    privacyLinkLabel: "Lees onze privacyinformatie",
     handoverButton: "Contact met een medewerker",
     phase1FreeTextReply:
       "Dank voor uw bericht. In deze ontwerpfase (Fase 1) is de chatinterface zichtbaar; in Fase 2 en 3 koppelen we de volledige gecontroleerde kennisbank en slimme zoekfunctie. Via onderstaande links kunt u direct verder of een medewerker benaderen.",
@@ -343,6 +345,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
     inputLabel: "Type your question for the digital assistant",
     sendLabel: "Send message",
     privacyHint: "Do not share BSN, medical records, or personal client files.",
+    privacyLinkLabel: "Read our privacy information",
     handoverButton: "Contact a staff member",
     phase1FreeTextReply:
       "Thank you for your message. In Phase 1, the chat interface design is live; in Phases 2 and 3 we will connect the verified knowledge base and multilingual question engine. You can use the links below right away.",
@@ -483,6 +486,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
     inputLabel: "اكتب سؤالك للمساعد الرقمي",
     sendLabel: "إرسال",
     privacyHint: "لا تشارك رقم BSN أو الملفات الطبية أو البيانات الحساسة.",
+    privacyLinkLabel: "اقرأ معلومات الخصوصية",
     handoverButton: "التواصل مع موظف",
     phase1FreeTextReply:
       "شكراً لرسالتك. في المرحلة الأولى نعرض تصميم واجهة المحادثة؛ وفي المرحلتين الثانية والثالثة سنربط قاعدة المعرفة الكاملة ومحرك البحث الذكي متعدد اللغات. يمكنك استخدام الروابط أدناه مباشرة.",
@@ -624,6 +628,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
     inputLabel: "Dijital asistana sorunuzu yazın",
     sendLabel: "Gönder",
     privacyHint: "BSN, tıbbi dosya veya hassas kişisel bilgiler paylaşmayın.",
+    privacyLinkLabel: "Gizlilik bilgilerimizi okuyun",
     handoverButton: "Bir çalışanla iletişime geç",
     phase1FreeTextReply:
       "Mesajınız için teşekkürler. 1. Aşamada sohbet arayüzü tasarımı yayında; 2. ve 3. Aşamada doğrulanmış bilgi bankası ve çok dilli akıllı arama motorunu bağlayacağız. Aşağıdaki bağlantıları hemen kullanabilirsiniz.",

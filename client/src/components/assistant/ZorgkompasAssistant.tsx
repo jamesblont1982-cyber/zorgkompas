@@ -635,6 +635,14 @@ export function ZorgkompasAssistant() {
               <div className="zk-assistant-footer-meta">
                 <p className="zk-assistant-privacy">{copy.privacyHint}</p>
                 <a
+                  href="/privacy"
+                  className="zk-assistant-privacy-link"
+                  onClick={e => handleNavigateLink(e, "/privacy")}
+                >
+                  {copy.privacyLinkLabel}
+                  <ArrowUpRight size={12} aria-hidden="true" />
+                </a>
+                <a
                   href="/contact"
                   className="zk-assistant-handover"
                   onClick={e => handleNavigateLink(e, "/contact")}
