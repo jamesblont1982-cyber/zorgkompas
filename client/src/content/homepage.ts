@@ -6,7 +6,7 @@ export const homepageCopy = {
   intro:
     "Bij Zorgkompas Groep bieden we jongeren een veilige woonomgeving en persoonlijke begeleiding. Met aandacht voor vertrouwen, ontwikkeling en zelfstandigheid kijken we samen naar wat iemand nodig heeft.",
   offerHeading: "Waar kunnen we bij helpen?",
-  offerEyebrow: "Onze begeleiding",
+  offerEyebrow: "Begeleiding en wonen",
   offerTitleLine1: "De steun die past.",
   offerTitleLine2: "Op de plek die past.",
   offerIntro:
@@ -74,7 +74,7 @@ export const homeOffer = [
   {
     id: "studio",
     number: "03",
-    label: "Richting zelfstandigheid",
+    label: "Woonvorm",
     title: "Eigen studio’s",
     text: "Oefenen met zelfstandig wonen in een eigen studio of kamer op onze locaties. Met ruimte voor jezelf en begeleiding wanneer dat nodig is.",
     points: [
