@@ -42,17 +42,17 @@ describe("compact homepage", () => {
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
     const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1];
     expect(text(heading)).toBe(
-      "Kleinschalig wonen en begeleiding voor jongeren"
+      "Kleinschalig wonen of begeleiding thuis voor jongeren van 12 tot 23 jaar"
     );
     expect(pages["/"].heading).toBe(
-      "Kleinschalig wonen en begeleiding voor jongeren"
+      "Kleinschalig wonen of begeleiding thuis voor jongeren van 12 tot 23 jaar"
     );
     expect(heading).toContain(
       '<span class="headline-initial">K</span>leinschalig'
     );
     expect(heading).not.toContain("<br");
     expect(pages["/"].intro).toBe(
-      "Bij Zorgkompas Groep bieden we jongeren een veilige woonomgeving en persoonlijke begeleiding. Met aandacht voor vertrouwen, ontwikkeling en zelfstandigheid kijken we samen naar wat iemand nodig heeft."
+      "Bij Zorgkompas Groep bieden we kleinschalig wonen met begeleiding in Babberich en Arnhem, of ambulante begeleiding thuis of in de wijk. Samen werken we aan het dagelijks leven, met een vast aanspreekpunt en doelen die passen bij de jongere."
     );
     expect(main(html)).toContain("12 tot 23 jaar");
     expect(html).toContain(pages["/"].intro);
