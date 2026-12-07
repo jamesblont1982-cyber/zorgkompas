@@ -50,7 +50,8 @@ describe("compacte homepageafsluiting", () => {
     expect(css).toContain("background: var(--mint-light)");
     expect(css).toMatch(/@media \(max-width: \d+px\)/);
     expect(css).toContain("prefers-reduced-motion");
-    expect(css).not.toMatch(/\.home-renewal\s+h2\s*(?:,|\{)/);
+    expect(css).toContain(".home-renewal h2,\n.home-renewal h3");
+    expect(css).toContain(".home-renewal h2::after");
     for (const selector of [
       ".home-renewal .home-chapter h2",
       ".home-renewal .zk-help-guide h2",

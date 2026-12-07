@@ -115,6 +115,23 @@
   align-items: flex-end;
   margin-bottom: 30px;
 }
+.home-renewal h2,
+.home-renewal h3 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.28em;
+}
+.home-renewal h2::after,
+.home-renewal h3::after {
+  content: "";
+  position: absolute;
+  left: 0.5em;
+  top: calc(100% + 0.12em);
+  width: 1.3em;
+  height: 0.055em;
+  background: var(--teal);
+  pointer-events: none;
+}
 .home-renewal .home-offer .home-offer-heading h2 {
   font-size: clamp(29px, 3vw, 40px);
   line-height: 1.15;
