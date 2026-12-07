@@ -426,6 +426,66 @@
   color: var(--muted);
   margin: 0;
 }
+.home-renewal .home-contact-path {
+  margin-bottom: 28px;
+  padding: 22px 24px 24px;
+  border: 1px solid rgba(18, 59, 99, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.58);
+}
+.home-renewal .home-contact-path-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+.home-renewal .home-contact-path-heading h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+.home-renewal .home-contact-path-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.home-renewal .home-contact-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-renewal .home-contact-steps li {
+  min-width: 0;
+  padding: 15px 16px 16px;
+  border-left: 2px solid var(--teal);
+  background: rgba(236, 248, 245, 0.72);
+}
+.home-renewal .home-contact-steps li > span {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--teal-dark);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.home-renewal .home-contact-steps strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--navy);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.home-renewal .home-contact-steps p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
 .home-renewal .home-contact-channels {
   display: flex;
   gap: 26px;
@@ -478,6 +538,12 @@
 }
 .home-renewal .home-contact-foot .text-link {
   flex-shrink: 0;
+}
+.home-renewal .home-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 22px;
 }
 @media (max-width: 1024px) {
   .home-renewal .home-care-grid,
@@ -642,6 +708,9 @@
     gap: 15px;
     margin-bottom: 22px;
   }
+  .home-renewal .home-contact-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .home-renewal .home-principles {
     gap: 14px;
   }
@@ -745,6 +814,18 @@
     align-items: flex-start;
     gap: 12px;
     margin-top: 18px;
+  }
+  .home-renewal .home-contact-path {
+    padding: 18px;
+  }
+  .home-renewal .home-contact-path-heading {
+    display: block;
+  }
+  .home-renewal .home-contact-path-heading p {
+    margin-top: 6px;
+  }
+  .home-renewal .home-contact-links {
+    justify-content: flex-start;
   }
 }
 @media (max-width: 370px) {

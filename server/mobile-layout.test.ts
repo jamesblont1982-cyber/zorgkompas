@@ -74,11 +74,16 @@ describe("mobile-first refinements without losing care information", () => {
     );
   });
 
-  it("removes the duplicate homepage contact block while keeping the compact help guide and contact details on /contact and footer", () => {
+  it("shows one clear homepage contact route while keeping detailed contact safety on /contact and footer", () => {
     const html = main(markup());
-    expect(html).not.toContain('class="contact-banner home-contact"');
-    expect(html).not.toContain('class="home-contact"');
-    expect(html).not.toContain('class="contact-start-steps"');
+    expect(html).toContain('class="home-contact home-chapter"');
+    expect(html).toContain("Hoe werkt een eerste contact?");
+    expect(html).toContain("Eerste contact is nog geen formele aanmelding");
+    expect(html).toContain(safeContactNote);
+    expect(html).toContain('data-contact-channel="phone"');
+    expect(html).toContain('data-contact-channel="whatsapp"');
+    expect(html).toContain('data-contact-channel="email"');
+    expect(html).toContain('href="/aanmelden"');
     expect(html).toContain("Voor wie zoekt u informatie?");
     expect(html).toContain('href="/contact"');
     expect(markup()).toContain(safeContactNote);

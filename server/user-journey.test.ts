@@ -134,8 +134,10 @@ describe("hulpwijzer en visuele aanmeldroute", () => {
     )![1];
     expect(audiences.match(/class="zk-help-choice /g)).toHaveLength(3);
     expect(helpOptions.map(option => option.href)).toContain("/aanmelden");
-    expect(home).not.toContain('class="contact-banner home-contact"');
-    expect(home).not.toContain('id="home-contact-title"');
+    expect(home).toContain('class="home-contact home-chapter"');
+    expect(home).toContain('id="home-contact-title"');
+    expect(home).toContain("Hoe werkt een eerste contact?");
+    expect(home).toContain("Eerste contact is nog geen formele aanmelding");
     expect(home).toContain('href="/contact"');
     expect(main("/contact")).not.toContain('class="contact-start-steps"');
   });
