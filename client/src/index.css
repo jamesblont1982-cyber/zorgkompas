@@ -1023,7 +1023,9 @@ main:focus {
   font-size: 13px;
 }
 .environment-bus-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   font-size: 12px;
   color: var(--muted);
 }
@@ -1841,6 +1843,11 @@ main:focus {
   color: var(--navy);
   font-size: 11px;
   margin-bottom: 36px;
+}
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 .breadcrumbs a:hover {
   color: var(--navy);

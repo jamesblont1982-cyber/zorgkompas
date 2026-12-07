@@ -7,6 +7,7 @@ import { publicPlatformScript } from "./publicConfig";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { createIndexingMiddleware, serveStatic, setupVite } from "./vite";
+import { registerStorageProxy } from "./storageProxy";
 import { rejectContactPost } from "../contactFallback";
 
 async function startServer() {
@@ -23,6 +24,7 @@ async function startServer() {
     res.set("Cache-Control", "no-store").type("application/javascript").send(publicPlatformScript());
   });
   registerOAuthRoutes(app);
+  registerStorageProxy(app);
   // tRPC API
   app.use(
     "/api/trpc",

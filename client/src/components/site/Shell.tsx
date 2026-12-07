@@ -100,6 +100,7 @@ export function Header() {
   const closeNavigation = () => {
     setOpen(false);
     setActiveGroup(null);
+    if (headerRef.current) delete headerRef.current.dataset.hoverGroup;
   };
 
   const handleNavigationClick = (
@@ -143,6 +144,7 @@ export function Header() {
     const close = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
+        if (headerRef.current) delete headerRef.current.dataset.hoverGroup;
         if (activeGroup) {
           setActiveGroup(null);
           document.getElementById(`nav-trigger-${activeGroup}`)?.focus();
@@ -234,7 +236,12 @@ export function Header() {
                 key={item.id}
                 className={`nav-item${primary ? " nav-contact" : ""}${expanded ? " is-open" : ""}`}
                 onPointerEnter={event => {
-                  if (event.pointerType === "mouse") setActiveGroup(item.id);
+                  if (event.pointerType === "mouse") {
+                    if (headerRef.current) {
+                      headerRef.current.dataset.hoverGroup = item.id;
+                    }
+                    setActiveGroup(item.id);
+                  }
                 }}
                 onPointerLeave={event => {
                   if (event.pointerType === "mouse" && expanded) {
@@ -245,6 +252,9 @@ export function Header() {
                       document
                         .getElementById(`nav-trigger-${item.id}`)
                         ?.focus();
+                    }
+                    if (headerRef.current) {
+                      delete headerRef.current.dataset.hoverGroup;
                     }
                     setActiveGroup(null);
                   }
@@ -267,7 +277,19 @@ export function Header() {
                   className={`nav-link nav-trigger${primary ? " nav-trigger-primary" : ""}${active ? " is-active" : ""}`}
                   aria-expanded={expanded}
                   aria-controls={`nav-submenu-${item.id}`}
-                  onClick={() => setActiveGroup(expanded ? null : item.id)}
+                  onClick={() => {
+                    if (
+                      expanded &&
+                      headerRef.current?.dataset.hoverGroup === item.id
+                    ) {
+                      delete headerRef.current.dataset.hoverGroup;
+                      return;
+                    }
+                    if (headerRef.current) {
+                      delete headerRef.current.dataset.hoverGroup;
+                    }
+                    setActiveGroup(expanded ? null : item.id);
+                  }}
                   onKeyDown={event => {
                     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
                       event.preventDefault();
