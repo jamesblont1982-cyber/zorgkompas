@@ -16,13 +16,20 @@ import {
   type AssistantLink,
   type StarterChoice,
 } from "./assistantUiCopy";
+import {
+  answerAssistantQuestion,
+  type AssistantResponseKind,
+  type AudienceContext,
+} from "./assistantEngine";
 import "./ZorgkompasAssistant.css";
 
 interface ChatMessage {
   id: string;
   role: "user" | "bot";
   text: string;
+  kind?: AssistantResponseKind;
   links?: AssistantLink[];
+  suggestions?: string[];
 }
 
 type AssistantTab = "chat" | "guide";
@@ -32,6 +39,7 @@ const STORAGE_KEY = "zorgkompas-assistant-session-v1";
 interface PersistedSession {
   language: AssistantLanguage;
   tab: AssistantTab;
+  audience: AudienceContext;
   messages: ChatMessage[];
 }
 
@@ -47,6 +55,12 @@ function readPersistedSession(): PersistedSession | null {
       ? (parsed.language as AssistantLanguage)
       : "nl";
     const tab: AssistantTab = parsed.tab === "guide" ? "guide" : "chat";
+    const audience: AudienceContext =
+      parsed.audience === "jongeren" ||
+      parsed.audience === "ouders" ||
+      parsed.audience === "verwijzers"
+        ? parsed.audience
+        : null;
     const messages = Array.isArray(parsed.messages)
       ? parsed.messages.filter(
           (m): m is ChatMessage =>
@@ -56,10 +70,92 @@ function readPersistedSession(): PersistedSession | null {
             typeof m.text === "string"
         )
       : [];
-    return { language, tab, messages };
+    return { language, tab, audience, messages };
   } catch {
     return null;
   }
+}
+
+function renderInlineBold(text: string): React.ReactNode[] {
+  const segments = text.split(/(\*\*[^*]+\*\*)/g);
+  return segments.map((segment, index) => {
+    if (segment.startsWith("**") && segment.endsWith("**") && segment.length > 4) {
+      return <strong key={index}>{segment.slice(2, -2)}</strong>;
+    }
+    return <React.Fragment key={index}>{segment}</React.Fragment>;
+  });
+}
+
+function FormattedMessageText({ text }: { text: string }) {
+  const blocks = text.split(/\n\n+/);
+  return (
+    <>
+      {blocks.map((block, blockIdx) => {
+        const lines = block.split("\n").filter(line => line.trim().length > 0);
+        const isBulletBlock =
+          lines.length > 0 && lines.every(line => line.trim().startsWith("• "));
+        if (isBulletBlock) {
+          return (
+            <ul key={blockIdx} className="zk-assistant-list">
+              {lines.map((line, lineIdx) => (
+                <li key={lineIdx}>{renderInlineBold(line.trim().slice(2))}</li>
+              ))}
+            </ul>
+          );
+        }
+        return (
+          <p key={blockIdx}>
+            {lines.map((line, lineIdx) => (
+              <React.Fragment key={lineIdx}>
+                {lineIdx > 0 && <br />}
+                {renderInlineBold(line)}
+              </React.Fragment>
+            ))}
+          </p>
+        );
+      })}
+    </>
+  );
+}
+
+function starterChoiceToAudience(choiceId: string): AudienceContext {
+  if (choiceId === "jongere") return "jongeren";
+  if (choiceId === "ouder") return "ouders";
+  if (choiceId === "verwijzer") return "verwijzers";
+  return null;
+}
+
+function starterChoiceSuggestions(
+  choiceId: string,
+  lang: AssistantLanguage
+): string[] | undefined {
+  if (lang !== "nl") return undefined;
+  const map: Record<string, string[]> = {
+    jongere: [
+      "Hoe ziet een dag bij Zorgkompas eruit?",
+      "Heeft een jongere een eigen kamer?",
+      "Wat gebeurt er als een jongere 18 wordt?",
+    ],
+    ouder: [
+      "Wat is het verschil tussen De Linde en De Eik?",
+      "Is er 's nachts begeleiding aanwezig?",
+      "Hoe kan ik mijn kind aanmelden?",
+    ],
+    verwijzer: [
+      "Welke deskundigheid hebben jullie in huis?",
+      "Is er 's nachts begeleiding aanwezig?",
+      "Waar vind ik de aanmeldfactsheet?",
+    ],
+    locaties: [
+      "Wat is het verschil tussen De Linde en De Eik?",
+      "Heeft een jongere een eigen kamer?",
+    ],
+    aanmelden: [
+      "Kan ik zonder verwijzing al contact opnemen?",
+      "Wat kan ik voorbereiden voor een kennismaking?",
+    ],
+  };
+  return map[choiceId];
 }
 
 export function ZorgkompasAssistant() {
@@ -67,6 +163,7 @@ export function ZorgkompasAssistant() {
   const [isOpen, setIsOpen] = useState(false);
   const [language, setLanguage] = useState<AssistantLanguage>("nl");
   const [activeTab, setActiveTab] = useState<AssistantTab>("chat");
+  const [audience, setAudience] = useState<AudienceContext>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState("");
   const [hydrated, setHydrated] = useState(false);
@@ -85,6 +182,7 @@ export function ZorgkompasAssistant() {
     if (saved) {
       setLanguage(saved.language);
       setActiveTab(saved.tab);
+      setAudience(saved.audience);
       setMessages(saved.messages);
     }
     setHydrated(true);
@@ -97,13 +195,14 @@ export function ZorgkompasAssistant() {
       const payload: PersistedSession = {
         language,
         tab: activeTab,
+        audience,
         messages,
       };
       window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
     } catch {
       // Ignore storage quota or private-mode restrictions
     }
-  }, [hydrated, language, activeTab, messages]);
+  }, [hydrated, language, activeTab, audience, messages]);
 
   // Escape closes dialog and restores focus to launcher
   useEffect(() => {
@@ -138,6 +237,7 @@ export function ZorgkompasAssistant() {
 
   const handleReset = () => {
     setMessages([]);
+    setAudience(null);
     setDraft("");
     setActiveTab("chat");
     if (typeof window !== "undefined") {
@@ -149,11 +249,17 @@ export function ZorgkompasAssistant() {
     }
   };
 
+  const isExternalOrFileLink = (href: string) =>
+    href.startsWith("http") ||
+    href.startsWith("tel:") ||
+    href.startsWith("mailto:") ||
+    href.endsWith(".pdf");
+
   const handleNavigateLink = (
     event: React.MouseEvent<HTMLAnchorElement>,
     href: string
   ) => {
-    if (href.startsWith("http") || href.startsWith("tel:") || href.startsWith("mailto:")) {
+    if (isExternalOrFileLink(href)) {
       return;
     }
     event.preventDefault();
@@ -173,6 +279,10 @@ export function ZorgkompasAssistant() {
 
   const handleStarterChoice = (choice: StarterChoice) => {
     const stamp = Date.now();
+    const nextAudience = starterChoiceToAudience(choice.id);
+    if (nextAudience) {
+      setAudience(nextAudience);
+    }
     setActiveTab("chat");
     setMessages(prev => [
       ...prev,
@@ -184,40 +294,64 @@ export function ZorgkompasAssistant() {
       {
         id: `b-${stamp + 1}`,
         role: "bot",
+        kind: "audience-guide",
         text: choice.previewReply,
         links: choice.links,
+        suggestions: starterChoiceSuggestions(choice.id, language),
       },
     ]);
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const trimmed = draft.trim();
+  const submitQuestion = (rawText: string) => {
+    const trimmed = rawText.trim();
     if (!trimmed) return;
     const stamp = Date.now();
+    const reply = answerAssistantQuestion(trimmed, {
+      language,
+      audience,
+    });
+
+    if (reply.language !== language) {
+      setLanguage(reply.language);
+    }
+    if (reply.detectedAudience) {
+      setAudience(reply.detectedAudience);
+    }
+
+    const safeUserText = reply.redactUserMessage
+      ? (reply.redactedPlaceholder ?? trimmed)
+      : trimmed;
+
     setActiveTab("chat");
     setMessages(prev => [
       ...prev,
       {
         id: `u-${stamp}`,
         role: "user",
-        text: trimmed,
+        text: safeUserText,
       },
       {
         id: `b-${stamp + 1}`,
         role: "bot",
-        text: copy.phase1FreeTextReply,
-        links: copy.phase1FreeTextLinks,
+        kind: reply.kind,
+        text: reply.text,
+        links: reply.links,
+        suggestions: reply.suggestions,
       },
     ]);
     setDraft("");
+  };
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    submitQuestion(draft);
   };
 
   return (
     <aside
       className="zk-assistant-root"
       aria-label={copy.headerTitle}
-      data-assistant-phase="1"
+      data-assistant-phase="3"
     >
       {isOpen && (
         <>
@@ -374,31 +508,72 @@ export function ZorgkompasAssistant() {
                     </div>
                   )}
 
-                  {messages.map(msg => (
-                    <div
-                      key={msg.id}
-                      className={`zk-assistant-msg zk-assistant-msg--${msg.role}`}
-                    >
-                      <div className="zk-assistant-bubble">
-                        <p>{msg.text}</p>
-                      </div>
-                      {msg.links && msg.links.length > 0 && (
-                        <div className="zk-assistant-links">
-                          {msg.links.map(link => (
-                            <a
-                              key={link.href + link.label}
-                              href={link.href}
-                              className="zk-assistant-link-chip"
-                              onClick={e => handleNavigateLink(e, link.href)}
-                            >
-                              <span>{link.label}</span>
-                              <ArrowUpRight size={14} aria-hidden="true" />
-                            </a>
-                          ))}
+                  {messages.map((msg, msgIndex) => {
+                    const isLatest = msgIndex === messages.length - 1;
+                    return (
+                      <div
+                        key={msg.id}
+                        className={`zk-assistant-msg zk-assistant-msg--${msg.role}`}
+                      >
+                        <div
+                          className={`zk-assistant-bubble${
+                            msg.kind === "guardrail"
+                              ? " zk-assistant-bubble--guardrail"
+                              : ""
+                          }`}
+                        >
+                          <FormattedMessageText text={msg.text} />
                         </div>
-                      )}
-                    </div>
-                  ))}
+
+                        {msg.links && msg.links.length > 0 && (
+                          <div className="zk-assistant-links">
+                            {msg.links.map(link => {
+                              const openNewTab =
+                                link.href.startsWith("http") ||
+                                link.href.endsWith(".pdf");
+                              return (
+                                <a
+                                  key={link.href + link.label}
+                                  href={link.href}
+                                  className="zk-assistant-link-chip"
+                                  target={openNewTab ? "_blank" : undefined}
+                                  rel={
+                                    openNewTab
+                                      ? "noopener noreferrer"
+                                      : undefined
+                                  }
+                                  onClick={e =>
+                                    handleNavigateLink(e, link.href)
+                                  }
+                                >
+                                  <span>{link.label}</span>
+                                  <ArrowUpRight size={14} aria-hidden="true" />
+                                </a>
+                              );
+                            })}
+                          </div>
+                        )}
+
+                        {isLatest &&
+                          msg.role === "bot" &&
+                          msg.suggestions &&
+                          msg.suggestions.length > 0 && (
+                            <div className="zk-assistant-suggestions">
+                              {msg.suggestions.map(suggestion => (
+                                <button
+                                  key={suggestion}
+                                  type="button"
+                                  className="zk-assistant-suggestion-btn"
+                                  onClick={() => submitQuestion(suggestion)}
+                                >
+                                  {suggestion}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                      </div>
+                    );
+                  })}
                 </>
               ) : (
                 <div className="zk-assistant-guide">
@@ -432,7 +607,10 @@ export function ZorgkompasAssistant() {
 
             <footer className="zk-assistant-footer">
               <form className="zk-assistant-form" onSubmit={handleSubmit}>
-                <label className="zk-assistant-sr-only" htmlFor={`${panelId}-input`}>
+                <label
+                  className="zk-assistant-sr-only"
+                  htmlFor={`${panelId}-input`}
+                >
                   {copy.inputLabel}
                 </label>
                 <input

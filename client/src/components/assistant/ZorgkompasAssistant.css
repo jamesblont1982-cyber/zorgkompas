@@ -357,6 +357,57 @@
   color: var(--navy);
 }
 
+.zk-assistant-msg--bot .zk-assistant-bubble--guardrail {
+  background: #fffcf5;
+  border: 1px solid rgba(18, 59, 99, 0.18);
+  border-inline-start: 3px solid var(--navy);
+}
+
+.zk-assistant-list {
+  margin: 8px 0 0;
+  padding-inline-start: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.zk-assistant-list li {
+  margin: 0;
+}
+
+.zk-assistant-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.zk-assistant-suggestion-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 1px dashed rgba(18, 59, 99, 0.24);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--navy);
+  font: 500 12px/1.3 var(--body);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.zk-assistant-suggestion-btn:hover {
+  background: var(--blue-light);
+  border-color: var(--navy);
+  border-style: solid;
+}
+
+.zk-assistant-suggestion-btn:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
 .zk-assistant-links {
   display: flex;
   flex-wrap: wrap;

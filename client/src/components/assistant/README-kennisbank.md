@@ -11,3 +11,9 @@ Deze map bevat de **100% gratis, gecontroleerde kennisbank** van de digitale ass
 1. Pas bij wijzigingen op de website eerst het bijbehorende bronbestand in `client/src/content/` aan.
 2. Werk daarna het betreffende item in `client/src/components/assistant/knowledgeBase.ts` bij en pas `verifiedAt` aan.
 3. Draai `pnpm vitest run server/assistant-knowledge.test.ts` om automatisch te controleren dat alle links bestaan, alle 4 talen gevuld zijn, alle aantallen/registraties kloppen en geen verboden claims voorkomen.
+
+## Fase 3: vraagbeantwoording en privacy
+
+`assistantEngine.ts` is een deterministische client-side zoek- en intentiemotor. Er wordt geen externe LLM, API-key, cloud-AI-dienst, betaald abonnement of externe vraag naar bezoekersinhoud gebruikt. De antwoorden komen uitsluitend uit `knowledgeBase.ts`; bij onvoldoende zekerheid volgt een eerlijke doorverwijzing naar een medewerker.
+
+De assistent bewaart alleen de lokale chatsessie in `sessionStorage` om routewisselingen binnen dezelfde browsersessie te ondersteunen. BSN-achtige invoer en gevoelige berichten worden vóór opslag vervangen door een privacyplaceholder. Een bezoeker kan de sessie wissen met de resetknop. Dit is geen volledige AVG-juridische beoordeling; Fase 4 werkt de zichtbare privacytransparantie van de website verder bij.
