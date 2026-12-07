@@ -7,6 +7,7 @@ import { useRouteFocus } from "../components/site/useRouteFocus";
 import { VacancyCards } from "../components/site/Vacancies";
 import { HomeRenewal } from "../components/site/HomeRenewal";
 import { AccessibilityTools } from "../components/accessibility/AccessibilityTools";
+import { ZorgkompasAssistant } from "../components/assistant/ZorgkompasAssistant";
 import { SiteSearch } from "../components/search/SiteSearch";
 import {
   EighteenContent,
@@ -449,6 +450,7 @@ export default function Home() {
         <Subpage key={path} page={page} path={path} />
       )}
       <Footer />
+      <ZorgkompasAssistant />
     </div>
   );
 }
