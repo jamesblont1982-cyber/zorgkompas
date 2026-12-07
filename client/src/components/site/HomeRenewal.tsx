@@ -198,6 +198,7 @@ export function HomeRenewal() {
   const careCarousel = useCarousel(homeOffer.length);
   const locationsCarousel = useCarousel(woonlocaties.length);
   const methodCarousel = useCarousel<HTMLOListElement>(homePrinciples.length);
+  const contactCarousel = useCarousel<HTMLOListElement>(4);
   return (
     <main id="main-content" className="home-page home-renewal" tabIndex={-1}>
       <section className="hero">
@@ -298,7 +299,11 @@ export function HomeRenewal() {
               <h3 id="home-contact-path-title">Hoe werkt een eerste contact?</h3>
               <p>U hoeft nog geen dossier te sturen. We beginnen met de hoofdlijnen.</p>
             </div>
-            <ol className="home-contact-steps">
+            <ol
+              className="home-contact-steps"
+              ref={contactCarousel.trackRef}
+              data-carousel="eerste-contact"
+            >
               <li>
                 <span>01</span>
                 <strong>Neem contact op</strong>
@@ -320,6 +325,17 @@ export function HomeRenewal() {
                 <p>Pas daarna maken we afspraken over een mogelijke volgende stap.</p>
               </li>
             </ol>
+            <SliderDots
+              items={[
+                "Neem contact op",
+                "Bespreek de hulpvraag",
+                "Kijk wat passend is",
+                "Spreek het vervolg af",
+              ]}
+              activeIndex={contactCarousel.activeIndex}
+              onSelect={contactCarousel.scrollToSlide}
+              groupLabel="Positie-indicatoren eerste contact"
+            />
           </div>
 
           <nav className="home-contact-channels" aria-label="Neem contact op met Zorgkompas Groep">
