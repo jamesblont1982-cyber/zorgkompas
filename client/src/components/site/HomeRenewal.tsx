@@ -12,8 +12,6 @@ import {
 import { Link } from "wouter";
 import { careAudience, pages } from "../../content/site";
 import { woonlocaties } from "../../content/locations";
-import { contactChannels } from "../../content/contact-channels";
-import { firstContactNote, safeContactNote } from "../../content/contact";
 import {
   homepageCopy,
   homePhotos,
@@ -22,7 +20,6 @@ import {
   homePrinciples,
   homeLocationPhotos,
 } from "../../content/homepage";
-import { contactIcons } from "./Contact";
 import { PartnersSection } from "./Partners";
 import "./HomeRenewal.css";
 
@@ -448,46 +445,6 @@ export function HomeRenewal() {
             Bekijk vacatures
             <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
-        </div>
-      </section>
-
-      <section className="home-contact" aria-labelledby="home-contact-title">
-        <div className="container">
-          <div className="home-contact-heading">
-            <h2 id="home-contact-title">{homepageCopy.contactHeading}</h2>
-            <p>{homepageCopy.contactIntro}</p>
-          </div>
-          <div className="home-contact-channels">
-            {contactChannels.map(channel => {
-              const Icon = contactIcons[channel.id];
-              return (
-                <a
-                  key={channel.id}
-                  href={channel.href}
-                  data-contact-channel={channel.id}
-                  target={channel.external ? "_blank" : undefined}
-                  rel={channel.external ? "noopener noreferrer" : undefined}
-                >
-                  <Icon size={22} aria-hidden="true" />
-                  <span>
-                    <strong>{channel.label}</strong>
-                    <small>
-                      {channel.id === "whatsapp"
-                        ? "Voor een algemene vraag"
-                        : channel.detail}
-                    </small>
-                  </span>
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </a>
-              );
-            })}
-          </div>
-          <div className="home-contact-foot">
-            <p>
-              {firstContactNote} {safeContactNote}
-            </p>
-            <HomeLink href="/aanmelden">Bekijk de aanmeldroute</HomeLink>
-          </div>
         </div>
       </section>
       <PartnersSection />

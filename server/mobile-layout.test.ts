@@ -74,20 +74,12 @@ describe("mobile-first refinements without losing care information", () => {
     );
   });
 
-  it("replaces the old contact strip with one calm contact section and retains the compact help guide", () => {
+  it("removes the duplicate homepage contact block while keeping the compact help guide and contact details on /contact and footer", () => {
     const html = main(markup());
     expect(html).not.toContain('class="contact-banner home-contact"');
+    expect(html).not.toContain('class="home-contact"');
     expect(html).not.toContain('class="contact-start-steps"');
     expect(html).toContain("Voor wie zoekt u informatie?");
-    expect(html.match(/class="home-contact"/g)).toHaveLength(1);
-    expect(rule(homePhone, ".home-renewal .home-contact-channels")).toContain(
-      "flex-direction: column"
-    );
-    const touchHeight = rule(
-      homePhone,
-      ".home-renewal .home-contact-channels > a"
-    ).match(/min-height:\s*(\d+)px/)?.[1];
-    expect(Number(touchHeight)).toBeGreaterThanOrEqual(44);
     expect(html).toContain('href="/contact"');
     expect(markup()).toContain(safeContactNote);
     expect(main(markup("/contact"))).toContain(firstContactNote);

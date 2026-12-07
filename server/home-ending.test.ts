@@ -29,9 +29,9 @@ describe("compacte homepageafsluiting", () => {
     );
     expect(html).toContain("Voor wie zoekt u informatie?");
     expect(html.match(/class="home-jobs"/g)).toHaveLength(1);
-    expect(html.match(/class="home-contact"/g)).toHaveLength(1);
+    expect(html).not.toContain('class="home-contact"');
     expect(html.indexOf('class="home-jobs"')).toBeLessThan(
-      html.indexOf('class="home-contact"')
+      html.indexOf('class="partners-section"')
     );
   });
   it("behoudt de afzonderlijke vacaturepagina en vijfstaps aanmeldroute zonder homepage-uitnodiging te dupliceren", () => {

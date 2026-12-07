@@ -135,7 +135,7 @@ describe("hulpwijzer en visuele aanmeldroute", () => {
     expect(audiences.match(/class="zk-help-choice /g)).toHaveLength(3);
     expect(helpOptions.map(option => option.href)).toContain("/aanmelden");
     expect(home).not.toContain('class="contact-banner home-contact"');
-    expect(home.match(/id="home-contact-title"/g)).toHaveLength(1);
+    expect(home).not.toContain('id="home-contact-title"');
     expect(home).toContain('href="/contact"');
     expect(main("/contact")).not.toContain('class="contact-start-steps"');
   });

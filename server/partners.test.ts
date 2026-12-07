@@ -68,11 +68,8 @@ describe("homepage-only original partner logo marquee", () => {
     const html = page("/");
     expect((html.match(/id="partners-heading"/g) || []).length).toBe(1);
     expect(html).toContain('class="home-jobs"');
-    expect(html).toContain('class="home-contact"');
+    expect(html).not.toContain('class="home-contact"');
     expect(html.indexOf('class="home-jobs"')).toBeLessThan(
-      html.indexOf('id="partners-heading"')
-    );
-    expect(html.indexOf("Samen kijken naar wat passend is.")).toBeLessThan(
       html.indexOf('id="partners-heading"')
     );
     expect(html.indexOf('id="partners-heading"')).toBeLessThan(

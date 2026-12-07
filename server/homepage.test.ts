@@ -351,41 +351,24 @@ describe("compact homepage", () => {
     expect(homeLocationPhotos["de-eik"].src).toContain("arnhem-jansplaats");
   });
 
-  it("ends with one clear contact section with three real channels and the existing admission route", () => {
-    const html = main(markup());
-    const contact = section(html, "home-contact");
-    expect(html.match(/class="home-contact"/g)).toHaveLength(1);
-    expect(contact).toContain(
-      '<h2 id="home-contact-title">Samen kijken naar wat passend is.</h2>'
-    );
-    expect(contact).toContain(
-      "Heeft u een vraag, wilt u overleggen of wilt u een jongere aanmelden? We denken graag met u mee."
-    );
-    expect(contact.match(/data-contact-channel=/g)).toHaveLength(3);
-    for (const channel of contactChannels) {
-      expect(contact).toContain(
-        `href="${channel.href}" data-contact-channel="${channel.id}"`
-      );
-      expect(contact).toContain(`<strong>${channel.label}</strong>`);
-    }
-    expect(contact).toContain('href="/aanmelden"');
-    expect(contact).toContain(firstContactNote);
-    expect(contact).toContain(safeContactNote);
-    const phone = contactChannels.find(channel => channel.id === "phone")!;
-    expect(contact).toContain(phone.detail);
-    expect(phone.detail.replace(/^\+31\s*/, "0").replace(/\s/g, "")).toBe(
-      "0614262385"
-    );
-    expect(contact).toContain("info@zorgkompasgroep.nl");
-    expect(contact.match(/<a /g)).toHaveLength(4);
+  it("avoids duplicating footer contact channels on the homepage while keeping contact channels in footer and /contact", () => {
+    const pageHtml = markup();
+    const html = main(pageHtml);
+    expect(html).not.toContain('class="home-contact"');
     expect(html).not.toContain('class="contact-banner home-contact"');
     expect(html).not.toContain('class="contact-start-steps"');
     expect(html.indexOf('class="home-jobs"')).toBeLessThan(
-      html.indexOf('class="home-contact"')
-    );
-    expect(html.indexOf('class="home-contact"')).toBeLessThan(
       html.indexOf('class="partners-section"')
     );
+    const phone = contactChannels.find(channel => channel.id === "phone")!;
+    expect(phone.detail.replace(/^\+31\s*/, "0").replace(/\s/g, "")).toBe(
+      "0614262385"
+    );
+    expect(pageHtml).toContain(phone.detail);
+    expect(pageHtml).toContain("info@zorgkompasgroep.nl");
+    expect(pageHtml).toContain('href="/aanmelden"');
+    expect(pageHtml).toContain(safeContactNote);
+    expect(main(markup("/contact"))).toContain(firstContactNote);
   });
 
   it("keeps every internal homepage link and FAQ fragment reachable on existing pages", () => {
