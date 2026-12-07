@@ -132,6 +132,23 @@
   background: var(--teal);
   pointer-events: none;
 }
+.home-renewal .home-offer-heading h2::after {
+  display: none;
+}
+.home-renewal .home-heading-accent {
+  position: relative;
+  display: inline-block;
+}
+.home-renewal .home-heading-accent::after {
+  content: "";
+  position: absolute;
+  left: 0.5em;
+  top: calc(100% + 0.12em);
+  width: 1.3em;
+  height: 0.055em;
+  background: var(--teal);
+  pointer-events: none;
+}
 .home-renewal .home-offer .home-offer-heading h2 {
   font-size: clamp(29px, 3vw, 40px);
   line-height: 1.15;

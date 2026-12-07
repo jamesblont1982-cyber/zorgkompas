@@ -100,7 +100,8 @@ describe("compact homepage", () => {
 
   it("uses the three-card care offer section after the audience section while keeping guidance comparison on zorg-en-begeleiding", () => {
     const cards = section(main(markup()), "home-offer");
-    expect(cards).toContain("De steun die past.");
+    expect(cards).toContain("home-heading-accent");
+    expect(cards).toContain("steun die past.");
     expect(cards).toContain("Op de plek die past.");
     expect(homeOffer.map(item => item.title)).toEqual([
       "24-uursbegeleiding",

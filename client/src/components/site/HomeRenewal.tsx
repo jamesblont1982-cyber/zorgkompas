@@ -194,6 +194,8 @@ function PhotoCredit({
 
 export function HomeRenewal() {
   const [firstWord, ...remainingWords] = pages["/"].heading.split(" ");
+  const [offerFirstWord, ...offerRemainingWords] =
+    homepageCopy.offerTitleLine1.split(" ");
   const hero = homePhotos.walking;
   const careCarousel = useCarousel(homeOffer.length);
   const locationsCarousel = useCarousel(woonlocaties.length);
@@ -386,7 +388,8 @@ export function HomeRenewal() {
             <div>
               <span className="eyebrow">{homepageCopy.offerEyebrow}</span>
               <h2 id="care-title">
-                {homepageCopy.offerTitleLine1}
+                <span className="home-heading-accent">{offerFirstWord}</span>{" "}
+                {offerRemainingWords.join(" ")}
                 <br />
                 <span>{homepageCopy.offerTitleLine2}</span>
               </h2>
