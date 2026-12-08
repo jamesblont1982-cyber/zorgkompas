@@ -270,7 +270,9 @@ export function HomeRenewal() {
           <div className="home-contact-heading">
             <div>
               <span className="eyebrow">Eerste contact</span>
-              <h2 id="home-contact-title">{homepageCopy.contactHeading}</h2>
+              <h2 id="home-contact-title">
+                <span className="home-heading-accent">Samen</span> kijken naar wat passend is.
+              </h2>
             </div>
             <p>{homepageCopy.contactIntro}</p>
           </div>

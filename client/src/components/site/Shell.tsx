@@ -6,6 +6,7 @@ import {
   MapPin,
   MessageCircle,
   Menu,
+  Phone,
   X,
 } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
@@ -88,6 +89,152 @@ export function Logo() {
         />
       </picture>
     </Link>
+  );
+}
+
+function dateKey(year: number, month: number, day: number) {
+  return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+function addDays(date: Date, days: number) {
+  const result = new Date(date);
+  result.setUTCDate(result.getUTCDate() + days);
+  return result;
+}
+
+function dutchPublicHolidayKeys(year: number) {
+  const holidays = new Set([
+    dateKey(year, 1, 1),
+    dateKey(year, 4, 27),
+    dateKey(year, 5, 5),
+    dateKey(year, 12, 25),
+    dateKey(year, 12, 26),
+  ]);
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  const easter = new Date(Date.UTC(year, month - 1, day));
+  for (const offset of [-2, 0, 1, 39, 49, 50]) {
+    const holiday = addDays(easter, offset);
+    holidays.add(
+      dateKey(holiday.getUTCFullYear(), holiday.getUTCMonth() + 1, holiday.getUTCDate())
+    );
+  }
+  return holidays;
+}
+
+function isOutsideOfficeHours(date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Europe/Amsterdam",
+    weekday: "short",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+  const year = Number(values.year);
+  const localDate = dateKey(year, Number(values.month), Number(values.day));
+  const holiday = dutchPublicHolidayKeys(year).has(localDate);
+  const weekend = values.weekday === "Sat" || values.weekday === "Sun";
+  const hour = Number(values.hour ?? 0);
+  return holiday || weekend || hour < 9 || hour >= 17;
+}
+
+export function EmergencyContactButton({ className = "" }: { className?: string }) {
+  const [available, setAvailable] = useState(false);
+  const [open, setOpen] = useState(false);
+  const controlRef = useRef<HTMLDivElement>(null);
+  const emergencyPhoneNumber: string | null = "+31600000000";
+  const panelId = `emergency-contact-panel-${className.includes("tools") ? "tools" : "header"}`;
+
+  useEffect(() => {
+    const update = () => setAvailable(isOutsideOfficeHours());
+    update();
+    const timer = window.setInterval(update, 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnOutsidePointer = (event: PointerEvent) => {
+      if (!controlRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsidePointer);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
+
+  if (!available) return null;
+
+  return (
+    <div
+      ref={controlRef}
+      className={`emergency-contact-control${className ? ` ${className}` : ""}`}
+      data-emergency-contact="active"
+    >
+      <button
+        type="button"
+        className="emergency-contact-button"
+        aria-label="Open spoedcontact buiten kantooruren"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen(value => !value)}
+      >
+        <Phone size={20} strokeWidth={1.8} aria-hidden="true" />
+      </button>
+      {open && (
+        <section
+          id={panelId}
+          className="emergency-contact-popover"
+          role="dialog"
+          aria-label="Spoedcontact"
+          data-open="true"
+        >
+          <button
+            type="button"
+            className="emergency-contact-close"
+            aria-label="Spoedcontactvenster sluiten"
+            onClick={() => setOpen(false)}
+          >
+            <X size={17} aria-hidden="true" />
+          </button>
+          <h2>Spoedcontact</h2>
+          <p className="emergency-contact-lead">Dringend contact nodig?</p>
+          <p>Buiten onze kantoortijden kun je ons bereiken voor spoedgevallen.</p>
+          {emergencyPhoneNumber ? (
+            <a
+              className="emergency-contact-call"
+              href={`tel:${emergencyPhoneNumber}`}
+            >
+              Bel ons bij spoed
+            </a>
+          ) : (
+            <button type="button" className="emergency-contact-call" disabled>
+              Bel ons bij spoed
+            </button>
+          )}
+        </section>
+      )}
+    </div>
   );
 }
 
@@ -376,7 +523,18 @@ export function Header() {
               </div>
             );
           })}
+          <Link
+            href="/medewerkers"
+            onClick={handleNavigationClick}
+            className={`nav-link nav-portal-link${location === "/medewerkers" ? " is-active" : ""}`}
+            aria-current={location === "/medewerkers" ? "page" : undefined}
+          >
+            Personeelsportaal
+          </Link>
         </nav>
+        {location === "/" && (
+          <EmergencyContactButton className="emergency-contact-control--header" />
+        )}
       </div>
     </header>
   );
@@ -484,17 +642,19 @@ export function QualitySection() {
 export function FooterLinkGroup({
   id,
   title,
+  className = "",
   children,
 }: {
   id: string;
   title: string;
+  className?: string;
   children: React.ReactNode;
 }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
     <div
-      className={`footer-links footer-link-group${expanded ? " is-open" : ""}`}
+      className={`footer-links footer-link-group${className ? ` ${className}` : ""}${expanded ? " is-open" : ""}`}
     >
       <h2>
         <span className="footer-group-title">{title}</span>
@@ -541,8 +701,11 @@ export function Footer() {
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>
-          <div className="footer-links footer-contact">
-            <h2>Contact</h2>
+          <FooterLinkGroup
+            id="footer-contact-links"
+            title="Contact"
+            className="footer-contact"
+          >
             {contactChannels.map(channel => {
               const Icon = contactIcons[channel.id];
               return (
@@ -583,7 +746,7 @@ export function Footer() {
             </address>
             <p className="footer-visit">Bezoek op afspraak</p>
             <p className="footer-contact-note">{safeContactNote}</p>
-          </div>
+          </FooterLinkGroup>
           <FooterLinkGroup id="footer-discover-links" title="Ontdek Zorgkompas">
             <Link href="/zorg-en-begeleiding">Onze begeleiding</Link>
             <Link href="/werkwijze">Onze werkwijze</Link>

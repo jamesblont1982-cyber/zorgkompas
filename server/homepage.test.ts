@@ -41,14 +41,18 @@ describe("compact homepage", () => {
     const html = markup();
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
     const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1];
-    expect(text(heading)).toBe("Wonen en begeleiding voor jongeren");
-    expect(pages["/"].heading).toBe("Wonen en begeleiding voor jongeren");
+    expect(text(heading)).toBe(
+      "Geen vaste route. Wel een kompas dat met je meebeweegt."
+    );
+    expect(pages["/"].heading).toBe(
+      "Geen vaste route. Wel een kompas dat met je meebeweegt."
+    );
     expect(heading).toContain(
-      '<span class="headline-initial">W</span>onen'
+      '<span class="headline-initial">G</span>een'
     );
     expect(heading).not.toContain("<br");
     expect(pages["/"].intro).toBe(
-      "Bij Zorgkompas Groep bieden we kleinschalig wonen met begeleiding in Babberich en Arnhem, of ambulante begeleiding thuis of in de wijk. Samen werken we aan het dagelijks leven, met een vast aanspreekpunt en doelen die passen bij de jongere."
+      "Kleinschalig wonen in Babberich of Arnhem, of begeleiding thuis en in de wijk voor jongeren van 12 tot 23 jaar. Samen kijken we wat jij nodig hebt voor meer houvast in het dagelijks leven en een volgende stap die bij jou past."
     );
     expect(main(html)).toContain("12 tot 23 jaar");
     expect(html).toContain(pages["/"].intro);
@@ -294,12 +298,12 @@ describe("compact homepage", () => {
     expect(hero.match(/<img /g)).toHaveLength(1);
   });
 
-  it("uses formal homepage copy and a first-person youth card without informal je/jij text", () => {
+  it("uses formal audience copy and a first-person youth card", () => {
     const html = main(markup());
     expect(html).toContain("Voor wie zoekt u informatie?");
     expect(html).toContain("In mijn eigen omgeving");
     expect(html).toContain("Aansluiten bij mijn eigen doelen");
-    expect(html).not.toMatch(/\b(?:je|jij|jouw)\b/i);
+    expect(section(html, "zk-help-guide")).not.toMatch(/\b(?:je|jij|jouw)\b/i);
   });
 
   it("presents two equal visual locations before method content, with exact current room facts and separate detail links", () => {

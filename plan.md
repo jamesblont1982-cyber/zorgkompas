@@ -361,3 +361,12 @@ De component komt in `client/src/components/site/OpeningIntro.tsx` met lokale st
 ## Interactief kompaslogo bij headerklik — 6 december 2026
 
 Het bestaande headerlogo krijgt een korte klikreactie zonder wijziging van het logo zelf. Bij een primaire klik verschijnt rond het merk een dunne turquoise kompasring, een korte richtingsnaald en een lichte helderheidsreactie. De reactie duurt ongeveer 0,68 seconde; op een subpagina navigeert de link daarna naar `/`, terwijl een klik op de homepage alleen de animatie afspeelt. Modifierklikken voor nieuwe tabbladen en vergelijkbare browseracties blijven normaal werken. De component gebruikt de bestaande `Link`-navigatie, ruimt de timer op bij unmount en heeft een reduced-motionvariant zonder draaiende beweging.
+
+
+## Fase 2 — Autorisatiebasis personeelsportaal — 8 december 2026
+
+De gebruikersbevestiging van Fase 1 geeft opdracht om de autorisatiebasis te bouwen. De bestaande publieke website en alle eerdere inhoud/ontwerpbeslissingen blijven behouden. Fase 2 beperkt zich tot een additieve `portal_access`-tabel, server-side medewerkersguards, de route `/medewerkers` en een sobere toegangspagina zonder interne inhoud. De bestaande Manus OAuth-sessie (`webdev_app_session`) blijft de enige loginmethode.
+
+`portal_access` koppelt een bestaande gebruiker aan een expliciete status (`pending`, `active`, `suspended`) en rol (`employee`, `portal_admin`). Een gewone ingelogde `user` zonder actieve koppeling krijgt geen portaaltoegang. Bestaande `admin`-gebruikers mogen als technische bootstrapbeheerder de portaalroute openen; toekomstige inhouds- en beheerfuncties controleren daarnaast de portaalbeheerdersrol server-side. Bij ontbrekende databasegegevens of een onbekende status wordt fail-closed geweigerd.
+
+De eerste medewerkersroute toont alleen login-, controle- of toegangsstatusinformatie. Er worden nog geen interne documenten, cliëntgegevens, Shiftbase-/ZilliZ-credentials of portaalinhoud getoond. `/medewerkers` wordt niet aan publieke SEO/sitemap toegevoegd en krijgt `noindex, nofollow`. De volgende fase kan pas na deze controle de portaal-shell en directe externe tegels toevoegen.

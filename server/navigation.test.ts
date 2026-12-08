@@ -166,6 +166,16 @@ describe("header dropdown navigation", () => {
     );
   });
 
+  it("shows the mint employee portal link beside the contact group", () => {
+    const html = markup(Header);
+    expect(html).toContain('href="/medewerkers"');
+    expect(html).toContain("nav-portal-link");
+    expect(html).toContain("Personeelsportaal");
+    expect(markup(Header, "/medewerkers")).toMatch(
+      /href="\/medewerkers"[^>]*class="[^"]*is-active/
+    );
+  });
+
   it("renders collapsed, labelled disclosure buttons connected to real hidden link lists in SSR", () => {
     const html = markup(Header);
     for (const item of navigation.filter(item => item.children?.length)) {

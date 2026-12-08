@@ -6,6 +6,23 @@
   padding-inline: 13px;
 }
 
+.site-header .nav-portal-link {
+  min-height: 44px;
+  padding: 10px 15px;
+  background: var(--mint);
+  color: var(--navy);
+  border: 1px solid rgba(18, 59, 99, 0.08);
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.site-header .nav-portal-link:hover,
+.site-header .nav-portal-link:focus-visible,
+.site-header .nav-portal-link.is-active {
+  background: var(--teal);
+  color: var(--navy);
+}
+
 .site-header .nav-trigger-primary:hover,
 .site-header .nav-trigger-primary.is-active,
 .site-header .nav-contact.is-open > .nav-trigger-primary {
@@ -24,6 +41,184 @@
 
 .site-header .nav-item.is-open > .nav-trigger > svg {
   transform: rotate(180deg);
+}
+
+.emergency-contact-control {
+  position: relative;
+  z-index: 1;
+}
+
+.emergency-contact-control--header {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.emergency-contact-button {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(178, 237, 231, 0.8);
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--cream);
+  box-shadow: 0 8px 22px rgba(18, 59, 99, 0.2);
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.emergency-contact-button:hover,
+.emergency-contact-button:focus-visible {
+  background: var(--mint);
+  color: var(--navy);
+  box-shadow: 0 6px 16px rgba(18, 59, 99, 0.18);
+}
+
+.emergency-contact-button:active {
+  transform: scale(0.96);
+}
+
+.emergency-contact-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  z-index: 40;
+  width: min(300px, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid var(--blue-light);
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 14px 30px rgba(18, 59, 99, 0.16);
+  opacity: 0;
+  transform: translate(-50%, -6px);
+  animation: emergency-contact-popover-in 200ms ease forwards;
+}
+
+.site-header .header-inner {
+  position: relative;
+}
+
+.emergency-contact-control--tools {
+  display: none;
+}
+
+.site-tools .emergency-contact-button {
+  display: inline-grid;
+  min-width: 42px;
+  min-height: 42px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(178, 237, 231, 0.8);
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--cream);
+  box-shadow: 0 4px 12px rgba(18, 59, 99, 0.16);
+}
+
+.site-tools .emergency-contact-button:hover,
+.site-tools .emergency-contact-button:focus-visible {
+  background: var(--mint);
+  color: var(--navy);
+  box-shadow: 0 6px 16px rgba(18, 59, 99, 0.18);
+}
+
+.emergency-contact-popover h2 {
+  margin: 0 28px 6px 0;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.emergency-contact-popover p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.emergency-contact-popover .emergency-contact-lead {
+  margin-bottom: 4px;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.emergency-contact-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--navy);
+}
+
+.emergency-contact-close:hover,
+.emergency-contact-close:focus-visible {
+  background: var(--mint);
+}
+
+.emergency-contact-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--navy);
+  color: var(--cream);
+  font: 600 13px/1.3 var(--body);
+  text-decoration: none;
+}
+
+.emergency-contact-call:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@keyframes emergency-contact-popover-in {
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (min-width: 1024px) {
+  .emergency-contact-control--header {
+    display: none;
+  }
+
+  .emergency-contact-control--tools {
+    position: static;
+    display: inline-block;
+  }
+}
+
+@media (max-width: 1023px) {
+  .emergency-contact-popover {
+    left: 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emergency-contact-button,
+  .emergency-contact-popover {
+    animation: none;
+    transition: none;
+  }
 }
 
 /* Keep all six headings on one row around 1100px, without smaller touch targets. */
@@ -163,11 +358,19 @@
     border-bottom: 0;
     justify-content: center;
   }
+
+  .site-header .nav-portal-link {
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .site-header .nav-trigger > svg,
-  .site-header .nav-link {
+  .site-header .nav-link,
+  .emergency-contact-button,
+  .emergency-contact-button::after {
     transition: none;
   }
 }

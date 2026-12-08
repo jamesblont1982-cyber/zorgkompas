@@ -16,9 +16,11 @@
   min-width: 0;
 }
 .site-tools .site-tools-bar {
+  position: relative;
   justify-content: space-between;
   padding-block: 3px;
 }
+
 .site-tools .site-tools-actions {
   margin-left: auto;
   justify-content: flex-end;
@@ -131,6 +133,26 @@
 .site-tools .site-tools-status {
   color: var(--navy, #123b63);
   font-weight: 500;
+}
+
+@media (min-width: 1024px) {
+  .site-tools .site-tools-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .site-tools .site-tools-link {
+    grid-column: 1;
+    justify-self: start;
+  }
+  .site-tools .emergency-contact-control--tools {
+    grid-column: 2;
+    justify-self: center;
+  }
+  .site-tools .site-tools-actions {
+    grid-column: 3;
+    margin-left: 0;
+    justify-self: end;
+  }
 }
 
 /* Opt-in main editorial nodes only; no font-family, root sizing, image,

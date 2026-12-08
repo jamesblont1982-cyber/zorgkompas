@@ -1,5 +1,8 @@
 import Home from "./pages/Home";
+import EmployeePortal from "./pages/EmployeePortal";
+import { useLocation } from "wouter";
 
 export default function App() {
-  return <Home />;
+  const [location] = useLocation();
+  return location === "/medewerkers" ? <EmployeePortal /> : <Home />;
 }

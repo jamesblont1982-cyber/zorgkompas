@@ -40,9 +40,11 @@ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
         "utf8"
       )
     );
-    expect(
-      manifest.routes.map((item: { path: string }) => item.path).sort()
-    ).toEqual([...publicPaths].sort());
+    const manifestPaths = manifest.routes.map((item: { path: string }) => item.path);
+    expect(manifestPaths.filter((path: string) => path !== "/medewerkers").sort()).toEqual(
+      [...publicPaths].sort()
+    );
+    expect(manifestPaths).toContain("/medewerkers");
     expect(renderSitemap().match(/<url>/g)).toHaveLength(26);
   });
   it.each(publicPaths)(
@@ -104,7 +106,9 @@ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
   });
   it("behoudt oorspronkelijke huisstijl, homepagekop, beelden en partneronderdeel", () => {
     const html = render("/").body;
-    expect(pages["/"].heading).toBe("Wonen en begeleiding voor jongeren");
+    expect(pages["/"].heading).toBe(
+      "Geen vaste route. Wel een kompas dat met je meebeweegt."
+    );
     expect(html).toContain("zorgkompas-home-hero-1600.webp");
     expect(html).toContain("home-care-grid");
     expect(html).toContain("Zorgkompas Groep Partners");

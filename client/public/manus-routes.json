@@ -103,6 +103,10 @@
     {
       "path": "/ons-team",
       "title": "Ons team en deskundigheid | Zorgkompas Groep"
+    },
+    {
+      "path": "/medewerkers",
+      "title": "Medewerkersportaal | Zorgkompas Groep"
     }
   ]
 }

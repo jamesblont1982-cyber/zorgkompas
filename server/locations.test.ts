@@ -112,9 +112,11 @@ describe("two confirmed residential locations", () => {
         "utf8"
       )
     );
-    expect(
-      manifest.routes.map((item: { path: string }) => item.path).sort()
-    ).toEqual([...publicPaths].sort());
+    const manifestPaths = manifest.routes.map((item: { path: string }) => item.path);
+    expect(manifestPaths.filter((path: string) => path !== "/medewerkers").sort()).toEqual(
+      [...publicPaths].sort()
+    );
+    expect(manifestPaths).toContain("/medewerkers");
     const sitemapPaths = [
       ...renderSitemap().matchAll(/<loc>([^<]+)<\/loc>/g),
     ].map(match => new URL(match[1]).pathname);

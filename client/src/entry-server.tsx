@@ -2,6 +2,7 @@ import React from "react";
 import { renderToString } from "react-dom/server";
 import { Router } from "wouter";
 import Home from "./pages/Home";
+import EmployeePortal from "./pages/EmployeePortal";
 import { pages, publicPaths, site } from "./content/site";
 import { pageSchema } from "./content/page-schema";
 import {
@@ -16,6 +17,12 @@ export interface RenderResult {
   path: string;
   status: 200 | 404;
 }
+
+const EMPLOYEE_PORTAL_PATH = "/medewerkers";
+const employeePortalMeta = {
+  title: "Medewerkersportaal | Zorgkompas Groep",
+  description: "Beveiligde toegang tot het medewerkersportaal van Zorgkompas Groep.",
+};
 
 /** Text and quoted-attribute escaping for the server-owned HTML head. */
 export function escapeHtml(value: string): string {
@@ -74,18 +81,22 @@ export function render(
   context: IndexingContext = {}
 ): RenderResult {
   const pathname = requestPath.split(/[?#]/, 1)[0] || "/";
+  const isEmployeePortal = pathname === EMPLOYEE_PORTAL_PATH;
   const known = Object.prototype.hasOwnProperty.call(pages, pathname);
-  const resolvedPath = known ? pathname : "/404";
+  const resolvedPath = isEmployeePortal ? EMPLOYEE_PORTAL_PATH : known ? pathname : "/404";
   const status = resolvedPath === "/404" ? 404 : 200;
-  const meta = pages[resolvedPath];
+  const meta = isEmployeePortal ? employeePortalMeta : pages[resolvedPath];
   if (!meta) throw new Error("The content contract must contain a /404 page");
 
   const canonical = absoluteUrl(resolvedPath);
   const image = absoluteUrl("/official/zorgkompas-groep-logo.jpg");
+  const robots = isEmployeePortal
+    ? "noindex, nofollow"
+    : robotsDirectives(site.origin, context, status);
   const head = [
     `<title>${escapeHtml(meta.title)}</title>`,
     `<meta name="description" content="${escapeHtml(meta.description)}" />`,
-    `<meta name="robots" content="${robotsDirectives(site.origin, context, status)}" />`,
+    `<meta name="robots" content="${robots}" />`,
     `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:locale" content="nl_NL" />`,
@@ -101,7 +112,7 @@ export function render(
     `<meta name="twitter:image" content="${escapeHtml(image)}" />`,
     `<meta name="twitter:image:alt" content="${escapeHtml(site.name)}" />`,
     `<script type="application/ld+json" data-seo="organization">${jsonForHtml(organization())}</script>`,
-    ...(status === 200
+    ...(status === 200 && !isEmployeePortal
       ? [
           `<script type="application/ld+json" data-seo="page">${jsonForHtml(pageSchema(resolvedPath))}</script>`,
         ]
@@ -110,7 +121,7 @@ export function render(
 
   const body = renderToString(
     <Router ssrPath={resolvedPath}>
-      <Home />
+      {isEmployeePortal ? <EmployeePortal /> : <Home />}
     </Router>
   );
   if (!body.trim())

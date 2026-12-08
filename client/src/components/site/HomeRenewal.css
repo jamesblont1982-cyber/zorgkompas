@@ -186,6 +186,9 @@
     align-items: flex-start;
     gap: 14px;
   }
+  .home-renewal .home-offer-ambulant h3::after {
+    top: 1.2em;
+  }
 }
 .home-renewal .home-chapter {
   padding-block: 48px;
@@ -505,6 +508,9 @@
   line-height: 1.75;
   color: var(--muted);
   margin: 0;
+}
+.home-renewal .home-contact-heading h2::after {
+  display: none;
 }
 .home-renewal .home-contact-path {
   margin-bottom: 28px;

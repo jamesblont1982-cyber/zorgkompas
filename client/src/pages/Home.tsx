@@ -3,6 +3,7 @@ import React, { useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { robotsDirectives } from "@shared/indexing";
 import { Footer, Header } from "../components/site/Shell";
+import { CookieBanner } from "../components/site/CookieBanner";
 import { useRouteFocus } from "../components/site/useRouteFocus";
 import { VacancyCards } from "../components/site/Vacancies";
 import { HomeRenewal } from "../components/site/HomeRenewal";
@@ -455,6 +456,7 @@ export default function Home() {
       )}
       <Footer />
       <ZorgkompasAssistant />
+      <CookieBanner />
     </div>
   );
 }

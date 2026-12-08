@@ -10,6 +10,7 @@ import {
   Reader,
   type SpeechState,
 } from "../../lib/speech-reader";
+import { EmergencyContactButton } from "../site/Shell";
 import "./tools.css";
 
 type Panel = "reading" | "speech" | null;
@@ -203,6 +204,9 @@ export function AccessibilityTools({ path }: { path: string }) {
             <Search size={17} aria-hidden="true" />
             Zoeken
           </Link>
+          {path === "/" && (
+            <EmergencyContactButton className="emergency-contact-control--tools" />
+          )}
           <div className="site-tools-actions">
             <button
               type="button"

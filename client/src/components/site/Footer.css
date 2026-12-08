@@ -381,6 +381,18 @@
     max-width: none;
   }
 
+  .site-footer .footer-phone,
+  .site-footer .footer-whatsapp,
+  .site-footer .footer-email,
+  .site-footer .footer-address-link {
+    width: 100%;
+  }
+
+  .site-footer .footer-contact .footer-link-list,
+  .site-footer .footer-contact .footer-address {
+    width: 100%;
+  }
+
   .site-footer .footer-grid {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "brand" "contact" "discover" "audience";

@@ -32,13 +32,17 @@ describe("approved light footer variant B", () => {
     expect(html).toContain(`href="${site.linkedin}"`);
   });
 
-  it("puts uncollapsed contact before both navigation lists in reading order", () => {
+  it("puts collapsible contact before both navigation lists in reading order", () => {
     const html = footer();
-    const contact = html.indexOf('class="footer-links footer-contact"');
+    const contact = html.indexOf(
+      'class="footer-links footer-link-group footer-contact"'
+    );
     expect(contact).toBeGreaterThan(0);
     expect(contact).toBeLessThan(html.indexOf('id="footer-discover-links"'));
     expect(contact).toBeLessThan(html.indexOf('id="footer-audience-links"'));
-    expect(html).toContain("<h2>Contact</h2>");
+    expect(html).toContain('aria-controls="footer-contact-links"');
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain(">Contact<svg");
     expect(html).toContain('class="footer-address"');
     for (const value of [
       site.phone,

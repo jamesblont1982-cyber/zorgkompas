@@ -380,3 +380,84 @@ Uitgevoerd: `OpeningIntro.tsx` en lokale CSS toegevoegd. De originele lokale JPG
 - [x] Wanneer een bezoeker op het bestaande ZorgKompas-logo in de header drukt, toon een korte professionele kompasreactie rond hetzelfde originele logo: een subtiele turquoise ring, een richtingsnaald en een lichtaccent. Het logo zelf mag niet worden vervangen of vervormd. Vanaf een subpagina navigeert de klik na de korte reactie naar de homepage; vanaf de homepage blijft de bezoeker op de homepage. Behoud normale modifierklikken, toegankelijk toetsenbordgedrag en `prefers-reduced-motion` zonder draaiende animatie. Controleer TypeScript, productiebuild, HTTP en diff; alleen Preview/checkpoint, niet publiceren.
 
 Uitgevoerd: `LogoCompass.css` toegevoegd en de bestaande `Logo`-component in `Shell.tsx` uitgebreid met een primaire klikreactie van circa 0,68 seconde. De header blijft dezelfde officiële logoasset gebruiken. TypeScript, productiebuild, diffcontrole en lokale HTTP voor homepage en contactroute geslaagd. Het checkpoint volgt; publicatie blijft uit.
+
+
+## Fase 2 — Autorisatiebasis personeelsportaal — 8 december 2026
+
+- [x] Voeg een additieve `portal_access`-tabel toe met een koppeling naar de bestaande gebruiker, status `pending`/`active`/`suspended`, rol `employee`/`portal_admin`, goedkeuringsmetadata en tijdstempels. Wijzig of verwijder geen bestaande gebruikersdata.
+- [x] Behoud Manus OAuth en de bestaande `webdev_app_session`; voeg geen tweede login- of wachtwoordprovider toe. Maak server-side guards voor een actieve medewerkersstatus en een afzonderlijke portaalbeheerdersrol. Een gewone ingelogde gebruiker zonder actieve koppeling mag geen portaaldata opvragen.
+- [x] Voeg de route `/medewerkers` toe als noindex-beveiligde toegangspoort. Toon zonder sessie alleen een loginactie; toon bij een niet-goedgekeurde, geblokkeerde of ontbrekende medewerkersstatus geen interne informatie; toon bij actieve toegang uitsluitend een lege fase-2-status zonder interne documenten of cliëntgegevens.
+- [x] Houd de bestaande publieke routes, homepage, navigatie, huisstijl en publicatieconfiguratie functioneel ongewijzigd. Neem `/medewerkers` niet op in publieke sitemap of SEO-routes.
+- [x] Controleer TypeScript, gerichte autorisatietests, bestaande tests, productiebuild, database-migratie en SSR/HTTP-statusgedrag. Publiceer niet automatisch en voer geen commit/push uit zonder expliciete toestemming.
+
+Uitgevoerd: `portal_access` bestaat in de beheerde database met de acht verwachte kolommen en twee geregistreerde Drizzle-migraties. Server-side autorisatietests controleren afwijzing zonder actieve koppeling, actieve medewerkers-toegang, bootstrap-`portal_admin` en bescherming van `portal.session`. `pnpm check` is geslaagd, de gerichte suite is geslaagd (7/7), de volledige suite is geslaagd (497/497), de productiebuild is geslaagd en HTTP/SSR-controles voor `/medewerkers`, `/`, `/contact`, `/api/health` en `/sitemap.xml` zijn geslaagd. De route geeft HTTP 200 met `noindex, nofollow`, rendert “Toegang controleren” als veilige SSR-toegangspoort en staat niet in de publieke sitemap. Er is niet gepubliceerd, gecommit of gepusht.
+
+Status Fase 2: afgerond; wacht op expliciete goedkeuring voor Fase 3.
+
+## Fase 3 — Portaal-shell en werkapps — 8 december 2026
+
+- [x] Voeg na actieve server-side portaalautorisatie een rustige, volledig responsive medewerkers-shell toe met eigen header, eenvoudige interne navigatie, overzicht en uitloggen. Niet-geautoriseerde gebruikers mogen deze shell niet openen.
+- [x] Voeg uitsluitend directe, veilige externe koppelingen toe naar de officieel gecontroleerde loginbestemmingen van Shiftbase (`https://app.shiftbase.com/`) en ZilliZ (`https://zilliz.app/zilliz/`). Open externe links in een nieuw tabblad met `noopener noreferrer`; sla geen wachtwoorden, tokens of cliëntgegevens op en gebruik geen iframe of scraping.
+- [x] Houd Fase 3 beperkt tot de shell en werkapptegels. Voeg nog geen documenten, uploads, mededelingen, interne contactgegevens, opleidingen of certificaatinhoud toe; die volgen in latere fases.
+- [x] Behoud de bestaande publieke website, routes, huisstijl, SEO-afscherming en publicatieconfiguratie.
+
+Uitgevoerd: officiële Shiftbase- en ZilliZ-loginbestemmingen zijn via hun eigen websites gecontroleerd. De shell toont twee werkapptegels, een compacte interne navigatie, toegangsstatus en uitloggen; op desktop staan de tegels naast elkaar en op mobiel onder elkaar. `pnpm check` en productiebuild zijn geslaagd, de gerichte portaltests zijn geslaagd (9/9), de volledige suite is geslaagd (499/499), de SSR-bundel bevat de shell en gecontroleerde links en HTTP-controles van `/medewerkers`, bestaande publieke routes, `/api/health` en de sitemap zijn geslaagd. Niet gepubliceerd, niet gecommit en niet gepusht.
+
+Status Fase 3: afgerond; wacht op expliciete goedkeuring voor Fase 4.
+
+## Fase 4 — Mededelingen, interne contacten en opleidingen — 8 december 2026
+
+- [x] Voeg additieve tabellen toe voor mededelingen, interne contactgegevens en opleidingen/BHV/certificaten. Gebruik publicatie-/zichtbaarheidsstatussen en sla geen cliëntgegevens, BSN’s, medische informatie of wachtwoorden op.
+- [x] Voeg één beschermde server-side leesroute toe die uitsluitend gepubliceerde mededelingen, zichtbare interne contacten en gepubliceerde opleidings-/certificaatitems teruggeeft. Een gebruiker zonder actieve portaaltoegang mag de route niet aanroepen.
+- [x] Toon de drie onderdelen in de responsive medewerkersshell met duidelijke lege toestanden zolang een bevoegde beheerder nog geen records heeft gepubliceerd. Verzin geen namen, telefoonnummers, opleidingen, certificaatstatussen of mededelingen.
+- [x] Behoud de bestaande publieke website, routes, huisstijl, Fase 3-werkapps en noindex-/autorisatiegrenzen. Beheer- en uploadfuncties blijven voor latere fases.
+
+Uitgevoerd: `portal_announcements`, `portal_contacts` en `portal_training` zijn als additieve migratie `0002_youthful_morph` gegenereerd en toegepast; databasecontrole bevestigde respectievelijk 8, 10 en 11 kolommen. De nieuwe `portal.content`-query valt achter `portalProcedure`; onbevoegde HTTP-aanroep geeft 401. De shell toont neutrale lege toestanden en bevat geen verzonnen organisatiegegevens. `pnpm check`, productiebuild en gerichte tests zijn geslaagd; de volledige suite is geslaagd (501/501). SSR/HTTP-controles van de beveiligde route, publieke routes, healthcheck en sitemap zijn geslaagd. Niet gepubliceerd, niet gecommit en niet gepusht.
+
+Status Fase 4: afgerond; wacht op expliciete goedkeuring voor Fase 5.
+
+## Fase 5 — Beveiligde documentenbibliotheek en private downloads — 8 december 2026
+
+- [x] Voeg een additieve `portal_documents`-tabel toe voor titel, categorie, beschrijving, versie, oorspronkelijke bestandsnaam, MIME-type, bestandsgrootte, publicatiestatus en uitsluitend een private storage-objectkey. Sla geen bestandbytes of publiek bestandspad op in de database of frontend.
+- [x] Voeg achter de server-side portaalguard een documentenlijst toe die alleen gepubliceerde metadata teruggeeft. Geef de private storage-key nooit terug aan de browser.
+- [x] Voeg een expliciete documentdownloadprocedure toe die alleen een gepubliceerd document met een `private/`-key accepteert, een signed URL van maximaal 300 seconden uitgeeft en `Cache-Control: no-store` gebruikt. Niet-geautoriseerde gebruikers krijgen geen documentmetadata of download-URL.
+- [x] Toon de documentenbibliotheek responsive in het portaal met een neutrale lege toestand zolang er geen echte documenten zijn aangeleverd. Uploaden, vervangen, verwijderen en beheer blijven voor Fase 6.
+- [x] Voeg in de bestaande publieke header naast `Contact & aanmelden` een mintgroene link `Personeelsportaal` toe naar `/medewerkers`, met dezelfde hoogte, afronding en binnenruimte als de contactbalk. Behoud publieke routes, sitemap, SEO-afscherming en bestaande navigatiegroepen.
+
+Uitgevoerd: migratie `0003_calm_blindfold` is gegenereerd en toegepast; databasecontrole bevestigde `portal_documents` met 13 kolommen en een lege documentenindex. De bestaande private storagehelpers worden gebruikt; directe `/manus-storage/private/...`-toegang geeft 404. De documentlijst en signed-downloadroute geven zonder sessie 401 en de router controleert de `private/`-prefix voordat een URL met 300 seconden geldigheid wordt uitgegeven. De mintgroene headerlink is zichtbaar in SSR en gelijk uitgelijnd met Contact & aanmelden op desktop, tablet en mobiel. `pnpm check`, productiebuild, gerichte tests en de volledige suite (504/504) zijn geslaagd. Niet gepubliceerd, niet gecommit en niet gepusht.
+
+Status Fase 5: afgerond; wacht op expliciete goedkeuring voor Fase 6.
+
+## Fase 6 — Portalbeheer, foutafhandeling en security-regressies — 8 december 2026
+
+- [x] Voeg server-side `portalAdminProcedure`-beheer toe voor mededelingen, interne contacten, opleidingen/certificaten en documentmetadata. Concepten blijven standaard verborgen; publiceren is een expliciete adminactie. Verouderde records worden gearchiveerd in plaats van destructief verwijderd.
+- [x] Voeg admin-toegangsbeheer toe voor bestaande Manus-gebruikers met de statussen `pending`, `active` en `suspended` en de rollen `employee` en `portal_admin`. Een gewone medewerker krijgt geen beheerscherm of adminprocedures.
+- [x] Voeg een responsive beheerscherm toe binnen de beveiligde portaalroute. Het scherm ondersteunt conceptaanmaak, gecontroleerd publiceren, toegang beheren en private documentupload. Er worden geen fictieve interne records aangemaakt.
+- [x] Beperk documentuploads server-side tot bestaande private storage, toegestane kantoorformaten en maximaal 10 MB. Bestandsnamen worden genormaliseerd; documentbytes blijven buiten de database; downloads blijven signed en tijdelijk. Een documentstatus kan worden gearchiveerd zonder publieke URL vrij te geven.
+- [x] Voeg fouttoestanden, lege toestanden, mobiele/tablet/desktop-stijlen en toegankelijke formulierlabels toe. Behoud de bestaande medewerkersguard, noindex-grens, publieke website, directe werkapp-links en cliëntgegevensafscherming.
+- [x] Controleer onbevoegde adminaanroepen, bestaande portaalroutes, SSR, TypeScript, build en regressies. Er is niets gepubliceerd, gecommit of gepusht.
+
+Uitgevoerd: adminroutes staan achter `portalAdminProcedure`; inhoudslijsten voor beheerders bevatten wel conceptstatussen maar nooit de private storage-key. De uploadroute accepteert alleen PDF, Word, Excel en PowerPoint-formaten tot 10 MB en gebruikt `storagePutPrivate`. De browser krijgt geen wachtwoorden of opgeslagen externe systeemcredentials; de tijdens de sessie ontvangen accountgegevens zijn niet in broncode, configuratie of database geschreven. Gerichte portal-/navigatietests: 26/26 geslaagd. TypeScript en productiebuild geslaagd. Volledige regressiesuite: 504/504 geslaagd. Bestaande niet-blokkerende buildwaarschuwingen over de platformconfiguratiescriptmodule en grote frontendchunks blijven onveranderd.
+
+Status Fase 6: afgerond; wacht op expliciete goedkeuring voor Fase 7 (gebruikerscontrole/preview).
+
+## Fase 7 — Gebruikerscontrole en preview — 8 december 2026
+
+- [x] Bereid de actuele medewerkersroute voor gebruikerscontrole voor zonder publicatie, DNS-wijziging, commit of push.
+- [x] Controleer de beveiligde toegangspoort voor een onbevoegde bezoeker: `/medewerkers` verwijst normaal door naar de slashvariant, eindigt met HTTP 200, toont alleen de neutrale melding “Toegang controleren” en bevat `noindex, nofollow`.
+- [x] Controleer dat `/medewerkers` niet in de publieke sitemap staat en dat interne documentkeys, private storage-paden en beheerinhoud niet in de onbevoegde SSR-response voorkomen.
+- [x] Behoud de controlegrens voor de preview: adminfuncties verschijnen pas na Manus-login én actieve `portal_admin`-autorisatie. De gebruiker kan de ingebouwde Manus Preview openen, inloggen met het eigen account en desktop, tablet en mobiel beoordelen.
+- [ ] Gebruikersgoedkeuring van de preview ontvangen; pas daarna kan een afzonderlijke publicatiefase worden besproken.
+
+Previewstatus: technisch gereed voor gebruikerscontrole. De ontvangen inloggegevens zijn niet gebruikt, opgeslagen of in broncode/configuratie geplaatst. Auto-publicatie blijft uit.
+
+## Fase 8 — Publicatie voorbereiden, nog niet uitvoeren — 8 december 2026
+
+- [x] Bereid de bestaande Manus-hosting voor zonder nieuwe dienst, abonnement, DNS-wijziging of externe software. De bestaande server-, database- en storagefeatures blijven actief.
+- [x] Voer de laatste pre-publicatiecontrole uit: `pnpm check`, productiebuild en volledige regressiesuite zijn geslaagd; de suite telt 33 testbestanden en 504 geslaagde tests.
+- [x] Controleer de publieke routes `/`, `/contact`, `/medewerkers`, `/api/health` en `/sitemap.xml`; alle eindigen na eventuele slashnormalisatie met HTTP 200. `/medewerkers` toont zonder sessie uitsluitend de neutrale beveiligde toegangspoort met `noindex, nofollow`.
+- [x] Controleer dat `/medewerkers` niet in de publieke sitemap staat en dat onbevoegde SSR geen private storage-paden, storage-keys of admininhoud bevat.
+- [x] Lees de WebDev-configuratie alleen-lezen uit: projectresource `wdp_66b87309ef9d6329462e62be`, runtimepoort 3000, healthcheck `/api/health`, bestaande database/serverfeatures en `publishing.auto_publish: false` op configuratierevisie 2.
+- [ ] Publicatie naar Manus-hosting, domeinkoppeling/DNS en livegang zijn niet uitgevoerd. Deze acties vereisen een afzonderlijke expliciete opdracht nadat de gebruiker de preview heeft goedgekeurd.
+
+Status Fase 8: technisch voorbereid; wacht op afzonderlijke publicatieopdracht en bevestigde previewgoedkeuring.
