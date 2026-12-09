@@ -22,8 +22,18 @@ const application = (
     <App />
   </trpc.Provider>
 );
-if (root.hasChildNodes()) {
-  hydrateRoot(root, application);
-} else {
-  createRoot(root).render(application);
-}
+
+// Resolve the active route chunk before hydration. SSR content remains visible
+// during this short step, so route splitting does not create a white flash.
+void import(
+  window.location.pathname === "/medewerkers" ||
+    window.location.pathname.startsWith("/medewerkers/onderdelen/")
+    ? "./pages/EmployeePortal"
+    : "./pages/Home"
+).finally(() => {
+  if (root.hasChildNodes()) {
+    hydrateRoot(root, application);
+  } else {
+    createRoot(root).render(application);
+  }
+});

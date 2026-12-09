@@ -170,7 +170,7 @@ describe("header dropdown navigation", () => {
     const html = markup(Header);
     expect(html).toContain('href="/medewerkers"');
     expect(html).toContain("nav-portal-link");
-    expect(html).toContain("Personeelsportaal");
+    expect(html).toContain("Medewerkersportaal");
     expect(markup(Header, "/medewerkers")).toMatch(
       /href="\/medewerkers"[^>]*class="[^"]*is-active/
     );
@@ -198,6 +198,13 @@ describe("header dropdown navigation", () => {
 });
 
 describe("simplified header and footer contact", () => {
+  it("reserves the rendered header logo size before styles finish loading", () => {
+    const html = markup(Header);
+    expect(html).toContain('width="148"');
+    expect(html).toContain('height="83"');
+    expect(html).toContain('loading="eager"');
+  });
+
   it("removes the top contact bar while retaining the original logo and navigation", () => {
     const html = markup(Header);
     expect(html).not.toContain("topline");

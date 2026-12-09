@@ -3,6 +3,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
+import { PORTAL_DOCUMENT_CATEGORIES, PORTAL_TRAINING_CATEGORIES } from "@shared/portal";
 import {
   getPortalAccessByUserId,
   archivePortalAnnouncement,
@@ -15,6 +16,7 @@ import {
   createPortalTraining,
   getPortalAdminAccess,
   getPortalAdminContent,
+  getPortalAdminStaff,
   getPortalContent,
   getPortalDocumentById,
   getPortalDocuments,
@@ -22,10 +24,22 @@ import {
   updatePortalContact,
   updatePortalDocument,
   updatePortalTraining,
+  createPortalTrainingRecord,
+  deletePortalTrainingRecord,
+  getPortalTrainingRecordById,
+  getPortalTrainingRecordsAdmin,
+  getPortalTrainingRecordsForUser,
+  PortalStaffUserNotFoundError,
+  updatePortalTrainingRecord,
+  deletePortalDocument,
+  upsertPortalStaffAdmin,
   upsertPortalAccessAdmin,
+  createPortalAuditLog,
+  getPortalAuditLogs,
 } from "./db";
-import { resolvePortalAccess } from "./portalAccess";
+import { isPortalOwnerAdmin, resolvePortalAccess } from "./portalAccess";
 import { storageGetSignedUrl, storagePutPrivate } from "./storage";
+import { createPortalDocumentPreview } from "./documentPreview";
 import {
   portalAdminProcedure,
   portalProcedure,
@@ -77,13 +91,32 @@ export const appRouter = router({
      */
     content: portalProcedure.query(() => getPortalContent()),
 
+    trainingRecords: portalProcedure.query(async ({ ctx }) => (await getPortalTrainingRecordsForUser(ctx.user.id)).map(({ record, ...item }) => ({ ...item, record: { ...record, storageKey: undefined, hasCertificate: Boolean(record.storageKey) } }))),
+
+    trainingRecordDownload: portalProcedure
+      .input(z.object({ recordId: z.number().int().positive() }))
+      .query(async ({ input, ctx }) => {
+        const record = await getPortalTrainingRecordById(input.recordId);
+        if (!record?.storageKey || !record.storageKey.startsWith("private/")) {
+          throw new TRPCError({ code: "NOT_FOUND", message: "Bewijsstuk niet gevonden" });
+        }
+        const records = await getPortalTrainingRecordsAdmin();
+        const owner = records.find(item => item.record.id === record.id);
+        if (!owner || (ctx.portalAccess.role !== "portal_admin" && owner.userId !== ctx.user.id)) {
+          throw new TRPCError({ code: "FORBIDDEN", message: "Geen toegang tot dit bewijsstuk" });
+        }
+        const url = await storageGetSignedUrl(record.storageKey, 300);
+        ctx.res.setHeader("Cache-Control", "no-store");
+        return { url, fileName: record.originalFileName, mimeType: record.mimeType };
+      }),
+
     /** Returns metadata only; the private storage key is never sent to the browser. */
     documents: portalProcedure.query(() => getPortalDocuments()),
 
     /** Issues a short-lived URL only after the portal guard and published-status check. */
-    documentDownload: portalProcedure
-      .input(z.object({ documentId: z.number().int().positive() }))
-      .query(async ({ input, ctx }) => {
+      documentDownload: portalProcedure
+        .input(z.object({ documentId: z.number().int().positive() }))
+        .query(async ({ input, ctx }) => {
         const document = await getPortalDocumentById(input.documentId);
         if (!document || document.status !== "published") {
           throw new TRPCError({ code: "NOT_FOUND", message: "Document niet gevonden" });
@@ -98,13 +131,95 @@ export const appRouter = router({
           url,
           fileName: document.originalFileName,
           mimeType: document.mimeType,
-        };
-      }),
+          };
+        }),
+      documentPreview: portalProcedure
+        .input(z.object({ documentId: z.number().int().positive() }))
+        .query(async ({ input, ctx }) => {
+          const document = await getPortalDocumentById(input.documentId);
+          if (!document || document.status !== "published") {
+            throw new TRPCError({ code: "NOT_FOUND", message: "Document niet gevonden" });
+          }
+          try {
+            const preview = await createPortalDocumentPreview(document);
+            ctx.res.setHeader("Cache-Control", "no-store");
+            return preview;
+          } catch (error) {
+            console.error("[Portal] Failed to create document preview:", error);
+            throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Voorvertoning kon niet worden gemaakt" });
+          }
+        }),
 
     admin: router({
       /** All admin reads include drafts but never expose private storage keys. */
       overview: portalAdminProcedure.query(() => getPortalAdminContent()),
       access: portalAdminProcedure.query(() => getPortalAdminAccess()),
+      staff: portalAdminProcedure.query(() => getPortalAdminStaff()),
+      securityStatus: portalAdminProcedure.query(() => ({
+        checkedAt: new Date().toISOString(),
+        checks: [
+          { key: "authorization", label: "Server-side beheerautorisatie", status: "active", detail: "portalAdminProcedure beschermt alle beheerfuncties." },
+          { key: "privateStorage", label: "Private documentopslag", status: "active", detail: "Documenten worden via tijdelijke beveiligde links aangeboden." },
+          { key: "explicitAccess", label: "Expliciete portaaltoegang", status: "active", detail: "Alleen actieve toegang en de portal_admin-rol geven toegang." },
+          { key: "auditLog", label: "Beheerlogboek", status: "active", detail: "Beveiligingsrelevante beheeracties worden vastgelegd." },
+        ],
+      })),
+      auditLog: portalAdminProcedure
+        .input(z.object({ limit: z.number().int().min(1).max(200).optional() }).optional())
+        .query(({ input }) => getPortalAuditLogs(input?.limit ?? 100)),
+      trainingRecords: portalAdminProcedure.query(async () => (await getPortalTrainingRecordsAdmin()).map(({ record, ...item }) => ({ ...item, record: { ...record, storageKey: undefined, hasCertificate: Boolean(record.storageKey) } }))),
+      documentPreview: portalAdminProcedure
+        .input(z.object({ documentId: z.number().int().positive() }))
+        .query(async ({ input, ctx }) => {
+          const document = await getPortalDocumentById(input.documentId);
+          if (!document || document.status === "archived") {
+            throw new TRPCError({ code: "NOT_FOUND", message: "Document niet gevonden" });
+          }
+          try {
+            const preview = await createPortalDocumentPreview(document);
+            ctx.res.setHeader("Cache-Control", "no-store");
+            return preview;
+          } catch (error) {
+            console.error("[Portal] Failed to create admin document preview:", error);
+            throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Voorvertoning kon niet worden gemaakt" });
+          }
+        }),
+      deleteDocument: portalAdminProcedure
+        .input(z.object({ id: z.number().int().positive() }))
+        .mutation(async ({ input, ctx }) => {
+          await deletePortalDocument(input.id);
+          await createPortalAuditLog({ actorUserId: ctx.user.id, action: "document.deleted", targetType: "document", targetId: input.id, detail: "Document definitief verwijderd" });
+          return { success: true } as const;
+        }),
+
+      upsertStaff: portalAdminProcedure
+        .input(z.object({
+          userId: z.number().int().positive(),
+          firstName: z.string().trim().min(1).max(160),
+          lastName: z.string().trim().min(1).max(160),
+          businessEmail: z.string().trim().email().max(320),
+          jobTitle: z.string().trim().min(1).max(160),
+          workLocation: z.string().trim().min(1).max(160),
+          accountIdentifier: z.string().trim().max(160).optional(),
+          status: z.enum(["active", "inactive"]),
+        }))
+        .mutation(async ({ input, ctx }) => {
+          try {
+            await upsertPortalStaffAdmin(input, ctx.user.id);
+            await createPortalAuditLog({ actorUserId: ctx.user.id, action: "staff.saved", targetType: "staff", targetId: input.userId, detail: "Medewerkersprofiel bijgewerkt" });
+          } catch (error) {
+            if (error instanceof PortalStaffUserNotFoundError) {
+              throw new TRPCError({ code: "BAD_REQUEST", message: "Kies een bestaand account. De medewerker moet eerst één keer inloggen." });
+            }
+            const databaseCode = (error as { code?: unknown } | null)?.code;
+            if (databaseCode === "ER_NO_SUCH_TABLE" || databaseCode === "ER_BAD_FIELD_ERROR") {
+              throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "De medewerkersdatabase is nog niet volledig beschikbaar." });
+            }
+            console.error("[Portal] Failed to save staff member:", error);
+            throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Medewerker kon niet worden opgeslagen. Probeer het opnieuw." });
+          }
+          return { success: true } as const;
+        }),
 
       setAccess: portalAdminProcedure
         .input(z.object({
@@ -113,7 +228,14 @@ export const appRouter = router({
           role: z.enum(["employee", "portal_admin"]),
         }))
         .mutation(async ({ input, ctx }) => {
+          if (input.userId === ctx.user.id && input.status !== "active") {
+            throw new TRPCError({ code: "BAD_REQUEST", message: "Je kunt de eigen actieve hoofdbeheertoegang niet intrekken." });
+          }
+          if (input.role === "portal_admin" && !isPortalOwnerAdmin(ctx.user)) {
+            throw new TRPCError({ code: "FORBIDDEN", message: "Alleen de hoofdbeheerder kan beheerdersrechten toekennen" });
+          }
           await upsertPortalAccessAdmin(input.userId, input.status, input.role, ctx.user.id);
+          await createPortalAuditLog({ actorUserId: ctx.user.id, action: input.status === "suspended" ? "access.revoked" : input.role === "portal_admin" ? "role.changed" : "access.changed", targetType: "user", targetId: input.userId, detail: `Status: ${input.status}; rol: ${input.role}` });
           return { success: true } as const;
         }),
 
@@ -121,43 +243,99 @@ export const appRouter = router({
         .input(z.object({ title: z.string().trim().min(1).max(200), body: z.string().trim().min(1).max(20000), status: z.enum(["draft", "published"]).default("draft") }))
         .mutation(async ({ input, ctx }) => {
           await createPortalAnnouncement({ ...input, publishedAt: input.status === "published" ? new Date() : null, createdByUserId: ctx.user.id });
+          await createPortalAuditLog({ actorUserId: ctx.user.id, action: "announcement.created", targetType: "announcement", detail: `Mededeling aangemaakt (${input.status})` });
           return { success: true } as const;
         }),
       updateAnnouncement: portalAdminProcedure
         .input(z.object({ id: z.number().int().positive(), status: z.enum(["draft", "published", "archived"]) }))
-        .mutation(async ({ input }) => { await updatePortalAnnouncement(input.id, { status: input.status, publishedAt: input.status === "published" ? new Date() : undefined }); return { success: true } as const; }),
-      archiveAnnouncement: portalAdminProcedure.input(z.object({ id: z.number().int().positive() })).mutation(async ({ input }) => { await archivePortalAnnouncement(input.id); return { success: true } as const; }),
+        .mutation(async ({ input, ctx }) => { await updatePortalAnnouncement(input.id, { status: input.status, publishedAt: input.status === "published" ? new Date() : undefined }); await createPortalAuditLog({ actorUserId: ctx.user.id, action: "announcement.changed", targetType: "announcement", targetId: input.id, detail: `Status: ${input.status}` }); return { success: true } as const; }),
+      archiveAnnouncement: portalAdminProcedure.input(z.object({ id: z.number().int().positive() })).mutation(async ({ input, ctx }) => { await archivePortalAnnouncement(input.id); await createPortalAuditLog({ actorUserId: ctx.user.id, action: "announcement.archived", targetType: "announcement", targetId: input.id, detail: "Mededeling verborgen" }); return { success: true } as const; }),
 
       createContact: portalAdminProcedure
         .input(z.object({ name: z.string().trim().min(1).max(160), role: z.string().trim().min(1).max(160), department: z.string().trim().max(160).optional(), phone: z.string().trim().max(40).optional(), email: z.string().trim().email().max(320).optional(), visibility: z.enum(["visible", "hidden"]).default("hidden") }))
-        .mutation(async ({ input }) => { await createPortalContact(input); return { success: true } as const; }),
+        .mutation(async ({ input, ctx }) => { await createPortalContact(input); await createPortalAuditLog({ actorUserId: ctx.user.id, action: "contact.created", targetType: "contact", detail: "Intern contact aangemaakt" }); return { success: true } as const; }),
       updateContact: portalAdminProcedure
         .input(z.object({ id: z.number().int().positive(), visibility: z.enum(["visible", "hidden"]) }))
-        .mutation(async ({ input }) => { await updatePortalContact(input.id, { visibility: input.visibility }); return { success: true } as const; }),
-      archiveContact: portalAdminProcedure.input(z.object({ id: z.number().int().positive() })).mutation(async ({ input }) => { await archivePortalContact(input.id); return { success: true } as const; }),
+        .mutation(async ({ input, ctx }) => { await updatePortalContact(input.id, { visibility: input.visibility }); await createPortalAuditLog({ actorUserId: ctx.user.id, action: "contact.changed", targetType: "contact", targetId: input.id, detail: `Zichtbaarheid: ${input.visibility}` }); return { success: true } as const; }),
+      archiveContact: portalAdminProcedure.input(z.object({ id: z.number().int().positive() })).mutation(async ({ input, ctx }) => { await archivePortalContact(input.id); await createPortalAuditLog({ actorUserId: ctx.user.id, action: "contact.archived", targetType: "contact", targetId: input.id, detail: "Intern contact verborgen" }); return { success: true } as const; }),
 
       createTraining: portalAdminProcedure
         .input(z.object({ title: z.string().trim().min(1).max(200), category: z.string().trim().min(1).max(100), description: z.string().trim().max(20000).optional(), renewalNote: z.string().trim().max(240).optional(), validUntil: z.coerce.date().optional(), linkUrl: z.string().url().max(1000).optional(), status: z.enum(["draft", "published"]).default("draft") }))
-        .mutation(async ({ input }) => { await createPortalTraining(input); return { success: true } as const; }),
+        .mutation(async ({ input, ctx }) => { await createPortalTraining(input); await createPortalAuditLog({ actorUserId: ctx.user.id, action: "training.created", targetType: "training", detail: `Opleiding aangemaakt (${input.status})` }); return { success: true } as const; }),
       updateTraining: portalAdminProcedure
         .input(z.object({ id: z.number().int().positive(), status: z.enum(["draft", "published", "archived"]) }))
-        .mutation(async ({ input }) => { await updatePortalTraining(input.id, { status: input.status }); return { success: true } as const; }),
-      archiveTraining: portalAdminProcedure.input(z.object({ id: z.number().int().positive() })).mutation(async ({ input }) => { await archivePortalTraining(input.id); return { success: true } as const; }),
+        .mutation(async ({ input, ctx }) => { await updatePortalTraining(input.id, { status: input.status }); await createPortalAuditLog({ actorUserId: ctx.user.id, action: "training.changed", targetType: "training", targetId: input.id, detail: `Status: ${input.status}` }); return { success: true } as const; }),
+      archiveTraining: portalAdminProcedure.input(z.object({ id: z.number().int().positive() })).mutation(async ({ input, ctx }) => { await archivePortalTraining(input.id); await createPortalAuditLog({ actorUserId: ctx.user.id, action: "training.archived", targetType: "training", targetId: input.id, detail: "Opleiding verborgen" }); return { success: true } as const; }),
+
+      saveTrainingRecord: portalAdminProcedure
+        .input(z.object({
+          id: z.number().int().positive().optional(),
+          staffId: z.number().int().positive(),
+          category: z.enum(PORTAL_TRAINING_CATEGORIES),
+          title: z.string().trim().min(1).max(200),
+          provider: z.string().trim().max(200).optional(),
+          achievedAt: z.coerce.date(),
+          validUntil: z.coerce.date().optional(),
+          originalFileName: z.string().trim().min(1).max(255).optional(),
+          mimeType: z.enum(["application/pdf", "image/jpeg", "image/png", "image/webp"]).optional(),
+          dataBase64: z.string().min(1).max(14_000_000).optional(),
+        }))
+        .mutation(async ({ input, ctx }) => {
+          if (input.dataBase64 && (!input.originalFileName || !input.mimeType)) {
+            throw new TRPCError({ code: "BAD_REQUEST", message: "Bestandsnaam en bestandstype zijn vereist" });
+          }
+          const common = {
+            staffId: input.staffId,
+            category: input.category,
+            title: input.title,
+            provider: input.provider || null,
+            achievedAt: input.achievedAt,
+            validUntil: input.validUntil || null,
+          };
+          let fileFields: Record<string, unknown> = {};
+          if (input.dataBase64 && input.originalFileName && input.mimeType) {
+            const bytes = Buffer.from(input.dataBase64, "base64");
+            if (bytes.length === 0 || bytes.length > 10 * 1024 * 1024) throw new TRPCError({ code: "BAD_REQUEST", message: "Bewijsstuk is leeg of groter dan 10 MB" });
+            const safeName = input.originalFileName.replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 160) || "bewijsstuk";
+            const { key } = await storagePutPrivate(`portal-training/${crypto.randomUUID()}-${safeName}`, bytes, input.mimeType);
+            fileFields = { originalFileName: input.originalFileName, storageKey: key, mimeType: input.mimeType, fileSizeBytes: bytes.length };
+          }
+          if (input.id) { await updatePortalTrainingRecord(input.id, { ...common, ...fileFields }); await createPortalAuditLog({ actorUserId: ctx.user.id, action: "training_record.changed", targetType: "training_record", targetId: input.id, detail: "Opleidingsregistratie bijgewerkt" }); }
+          else { await createPortalTrainingRecord({ ...common, ...fileFields, createdByUserId: ctx.user.id }); await createPortalAuditLog({ actorUserId: ctx.user.id, action: "training_record.created", targetType: "training_record", detail: "Opleidingsregistratie aangemaakt" }); }
+          return { success: true } as const;
+        }),
+      deleteTrainingRecord: portalAdminProcedure
+        .input(z.object({ id: z.number().int().positive() }))
+        .mutation(async ({ input, ctx }) => { await deletePortalTrainingRecord(input.id); await createPortalAuditLog({ actorUserId: ctx.user.id, action: "training_record.deleted", targetType: "training_record", targetId: input.id, detail: "Opleidingsregistratie verwijderd" }); return { success: true } as const; }),
 
       uploadDocument: portalAdminProcedure
-        .input(z.object({ title: z.string().trim().min(1).max(200), category: z.string().trim().min(1).max(100), description: z.string().trim().max(20000).optional(), version: z.string().trim().max(40).optional(), originalFileName: z.string().trim().min(1).max(255), mimeType: z.enum(["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/vnd.ms-excel", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.ms-powerpoint", "application/vnd.openxmlformats-officedocument.presentationml.presentation"]), dataBase64: z.string().min(1).max(14_000_000), status: z.enum(["draft", "published"]).default("draft") }))
+        .input(z.object({ title: z.string().trim().min(1).max(200), category: z.enum(PORTAL_DOCUMENT_CATEGORIES), description: z.string().trim().max(20000).optional(), version: z.string().trim().max(40).optional(), originalFileName: z.string().trim().min(1).max(255), mimeType: z.enum(["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/vnd.ms-excel", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.ms-powerpoint", "application/vnd.openxmlformats-officedocument.presentationml.presentation"]), dataBase64: z.string().min(1).max(14_000_000), status: z.enum(["draft", "published"]).default("draft") }))
         .mutation(async ({ input, ctx }) => {
           const bytes = Buffer.from(input.dataBase64, "base64");
           if (bytes.length === 0 || bytes.length > 10 * 1024 * 1024) throw new TRPCError({ code: "BAD_REQUEST", message: "Document is leeg of groter dan 10 MB" });
           const safeName = input.originalFileName.replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 160) || "document";
           const { key } = await storagePutPrivate(`portal-documents/${crypto.randomUUID()}-${safeName}`, bytes, input.mimeType);
           await createPortalDocument({ title: input.title, category: input.category, description: input.description, version: input.version, originalFileName: input.originalFileName, storageKey: key, mimeType: input.mimeType, fileSizeBytes: bytes.length, status: input.status, createdByUserId: ctx.user.id });
+          await createPortalAuditLog({ actorUserId: ctx.user.id, action: "document.uploaded", targetType: "document", detail: `Document geüpload (${input.status})` });
+          return { success: true } as const;
+        }),
+      replaceDocument: portalAdminProcedure
+        .input(z.object({ id: z.number().int().positive(), originalFileName: z.string().trim().min(1).max(255), mimeType: z.enum(["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/vnd.ms-excel", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.ms-powerpoint", "application/vnd.openxmlformats-officedocument.presentationml.presentation"]), dataBase64: z.string().min(1).max(14_000_000), version: z.string().trim().max(40).optional() }))
+        .mutation(async ({ input, ctx }) => {
+          const document = await getPortalDocumentById(input.id);
+          if (!document || document.status === "archived" || !document.storageKey.startsWith("private/")) throw new TRPCError({ code: "NOT_FOUND", message: "Document niet gevonden" });
+          const bytes = Buffer.from(input.dataBase64, "base64");
+          if (bytes.length === 0 || bytes.length > 10 * 1024 * 1024) throw new TRPCError({ code: "BAD_REQUEST", message: "Document is leeg of groter dan 10 MB" });
+          const safeName = input.originalFileName.replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 160) || "document";
+          const { key } = await storagePutPrivate(`portal-documents/${crypto.randomUUID()}-${safeName}`, bytes, input.mimeType);
+          await updatePortalDocument(input.id, { originalFileName: input.originalFileName, storageKey: key, mimeType: input.mimeType, fileSizeBytes: bytes.length, version: input.version });
+          await createPortalAuditLog({ actorUserId: ctx.user.id, action: "document.replaced", targetType: "document", targetId: input.id, detail: "Documentbestand vervangen" });
           return { success: true } as const;
         }),
       updateDocument: portalAdminProcedure
         .input(z.object({ id: z.number().int().positive(), status: z.enum(["draft", "published", "archived"]) }))
-        .mutation(async ({ input }) => { await updatePortalDocument(input.id, { status: input.status }); return { success: true } as const; }),
-      archiveDocument: portalAdminProcedure.input(z.object({ id: z.number().int().positive() })).mutation(async ({ input }) => { await archivePortalDocument(input.id); return { success: true } as const; }),
+        .mutation(async ({ input, ctx }) => { await updatePortalDocument(input.id, { status: input.status }); await createPortalAuditLog({ actorUserId: ctx.user.id, action: "document.status_changed", targetType: "document", targetId: input.id, detail: `Status: ${input.status}` }); return { success: true } as const; }),
+  archiveDocument: portalAdminProcedure.input(z.object({ id: z.number().int().positive() })).mutation(async ({ input, ctx }) => { await archivePortalDocument(input.id); await createPortalAuditLog({ actorUserId: ctx.user.id, action: "document.archived", targetType: "document", targetId: input.id, detail: "Document verborgen" }); return { success: true } as const; }),
     }),
   }),
 

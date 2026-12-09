@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { renderToString } from "react-dom/server";
 import { Router } from "wouter";
 import Home from "./pages/Home";
@@ -19,10 +19,26 @@ export interface RenderResult {
 }
 
 const EMPLOYEE_PORTAL_PATH = "/medewerkers";
+const EMPLOYEE_PORTAL_PART_PATHS = new Set([
+  "/medewerkers/onderdelen/documenten",
+  "/medewerkers/onderdelen/medicatie",
+  "/medewerkers/onderdelen/opleidingen",
+  "/medewerkers/onderdelen/mededelingen",
+  "/medewerkers/onderdelen/contacten",
+]);
 const employeePortalMeta = {
   title: "Medewerkersportaal | Zorgkompas Groep",
   description: "Beveiligde toegang tot het medewerkersportaal van Zorgkompas Groep.",
 };
+
+function RouteLoading() {
+  return (
+    <main className="route-loading" aria-busy="true" aria-live="polite">
+      <span className="route-loading-mark" aria-hidden="true" />
+      <span>Pagina laden…</span>
+    </main>
+  );
+}
 
 /** Text and quoted-attribute escaping for the server-owned HTML head. */
 export function escapeHtml(value: string): string {
@@ -81,9 +97,9 @@ export function render(
   context: IndexingContext = {}
 ): RenderResult {
   const pathname = requestPath.split(/[?#]/, 1)[0] || "/";
-  const isEmployeePortal = pathname === EMPLOYEE_PORTAL_PATH;
+  const isEmployeePortal = pathname === EMPLOYEE_PORTAL_PATH || EMPLOYEE_PORTAL_PART_PATHS.has(pathname);
   const known = Object.prototype.hasOwnProperty.call(pages, pathname);
-  const resolvedPath = isEmployeePortal ? EMPLOYEE_PORTAL_PATH : known ? pathname : "/404";
+  const resolvedPath = isEmployeePortal ? pathname : known ? pathname : "/404";
   const status = resolvedPath === "/404" ? 404 : 200;
   const meta = isEmployeePortal ? employeePortalMeta : pages[resolvedPath];
   if (!meta) throw new Error("The content contract must contain a /404 page");
@@ -121,7 +137,9 @@ export function render(
 
   const body = renderToString(
     <Router ssrPath={resolvedPath}>
-      {isEmployeePortal ? <EmployeePortal /> : <Home />}
+      <Suspense fallback={<RouteLoading />}>
+        {isEmployeePortal ? <EmployeePortal /> : <Home />}
+      </Suspense>
     </Router>
   );
   if (!body.trim())

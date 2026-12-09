@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import type { TrpcContext } from "./_core/context";
 import { appRouter } from "./routers";
 import { render, renderSitemap } from "../client/src/entry-server";
-import { isPortalAdmin, resolvePortalAccess } from "./portalAccess";
+import { isPortalAdmin, isPortalOwnerAdmin, resolvePortalAccess } from "./portalAccess";
 
 type TestUser = NonNullable<TrpcContext["user"]>;
 
@@ -133,7 +133,12 @@ describe("employee portal route and authorization", () => {
     expect(portalSource).toContain('rel="noopener noreferrer"');
     expect(portalSource).toContain("return accessQuery.data.authorized ? (");
     expect(portalSource).toContain('<PortalShell logout={logout} isAdmin=');
-    expect(portalSource).not.toContain("protocollen");
+    expect(portalSource).toContain("Protocollen, formulieren en werkinstructies.");
+    expect(portalSource).toContain("Medicatieprotocollen en afspraken.");
+    expect(portalSource).toContain("Scholing, certificaten en BHV.");
+    expect(portalSource).toContain("Nieuws en interne communicatie.");
+    expect(portalSource).toContain("Belangrijke interne telefoonnummers.");
+    expect(portalSource).toContain("/medewerkers/onderdelen/contacten");
   });
 
   it("uses a two-column desktop shell and one-column mobile app tiles", () => {
@@ -142,10 +147,38 @@ describe("employee portal route and authorization", () => {
     expect(portalCss).toContain("@media (max-width: 600px)");
   });
 
+  it("places the three work apps in one desktop row", () => {
+    expect(portalCss).toContain(".employee-portal-tile-grid");
+    expect(portalCss).toContain("grid-template-columns: repeat(3, minmax(0, 1fr));");
+    expect(portalCss).toContain(".employee-portal-tile-grid::-webkit-scrollbar");
+    expect(portalCss).toContain(".employee-portal-tile-grid");
+  });
+
+  it("shows five portal tiles on desktop and enables swipe scrolling below desktop", () => {
+    expect(portalCss).toContain("grid-template-columns: repeat(5, minmax(0, 1fr));");
+    expect(portalCss).toContain("@media (max-width: 900px)");
+    expect(portalCss).toContain("scroll-snap-type: x mandatory;");
+    expect(portalCss).toContain("-webkit-overflow-scrolling: touch;");
+  });
+
+  it("links the Microsoft Word tile to the official Word Online environment", () => {
+    expect(portalSource).toContain("https://www.microsoft365.com/launch/word");
+    expect(portalSource).toContain("<strong>Microsoft Word</strong>");
+    expect(portalSource).toContain("target=\"_blank\"");
+    expect(portalSource).toContain("rel=\"noopener noreferrer\"");
+  });
+
+  it("reuses the public transparent logo and compass navigation in the portal header", () => {
+    expect(portalSource).toContain('import { Logo } from "../components/site/Shell";');
+    expect(portalSource).toContain('<div className="employee-portal-brand"><Logo /></div>');
+    expect(portalCss).toContain(".employee-portal-brand .brand");
+    expect(portalCss).toContain("background: transparent;");
+  });
+
   it("renders neutral empty states for Fase 4 until an administrator publishes records", () => {
     expect(portalSource).toContain("Er zijn nog geen mededelingen geplaatst.");
     expect(portalSource).toContain("Er zijn nog geen interne contactgegevens geplaatst.");
-    expect(portalSource).toContain("Er zijn nog geen opleidingen of certificaatgegevens geplaatst.");
+    expect(portalSource).toContain("Er zijn nog geen registraties voor deze categorie.");
     expect(portalSource).toContain("trpc.portal.content.useQuery");
     expect(portalSource).not.toContain("06-00000000");
   });
@@ -160,5 +193,129 @@ describe("employee portal route and authorization", () => {
     expect(routerSource).toContain('document.storageKey.startsWith("private/")');
     expect(routerSource).toContain("storageGetSignedUrl(document.storageKey, 300)");
     expect(routerSource).toContain('ctx.res.setHeader("Cache-Control", "no-store")');
+  });
+
+  it("supports the controlled document categories and admin-only lifecycle actions", async () => {
+    const routerSource = readFileSync("server/routers.ts", "utf8");
+    const sharedSource = readFileSync("shared/portal.ts", "utf8");
+    for (const category of ["Protocollen", "Werkinstructies", "Medicatie", "Veiligheid en BHV", "Formulieren", "Personeelsinformatie", "Kwaliteit en HKZ"]) {
+      expect(sharedSource).toContain(`"${category}"`);
+    }
+    expect(portalSource).toContain("PORTAL_DOCUMENT_CATEGORIES.map");
+    expect(portalSource).not.toContain("submitReplacement");
+    expect(routerSource).toContain('status: z.enum(["draft", "published", "archived"])');
+    expect(routerSource).toContain("replaceDocument: portalAdminProcedure");
+    expect(routerSource).toContain("archiveDocument: portalAdminProcedure");
+    expect(routerSource).toContain('dataBase64: z.string().min(1).max(14_000_000)');
+
+    const caller = appRouter.createCaller(createContext(null));
+    await expect(caller.portal.admin.replaceDocument({
+      id: 1,
+      originalFileName: "replacement.pdf",
+      mimeType: "application/pdf",
+      dataBase64: "ZmFrZQ==",
+    })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(caller.portal.admin.updateDocument({ id: 1, status: "archived" })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+  });
+
+  it("provides employee-safe document search and category filtering", () => {
+    expect(portalSource).toContain('type="search"');
+    expect(portalSource).toContain("documentSearch");
+    expect(portalSource).toContain("documentCategory");
+    expect(portalSource).toContain("Geen documenten gevonden met deze zoekopdracht of categorie.");
+    expect(portalCss).toContain(".employee-portal-document-filters");
+    expect(portalCss).toContain("grid-template-columns: 1fr;");
+
+    const routerSource = readFileSync("server/routers.ts", "utf8");
+    expect(routerSource).toContain('document.status !== "published"');
+    expect(routerSource).toContain("storageGetSignedUrl(document.storageKey, 300)");
+  });
+
+  it("requires confirmation before a document is archived", () => {
+    expect(portalSource).toContain("changeDocumentStatus");
+    expect(portalSource).toContain("window.confirm");
+    expect(portalSource).toContain("Het blijft als gearchiveerd record bewaard");
+    expect(portalSource).toContain("documentStatusMutation.isPending");
+  });
+
+  it("provides admin lifecycle controls for announcements, contacts and training", () => {
+    expect(portalSource).toContain("Interne inhoud beheren");
+    expect(portalSource).toContain("contactStatusMutation");
+    expect(portalSource).toContain("trainingStatusMutation");
+    expect(portalSource).toContain('confirmArchive("mededeling"');
+    expect(portalSource).toContain('confirmArchive("contact"');
+    expect(portalSource).toContain('confirmArchive("opleiding"');
+    const routerSource = readFileSync("server/routers.ts", "utf8");
+    expect(routerSource).toContain("archiveAnnouncement: portalAdminProcedure");
+    expect(routerSource).toContain("archiveContact: portalAdminProcedure");
+    expect(routerSource).toContain("archiveTraining: portalAdminProcedure");
+  });
+
+  it("keeps employee training records owner-scoped and admin-managed", () => {
+    const routerSource = readFileSync("server/routers.ts", "utf8");
+    const schemaSource = readFileSync("drizzle/schema.ts", "utf8");
+    const sharedSource = readFileSync("shared/portal.ts", "utf8");
+    for (const category of ["BHV", "EHBO", "Medicatie", "Agressiehantering", "Meldcode", "Opleiding", "Training", "Overige certificaten"]) {
+      expect(sharedSource).toContain(category);
+    }
+    expect(schemaSource).toContain("portalTrainingRecords");
+    expect(routerSource).toContain("trainingRecords: portalProcedure");
+    expect(routerSource).toContain("trainingRecordDownload: portalProcedure");
+    expect(routerSource).toContain("saveTrainingRecord: portalAdminProcedure");
+    expect(routerSource).toContain("deleteTrainingRecord: portalAdminProcedure");
+    expect(routerSource).toContain("storageKey: undefined");
+    expect(routerSource).toContain("storageGetSignedUrl(record.storageKey, 300)");
+  });
+
+  it("keeps admin controls usable on smaller screens and removes non-applicable document forms", () => {
+    expect(portalCss).toContain(".employee-portal-admin-grid");
+    expect(portalCss).toContain(".employee-portal-admin-lists");
+    expect(portalCss).toContain("grid-template-columns: 1fr;");
+    expect(portalSource).not.toContain("<h3>Privé document</h3>");
+    expect(portalSource).not.toContain("<h3>Bestaand document vervangen</h3>");
+  });
+
+  it("protects employee management behind the portal admin procedure", async () => {
+    const caller = appRouter.createCaller(createContext(null));
+    await expect(caller.portal.admin.staff()).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(caller.portal.admin.upsertStaff({
+      userId: 1,
+      firstName: "Test",
+      lastName: "Medewerker",
+      businessEmail: "test@example.com",
+      jobTitle: "Begeleider",
+      workLocation: "Babberich",
+      status: "active",
+    })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+  });
+
+  it("does not allow a regular employee to change training records", async () => {
+    const caller = appRouter.createCaller(createContext(user("user")));
+    await expect(caller.portal.admin.saveTrainingRecord({
+      staffId: 1,
+      category: "BHV",
+      title: "Testregistratie",
+      achievedAt: "2026-01-01",
+    })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(caller.portal.admin.deleteTrainingRecord({ id: 1 })).rejects.toMatchObject({ code: "FORBIDDEN" });
+  });
+
+  it("uses an existing OAuth account and does not introduce local password handling", () => {
+    const schemaSource = readFileSync("drizzle/schema.ts", "utf8");
+    const routerSource = readFileSync("server/routers.ts", "utf8");
+    expect(schemaSource).toContain("portalStaff");
+    expect(schemaSource).toContain("userId: int(\"userId\")");
+    expect(routerSource).toContain("upsertPortalStaffAdmin");
+    expect(portalSource).toContain("Het portaal verwerkt geen wachtwoorden of uitnodigingen.");
+    expect(schemaSource).not.toContain("passwordHash");
+  });
+
+  it("allows only the existing application admin to grant portal admin rights", () => {
+    expect(isPortalOwnerAdmin(user("admin"))).toBe(true);
+    expect(isPortalOwnerAdmin(user("user"))).toBe(false);
+
+    const routerSource = readFileSync("server/routers.ts", "utf8");
+    expect(routerSource).toContain("isPortalOwnerAdmin(ctx.user)");
+    expect(routerSource).toContain("Alleen de hoofdbeheerder kan beheerdersrechten toekennen");
   });
 });

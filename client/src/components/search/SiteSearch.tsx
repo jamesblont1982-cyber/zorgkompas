@@ -159,10 +159,10 @@ export function SiteSearch() {
             // The separate contact action below already serves this purpose.
             .filter(topic => topic.href !== "/contact")
             .map(topic => (
-              <a key={topic.href} href={topic.href}>
+              <Link key={topic.href} href={topic.href}>
                 {topic.label}
                 <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+              </Link>
             ))}
         </div>
       </nav>

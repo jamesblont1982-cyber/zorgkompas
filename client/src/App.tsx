@@ -1,8 +1,26 @@
-import Home from "./pages/Home";
-import EmployeePortal from "./pages/EmployeePortal";
+import { lazy, Suspense } from "react";
 import { useLocation } from "wouter";
+
+const Home = lazy(() => import("./pages/Home"));
+const EmployeePortal = lazy(() => import("./pages/EmployeePortal"));
+
+function RouteLoading() {
+  return (
+    <main className="route-loading" aria-busy="true" aria-live="polite">
+      <span className="route-loading-mark" aria-hidden="true" />
+      <span>Pagina laden…</span>
+    </main>
+  );
+}
 
 export default function App() {
   const [location] = useLocation();
-  return location === "/medewerkers" ? <EmployeePortal /> : <Home />;
+  const isEmployeePortal =
+    location === "/medewerkers" || location.startsWith("/medewerkers/onderdelen/");
+
+  return (
+    <Suspense fallback={<RouteLoading />}>
+      {isEmployeePortal ? <EmployeePortal /> : <Home />}
+    </Suspense>
+  );
 }

@@ -57,6 +57,44 @@
       crossorigin
     />
     <link rel="stylesheet" href="/fonts/fonts.css" />
+    <style id="critical-layout-css">
+      html { overflow-x: hidden; }
+      body { margin: 0; background: #f8f7f4; color: #17324d; font-family: Inter, Arial, sans-serif; }
+      .site-shell { min-height: 100vh; overflow: clip; }
+      .container { width: min(1200px, calc(100% - 80px)); margin-inline: auto; }
+      .site-header { position: sticky; top: 0; z-index: 30; min-height: 93px; background: rgba(248,247,244,.97); border-bottom: 1px solid rgba(18,59,99,.1); }
+      .header-inner { min-height: 92px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+      .brand { display: inline-flex; align-items: center; flex: none; }
+      .brand img { display: block; width: 148px; height: 83px; object-fit: contain; }
+      .hero { background: #f8f7f4; padding-block: 44px 18px; }
+      .hero-layout { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); align-items: center; gap: 44px; }
+      .hero-copy { grid-column: 1; grid-row: 1; min-width: 0; padding: 12px 0; }
+      .home-renewal .hero h1 { margin: 0 0 20px; max-width: 560px; font-size: clamp(34px,3.45vw,50px); line-height: 1.14; letter-spacing: -.035em; }
+      .home-renewal .hero-copy > p { max-width: 54ch; margin: 0 0 23px; font-size: 16px; line-height: 1.75; }
+      .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+      .home-hero-photo { min-width: 0; margin: 0; }
+      .home-renewal .hero-visual { height: auto; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 8px 8px 48px 8px; background: #b2ede7; }
+      .home-renewal .hero-visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+      @media (max-width: 1100px) {
+        .container { width: calc(100% - 48px); }
+        .hero-layout { gap: 30px; }
+      }
+      @media (max-width: 1000px) {
+        .home-renewal .hero-layout { grid-template-columns: minmax(0,1fr); gap: 24px; }
+        .home-renewal .hero-copy { grid-column: auto; grid-row: auto; max-width: 680px; }
+        .home-renewal .hero h1 { max-width: 680px; font-size: clamp(34px,5.5vw,48px); }
+        .home-renewal .home-hero-photo { max-width: 760px; }
+      }
+      @media (max-width: 700px) {
+        .container { width: calc(100% - 32px); }
+        .home-renewal .hero { padding-block: 28px 12px; }
+        .home-renewal .hero h1 { font-size: clamp(30px,7.2vw,38px); line-height: 1.16; margin-bottom: 18px; }
+        .home-renewal .hero-copy { padding: 0; }
+        .home-renewal .hero-copy > p { font-size: 15px; margin-bottom: 21px; }
+        .hero-actions { gap: 10px; }
+        .home-renewal .hero-visual { border-radius: 7px 7px 30px 7px; }
+      }
+    </style>
     <title>Zorg met richting, samen voor jongeren</title>
   </head>
   <body>

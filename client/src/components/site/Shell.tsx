@@ -21,6 +21,14 @@ import "./Footer.css";
 import "./Header.css";
 import "./LogoCompass.css";
 
+const preloadEmployeePortal = () => {
+  void import("../../pages/EmployeePortal");
+};
+
+const preloadHome = () => {
+  void import("../../pages/Home");
+};
+
 export function Logo() {
   const [location, navigate] = useLocation();
   const [isCompassActive, setIsCompassActive] = useState(false);
@@ -55,7 +63,7 @@ export function Logo() {
     navigationTimer.current = window.setTimeout(() => {
       setIsCompassActive(false);
       if (location !== "/") navigate("/");
-    }, 1000);
+    }, 240);
   };
 
   return (
@@ -64,6 +72,9 @@ export function Logo() {
       className={`brand${isCompassActive ? " brand--compass-active" : ""}`}
       aria-label="Zorgkompas Groep — naar de homepage"
       onClick={handleLogoClick}
+      onMouseEnter={location !== "/" ? preloadHome : undefined}
+      onFocus={location !== "/" ? preloadHome : undefined}
+      onPointerDown={location !== "/" ? preloadHome : undefined}
     >
       {isCompassActive && (
         <span className="brand-compass" aria-hidden="true">
@@ -83,8 +94,10 @@ export function Logo() {
         />
         <img
           src="/official/zorgkompas-groep-logo.jpg"
-          width="982"
-          height="549"
+          width="148"
+          height="83"
+          loading="eager"
+          decoding="async"
           alt="Zorgkompas Groep"
         />
       </picture>
@@ -183,56 +196,60 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
     };
   }, [open]);
 
-  if (!available) return null;
-
   return (
     <div
       ref={controlRef}
-      className={`emergency-contact-control${className ? ` ${className}` : ""}`}
-      data-emergency-contact="active"
+      className={`emergency-contact-control${className ? ` ${className}` : ""}${available ? "" : " is-pending"}`}
+      data-emergency-contact={available ? "active" : "pending"}
+      aria-hidden={!available}
+      style={{ display: "none" }}
     >
-      <button
-        type="button"
-        className="emergency-contact-button"
-        aria-label="Open spoedcontact buiten kantooruren"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => setOpen(value => !value)}
-      >
-        <Phone size={20} strokeWidth={1.8} aria-hidden="true" />
-      </button>
-      {open && (
-        <section
-          id={panelId}
-          className="emergency-contact-popover"
-          role="dialog"
-          aria-label="Spoedcontact"
-          data-open="true"
-        >
+      {available && (
+        <>
           <button
             type="button"
-            className="emergency-contact-close"
-            aria-label="Spoedcontactvenster sluiten"
-            onClick={() => setOpen(false)}
+            className="emergency-contact-button"
+            aria-label="Open spoedcontact buiten kantooruren"
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={() => setOpen(value => !value)}
           >
-            <X size={17} aria-hidden="true" />
+            <Phone size={20} strokeWidth={1.8} aria-hidden="true" />
           </button>
-          <h2>Spoedcontact</h2>
-          <p className="emergency-contact-lead">Dringend contact nodig?</p>
-          <p>Buiten onze kantoortijden kun je ons bereiken voor spoedgevallen.</p>
-          {emergencyPhoneNumber ? (
-            <a
-              className="emergency-contact-call"
-              href={`tel:${emergencyPhoneNumber}`}
+          {open && (
+            <section
+              id={panelId}
+              className="emergency-contact-popover"
+              role="dialog"
+              aria-label="Spoedcontact"
+              data-open="true"
             >
-              Bel ons bij spoed
-            </a>
-          ) : (
-            <button type="button" className="emergency-contact-call" disabled>
-              Bel ons bij spoed
-            </button>
+              <button
+                type="button"
+                className="emergency-contact-close"
+                aria-label="Spoedcontactvenster sluiten"
+                onClick={() => setOpen(false)}
+              >
+                <X size={17} aria-hidden="true" />
+              </button>
+              <h2>Spoedcontact</h2>
+              <p className="emergency-contact-lead">Dringend contact nodig?</p>
+              <p>Buiten onze kantoortijden kun je ons bereiken voor spoedgevallen.</p>
+              {emergencyPhoneNumber ? (
+                <a
+                  className="emergency-contact-call"
+                  href={`tel:${emergencyPhoneNumber}`}
+                >
+                  Bel ons bij spoed
+                </a>
+              ) : (
+                <button type="button" className="emergency-contact-call" disabled>
+                  Bel ons bij spoed
+                </button>
+              )}
+            </section>
           )}
-        </section>
+        </>
       )}
     </div>
   );
@@ -526,10 +543,13 @@ export function Header() {
           <Link
             href="/medewerkers"
             onClick={handleNavigationClick}
+            onMouseEnter={preloadEmployeePortal}
+            onFocus={preloadEmployeePortal}
+            onPointerDown={preloadEmployeePortal}
             className={`nav-link nav-portal-link${location === "/medewerkers" ? " is-active" : ""}`}
             aria-current={location === "/medewerkers" ? "page" : undefined}
           >
-            Personeelsportaal
+            Medewerkersportaal
           </Link>
         </nav>
         {location === "/" && (
@@ -760,7 +780,7 @@ export function Footer() {
               </Link>
             ))}
             <Link href="/werken-bij">Vacatures</Link>
-            <a href="/werken-bij#stages">Stages</a>
+            <Link href="/werken-bij#stages">Stages</Link>
           </FooterLinkGroup>
           <FooterLinkGroup id="footer-audience-links" title="Voor jou & voor u">
             <Link href="/voor-jongeren">Voor jongeren</Link>

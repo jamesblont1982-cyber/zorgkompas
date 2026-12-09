@@ -1,4 +1,5 @@
 import type { PortalAccess, User } from "../drizzle/schema";
+import { ENV } from "./_core/env";
 
 export type PortalAccessStatus =
   | "active"
@@ -52,4 +53,9 @@ export function resolvePortalAccess(
 
 export function isPortalAdmin(decision: PortalDecision): boolean {
   return decision.authorized && decision.role === "portal_admin";
+}
+
+/** Only the existing application owner/admin may grant or change admin roles. */
+export function isPortalOwnerAdmin(user: Pick<User, "role" | "openId">): boolean {
+  return user.role === "admin" || user.openId === ENV.ownerOpenId;
 }

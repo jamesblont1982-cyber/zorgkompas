@@ -11,16 +11,32 @@ import {
   PortalTraining,
   InsertPortalDocument,
   InsertPortalTraining,
+  PortalTrainingRecord,
+  InsertPortalTrainingRecord,
   InsertUser,
   PortalAccess,
+  InsertPortalStaff,
+  PortalStaff,
+  PortalAuditLog,
+  InsertPortalAuditLog,
   portalAnnouncements,
   portalAccess,
   portalContacts,
   portalDocuments,
+  portalStaff,
   portalTraining,
+  portalTrainingRecords,
+  portalAuditLog,
   users,
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
+
+export class PortalStaffUserNotFoundError extends Error {
+  constructor() {
+    super("Portal staff user not found");
+    this.name = "PortalStaffUserNotFoundError";
+  }
+}
 
 // The managed database closes a connection after about 340 seconds without
 // traffic, and TCP keep-alive does not prevent it. Keep this pool when changing
@@ -79,6 +95,34 @@ export async function getDb() {
     }
   }
   return _db;
+}
+
+/** Writes only security metadata; never store passwords, tokens or document contents here. */
+export async function createPortalAuditLog(record: InsertPortalAuditLog): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.insert(portalAuditLog).values(record);
+}
+
+export async function getPortalAuditLogs(limit = 100): Promise<Array<PortalAuditLog & { actorName: string | null; actorEmail: string | null }>> {
+  const db = await getDb();
+  if (!db) return [];
+  return db
+    .select({
+      id: portalAuditLog.id,
+      actorUserId: portalAuditLog.actorUserId,
+      action: portalAuditLog.action,
+      targetType: portalAuditLog.targetType,
+      targetId: portalAuditLog.targetId,
+      detail: portalAuditLog.detail,
+      createdAt: portalAuditLog.createdAt,
+      actorName: users.name,
+      actorEmail: users.email,
+    })
+    .from(portalAuditLog)
+    .leftJoin(users, eq(portalAuditLog.actorUserId, users.id))
+    .orderBy(desc(portalAuditLog.createdAt), desc(portalAuditLog.id))
+    .limit(Math.min(Math.max(limit, 1), 200));
 }
 
 export async function upsertUser(user: InsertUser): Promise<void> {
@@ -342,6 +386,52 @@ export async function archivePortalTraining(id: number) {
   return updatePortalTraining(id, { status: "archived" });
 }
 
+export async function getPortalTrainingRecordsForUser(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db
+    .select({ record: portalTrainingRecords, firstName: portalStaff.firstName, lastName: portalStaff.lastName })
+    .from(portalTrainingRecords)
+    .innerJoin(portalStaff, eq(portalTrainingRecords.staffId, portalStaff.id))
+    .where(eq(portalStaff.userId, userId))
+    .orderBy(asc(portalTrainingRecords.category), desc(portalTrainingRecords.validUntil), desc(portalTrainingRecords.id));
+}
+
+export async function getPortalTrainingRecordsAdmin() {
+  const db = await getDb();
+  if (!db) return [];
+  return db
+    .select({ record: portalTrainingRecords, firstName: portalStaff.firstName, lastName: portalStaff.lastName, userId: portalStaff.userId })
+    .from(portalTrainingRecords)
+    .innerJoin(portalStaff, eq(portalTrainingRecords.staffId, portalStaff.id))
+    .orderBy(asc(portalStaff.lastName), asc(portalStaff.firstName), asc(portalTrainingRecords.category), desc(portalTrainingRecords.id));
+}
+
+export async function createPortalTrainingRecord(record: InsertPortalTrainingRecord) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.insert(portalTrainingRecords).values(record);
+}
+
+export async function updatePortalTrainingRecord(id: number, changes: Partial<InsertPortalTrainingRecord>) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.update(portalTrainingRecords).set(changes).where(eq(portalTrainingRecords.id, id));
+}
+
+export async function deletePortalTrainingRecord(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.delete(portalTrainingRecords).where(eq(portalTrainingRecords.id, id));
+}
+
+export async function getPortalTrainingRecordById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(portalTrainingRecords).where(eq(portalTrainingRecords.id, id)).limit(1);
+  return result[0];
+}
+
 export async function createPortalDocument(record: InsertPortalDocument) {
   const db = await getDb();
   if (!db) throw new Error("Database is not available");
@@ -356,6 +446,12 @@ export async function updatePortalDocument(id: number, changes: Partial<InsertPo
 
 export async function archivePortalDocument(id: number) {
   return updatePortalDocument(id, { status: "archived" });
+}
+
+export async function deletePortalDocument(id: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.delete(portalDocuments).where(eq(portalDocuments.id, id));
 }
 
 export async function getPortalAdminAccess() {
@@ -374,6 +470,80 @@ export async function getPortalAdminAccess() {
     .from(users)
     .leftJoin(portalAccess, eq(portalAccess.userId, users.id))
     .orderBy(asc(users.name), asc(users.email));
+}
+
+export async function getPortalAdminStaff() {
+  const db = await getDb();
+  if (!db) return [];
+
+  return db
+    .select({
+      id: portalStaff.id,
+      userId: portalStaff.userId,
+      firstName: portalStaff.firstName,
+      lastName: portalStaff.lastName,
+      businessEmail: portalStaff.businessEmail,
+      jobTitle: portalStaff.jobTitle,
+      workLocation: portalStaff.workLocation,
+      accountIdentifier: portalStaff.accountIdentifier,
+      status: portalStaff.status,
+      userName: users.name,
+      userEmail: users.email,
+      portalStatus: portalAccess.status,
+      portalRole: portalAccess.role,
+      updatedAt: portalStaff.updatedAt,
+    })
+    .from(portalStaff)
+    .innerJoin(users, eq(portalStaff.userId, users.id))
+    .leftJoin(portalAccess, eq(portalAccess.userId, users.id))
+    .orderBy(asc(portalStaff.lastName), asc(portalStaff.firstName));
+}
+
+export async function upsertPortalStaffAdmin(
+  record: Omit<InsertPortalStaff, "createdByUserId">,
+  createdByUserId: number,
+) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+
+  await db.transaction(async tx => {
+    const [targetUser] = await tx
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.id, record.userId))
+      .limit(1);
+
+    if (!targetUser) {
+      throw new PortalStaffUserNotFoundError();
+    }
+
+    await tx.insert(portalStaff).values({ ...record, createdByUserId }).onDuplicateKeyUpdate({
+      set: {
+        firstName: record.firstName,
+        lastName: record.lastName,
+        businessEmail: record.businessEmail,
+        jobTitle: record.jobTitle,
+        workLocation: record.workLocation,
+        accountIdentifier: record.accountIdentifier ?? null,
+        status: record.status,
+      },
+    });
+
+    const accessStatus = record.status === "active" ? "active" : "suspended";
+    await tx.insert(portalAccess).values({
+      userId: record.userId,
+      status: accessStatus,
+      role: "employee",
+      approvedByUserId: accessStatus === "active" ? createdByUserId : null,
+      approvedAt: accessStatus === "active" ? new Date() : null,
+    }).onDuplicateKeyUpdate({
+      set: {
+        status: accessStatus,
+        approvedByUserId: accessStatus === "active" ? createdByUserId : null,
+        approvedAt: accessStatus === "active" ? new Date() : null,
+      },
+    });
+  });
 }
 
 export async function upsertPortalAccessAdmin(

@@ -51,6 +51,28 @@ export type InsertUser = typeof users.$inferInsert;
 export type PortalAccess = typeof portalAccess.$inferSelect;
 export type InsertPortalAccess = typeof portalAccess.$inferInsert;
 
+/** Personnel profile linked to an existing Manus user; authentication remains OAuth-owned. */
+export const portalStaff = mysqlTable("portal_staff", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId")
+    .notNull()
+    .unique()
+    .references(() => users.id, { onDelete: "cascade" }),
+  firstName: varchar("firstName", { length: 160 }).notNull(),
+  lastName: varchar("lastName", { length: 160 }).notNull(),
+  businessEmail: varchar("businessEmail", { length: 320 }).notNull(),
+  jobTitle: varchar("jobTitle", { length: 160 }).notNull(),
+  workLocation: varchar("workLocation", { length: 160 }).notNull(),
+  accountIdentifier: varchar("accountIdentifier", { length: 160 }),
+  status: mysqlEnum("status", ["active", "inactive"]).default("active").notNull(),
+  createdByUserId: int("createdByUserId").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type PortalStaff = typeof portalStaff.$inferSelect;
+export type InsertPortalStaff = typeof portalStaff.$inferInsert;
+
 /** Published internal messages shown only to authorized portal users. */
 export const portalAnnouncements = mysqlTable("portal_announcements", {
   id: int("id").autoincrement().primaryKey(),
@@ -107,6 +129,29 @@ export type InsertPortalContact = typeof portalContacts.$inferInsert;
 export type PortalTraining = typeof portalTraining.$inferSelect;
 export type InsertPortalTraining = typeof portalTraining.$inferInsert;
 
+/** Employee-owned training records; certificate bytes remain in private storage. */
+export const portalTrainingRecords = mysqlTable("portal_training_records", {
+  id: int("id").autoincrement().primaryKey(),
+  staffId: int("staffId")
+    .notNull()
+    .references(() => portalStaff.id, { onDelete: "cascade" }),
+  category: varchar("category", { length: 100 }).notNull(),
+  title: varchar("title", { length: 200 }).notNull(),
+  provider: varchar("provider", { length: 200 }),
+  achievedAt: timestamp("achievedAt").notNull(),
+  validUntil: timestamp("validUntil"),
+  originalFileName: varchar("originalFileName", { length: 255 }),
+  storageKey: varchar("storageKey", { length: 1000 }),
+  mimeType: varchar("mimeType", { length: 160 }),
+  fileSizeBytes: int("fileSizeBytes"),
+  createdByUserId: int("createdByUserId").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type PortalTrainingRecord = typeof portalTrainingRecords.$inferSelect;
+export type InsertPortalTrainingRecord = typeof portalTrainingRecords.$inferInsert;
+
 /** Metadata index for private internal files; the object bytes never belong in the database. */
 export const portalDocuments = mysqlTable("portal_documents", {
   id: int("id").autoincrement().primaryKey(),
@@ -130,3 +175,17 @@ export const portalDocuments = mysqlTable("portal_documents", {
 
 export type PortalDocument = typeof portalDocuments.$inferSelect;
 export type InsertPortalDocument = typeof portalDocuments.$inferInsert;
+
+/** Security-relevant administrator actions without passwords or document contents. */
+export const portalAuditLog = mysqlTable("portal_audit_log", {
+  id: int("id").autoincrement().primaryKey(),
+  actorUserId: int("actorUserId").references(() => users.id, { onDelete: "set null" }),
+  action: varchar("action", { length: 80 }).notNull(),
+  targetType: varchar("targetType", { length: 80 }).notNull(),
+  targetId: int("targetId"),
+  detail: varchar("detail", { length: 500 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type PortalAuditLog = typeof portalAuditLog.$inferSelect;
+export type InsertPortalAuditLog = typeof portalAuditLog.$inferInsert;

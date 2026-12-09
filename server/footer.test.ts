@@ -24,7 +24,7 @@ describe("approved light footer variant B", () => {
   it("keeps the exact original complete logo without a brand panel", () => {
     const html = footer();
     expect(html).toContain('src="/official/zorgkompas-groep-logo.jpg"');
-    expect(html).toContain('width="982" height="549"');
+    expect(html).toContain('width="148" height="83"');
     expect(html).toContain('class="footer-slogan"');
     expect(html).toContain("Zorg met richting,<br/>samen voor jongeren.");
     expect(html).not.toContain("footer-brand-panel");

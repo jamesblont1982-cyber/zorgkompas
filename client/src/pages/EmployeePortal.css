@@ -870,3 +870,197 @@
     transition: none;
   }
 }
+
+
+/* Mobiel en tablet: laatste responsive hardening zonder pagina-overflow. */
+.employee-portal-page,
+.employee-portal-page *,
+.employee-portal-page *::before,
+.employee-portal-page *::after { box-sizing: border-box; }
+
+.employee-portal-page,
+.employee-portal-main,
+.employee-portal-shell,
+.employee-portal-content-grid,
+.employee-portal-admin-content,
+.employee-portal-admin-section,
+.employee-portal-module,
+.employee-portal-settings,
+.employee-portal-settings-card { min-width: 0; }
+
+.employee-portal-module-intro,
+.employee-portal-record p,
+.employee-portal-document-main h3,
+.employee-portal-document-main p,
+.employee-portal-admin-summary,
+.employee-portal-settings-intro,
+.employee-portal-settings-meta { overflow-wrap: anywhere; }
+
+.employee-portal-document-preview iframe {
+  display: block;
+  height: min(72vh, 760px);
+  min-height: 420px;
+}
+
+@media (max-width: 900px) {
+  .employee-portal-header,
+  .employee-portal-main,
+  .employee-portal-footer { width: calc(100% - 32px); }
+
+  .employee-portal-main { padding-top: 32px; }
+  .employee-portal-shell-heading { align-items: start; }
+  .employee-portal-shell-heading > * { min-width: 0; }
+  .employee-portal-nav,
+  .employee-portal-admin-sidebar { touch-action: pan-x; }
+
+  .employee-portal-nav-link,
+  .employee-portal-admin-sidebar button,
+  .employee-portal-primary,
+  .employee-portal-secondary,
+  .employee-portal-admin-action,
+  .employee-portal-training-category-grid button,
+  .employee-portal-access-select { min-height: 44px; }
+
+  .employee-portal-document-filters {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  .employee-portal-document { align-items: stretch; }
+  .employee-portal-document-action {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: stretch;
+  }
+  .employee-portal-document-action .employee-portal-download-error { grid-column: 1 / -1; }
+  .employee-portal-download-button,
+  .employee-portal-download-link { width: 100%; }
+  .employee-portal-settings-card-heading,
+  .employee-portal-document-preview-heading,
+  .employee-portal-admin-section-heading { flex-wrap: wrap; }
+  .employee-portal-admin-section-heading > * { min-width: 0; }
+}
+
+@media (max-width: 600px) {
+  .employee-portal-header,
+  .employee-portal-main,
+  .employee-portal-footer { width: calc(100% - 24px); }
+  .employee-portal-header { min-height: 72px; gap: 8px; }
+  .employee-portal-brand,
+  .employee-portal-brand .brand { min-width: 0; }
+  .employee-portal-brand .brand,
+  .employee-portal-brand .brand img { width: min(158px, 51vw); }
+  .employee-portal-brand .brand img { max-height: 48px; }
+  .employee-portal-label {
+    max-width: 42vw;
+    padding: 7px 9px;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+  .employee-portal-main { padding: 20px 0 34px; }
+  .employee-portal-shell-heading,
+  .employee-portal-detail-heading,
+  .employee-portal-module,
+  .employee-portal-admin,
+  .employee-portal-settings-card { border-radius: 15px; }
+  .employee-portal-shell-heading { padding: 20px 16px; }
+  .employee-portal-shell-heading h1 {
+    max-width: none;
+    font-size: clamp(28px, 9vw, 40px);
+    overflow-wrap: anywhere;
+  }
+  .employee-portal-intro { font-size: 16px; line-height: 1.5; }
+  .employee-portal-module-heading { align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  .employee-portal-module-heading h2 { font-size: 21px; }
+  .employee-portal-module-intro,
+  .employee-portal-record p { font-size: 14px; line-height: 1.5; }
+  .employee-portal-document-filters { grid-template-columns: 1fr; padding: 11px; }
+  .employee-portal-document-action { grid-template-columns: 1fr; }
+  .employee-portal-document-action .employee-portal-download-error { grid-column: auto; }
+  .employee-portal-document-preview { margin-inline: -3px; padding: 10px; }
+  .employee-portal-document-preview-heading { align-items: stretch; }
+  .employee-portal-document-preview-heading h3 { font-size: 17px; }
+  .employee-portal-document-preview-heading .employee-portal-secondary { width: 100%; }
+  .employee-portal-document-preview iframe { height: 58vh; min-height: 360px; }
+  .employee-portal-training-category-grid { gap: 8px; margin: 16px 0; }
+  .employee-portal-training-category-grid button { padding: 9px 8px; font-size: 12px; overflow-wrap: anywhere; }
+  .employee-portal-admin-form-actions,
+  .employee-portal-admin-row-actions { width: 100%; }
+  .employee-portal-admin-form-actions > button,
+  .employee-portal-admin-row-actions > button,
+  .employee-portal-admin-row-actions > a { flex: 1 1 140px; }
+  .employee-portal-admin-stats strong { font-size: 20px; }
+  .employee-portal-settings-card-heading h4 { font-size: 16px; }
+  .employee-portal-security-item,
+  .employee-portal-access-item,
+  .employee-portal-audit-item { gap: 8px; padding: 11px 0; }
+  .employee-portal-security-item em,
+  .employee-portal-audit-item time { margin-left: 0; }
+  .employee-portal-footer { justify-content: flex-start; font-size: 11px; }
+}
+
+@media (max-width: 360px) {
+  .employee-portal-header,
+  .employee-portal-main,
+  .employee-portal-footer { width: calc(100% - 20px); }
+  .employee-portal-brand .brand,
+  .employee-portal-brand .brand img { width: min(142px, 49vw); }
+  .employee-portal-label { max-width: 43vw; font-size: 9px; }
+  .employee-portal-shell-heading h1 { font-size: 28px; }
+  .employee-portal-quick-link,
+  .employee-portal-tile { flex-basis: 90%; }
+  .employee-portal-training-category-grid button { font-size: 11px; }
+}
+
+
+/* Behouden layoutcontract: vijf portaalonderdelen op desktop, swipe op kleinere schermen. */
+.employee-portal-quick-links-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+  .employee-portal-quick-links-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .employee-portal-quick-links-grid::-webkit-scrollbar { display: none; }
+  .employee-portal-quick-link { flex: 0 0 84%; scroll-snap-align: start; }
+}
+
+
+@media (max-width: 900px) {
+  .employee-portal-tile-grid::-webkit-scrollbar { display: none; }
+}
+
+
+/* Werkapps: behoud drie desktopkolommen en maak de strook swipebaar onder 900px. */
+@media (max-width: 900px) {
+  .employee-portal-tile-grid {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 2px 2px 10px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .employee-portal-tile-grid::-webkit-scrollbar { display: none; }
+  .employee-portal-tile {
+    flex: 0 0 72%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 600px) {
+  .employee-portal-tile-grid { gap: 10px; }
+  .employee-portal-tile { flex-basis: 84%; }
+}
+
+@media (max-width: 360px) {
+  .employee-portal-tile { flex-basis: 90%; }
+}

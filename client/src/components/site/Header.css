@@ -44,8 +44,18 @@
 }
 
 .emergency-contact-control {
+  display: none;
   position: relative;
   z-index: 1;
+}
+
+/* Reserve the control's space during SSR and the first client render. The
+   office-hours check may only change visibility, never the header layout. */
+.emergency-contact-control.is-pending {
+  width: 42px;
+  height: 42px;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .emergency-contact-control--header {
@@ -198,16 +208,24 @@
 
 @media (min-width: 1024px) {
   .emergency-contact-control--header {
-    display: none;
+    display: none !important;
   }
 
   .emergency-contact-control--tools {
     position: static;
-    display: inline-block;
+    display: inline-block !important;
   }
 }
 
 @media (max-width: 1023px) {
+  .emergency-contact-control--header {
+    display: inline-block !important;
+  }
+
+  .emergency-contact-control--tools {
+    display: none !important;
+  }
+
   .emergency-contact-popover {
     left: 50%;
   }
