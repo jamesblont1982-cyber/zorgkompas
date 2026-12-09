@@ -69,8 +69,6 @@ export function LindeGallery() {
         className="linde-gallery-carousel"
         aria-live={isPaused ? "polite" : "off"}
         aria-label="Fotocarrousel van De Linde"
-        onMouseEnter={() => setIsInteractionPaused(true)}
-        onMouseLeave={() => setIsInteractionPaused(false)}
         onFocusCapture={() => setIsInteractionPaused(true)}
         onBlurCapture={event => {
           if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
