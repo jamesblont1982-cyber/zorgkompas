@@ -85,6 +85,11 @@ export function LindeGallery() {
             onClick={() => setFullscreenIndex(activeIndex)}
             aria-label={`Open foto op volledig scherm: ${activeImage.caption}`}
           >
+            <span
+              className="linde-gallery-image-backdrop"
+              style={{ backgroundImage: `url(${activeImage.src})` }}
+              aria-hidden="true"
+            />
             <img
               src={activeImage.src}
               width={activeImage.width}
