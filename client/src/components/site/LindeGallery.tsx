@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, Pause, Play, X } from "lucide-react";
 import { locationGalleries } from "../../content/location-gallery";
 import "./LindeGallery.css";
 
@@ -8,7 +8,10 @@ const gallery = locationGalleries["de-linde"];
 export function LindeGallery() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [fullscreenIndex, setFullscreenIndex] = useState<number | null>(null);
+  const [isManuallyPaused, setIsManuallyPaused] = useState(false);
+  const [isInteractionPaused, setIsInteractionPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
+  const isPaused = isManuallyPaused || isInteractionPaused;
 
   const goTo = (index: number) => {
     setActiveIndex((index + gallery.images.length) % gallery.images.length);
@@ -25,6 +28,14 @@ export function LindeGallery() {
     touchStartX.current = null;
     if (Math.abs(distance) >= 45) goTo(activeIndex + (distance > 0 ? 1 : -1));
   };
+
+  useEffect(() => {
+    if (fullscreenIndex !== null || isPaused) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex(index => (index + 1) % gallery.images.length);
+    }, 2000);
+    return () => window.clearInterval(timer);
+  }, [fullscreenIndex, isPaused]);
 
   useEffect(() => {
     if (fullscreenIndex === null) return;
@@ -56,7 +67,16 @@ export function LindeGallery() {
       </p>
       <div
         className="linde-gallery-carousel"
-        aria-live="polite"
+        aria-live={isPaused ? "polite" : "off"}
+        aria-label="Fotocarrousel van De Linde"
+        onMouseEnter={() => setIsInteractionPaused(true)}
+        onMouseLeave={() => setIsInteractionPaused(false)}
+        onFocusCapture={() => setIsInteractionPaused(true)}
+        onBlurCapture={event => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setIsInteractionPaused(false);
+          }
+        }}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
@@ -99,6 +119,18 @@ export function LindeGallery() {
           aria-label="Volgende foto van De Linde"
         >
           <ChevronRight size={23} aria-hidden="true" />
+        </button>
+        <button
+          className="linde-gallery-control linde-gallery-control-toggle"
+          type="button"
+          aria-pressed={isManuallyPaused}
+          aria-label={isManuallyPaused ? "Foto’s automatisch afspelen" : "Fotocarrousel pauzeren"}
+          onClick={() => {
+            setIsManuallyPaused(paused => !paused);
+            setIsInteractionPaused(false);
+          }}
+        >
+          {isManuallyPaused ? <Play size={19} aria-hidden="true" /> : <Pause size={19} aria-hidden="true" />}
         </button>
       </div>
       <div className="linde-gallery-dots" role="tablist" aria-label="Foto’s van De Linde">

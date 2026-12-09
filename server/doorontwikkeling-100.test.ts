@@ -141,24 +141,25 @@ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
   ])("indexeert eigen nieuwe bodytekst: %s", (query, route) => {
     expect(search(query).some(hit => hit.href === route)).toBe(true);
   });
-  it("toont de negen aangeleverde De Linde-foto's in de afgesproken volgorde", () => {
+  it("toont de acht aangeleverde De Linde-foto's in de afgesproken volgorde", () => {
     const gallery = locationGalleries["de-linde"];
     const html = main("/locaties/de-linde");
-    expect(gallery.images).toHaveLength(9);
-    expect(new Set(gallery.images.map(image => image.src)).size).toBe(9);
+    expect(gallery.images).toHaveLength(8);
+    expect(new Set(gallery.images.map(image => image.src)).size).toBe(8);
     expect(gallery.images.map(image => image.caption)).toEqual([
       "Buitenaanzicht van De Linde",
       "Gezamenlijke woonkamer",
       "Keuken en eethoek",
       "Badkamer met wastafel en toilet",
-      "Slaapkamer 1",
-      "Zitruimte",
-      "Slaapkamer 2",
-      "Badkamer met douche",
-      "Slaapkamer onder het schuine dak",
+      "Slaapkamer 1 van de 3 kamers beneden",
+      "Zitruimte in een studio",
+      "Badkamer met douche voor een studio",
+      "Een studio: slaapkamer onder het schuine dak",
     ]);
     expect(html).toContain("Ontdek De Linde in Babberich");
     expect(html).toContain(gallery.images[0].src);
+    expect(html).toContain("Fotocarrousel pauzeren");
+    expect(html).not.toContain("07-slaapkamer-2.webp");
     expect(html).not.toContain("Tijdelijke voorbeeldfotografie");
     for (const image of gallery.images) {
       expect(image.alt).not.toMatch(/voorbeeldfoto|geen echte locatiefoto/i);
