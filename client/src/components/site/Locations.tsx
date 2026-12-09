@@ -7,6 +7,7 @@ import { locationPresentation } from "../../content/location-gallery";
 import { BabberichEnvironment } from "./BabberichEnvironment";
 import { ArnhemEnvironment } from "./ArnhemEnvironment";
 import { LocationGallery } from "./LocationGallery";
+import { LindeGallery } from "./LindeGallery";
 import "./LocationGallery.css";
 
 export { extraLocationSearchText } from "../../content/location-gallery";
@@ -134,7 +135,11 @@ export function LocationDetail({ location }: { location: Location }) {
 
   return (
     <>
-      <LocationGallery location={location} />
+      {location.id === "de-linde" ? (
+        <LindeGallery />
+      ) : (
+        <LocationGallery location={location} />
+      )}
       <section className="location-guidance" aria-labelledby={guidanceId}>
         <div className="location-guidance-heading">
           <div>
@@ -172,7 +177,11 @@ export function LocationDetail({ location }: { location: Location }) {
           </dl>
           <div className="location-room-questions">
             <h3>{roomQuestions.heading}</h3>
-            <p>{roomQuestions.text}</p>
+            <p>
+              {location.id === "de-linde"
+                ? "Wat is voor jou belangrijk aan je privéruimte? Welke voorzieningen zijn er en hoe zit het met bezoek? Dat zijn goede vragen om met ons te bespreken. De foto’s hierboven geven een indruk van de woonlocatie, maar bepalen niet welke ruimte of afspraken voor jou gelden."
+                : roomQuestions.text}
+            </p>
           </div>
         </section>
         <aside className="location-enquiry" aria-labelledby={enquiryId}>

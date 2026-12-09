@@ -141,24 +141,46 @@ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
   ])("indexeert eigen nieuwe bodytekst: %s", (query, route) => {
     expect(search(query).some(hit => hit.href === route)).toBe(true);
   });
-  it.each(["de-linde", "de-eik"] as const)(
-    "toont vier eerlijk gemarkeerde voorbeeldfoto's voor %s",
-    id => {
-      const gallery = locationGalleries[id];
-      const html = main(`/locaties/${id}`);
-      expect(gallery.images).toHaveLength(4);
-      expect(new Set(gallery.images.map(image => image.src)).size).toBe(4);
-      expect(html).toContain(locationGalleryNote);
-      for (const image of gallery.images) {
-        expect(image.alt).toMatch(/voorbeeldfoto.*geen echte locatiefoto/i);
-        expect(image.caption).toMatch(/voorbeeldfoto, geen foto/i);
-        expect(html).toContain(`src="${image.src}"`);
-        expect(html).toContain(
-          `width="${image.width}" height="${image.height}"`
-        );
-        expect(html).toContain(`href="${image.sourceHref}"`);
-        expect(html).toContain(`href="${image.licenseHref}"`);
-      }
+  it("toont de negen aangeleverde De Linde-foto's in de afgesproken volgorde", () => {
+    const gallery = locationGalleries["de-linde"];
+    const html = main("/locaties/de-linde");
+    expect(gallery.images).toHaveLength(9);
+    expect(new Set(gallery.images.map(image => image.src)).size).toBe(9);
+    expect(gallery.images.map(image => image.caption)).toEqual([
+      "Buitenaanzicht van De Linde",
+      "Gezamenlijke woonkamer",
+      "Keuken en eethoek",
+      "Badkamer met wastafel en toilet",
+      "Slaapkamer 1",
+      "Zitruimte",
+      "Slaapkamer 2",
+      "Badkamer met douche",
+      "Slaapkamer onder het schuine dak",
+    ]);
+    expect(html).toContain("Ontdek De Linde in Babberich");
+    expect(html).toContain(gallery.images[0].src);
+    expect(html).not.toContain("Tijdelijke voorbeeldfotografie");
+    for (const image of gallery.images) {
+      expect(image.alt).not.toMatch(/voorbeeldfoto|geen echte locatiefoto/i);
+      expect(image.src).toMatch(/\.webp$/);
     }
-  );
+  });
+
+  it("toont vier eerlijk gemarkeerde voorbeeldfoto's voor De Eik", () => {
+    const gallery = locationGalleries["de-eik"];
+    const html = main("/locaties/de-eik");
+    expect(gallery.images).toHaveLength(4);
+    expect(new Set(gallery.images.map(image => image.src)).size).toBe(4);
+    expect(html).toContain(locationGalleryNote);
+    for (const image of gallery.images) {
+      expect(image.alt).toMatch(/voorbeeldfoto.*geen echte locatiefoto/i);
+      expect(image.caption).toMatch(/voorbeeldfoto, geen foto/i);
+      expect(html).toContain(`src="${image.src}"`);
+      expect(html).toContain(
+        `width="${image.width}" height="${image.height}"`
+      );
+      expect(html).toContain(`href="${image.sourceHref}"`);
+      expect(html).toContain(`href="${image.licenseHref}"`);
+    }
+  });
 });

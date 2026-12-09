@@ -1,0 +1,230 @@
+.linde-gallery {
+  margin: 0 0 44px;
+  padding: 0 0 44px;
+  border-bottom: 1px solid var(--line);
+}
+
+.linde-gallery-heading {
+  margin-bottom: 14px;
+}
+
+.linde-gallery-heading h2 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 38px);
+}
+
+.linde-gallery-intro {
+  max-width: 850px;
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.linde-gallery-carousel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #d7dfda;
+  border-radius: 8px 8px 28px 8px;
+  background: #eef1ec;
+  touch-action: pan-y;
+}
+
+.linde-gallery-slide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.linde-gallery-image-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.linde-gallery-image-button img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(72vh, 760px);
+  object-fit: contain;
+  background: #eef1ec;
+}
+
+.linde-gallery-fullscreen-hint {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: rgba(20, 50, 55, 0.82);
+  color: #fff;
+}
+
+.linde-gallery-image-button:focus-visible,
+.linde-gallery-control:focus-visible,
+.linde-gallery-dot:focus-visible,
+.linde-gallery-lightbox-close:focus-visible {
+  outline: 3px solid #e39b42;
+  outline-offset: 3px;
+}
+
+.linde-gallery-caption {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 18px 17px;
+  background: #fff;
+  color: #385864;
+  line-height: 1.55;
+}
+
+.linde-gallery-caption small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.linde-gallery-control {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 50%;
+  background: rgba(20, 50, 55, 0.84);
+  color: #fff;
+  transform: translateY(-50%);
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.linde-gallery-control:hover {
+  background: #287671;
+  transform: translateY(-50%) scale(1.04);
+}
+
+.linde-gallery-control-prev {
+  left: 18px;
+}
+
+.linde-gallery-control-next {
+  right: 18px;
+}
+
+.linde-gallery-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.linde-gallery-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #b8c8c3;
+  transition: width 180ms ease, background 180ms ease;
+}
+
+.linde-gallery-dot.is-active {
+  width: 24px;
+  border-radius: 999px;
+  background: #287671;
+}
+
+.linde-gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px 28px;
+  background: rgba(9, 25, 30, 0.94);
+}
+
+.linde-gallery-lightbox img {
+  display: block;
+  width: auto;
+  max-width: min(94vw, 1400px);
+  height: auto;
+  max-height: 84vh;
+  object-fit: contain;
+}
+
+.linde-gallery-lightbox p {
+  position: absolute;
+  bottom: 12px;
+  left: 24px;
+  right: 24px;
+  margin: 0;
+  color: #fff;
+  text-align: center;
+  font-size: 13px;
+}
+
+.linde-gallery-lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(20, 50, 55, 0.84);
+  color: #fff;
+}
+
+@media (max-width: 680px) {
+  .linde-gallery {
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+  }
+
+  .linde-gallery-intro {
+    font-size: 15px;
+  }
+
+  .linde-gallery-image-button img {
+    max-height: none;
+  }
+
+  .linde-gallery-control {
+    width: 36px;
+    height: 36px;
+  }
+
+  .linde-gallery-control-prev {
+    left: 9px;
+  }
+
+  .linde-gallery-control-next {
+    right: 9px;
+  }
+
+  .linde-gallery-fullscreen-hint {
+    right: 12px;
+    bottom: 12px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .linde-gallery-lightbox {
+    padding-inline: 10px;
+  }
+}

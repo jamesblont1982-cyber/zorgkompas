@@ -95,15 +95,132 @@ function exampleForLocation(
   };
 }
 
+const lindePhotos: LocationGalleryImage[] = [
+  {
+    id: "linde-buitenaanzicht",
+    src: "/images/locations/de-linde/01-buitenaanzicht.webp",
+    width: 1672,
+    height: 941,
+    alt: "Buitenaanzicht van woonlocatie De Linde in Babberich in de avond",
+    caption: "Buitenaanzicht van De Linde",
+    author: "Aangeleverd door Zorgkompas Groep",
+    sourceHref: "",
+    license: "",
+    licenseHref: "",
+  },
+  {
+    id: "linde-woonkamer",
+    src: "/images/locations/de-linde/02-woonkamer.webp",
+    width: 1448,
+    height: 1086,
+    alt: "Gezamenlijke woonkamer van De Linde met zithoek en eettafel",
+    caption: "Gezamenlijke woonkamer",
+    author: "Aangeleverd door Zorgkompas Groep",
+    sourceHref: "",
+    license: "",
+    licenseHref: "",
+  },
+  {
+    id: "linde-keuken-eethoek",
+    src: "/images/locations/de-linde/03-keuken-eethoek.webp",
+    width: 1448,
+    height: 1086,
+    alt: "Keuken en eethoek van De Linde",
+    caption: "Keuken en eethoek",
+    author: "Aangeleverd door Zorgkompas Groep",
+    sourceHref: "",
+    license: "",
+    licenseHref: "",
+  },
+  {
+    id: "linde-badkamer-wastafel-toilet",
+    src: "/images/locations/de-linde/04-badkamer-wastafel-toilet.webp",
+    width: 1086,
+    height: 1448,
+    alt: "Badkamer van De Linde met wastafel en toilet",
+    caption: "Badkamer met wastafel en toilet",
+    author: "Aangeleverd door Zorgkompas Groep",
+    sourceHref: "",
+    license: "",
+    licenseHref: "",
+  },
+  {
+    id: "linde-slaapkamer-1",
+    src: "/images/locations/de-linde/05-slaapkamer-1.webp",
+    width: 1086,
+    height: 1448,
+    alt: "Slaapkamer 1 in De Linde met bed, bureau en kledingkast",
+    caption: "Slaapkamer 1",
+    author: "Aangeleverd door Zorgkompas Groep",
+    sourceHref: "",
+    license: "",
+    licenseHref: "",
+  },
+  {
+    id: "linde-zitruimte",
+    src: "/images/locations/de-linde/06-zitruimte.webp",
+    width: 1086,
+    height: 1448,
+    alt: "Zitruimte in De Linde met fauteuils en een kleine tafel",
+    caption: "Zitruimte",
+    author: "Aangeleverd door Zorgkompas Groep",
+    sourceHref: "",
+    license: "",
+    licenseHref: "",
+  },
+  {
+    id: "linde-slaapkamer-2",
+    src: "/images/locations/de-linde/07-slaapkamer-2.webp",
+    width: 1086,
+    height: 1448,
+    alt: "Slaapkamer 2 in De Linde met bed, raam en kledingkast",
+    caption: "Slaapkamer 2",
+    author: "Aangeleverd door Zorgkompas Groep",
+    sourceHref: "",
+    license: "",
+    licenseHref: "",
+  },
+  {
+    id: "linde-badkamer-douche",
+    src: "/images/locations/de-linde/08-badkamer-douche.webp",
+    width: 1086,
+    height: 1448,
+    alt: "Badkamer van De Linde met wastafel en glazen douche",
+    caption: "Badkamer met douche",
+    author: "Aangeleverd door Zorgkompas Groep",
+    sourceHref: "",
+    license: "",
+    licenseHref: "",
+  },
+  {
+    id: "linde-slaapkamer-schuine-dak",
+    src: "/images/locations/de-linde/09-slaapkamer-schuine-dak.webp",
+    width: 1086,
+    height: 1448,
+    alt: "Slaapkamer van De Linde onder het schuine dak met dakraam",
+    caption: "Slaapkamer onder het schuine dak",
+    author: "Aangeleverd door Zorgkompas Groep",
+    sourceHref: "",
+    license: "",
+    licenseHref: "",
+  },
+];
+
 export const locationGalleries: Record<
   LocationId,
-  { layout: "landscape" | "portrait"; images: LocationGalleryImage[] }
+  {
+    layout: "landscape" | "portrait";
+    images: LocationGalleryImage[];
+    title?: string;
+    intro?: string;
+  }
 > = {
   "de-linde": {
     layout: "landscape",
-    images: (["lightLounge", "kitchen", "bedroom", "dining"] as const).map(
-      key => exampleForLocation(key, "De Linde")
-    ),
+    title: "Ontdek De Linde in Babberich",
+    intro:
+      "Neem een kijkje in onze woonlocatie De Linde. Een huiselijke woonomgeving waar jongeren begeleiding, structuur en persoonlijke aandacht krijgen en kunnen werken aan hun ontwikkeling.",
+    images: lindePhotos,
   },
   "de-eik": {
     layout: "portrait",
