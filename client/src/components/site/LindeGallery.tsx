@@ -92,10 +92,15 @@ export function LindeGallery() {
             />
             <img
               src={activeImage.src}
+              srcSet={activeImage.mobileSrc
+                ? `${activeImage.mobileSrc} ${activeImage.mobileWidth ?? 768}w, ${activeImage.src} ${activeImage.width}w`
+                : undefined}
+              sizes="(max-width: 680px) calc(100vw - 32px), 100vw"
               width={activeImage.width}
               height={activeImage.height}
               alt={activeImage.alt}
               loading={activeIndex === 0 ? "eager" : "lazy"}
+              fetchPriority={activeIndex === 0 ? "high" : "auto"}
               decoding="async"
             />
             <span className="linde-gallery-fullscreen-hint" aria-hidden="true">

@@ -249,6 +249,10 @@
     height: 34px;
   }
 
+  .linde-gallery-image-backdrop {
+    display: none;
+  }
+
   .linde-gallery-lightbox {
     padding-inline: 10px;
   }

@@ -5,6 +5,8 @@ type LocationId = Woonlocatie["id"];
 export type LocationGalleryImage = {
   id: string;
   src: string;
+  mobileSrc?: string;
+  mobileWidth?: number;
   width: number;
   height: number;
   alt: string;
@@ -99,6 +101,8 @@ const lindePhotos: LocationGalleryImage[] = [
   {
     id: "linde-buitenaanzicht",
     src: "/images/locations/de-linde/01-buitenaanzicht.webp",
+    mobileSrc: "/images/locations/de-linde/01-buitenaanzicht-mobile.webp",
+    mobileWidth: 768,
     width: 1672,
     height: 941,
     alt: "Buitenaanzicht van woonlocatie De Linde in Babberich in de avond",
@@ -111,6 +115,8 @@ const lindePhotos: LocationGalleryImage[] = [
   {
     id: "linde-woonkamer",
     src: "/images/locations/de-linde/02-woonkamer.webp",
+    mobileSrc: "/images/locations/de-linde/02-woonkamer-mobile.webp",
+    mobileWidth: 768,
     width: 1448,
     height: 1086,
     alt: "Gezamenlijke woonkamer van De Linde met zithoek en eettafel",
@@ -123,6 +129,8 @@ const lindePhotos: LocationGalleryImage[] = [
   {
     id: "linde-keuken-eethoek",
     src: "/images/locations/de-linde/03-keuken-eethoek.webp",
+    mobileSrc: "/images/locations/de-linde/03-keuken-eethoek-mobile.webp",
+    mobileWidth: 768,
     width: 1448,
     height: 1086,
     alt: "Keuken en eethoek van De Linde",
@@ -135,6 +143,8 @@ const lindePhotos: LocationGalleryImage[] = [
   {
     id: "linde-badkamer-wastafel-toilet",
     src: "/images/locations/de-linde/04-badkamer-wastafel-toilet.webp",
+    mobileSrc: "/images/locations/de-linde/04-badkamer-wastafel-toilet-mobile.webp",
+    mobileWidth: 576,
     width: 1086,
     height: 1448,
     alt: "Badkamer van De Linde met wastafel en toilet",
@@ -147,6 +157,8 @@ const lindePhotos: LocationGalleryImage[] = [
   {
     id: "linde-slaapkamer-1",
     src: "/images/locations/de-linde/05-slaapkamer-1.webp",
+    mobileSrc: "/images/locations/de-linde/05-slaapkamer-1-mobile.webp",
+    mobileWidth: 576,
     width: 1086,
     height: 1448,
     alt: "Slaapkamer 1 van de drie kamers beneden in De Linde met bed, bureau en kledingkast",
@@ -159,6 +171,8 @@ const lindePhotos: LocationGalleryImage[] = [
   {
     id: "linde-zitruimte",
     src: "/images/locations/de-linde/06-zitruimte.webp",
+    mobileSrc: "/images/locations/de-linde/06-zitruimte-mobile.webp",
+    mobileWidth: 576,
     width: 1086,
     height: 1448,
     alt: "Zitruimte als onderdeel van een studio in De Linde met fauteuils en een kleine tafel",
@@ -171,6 +185,8 @@ const lindePhotos: LocationGalleryImage[] = [
   {
     id: "linde-badkamer-douche",
     src: "/images/locations/de-linde/08-badkamer-douche.webp",
+    mobileSrc: "/images/locations/de-linde/08-badkamer-douche-mobile.webp",
+    mobileWidth: 576,
     width: 1086,
     height: 1448,
     alt: "Badkamer voor een studio in De Linde met wastafel en glazen douche",
@@ -183,6 +199,8 @@ const lindePhotos: LocationGalleryImage[] = [
   {
     id: "linde-slaapkamer-schuine-dak",
     src: "/images/locations/de-linde/09-slaapkamer-schuine-dak.webp",
+    mobileSrc: "/images/locations/de-linde/09-slaapkamer-schuine-dak-mobile.webp",
+    mobileWidth: 576,
     width: 1086,
     height: 1448,
     alt: "Een van de studio’s van De Linde met slaapkamer onder het schuine dak en dakraam",
