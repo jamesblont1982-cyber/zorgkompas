@@ -425,6 +425,24 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
     mededelingen: "Mededelingen",
     contacten: "Interne contacten",
   };
+  const documentLibrary = portalPart === "overview" || portalPart === "documenten" ? <DocumentsLibrary
+    section="documenten"
+    allowedCategories={["Protocollen", "Werkinstructies", "Veiligheid en BHV", "Formulieren", "Personeelsinformatie", "Kwaliteit en HKZ"]}
+  /> : portalPart === "medicatie" ? <DocumentsLibrary
+    section="medicatie"
+    title="Medicatieprotocollen en afspraken"
+    eyebrow="Beveiligde medicatiebibliotheek"
+    intro="Medicatiebeleid en werkinstructies voor bevoegde medewerkers. Cliëntgebonden formulieren en registraties staan hier niet tussen."
+    allowedCategories={["Medicatie"]}
+  /> : portalPart === "opleidingen" ? <DocumentsLibrary
+    section="opleidingen"
+    title="Opleidings- en scholingsbeleid"
+    eyebrow="Leren en ontwikkelen"
+    intro="Algemene informatie over scholing en opleiding voor medewerkers. Individuele certificaten en bewijsstukken blijven gekoppeld aan de eigen medewerker."
+    allowedCategories={["Personeelsinformatie"]}
+    categoryLabels={{ Personeelsinformatie: "Opleidingen" }}
+    titleKeywords={["opleiding", "scholing"]}
+  /> : null;
   return (
     <div className="employee-portal-shell" data-portal-part={portalPart}>
       <div className="employee-portal-shell-heading">
@@ -459,6 +477,8 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
           <h2>{partTitles[portalPart]}</h2>
         </div>
       )}
+
+      {documentLibrary}
 
       <section className="employee-portal-quick-links" aria-labelledby="parts-title">
         <div className="employee-portal-section-heading">
@@ -651,29 +671,6 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
           )}
         </section>}
       </div>}
-
-      {portalPart === "documenten" && <DocumentsLibrary
-        section="documenten"
-        allowedCategories={["Protocollen", "Werkinstructies", "Veiligheid en BHV", "Formulieren", "Personeelsinformatie", "Kwaliteit en HKZ"]}
-      />}
-
-      {portalPart === "medicatie" && <DocumentsLibrary
-        section="medicatie"
-        title="Medicatieprotocollen en afspraken"
-        eyebrow="Beveiligde medicatiebibliotheek"
-        intro="Medicatiebeleid en werkinstructies voor bevoegde medewerkers. Cliëntgebonden formulieren en registraties staan hier niet tussen."
-        allowedCategories={["Medicatie"]}
-      />}
-
-      {portalPart === "opleidingen" && <DocumentsLibrary
-        section="opleidingen"
-        title="Opleidings- en scholingsbeleid"
-        eyebrow="Leren en ontwikkelen"
-        intro="Algemene informatie over scholing en opleiding voor medewerkers. Individuele certificaten en bewijsstukken blijven gekoppeld aan de eigen medewerker."
-        allowedCategories={["Personeelsinformatie"]}
-        categoryLabels={{ Personeelsinformatie: "Opleidingen" }}
-        titleKeywords={["opleiding", "scholing"]}
-      />}
 
       {isAdmin && portalPart === "overview" && <AdminPanel />}
 
