@@ -11,9 +11,15 @@ export function CookieBanner() {
 
   useEffect(() => {
     try {
-      setVisible(
-        window.sessionStorage.getItem(COOKIE_BANNER_STORAGE_KEY) !== "understood"
-      );
+      const storedConsent = window.localStorage.getItem(COOKIE_BANNER_STORAGE_KEY);
+      const sessionConsent = window.sessionStorage.getItem(COOKIE_BANNER_STORAGE_KEY);
+
+      // Bewaar ook een eerder gegeven keuze uit de oude sessie-opslag blijvend.
+      if (storedConsent !== "understood" && sessionConsent === "understood") {
+        window.localStorage.setItem(COOKIE_BANNER_STORAGE_KEY, "understood");
+      }
+
+      setVisible(storedConsent !== "understood" && sessionConsent !== "understood");
     } catch {
       // Toon de informatie alsnog wanneer opslag niet beschikbaar is.
       setVisible(true);
@@ -23,7 +29,7 @@ export function CookieBanner() {
   const dismiss = () => {
     if (isDismissing) return;
     try {
-      window.sessionStorage.setItem(COOKIE_BANNER_STORAGE_KEY, "understood");
+      window.localStorage.setItem(COOKIE_BANNER_STORAGE_KEY, "understood");
     } catch {
       // De banner mag ook zonder opslag sluiten.
     }

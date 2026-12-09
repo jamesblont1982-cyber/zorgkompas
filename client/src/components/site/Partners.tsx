@@ -26,7 +26,7 @@ export function PartnersSection() {
                     width={partner.width}
                     height={partner.height}
                     alt={duplicate ? "" : partner.name}
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                   />
                 </li>

@@ -4,6 +4,7 @@ import type { TrpcContext } from "./_core/context";
 import { appRouter } from "./routers";
 import { render, renderSitemap } from "../client/src/entry-server";
 import { isPortalAdmin, isPortalOwnerAdmin, resolvePortalAccess } from "./portalAccess";
+import { getPortalDocumentSection } from "../shared/portal";
 
 type TestUser = NonNullable<TrpcContext["user"]>;
 
@@ -317,5 +318,13 @@ describe("employee portal route and authorization", () => {
     const routerSource = readFileSync("server/routers.ts", "utf8");
     expect(routerSource).toContain("isPortalOwnerAdmin(ctx.user)");
     expect(routerSource).toContain("Alleen de hoofdbeheerder kan beheerdersrechten toekennen");
+  });
+
+  it("routes uploaded documents to the same portal section shown to employees", () => {
+    expect(getPortalDocumentSection("Medicatie", "Medicatieprotocol")).toBe("medicatie");
+    expect(getPortalDocumentSection("Personeelsinformatie", "Scholing en opleiding")).toBe("opleidingen");
+    expect(getPortalDocumentSection("Personeelsinformatie", "Personeelshandboek")).toBe("documenten");
+    expect(getPortalDocumentSection("Formulieren", "Aanvraagformulier")).toBe("documenten");
+    expect(portalSource).toContain("Na publicatie verschijnt dit document automatisch in de tegel");
   });
 });

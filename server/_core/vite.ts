@@ -176,7 +176,20 @@ export function serveStatic(app: Express) {
   });
 
   app.get(["/sitemap.xml", "/robots.txt", "/index.html"], handler);
-  // Assets remain static. Directory indexes may not bypass SSR at '/'.
-  app.use(express.static(distPath, { index: false, redirect: false }));
+  // Assets remain static. Hashed build assets are immutable; public images use
+  // a shorter cache because their URLs are intentionally stable and may be
+  // replaced without a new Vite hash.
+  app.use(express.static(distPath, {
+    index: false,
+    redirect: false,
+    setHeaders: (res, filePath) => {
+      const normalizedPath = filePath.replaceAll(path.sep, "/");
+      if (normalizedPath.includes("/assets/")) {
+        res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      } else if (normalizedPath.includes("/images/") || normalizedPath.includes("/official/")) {
+        res.setHeader("Cache-Control", "public, max-age=86400");
+      }
+    },
+  }));
   app.use(handler);
 }
