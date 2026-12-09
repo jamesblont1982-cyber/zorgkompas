@@ -425,7 +425,7 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
     mededelingen: "Mededelingen",
     contacten: "Interne contacten",
   };
-  const documentLibrary = portalPart === "overview" || portalPart === "documenten" ? <DocumentsLibrary
+  const documentLibrary = portalPart === "documenten" ? <DocumentsLibrary
     section="documenten"
     allowedCategories={["Protocollen", "Werkinstructies", "Veiligheid en BHV", "Formulieren", "Personeelsinformatie", "Kwaliteit en HKZ"]}
   /> : portalPart === "medicatie" ? <DocumentsLibrary
