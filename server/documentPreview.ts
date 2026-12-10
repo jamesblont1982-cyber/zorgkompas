@@ -3,6 +3,7 @@ import { promisify } from "node:util";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import type { PortalDocument } from "../drizzle/schema";
 import { storageGetSignedUrl } from "./storage";
 
@@ -44,9 +45,13 @@ export async function createPortalDocumentPreview(document: PortalDocument) {
   try {
     await writeFile(sourcePath, sourceBytes, { mode: 0o600 });
     await execFileAsync("libreoffice", [
+      `-env:UserInstallation=${pathToFileURL(join(directory, "libreoffice-profile")).href}`,
       "--headless",
+      "--norestore",
+      "--nolockcheck",
+      "--nofirststartwizard",
       "--convert-to",
-      "pdf",
+      "pdf:writer_pdf_Export",
       "--outdir",
       directory,
       sourcePath,
