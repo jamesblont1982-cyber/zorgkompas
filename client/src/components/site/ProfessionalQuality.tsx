@@ -7,7 +7,7 @@ import {
   professionalsContent as professional,
   qualityContent as quality,
 } from "../../content/professional-quality";
-import { DownloadLibrary, FactsheetLink } from "./Downloads";
+import { FactsheetLink } from "./Downloads";
 import { ContactMethods } from "./Contact";
 import "./ProfessionalQuality.css";
 
@@ -366,11 +366,6 @@ export function ProfessionalsContent() {
           </div>
         </dl>
         <p className="zk-pq-note">{professional.documents.registrationNote}</p>
-        <h3 className="zk-pq-subheading">
-          {professional.documents.downloadsTitle}
-        </h3>
-        <p>{professional.documents.downloadsText}</p>
-        <DownloadLibrary />
         <p className="zk-pq-note">{professional.documents.qualityNote}</p>
         <h3 className="zk-pq-subheading">
           {professional.documents.statusTitle}

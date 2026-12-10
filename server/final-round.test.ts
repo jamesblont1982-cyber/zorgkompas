@@ -165,7 +165,6 @@ describe("targeted publication preparation without publication", () => {
     for (const text of [
       "Welke informatie en documenten zijn er?",
       "Openbaar op deze website",
-      "De aanmeldfactsheet (PDF en bewerkbare ODT-bron) is openbaar beschikbaar",
       "Informatie en route-uitleg",
       "geen formeel kwaliteitscertificaat of eigen beleidsregeling",
       "Niet openbaar gepubliceerd",
@@ -175,6 +174,8 @@ describe("targeted publication preparation without publication", () => {
     expect(documents).not.toMatch(
       /HKZ-gecertificeerd|aangesloten bij Klachtenportaal Zorg|eigen meldcode is openbaar beschikbaar/
     );
+    expect(documents).not.toContain('class="zk-document"');
+    expect(documents).not.toContain("Aanmeldfactsheet Zorgkompas Groep");
     // The rich component replaces the old three-card block; no duplicated topics.
     expect(html).not.toContain('class="topic-grid"');
   });
