@@ -194,6 +194,30 @@ export function ProfessionalsContent() {
       </section>
 
       <section
+        className="zk-pq-section zk-pq-crisis"
+        id="professionals-crisiskamer"
+        aria-labelledby="professionals-crisiskamer-heading"
+      >
+        <span className="zk-pq-eyebrow">{professional.crisisRoom.eyebrow}</span>
+        <div className="zk-pq-crisis-layout">
+          <div>
+            <h2 id="professionals-crisiskamer-heading">
+              {professional.crisisRoom.heading}
+            </h2>
+            <p>{professional.crisisRoom.text}</p>
+            <p className="zk-pq-note">{professional.crisisRoom.note}</p>
+          </div>
+          <Link
+            href={professional.crisisRoom.href}
+            className="button button-teal zk-pq-crisis-action"
+          >
+            {professional.crisisRoom.linkLabel}
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
+      <section
         className="zk-pq-section"
         id="professionals-voorbereiden"
         aria-labelledby="professionals-voorbereiden-heading"

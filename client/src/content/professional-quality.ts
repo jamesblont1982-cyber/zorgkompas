@@ -34,6 +34,7 @@ export const professionalsContent = {
   overviewLabel: "Snel naar het onderwerp",
   overview: [
     { id: "professionals-aanbod", label: "Aanbod & matching" },
+    { id: "professionals-crisiskamer", label: "Crisiskamer De Linde" },
     { id: "professionals-voorbereiden", label: "Eerste overleg" },
     { id: "professionals-voor-start", label: "Vóór de start" },
     { id: "professionals-plan", label: "Plan & netwerk" },
@@ -75,6 +76,14 @@ export const professionalsContent = {
       note: "De leeftijdsgroep en het aanbod zijn het vertrekpunt; een eerste overleg is geen toelatingsbesluit. Specifieke passendheidsgrenzen en actuele mogelijkheden worden in het overleg afgestemd.",
       linkLabel: "Vergelijk de woonlocaties",
     },
+  },
+  crisisRoom: {
+    eyebrow: "Tijdelijke opvang bij een crisissituatie",
+    heading: "Eén afzonderlijke crisiskamer op De Linde",
+    text: "Zorgkompas Groep beschikt op locatie De Linde over één afzonderlijke crisiskamer. Deze kan worden ingezet voor jongeren die zich in een acute crisissituatie bevinden of tijdelijk een veilige opvangplek nodig hebben na een crisis. Gemeenten en verwijzers kunnen rechtstreeks contact opnemen om de mogelijkheden voor een crisisplaatsing te bespreken.",
+    note: "Plaatsing hangt af van de hulpvraag, passendheid en actuele beschikbaarheid. Een contactmoment geeft geen garantie op directe plaatsing.",
+    linkLabel: "Informeer naar crisisplaatsing",
+    href: "/contact#contact-vraag",
   },
   preparation: {
     eyebrow: "Een korte eerste verkenning",

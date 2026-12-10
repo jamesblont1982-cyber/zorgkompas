@@ -327,6 +327,29 @@
   max-width: 90ch;
 }
 
+.zk-pq .zk-pq-crisis {
+  padding: clamp(24px, 3.5vw, 38px);
+  background: var(--cream);
+  border-top: 3px solid var(--teal-dark);
+}
+
+.zk-pq .zk-pq-crisis-layout {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.zk-pq .zk-pq-crisis-layout h2 {
+  margin-bottom: 14px;
+}
+
+.zk-pq .zk-pq-crisis-action {
+  flex: 0 0 auto;
+  min-height: 48px;
+  white-space: nowrap;
+}
+
 .zk-pq .zk-pq-checklist {
   display: grid;
   gap: 12px;
@@ -653,6 +676,16 @@
 
   .zk-pq .zk-pq-highlight {
     padding: 20px;
+  }
+
+  .zk-pq .zk-pq-crisis-layout {
+    display: block;
+  }
+
+  .zk-pq .zk-pq-crisis-action {
+    width: 100%;
+    margin-top: 22px;
+    white-space: normal;
   }
 
   .zk-pq .zk-pq-transparency {

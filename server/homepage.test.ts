@@ -449,4 +449,32 @@ describe("compact homepage", () => {
       expect(text(links[0][2])).toBe(label);
     }
   });
+
+
+  it("publishes one cautious crisis-room option for referrers and preserves funding clarity", () => {
+    const html = main(markup("/voor-verwijzers"));
+    expect(html.match(/id="professionals-crisiskamer"/g)).toHaveLength(1);
+    expect(html).toContain(
+      "Zorgkompas Groep beschikt op locatie De Linde over één afzonderlijke crisiskamer."
+    );
+    expect(html).toContain(
+      "acute crisissituatie bevinden of tijdelijk een veilige opvangplek nodig hebben na een crisis"
+    );
+    expect(html).toContain(
+      "Gemeenten en verwijzers kunnen rechtstreeks contact opnemen om de mogelijkheden voor een crisisplaatsing te bespreken."
+    );
+    expect(html).toContain(
+      "Plaatsing hangt af van de hulpvraag, passendheid en actuele beschikbaarheid."
+    );
+    expect(html).toContain('href="/contact#contact-vraag"');
+    expect(html).toContain("Informeer naar crisisplaatsing");
+    expect(html).not.toContain("crisisafdeling");
+    expect(html).not.toContain("directe beschikbaarheid");
+    expect(html).toContain("heeft op dit moment nog geen gemeentelijke contracten afgesloten");
+    expect(html).toContain("toekomstige samenwerkingsmogelijkheden");
+    expect(html).toContain("Iedere aanvraag wordt afzonderlijk beoordeeld");
+    expect(html).toContain("Tarieven en aanvullende productinformatie verstrekken wij uitsluitend op aanvraag");
+    expect(pages["/voor-verwijzers"].faq).toHaveLength(3);
+    expect(pages["/voor-verwijzers"].faq!.length).toBeLessThanOrEqual(7);
+  });
 });
