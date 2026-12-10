@@ -9,11 +9,13 @@
 .site-header .nav-portal-link {
   min-height: 44px;
   padding: 10px 15px;
+  flex: none;
   background: var(--mint);
   color: var(--navy);
-  border: 1px solid rgba(18, 59, 99, 0.08);
+  border: 1px solid rgba(18, 59, 99, 0.14);
   border-radius: 8px;
   font-weight: 700;
+  box-shadow: 0 4px 12px rgba(18, 59, 99, 0.1);
 }
 
 .site-header .nav-portal-link:hover,
@@ -21,6 +23,7 @@
 .site-header .nav-portal-link.is-active {
   background: var(--teal);
   color: var(--navy);
+  border-color: var(--teal);
 }
 
 .site-header .nav-trigger-primary:hover,
