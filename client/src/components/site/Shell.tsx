@@ -272,6 +272,9 @@ export function Header() {
     setActiveGroup(null);
     if (headerRef.current) delete headerRef.current.dataset.hoverGroup;
   };
+  const setScrollHidden = (hidden: boolean) => {
+    headerRef.current?.classList.toggle("is-scroll-hidden", hidden);
+  };
 
   const handleNavigationClick = (
     event: React.MouseEvent<HTMLAnchorElement>
@@ -307,8 +310,33 @@ export function Header() {
   useEffect(() => {
     setOpen(false);
     setActiveGroup(null);
+    setScrollHidden(false);
+    if (headerRef.current) headerRef.current.dataset.lastScrollY = String(window.scrollY);
     return cancelMainFocus;
   }, [location]);
+
+  useEffect(() => {
+    // Keep the homepage header stable; auto-hide is most useful on longer subpages.
+    if (location === "/") return;
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      const previousScrollY = Number(headerRef.current?.dataset.lastScrollY ?? currentScrollY);
+      const scrollDelta = currentScrollY - previousScrollY;
+      if (headerRef.current) headerRef.current.dataset.lastScrollY = String(currentScrollY);
+
+      if (currentScrollY <= 8 || open || activeGroup) {
+        setScrollHidden(false);
+      } else if (scrollDelta > 8) {
+        setScrollHidden(true);
+      } else if (scrollDelta < -8) {
+        setScrollHidden(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [location, open, activeGroup]);
 
   useEffect(() => {
     const close = (event: KeyboardEvent) => {
@@ -354,6 +382,8 @@ export function Header() {
     <header
       className="site-header"
       ref={headerRef}
+      onPointerEnter={() => setScrollHidden(false)}
+      onFocusCapture={() => setScrollHidden(false)}
       onBlur={event => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
           closeNavigation();

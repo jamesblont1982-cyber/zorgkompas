@@ -1,5 +1,5 @@
 import { ArrowUpRight, ChevronRight, Compass, ShieldCheck } from "lucide-react";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { robotsDirectives } from "@shared/indexing";
 import { Footer, Header } from "../components/site/Shell";
@@ -7,8 +7,6 @@ import { CookieBanner } from "../components/site/CookieBanner";
 import { useRouteFocus } from "../components/site/useRouteFocus";
 import { VacancyCards } from "../components/site/Vacancies";
 import { HomeRenewal } from "../components/site/HomeRenewal";
-import { AccessibilityTools } from "../components/accessibility/AccessibilityTools";
-import { ZorgkompasAssistant } from "../components/assistant/ZorgkompasAssistant";
 import { SiteSearch } from "../components/search/SiteSearch";
 import {
   EighteenContent,
@@ -127,6 +125,22 @@ function ContactBanner({ path = "/" }: { path?: string }) {
 
 function HomePage() {
   return <HomeRenewal />;
+}
+
+function DeferredAccessibilityTools({ path }: { path: string }) {
+  const [Component, setComponent] = useState<React.ComponentType<{ path: string }> | null>(null);
+  useEffect(() => {
+    void import("../components/accessibility/AccessibilityTools").then(module => setComponent(() => module.AccessibilityTools));
+  }, []);
+  return Component ? <Component path={path} /> : <span className="sr-only">Leesstand</span>;
+}
+
+function DeferredAssistant() {
+  const [Component, setComponent] = useState<React.ComponentType | null>(null);
+  useEffect(() => {
+    void import("../components/assistant/ZorgkompasAssistant").then(module => setComponent(() => module.ZorgkompasAssistant));
+  }, []);
+  return Component ? <Component /> : null;
 }
 
 function TopicCards({ topics }: { topics: Topic[] }) {
@@ -448,14 +462,14 @@ export default function Home() {
   return (
     <div className="site-shell">
       <Header />
-      <AccessibilityTools path={path} />
+      <DeferredAccessibilityTools path={path} />
       {path === "/" ? (
         <HomePage />
       ) : (
         <Subpage key={path} page={page} path={path} />
       )}
       <Footer />
-      <ZorgkompasAssistant />
+      <DeferredAssistant />
       <CookieBanner />
     </div>
   );

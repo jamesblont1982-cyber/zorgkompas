@@ -1,5 +1,6 @@
 import "dotenv/config";
 import express from "express";
+import compression from "compression";
 import { createServer } from "http";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
@@ -13,6 +14,12 @@ import { rejectContactPost } from "../contactFallback";
 async function startServer() {
   const app = express();
   const server = createServer(app);
+  // Prefer Brotli, fall back to gzip, and leave already-compressed media alone.
+  // Hashed static assets still keep their immutable cache headers in serveStatic.
+  app.use(compression({
+    threshold: 1024,
+    brotli: {},
+  }));
   app.use(createIndexingMiddleware(process.env.NODE_ENV === "production"));
   // Reject native contact submissions before their bodies can be parsed.
   app.post("/contact", rejectContactPost);

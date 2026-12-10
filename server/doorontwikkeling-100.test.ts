@@ -141,25 +141,28 @@ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
   ])("indexeert eigen nieuwe bodytekst: %s", (query, route) => {
     expect(search(query).some(hit => hit.href === route)).toBe(true);
   });
-  it("toont de acht aangeleverde De Linde-foto's in de afgesproken volgorde", () => {
+  it("toont de zes afgesproken De Linde-foto's zonder badkamerfoto's in de afgesproken volgorde", () => {
     const gallery = locationGalleries["de-linde"];
     const html = main("/locaties/de-linde");
-    expect(gallery.images).toHaveLength(8);
-    expect(new Set(gallery.images.map(image => image.src)).size).toBe(8);
+    expect(gallery.images).toHaveLength(6);
+    expect(new Set(gallery.images.map(image => image.src)).size).toBe(6);
     expect(gallery.images.map(image => image.caption)).toEqual([
       "Buitenaanzicht van De Linde",
-      "Gezamenlijke woonkamer",
-      "Keuken en eethoek",
-      "Badkamer met wastafel en toilet",
-      "Slaapkamer 1 van de 3 kamers beneden",
-      "Zitruimte in een studio",
-      "Badkamer met douche voor een studio",
-      "Een studio: slaapkamer onder het schuine dak",
+      "Gemeenschappelijke woonkamer van de woongroep",
+      "Gemeenschappelijke keuken en eethoek",
+      "Slaapkamer in de woongroep",
+      "Studio op de eerste verdieping",
+      "Zitruimte van de studio",
     ]);
     expect(html).toContain("Ontdek De Linde in Babberich");
     expect(html).toContain(gallery.images[0].src);
     expect(html).toContain("Fotocarrousel pauzeren");
     expect(html).not.toContain("07-slaapkamer-2.webp");
+    expect(html).not.toContain("04-badkamer-wastafel-toilet.webp");
+    expect(html).not.toContain("08-badkamer-douche.webp");
+    expect(html).not.toContain("05-slaapkamer-1.webp");
+    expect(html).not.toContain("06-zitruimte.webp");
+    expect(html).not.toContain("09-slaapkamer-schuine-dak.webp");
     expect(html).not.toContain("Tijdelijke voorbeeldfotografie");
     for (const image of gallery.images) {
       expect(image.alt).not.toMatch(/voorbeeldfoto|geen echte locatiefoto/i);

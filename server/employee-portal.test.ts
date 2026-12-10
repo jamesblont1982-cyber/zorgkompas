@@ -172,6 +172,7 @@ describe("employee portal route and authorization", () => {
   it("reuses the public transparent logo and compass navigation in the portal header", () => {
     expect(portalSource).toContain('import { Logo } from "../components/site/Shell";');
     expect(portalSource).toContain('<div className="employee-portal-brand"><Logo /></div>');
+    expect(portalSource).toContain('<Link className="employee-portal-label" href="/medewerkers">Medewerkersportaal</Link>');
     expect(portalCss).toContain(".employee-portal-brand .brand");
     expect(portalCss).toContain("background: transparent;");
   });
@@ -223,6 +224,9 @@ describe("employee portal route and authorization", () => {
     expect(portalSource).toContain('type="search"');
     expect(portalSource).toContain("documentSearch");
     expect(portalSource).toContain("documentCategory");
+    expect(portalSource).toContain("keywords ? keywords.some");
+    expect(portalSource).toContain("!titleKeywords?.length || matchesTitle(document.title, titleKeywords)");
+    expect(portalSource).toContain("!matchesTitle(document.title, excludedTitleKeywords)");
     expect(portalSource).toContain("Geen documenten gevonden met deze zoekopdracht of categorie.");
     expect(portalCss).toContain(".employee-portal-document-filters");
     expect(portalCss).toContain("grid-template-columns: 1fr;");
@@ -230,6 +234,17 @@ describe("employee portal route and authorization", () => {
     const routerSource = readFileSync("server/routers.ts", "utf8");
     expect(routerSource).toContain('document.status !== "published"');
     expect(routerSource).toContain("storageGetSignedUrl(document.storageKey, 300)");
+  });
+
+  it("keeps the employee document tiles aligned with the requested portal categories", () => {
+    expect(portalSource).not.toContain("<strong>Alle documenten</strong>");
+    expect(portalSource).toContain('>(categoryOptions[0] ?? "Protocollen")');
+    for (const category of ["Protocollen", "Werkinstructies", "Veiligheid en BHV", "Formulieren"]) {
+      expect(portalSource).toContain(category);
+    }
+    expect(portalSource).toContain("categoryLabels[category] ?? category");
+    expect(portalSource).toContain("document.category === category");
+    expect(portalSource).toContain("document.category === documentCategory");
   });
 
   it("requires confirmation before a document is archived", () => {

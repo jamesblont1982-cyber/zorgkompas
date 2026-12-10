@@ -32,7 +32,7 @@ function PortalFrame({ children }: { children: React.ReactNode }) {
     <div className="employee-portal-page">
       <header className="employee-portal-header">
         <div className="employee-portal-brand"><Logo /></div>
-        <span className="employee-portal-label">Medewerkersportaal</span>
+        <Link className="employee-portal-label" href="/medewerkers">Medewerkersportaal</Link>
       </header>
       <main className="employee-portal-main" id="main-content" tabIndex={-1}>
         {children}
@@ -177,14 +177,14 @@ function DocumentsLibrary({
   const [selectedDocumentId, setSelectedDocumentId] = useState<number | null>(null);
   const [previewDocumentId, setPreviewDocumentId] = useState<number | null>(null);
   const [documentSearch, setDocumentSearch] = useState("");
-  const [documentCategory, setDocumentCategory] = useState<(typeof PORTAL_DOCUMENT_CATEGORIES)[number] | "all">("all");
   const categoryOptions = allowedCategories ?? PORTAL_DOCUMENT_CATEGORIES.filter(category => !excludedCategories.includes(category));
-  const matchesTitle = (value: string, keywords?: readonly string[]) => !keywords?.length || keywords.some(keyword => value.toLocaleLowerCase().includes(keyword.toLocaleLowerCase()));
+  const [documentCategory, setDocumentCategory] = useState<(typeof PORTAL_DOCUMENT_CATEGORIES)[number]>(categoryOptions[0] ?? "Protocollen");
+  const matchesTitle = (value: string, keywords?: readonly string[]) => keywords ? keywords.some(keyword => value.toLocaleLowerCase().includes(keyword.toLocaleLowerCase())) : false;
   const visibleDocuments = documentsQuery.data?.filter(document =>
     (!section || getPortalDocumentSection(document.category, document.title) === section)
     &&
     categoryOptions.includes(document.category as (typeof PORTAL_DOCUMENT_CATEGORIES)[number])
-    && matchesTitle(document.title, titleKeywords)
+    && (!titleKeywords?.length || matchesTitle(document.title, titleKeywords))
     && !matchesTitle(document.title, excludedTitleKeywords),
   ) ?? [];
   const categoryTiles = categoryOptions;
@@ -220,15 +220,6 @@ function DocumentsLibrary({
         {intro}
       </p>
       {categoryTiles.length > 0 && <div className="employee-portal-document-category-grid" aria-label="Documentcategorieën">
-        <button
-          type="button"
-          className={`employee-portal-document-category ${documentCategory === "all" ? "is-active" : ""}`}
-          aria-pressed={documentCategory === "all"}
-          onClick={() => setDocumentCategory("all")}
-        >
-          <span className="employee-portal-document-category-icon"><FolderLock size={21} aria-hidden="true" /></span>
-          <span><strong>Alle documenten</strong><small>{documentsQuery.isLoading ? "Laden…" : `${visibleDocuments.length} documenten`}</small></span>
-        </button>
         {categoryTiles.map(category => {
           const count = visibleDocuments.filter(document => document.category === category).length;
           return <button
@@ -243,14 +234,14 @@ function DocumentsLibrary({
           </button>;
         })}
       </div>}
-      {visibleDocuments.length ? <div className="employee-portal-document-filters" role="search" aria-label="Documenten zoeken en filteren"><label>Zoeken<input type="search" value={documentSearch} onChange={event => setDocumentSearch(event.target.value)} placeholder="Zoek op titel of onderwerp" /></label><label>Categorie<select value={documentCategory} onChange={event => setDocumentCategory(event.target.value as typeof documentCategory)}><option value="all">Alle categorieën</option>{categoryOptions.map(category => <option value={category} key={category}>{category}</option>)}</select></label></div> : null}
+      {visibleDocuments.length ? <div className="employee-portal-document-filters" role="search" aria-label="Documenten zoeken en filteren"><label>Zoeken<input type="search" value={documentSearch} onChange={event => setDocumentSearch(event.target.value)} placeholder="Zoek op titel of onderwerp" /></label><label>Categorie<select value={documentCategory} onChange={event => setDocumentCategory(event.target.value as typeof documentCategory)}>{categoryOptions.map(category => <option value={category} key={category}>{category}</option>)}</select></label></div> : null}
       {documentsQuery.isLoading ? (
         <p className="employee-portal-empty">Documenten worden geladen.</p>
       ) : documentsQuery.error ? (
         <p className="employee-portal-empty">Documenten konden niet worden geladen.</p>
       ) : visibleDocuments.length ? (
         <div className="employee-portal-document-list">
-          {visibleDocuments.filter(document => (documentCategory === "all" || document.category === documentCategory) && (!documentSearch.trim() || `${document.title} ${document.description ?? ""} ${document.category}`.toLocaleLowerCase().includes(documentSearch.trim().toLocaleLowerCase()))).map(document => {
+          {visibleDocuments.filter(document => document.category === documentCategory && (!documentSearch.trim() || `${document.title} ${document.description ?? ""} ${document.category}`.toLocaleLowerCase().includes(documentSearch.trim().toLocaleLowerCase()))).map(document => {
             const isSelected = selectedDocumentId === document.id;
             const hasDownload = isSelected && downloadQuery.data;
             return (
@@ -319,7 +310,12 @@ function DocumentsLibrary({
             <h3 id="document-preview-title">Document bekijken</h3>
             <button className="employee-portal-secondary" type="button" onClick={() => setPreviewDocumentId(null)}>Sluiten</button>
           </div>
-          <iframe title="Documentvoorvertoning" src={previewQuery.data.url} />
+          <div className="employee-portal-document-preview-frame">
+            <iframe
+              title="Documentvoorvertoning"
+              src={`${previewQuery.data.url}${previewQuery.data.url.includes("#") ? "&" : "#"}view=FitH&zoom=page-fit`}
+            />
+          </div>
         </div>
       )}
     </section>
@@ -478,8 +474,6 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
         </div>
       )}
 
-      {documentLibrary}
-
       <section className="employee-portal-quick-links" aria-labelledby="parts-title">
         <div className="employee-portal-section-heading">
           <div>
@@ -519,6 +513,8 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
           <i className="is-active" /> <i /> <i />
         </div>
       </section>
+
+      {documentLibrary}
 
       <section className="employee-portal-overview" id="overzicht" aria-labelledby="overview-title">
         <div className="employee-portal-section-heading">
