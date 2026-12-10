@@ -34,7 +34,7 @@ describe("two confirmed residential locations", () => {
       "3 studio’s op de eerste verdieping",
     ]);
     expect(JSON.stringify(woonlocaties[0])).not.toMatch(
-      /zelfstandig|sanitair|badkamer|toilet|douche|keuken/i
+      /zelfstandig|sanitair|badkamer|toilet|douche/i
     );
     const eik = JSON.stringify(woonlocaties[1]);
     expect(eik).toContain("inclusief de zelfstandige studio");
@@ -72,7 +72,7 @@ describe("two confirmed residential locations", () => {
           'class="location-room-questions"'
         )[0];
         expect(text(ownDescription)).not.toMatch(
-          /zelfstandig|sanitair|badkamer|toilet|douche|keuken/i
+          /zelfstandig|sanitair|badkamer|toilet|douche/i
         );
       } else {
         expect(html).toContain(

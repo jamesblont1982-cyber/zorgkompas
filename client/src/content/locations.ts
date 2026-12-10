@@ -18,9 +18,10 @@ export const woonlocaties: Woonlocatie[] = [
     href: "/locaties/de-linde",
     roomCount: 6,
     studioCount: 3,
-    summary: "6 kamers in Babberich: 3 kamers beneden en 3 studio’s boven.",
+    summary:
+      "De Linde in Babberich: 3 kamers in de woongroep op de begane grond en 3 studio’s op de eerste verdieping.",
     description:
-      "De Linde is onze woonlocatie in Babberich met 6 kamers in totaal: 3 kamers op de begane grond en 3 studio’s op de eerste verdieping. Samen bespreken we of deze woonomgeving en de benodigde begeleiding bij jouw situatie passen.",
+      "De Linde is een kleinschalige woonlocatie in Babberich. Op de begane grond bevinden zich de woongroep, een gemeenschappelijke woonkamer, keuken en drie slaapkamers. Op de eerste verdieping zijn drie studio’s. Samen bespreken we of deze woonomgeving en begeleiding bij jouw situatie passen.",
     features: [
       {
         title: "3 kamers op de begane grond",
