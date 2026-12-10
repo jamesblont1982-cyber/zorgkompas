@@ -39,46 +39,6 @@ import {
 } from "../../content/knowledge-directory";
 import "./knowledge.css";
 
-type KnowledgeHubPanelId = "jongeren" | "ouders" | "rechten" | "documenten";
-
-const knowledgeHubGroups: readonly {
-  id: KnowledgeHubPanelId;
-  number: string;
-  title: string;
-  description: string;
-  sectionIds: readonly string[];
-}[] = [
-  {
-    id: "jongeren",
-    number: "01",
-    title: "Voor jongeren",
-    description: "Informatie over je volgende stap, wonen en begeleiding.",
-    sectionIds: ["volgende-stap", "wonen-en-begeleiding"],
-  },
-  {
-    id: "ouders",
-    number: "02",
-    title: "Voor ouders en familie",
-    description: "Samenwerken rondom de jongere en betrokken blijven.",
-    sectionIds: ["samen-rondom-jou"],
-  },
-  {
-    id: "rechten",
-    number: "03",
-    title: "Rechten, privacy, klachten en kwaliteit",
-    description:
-      "Lees over je rechten, privacy, klachten, kwaliteit en onafhankelijke steun.",
-    sectionIds: ["rechten-en-privacy", "klachten-en-kwaliteit"],
-  },
-  {
-    id: "documenten",
-    number: "04",
-    title: "Documenten van Zorgkompas Groep",
-    description: "Praktische documenten om te bekijken of te downloaden.",
-    sectionIds: [],
-  },
-];
-
 const knowledgeDirectoryIcons = [
   UsersRound,
   Shield,
@@ -217,10 +177,8 @@ export function EighteenContent() {
 }
 
 export function KnowledgeContent({
-  documents,
   categoryId,
 }: {
-  documents?: React.ReactNode;
   categoryId?: string;
 }) {
   const [query, setQuery] = useState("");
@@ -438,17 +396,6 @@ export function KnowledgeContent({
       <aside className="zk-knowledge-directory-disclaimer" aria-label="Belangrijke informatie">
         <p>{knowledgeDirectoryDisclaimer}</p>
       </aside>
-
-      {documents && (
-        <section className="zk-knowledge-downloads" id="downloads" aria-labelledby="knowledge-downloads-title">
-          <div className="zk-knowledge-downloads-heading">
-            <span className="eyebrow">Zorgkompas Groep</span>
-            <h2 id="knowledge-downloads-title">Documenten van Zorgkompas Groep</h2>
-            <p>Bekijk bestaande informatie en documenten van Zorgkompas Groep.</p>
-          </div>
-          {documents}
-        </section>
-      )}
     </div>
   );
 }

@@ -272,23 +272,13 @@ describe("interactive knowledge directory and parent-owned downloads", () => {
     expect(componentSource).toContain("Geen organisaties gevonden");
   });
 
-  it("renders the supplied document library once and replaces the fallback without changing the downloads anchor", () => {
-    const documents = React.createElement(
-      "div",
-      { "data-test": "document-library" },
-      React.createElement(
-        "a",
-        { href: "/documenten/voorbeeld.pdf" },
-        "Voorbeelddocument"
-      )
-    );
+  it("houdt de openbare documentbibliotheek buiten het Kennisplein", () => {
     const html = componentHtml(
-      React.createElement(KnowledgeContent, { documents }),
+      React.createElement(KnowledgeContent),
       "/kennisplein"
     );
-    expect(html.match(/data-test="document-library"/g)).toHaveLength(1);
-    expect(html).toContain('href="/documenten/voorbeeld.pdf"');
-    expect(html).toContain('id="downloads"');
-    expect(plainText(html)).not.toContain(knowledgeLabels.documentsFallback);
+    expect(html).not.toContain("Documenten van Zorgkompas Groep");
+    expect(html).not.toContain("Bewerkbare bron (ODT)");
+    expect(html).not.toContain('id="downloads"');
   });
 });

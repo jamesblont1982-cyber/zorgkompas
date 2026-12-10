@@ -185,8 +185,9 @@ describe("nieuwe gratis websitefuncties", () => {
       ).toBe("PK");
     }
     const hub = render("/kennisplein").body;
-    expect(hub).toContain("Bewaar in Bestanden");
-    expect(hub).toContain("Bewerkbare bron (ODT)");
+    expect(hub).not.toContain("Bewaar in Bestanden");
+    expect(hub).not.toContain("Bewerkbare bron (ODT)");
+    expect(hub).not.toContain("Aanmeldfactsheet Zorgkompas Groep");
   });
   it("behoudt de nieuw bevestigde woonfeiten en veilige aanmeldgrenzen in zowel PDF als ODT", () => {
     for (const item of downloads) {

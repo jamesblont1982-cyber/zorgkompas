@@ -12,7 +12,7 @@ import {
   EighteenContent,
   KnowledgeContent,
 } from "../components/site/Knowledge";
-import { DownloadLibrary, FactsheetLink } from "../components/site/Downloads";
+import { FactsheetLink } from "../components/site/Downloads";
 import { InformationDocumentsContent } from "../components/site/InformationDocuments";
 import { ContactContent } from "../components/site/Contact";
 import { CareComparison } from "../components/site/Guidance";
@@ -396,7 +396,7 @@ function Subpage({ page, path, knowledgeCategoryId }: { page: Page; path: string
         ) : path === "/18-jaar-en-dan" ? (
           <EighteenContent />
         ) : path === "/kennisplein" || knowledgeCategoryId ? (
-          <KnowledgeContent documents={<DownloadLibrary />} categoryId={knowledgeCategoryId} />
+          <KnowledgeContent categoryId={knowledgeCategoryId} />
         ) : path === "/informatie-documenten" ? (
           <InformationDocumentsContent />
         ) : path === "/voor-verwijzers" ? (

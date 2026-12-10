@@ -123,7 +123,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
         links: [
           { label: "Verwijzers & gemeenten", href: "/voor-verwijzers" },
           { label: "Zorgaanbod & begeleiding", href: "/zorg-en-begeleiding" },
-          { label: "Aanmeldfactsheet & downloads", href: "/kennisplein#downloads" },
+          { label: "Aanmeldfactsheet & downloads", href: "/informatie-documenten#zorgkompas-documenten" },
           { label: "Contact opnemen", href: "/contact" },
         ],
       },
@@ -267,7 +267,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
         links: [
           { label: "Referrers & municipalities", href: "/voor-verwijzers" },
           { label: "Care & support overview", href: "/zorg-en-begeleiding" },
-          { label: "Factsheet & downloads", href: "/kennisplein#downloads" },
+          { label: "Factsheet & downloads", href: "/informatie-documenten#zorgkompas-documenten" },
           { label: "Contact a staff member", href: "/contact" },
         ],
       },
@@ -411,7 +411,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
         links: [
           { label: "جهات الإحالة والبلديات", href: "/voor-verwijzers" },
           { label: "خدمات الرعاية والإرشاد", href: "/zorg-en-begeleiding" },
-          { label: "النشرة الرسمية والتحميلات", href: "/kennisplein#downloads" },
+          { label: "النشرة الرسمية والتحميلات", href: "/informatie-documenten#zorgkompas-documenten" },
           { label: "التواصل مع موظف", href: "/contact" },
         ],
       },
@@ -553,7 +553,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
         links: [
           { label: "Yönlendiriciler & belediyeler", href: "/voor-verwijzers" },
           { label: "Bakım & rehberlik", href: "/zorg-en-begeleiding" },
-          { label: "Bilgi formu & dokümanlar", href: "/kennisplein#downloads" },
+          { label: "Bilgi formu & dokümanlar", href: "/informatie-documenten#zorgkompas-documenten" },
           { label: "Bir çalışanla iletişime geç", href: "/contact" },
         ],
       },

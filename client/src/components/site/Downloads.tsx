@@ -73,7 +73,7 @@ export function FactsheetLink() {
           Onze begeleiding, woonlocaties en de aanmeldroute in één factsheet van
           twee A4-pagina’s.
         </p>
-        <Link href="/kennisplein#downloads" className="text-link">
+        <Link href="/informatie-documenten#zorgkompas-documenten" className="text-link">
           Bekijk de factsheet & downloads{" "}
           <ArrowUpRight size={17} aria-hidden="true" />
         </Link>

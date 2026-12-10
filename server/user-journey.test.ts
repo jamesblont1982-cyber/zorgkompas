@@ -124,7 +124,7 @@ describe("hulpwijzer en visuele aanmeldroute", () => {
     expect(html).toContain("Wat kunt u alvast vertellen?");
     expect(html).toContain("Wie regelt de financiering?");
     expect(html).toContain("www.regelhulp.nl");
-    expect(html).toContain('href="/kennisplein#downloads"');
+    expect(html).toContain('href="/informatie-documenten#zorgkompas-documenten"');
     const home = main("/");
     expect(home).not.toContain('class="contact-start-steps"');
     expect(home).not.toContain('id="aanmeldstap-');
