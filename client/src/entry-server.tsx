@@ -3,7 +3,7 @@ import { renderToString } from "react-dom/server";
 import { Router } from "wouter";
 import Home from "./pages/Home";
 import EmployeePortal from "./pages/EmployeePortal";
-import { pages, publicPaths, site } from "./content/site";
+import { pages, publicPaths, site, type Page } from "./content/site";
 import { pageSchema } from "./content/page-schema";
 import {
   isCanonicalProduction,
@@ -26,7 +26,7 @@ const EMPLOYEE_PORTAL_PART_PATHS = new Set([
   "/medewerkers/onderdelen/mededelingen",
   "/medewerkers/onderdelen/contacten",
 ]);
-const employeePortalMeta = {
+const employeePortalMeta: Pick<Page, "title" | "description"> = {
   title: "Medewerkersportaal | Zorgkompas Groep",
   description: "Beveiligde toegang tot het medewerkersportaal van Zorgkompas Groep.",
 };
@@ -103,6 +103,7 @@ export function render(
   const status = resolvedPath === "/404" ? 404 : 200;
   const meta = isEmployeePortal ? employeePortalMeta : pages[resolvedPath];
   if (!meta) throw new Error("The content contract must contain a /404 page");
+  const keywords = isEmployeePortal ? undefined : pages[resolvedPath].keywords;
 
   const canonical = absoluteUrl(resolvedPath);
   const image = absoluteUrl("/official/zorgkompas-groep-logo.jpg");
@@ -112,6 +113,9 @@ export function render(
   const head = [
     `<title>${escapeHtml(meta.title)}</title>`,
     `<meta name="description" content="${escapeHtml(meta.description)}" />`,
+    ...(keywords?.length
+      ? [`<meta name="keywords" content="${escapeHtml(keywords.join(", "))}" />`]
+      : []),
     `<meta name="robots" content="${robots}" />`,
     `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
     `<meta property="og:type" content="website" />`,

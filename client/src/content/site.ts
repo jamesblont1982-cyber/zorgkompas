@@ -31,6 +31,7 @@ export type Topic = {
 export type Page = {
   title: string;
   description: string;
+  keywords?: string[];
   eyebrow: string;
   heading: string;
   intro: string;
@@ -105,9 +106,16 @@ export const homeFaq = [
 
 export const pages: Record<string, Page> = {
   "/": {
-    title: "Zorg met richting, samen voor jongeren",
+    title: "Jeugdzorg Gelderland voor jongeren | Zorgkompas",
     description:
-      "Kleinschalig wonen en ambulante begeleiding voor jongeren van 12 tot 23 jaar. Woonlocaties in Babberich en Arnhem, Gelderland. Samen werken aan zelfstandigheid.",
+      "Jeugdzorg in Gelderland voor jongeren van 12 tot 23 jaar: wonen met begeleiding in Babberich of Arnhem en ambulante begeleiding thuis of in de wijk.",
+    keywords: [
+      "jeugdzorg Gelderland",
+      "jeugdhulp jongeren",
+      "begeleid wonen jongeren",
+      "ambulante begeleiding jongeren",
+      "Babberich Arnhem",
+    ],
     eyebrow: "Kleinschalige jeugdhulp · 12 tot 23 jaar",
     heading: homepageCopy.heading,
     intro: homepageCopy.intro,

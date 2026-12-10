@@ -276,7 +276,7 @@ describe("targeted publication preparation without publication", () => {
         `${path} description`
       ).toBeLessThanOrEqual(160);
     }
-    expect(pages["/"].title).toBe("Zorg met richting, samen voor jongeren");
+    expect(pages["/"].title).toBe("Jeugdzorg Gelderland voor jongeren | Zorgkompas");
     expect(pages["/"].description).toContain("ambulante begeleiding");
     expect(pages["/"].description).toContain("Gelderland");
     expect(pages["/locaties/de-linde"].title).toContain("Babberich");

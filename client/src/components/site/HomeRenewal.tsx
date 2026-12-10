@@ -435,7 +435,7 @@ export function HomeRenewal() {
       >
         <div className="container">
           <div className="home-chapter-heading">
-            <span className="eyebrow">Onze woonlocaties</span>
+            <span className="eyebrow">Woonlocaties in Gelderland</span>
             <h2 id="home-locations-title">Twee locaties. Een eigen plek.</h2>
           </div>
           <div
