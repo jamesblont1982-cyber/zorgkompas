@@ -633,7 +633,6 @@
 }
 @media (max-width: 1024px) {
   .home-renewal .home-care-grid,
-  .home-renewal .home-visual-grid,
   .home-renewal .home-principles,
   .home-renewal .home-contact-steps {
     display: flex;
@@ -647,7 +646,6 @@
     padding-bottom: 6px;
   }
   .home-renewal .home-care-grid::-webkit-scrollbar,
-  .home-renewal .home-visual-grid::-webkit-scrollbar,
   .home-renewal .home-principles::-webkit-scrollbar,
   .home-renewal .home-contact-steps::-webkit-scrollbar {
     display: none;
@@ -661,13 +659,18 @@
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
-  .home-renewal .home-visual-grid {
+  .home-renewal .home-places .home-visual-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
+    overflow: visible;
+    padding-bottom: 0;
   }
-  .home-renewal .home-visual-grid article {
-    flex: 0 0 80%;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+  .home-renewal .home-places .home-visual-grid article {
+    flex: none;
+  }
+  .home-renewal .home-places .home-slider-dots {
+    display: none;
   }
   .home-renewal .home-principles {
     gap: 18px;
@@ -791,6 +794,9 @@
   }
   .home-renewal .home-visual-grid {
     gap: 16px;
+  }
+  .home-renewal .home-places .home-visual-grid {
+    grid-template-columns: 1fr;
   }
   .home-renewal .home-visual-grid article {
     flex: 0 0 85%;
