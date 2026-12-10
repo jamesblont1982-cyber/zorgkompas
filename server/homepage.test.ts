@@ -329,10 +329,10 @@ describe("compact homepage", () => {
         );
     }
     expect(living).toContain(
-      "6 kamers in Babberich: 3 kamers beneden en 3 studio’s boven."
+      "De Linde in Babberich, Gelderland: 6 kamers, met 3 kamers beneden en 3 studio’s boven."
     );
     expect(living).toContain(
-      "3 kamers in Arnhem, waaronder 1 zelfstandige studio met een eigen badkamer en toilet."
+      "De Eik in Arnhem, Gelderland: 3 kamers, waaronder 1 zelfstandige studio met een eigen badkamer en toilet."
     );
     expect(living).not.toMatch(
       /3 eigen kamers|eigen keuken|4 kamers|3 kamers plus/i

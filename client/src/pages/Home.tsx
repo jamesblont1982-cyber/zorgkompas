@@ -127,10 +127,20 @@ function HomePage() {
   return <HomeRenewal />;
 }
 
+function scheduleNonCriticalLoad(load: () => void) {
+  const timer = window.setTimeout(load, 1200);
+  return () => window.clearTimeout(timer);
+}
+
 function DeferredAccessibilityTools({ path }: { path: string }) {
   const [Component, setComponent] = useState<React.ComponentType<{ path: string }> | null>(null);
   useEffect(() => {
-    void import("../components/accessibility/AccessibilityTools").then(module => setComponent(() => module.AccessibilityTools));
+    const cancel = scheduleNonCriticalLoad(() => {
+      void import("../components/accessibility/AccessibilityTools").then(module =>
+        setComponent(() => module.AccessibilityTools)
+      );
+    });
+    return cancel;
   }, []);
   return Component ? <Component path={path} /> : <span className="sr-only">Leesstand</span>;
 }
@@ -138,7 +148,12 @@ function DeferredAccessibilityTools({ path }: { path: string }) {
 function DeferredAssistant() {
   const [Component, setComponent] = useState<React.ComponentType | null>(null);
   useEffect(() => {
-    void import("../components/assistant/ZorgkompasAssistant").then(module => setComponent(() => module.ZorgkompasAssistant));
+    const cancel = scheduleNonCriticalLoad(() => {
+      void import("../components/assistant/ZorgkompasAssistant").then(module =>
+        setComponent(() => module.ZorgkompasAssistant)
+      );
+    });
+    return cancel;
   }, []);
   return Component ? <Component /> : null;
 }
