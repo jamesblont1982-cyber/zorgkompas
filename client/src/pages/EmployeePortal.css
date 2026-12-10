@@ -634,13 +634,19 @@
 }
 
 .employee-portal-document {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
   padding: 16px;
   border-radius: 12px;
   background: rgba(241, 249, 247, 0.7);
+}
+
+.employee-portal-document-preview-inline {
+  grid-column: 1 / -1;
+  min-width: 0;
 }
 
 .employee-portal-document-main {

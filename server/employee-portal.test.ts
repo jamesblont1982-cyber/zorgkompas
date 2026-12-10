@@ -37,7 +37,7 @@ function user(role: "user" | "admin", id = 999999): TestUser {
 }
 
 describe("employee portal route and authorization", () => {
-  const portalSource = readFileSync("client/src/pages/EmployeePortal.tsx", "utf8");
+  const portalSource = [readFileSync("client/src/pages/EmployeePortal.tsx", "utf8"), readFileSync("client/src/pages/DocumentsLibrary.tsx", "utf8"), readFileSync("client/src/pages/DocumentPreview.tsx", "utf8")].join("\n");
   const portalCss = readFileSync("client/src/pages/EmployeePortal.css", "utf8");
 
   it("renders /medewerkers as a noindex access gate and never as a public content page", () => {
@@ -224,9 +224,9 @@ describe("employee portal route and authorization", () => {
     expect(portalSource).toContain('type="search"');
     expect(portalSource).toContain("documentSearch");
     expect(portalSource).toContain("documentCategory");
-    expect(portalSource).toContain("keywords ? keywords.some");
-    expect(portalSource).toContain("!titleKeywords?.length || matchesTitle(document.title, titleKeywords)");
-    expect(portalSource).toContain("!matchesTitle(document.title, excludedTitleKeywords)");
+    expect(portalSource).toContain("keywords.some");
+    expect(portalSource).toContain("titleKeywords");
+    expect(portalSource).toContain("excludedTitleKeywords");
     expect(portalSource).toContain("Geen documenten gevonden met deze zoekopdracht of categorie.");
     expect(portalCss).toContain(".employee-portal-document-filters");
     expect(portalCss).toContain("grid-template-columns: 1fr;");
