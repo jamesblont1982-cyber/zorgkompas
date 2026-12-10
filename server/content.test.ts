@@ -73,10 +73,18 @@ describe("source-based care content", () => {
       "/kennisplein",
       "/informatie-documenten",
       "/zoeken",
+      "/kennisplein/categorie-1",
+      "/kennisplein/categorie-2",
+      "/kennisplein/categorie-3",
+      "/kennisplein/categorie-4",
+      "/kennisplein/categorie-5",
+      "/kennisplein/categorie-6",
+      "/kennisplein/categorie-7",
+      "/kennisplein/categorie-8",
     ];
-    expect(retainedPaths).toHaveLength(24);
-    expect(publicPaths).toHaveLength(26);
-    expect(new Set(publicPaths).size).toBe(26);
+    expect(retainedPaths).toHaveLength(32);
+    expect(publicPaths).toHaveLength(34);
+    expect(new Set(publicPaths).size).toBe(34);
     expect([...publicPaths].sort()).toEqual(
       [...retainedPaths, "/een-dag-bij-zorgkompas", "/ons-team"].sort()
     );

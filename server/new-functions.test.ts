@@ -164,7 +164,9 @@ describe("nieuwe gratis websitefuncties", () => {
       "de website verstuurt of registreert geen aanvraag"
     );
     expect(contact).toContain("geen online reservering");
-    const form = contact.match(/<form[\s\S]*?<\/form>/)![0];
+    const form = contact.match(
+      /<form\b[^>]*id="contact-vraag"[^>]*>[\s\S]*?<\/form>/
+    )![0];
     expect(form).toContain('method="post"');
     expect(
       form.match(/<(?:input|select|textarea|button)\b[^>]*disabled=""/g)

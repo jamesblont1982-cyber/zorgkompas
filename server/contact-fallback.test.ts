@@ -26,7 +26,9 @@ describe("contact form fail-closed fallback", () => {
   });
 
   it("disables every successful form control and the submit button during SSR", () => {
-    const form = contactHtml().match(/<form\b[\s\S]*?<\/form>/)![0];
+    const form = contactHtml().match(
+      /<form\b[^>]*id="contact-vraag"[^>]*>[\s\S]*?<\/form>/
+    )![0];
     const controls = form.match(/<(?:input|select|textarea|button)\b[^>]*>/g)!;
     expect(controls).toHaveLength(6);
     for (const control of controls) expect(control).toMatch(/\bdisabled=""/);

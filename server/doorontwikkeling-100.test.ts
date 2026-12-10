@@ -16,8 +16,8 @@ const main = (route: string) =>
   render(route).body.match(/<main[\s\S]*?<\/main>/)![0];
 
 describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
-  it("behoudt alle 23 eerdere routes en voegt alleen dag en team toe", () => {
-    expect(publicPaths).toHaveLength(26);
+  it("behoudt alle publieke routes en neemt de Kennisplein-categorieën mee", () => {
+    expect(publicPaths).toHaveLength(34);
     expect(publicPaths).toEqual(
       expect.arrayContaining([
         "/een-dag-bij-zorgkompas",
@@ -45,7 +45,7 @@ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
       [...publicPaths].sort()
     );
     expect(manifestPaths).toContain("/medewerkers");
-    expect(renderSitemap().match(/<url>/g)).toHaveLength(26);
+    expect(renderSitemap().match(/<url>/g)).toHaveLength(34);
   });
   it.each(publicPaths)(
     "levert unieke metadata, hoofdinhoud en Preview-noindex op %s",

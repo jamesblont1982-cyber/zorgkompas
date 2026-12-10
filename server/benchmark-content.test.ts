@@ -44,7 +44,7 @@ describe("approved benchmark content refinements", () => {
     expect(eik.summary).toContain(
       "waaronder 1 zelfstandige studio met een eigen badkamer en toilet"
     );
-    expect(publicPaths).toHaveLength(26);
+    expect(publicPaths).toHaveLength(34);
     expect(publicPaths).toEqual(
       expect.arrayContaining([
         "/wonen-en-studios",
@@ -55,7 +55,7 @@ describe("approved benchmark content refinements", () => {
       ])
     );
     expect(pages["/wonen-en-studios"].title).toContain(
-      "Een kamer of studio: onze woonplekken"
+      "Kamer of studio met begeleiding"
     );
     expect(pages["/zorg-en-begeleiding"].paragraphs!.join(" ")).toContain(
       "woonruimte binnen het woonaanbod, geen derde zorgvorm"
@@ -99,10 +99,10 @@ describe("approved benchmark content refinements", () => {
       }))
     );
     expect(topics[0].text).toContain(
-      "6 kamers in Babberich: 3 kamers beneden en 3 studio’s boven"
+      "De Linde in Babberich, Gelderland: 6 kamers, met 3 kamers beneden en 3 studio’s boven."
     );
     expect(topics[1].text).toContain(
-      "3 kamers in Arnhem, waaronder 1 zelfstandige studio met een eigen badkamer en toilet"
+      "De Eik in Arnhem, Gelderland: 3 kamers, waaronder 1 zelfstandige studio met een eigen badkamer en toilet."
     );
     expect(topics[2].title).toBe("Hoe kan een dag eruitzien?");
     expect(topics[2].href).toBe("/een-dag-bij-zorgkompas");

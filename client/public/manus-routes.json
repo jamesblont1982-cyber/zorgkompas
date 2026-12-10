@@ -86,7 +86,39 @@
     },
     {
       "path": "/kennisplein",
-      "title": "Kennisplein: wonen, begeleiding en 18+ | Zorgkompas Groep"
+      "title": "Kennisplein | Jeugdzorg en ondersteuning | Zorgkompas"
+    },
+    {
+      "path": "/kennisplein/categorie-1",
+      "title": "Jeugdzorg, opvoeding en ontwikkeling | Zorgkompas"
+    },
+    {
+      "path": "/kennisplein/categorie-2",
+      "title": "Veiligheid, bescherming en meldcode | Zorgkompas"
+    },
+    {
+      "path": "/kennisplein/categorie-3",
+      "title": "Mentale gezondheid en gespecialiseerde hulp | Zorgkompas"
+    },
+    {
+      "path": "/kennisplein/categorie-4",
+      "title": "Jongeren, ouders en kinderrechten | Zorgkompas"
+    },
+    {
+      "path": "/kennisplein/categorie-5",
+      "title": "Medicatie, gezondheid en zorg | Zorgkompas"
+    },
+    {
+      "path": "/kennisplein/categorie-6",
+      "title": "Wetgeving, kwaliteit en privacy | Zorgkompas"
+    },
+    {
+      "path": "/kennisplein/categorie-7",
+      "title": "Seksualiteit, relaties en weerbaarheid | Zorgkompas"
+    },
+    {
+      "path": "/kennisplein/categorie-8",
+      "title": "Scholing en professionele ontwikkeling | Zorgkompas"
     },
     {
       "path": "/informatie-documenten",

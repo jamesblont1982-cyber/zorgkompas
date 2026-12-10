@@ -11,13 +11,13 @@ export const GENERAL_YOUTH_CARE_VERIFIED_AT = "2026-12-07";
 
 const sourceLinks = {
   rijksoverheidJeugdhulp: "https://www.rijksoverheid.nl/onderwerpen/jeugdhulp",
-  regelhulpJeugdhulp: "https://www.regelhulp.nl/onderwerpen/jeugdhulp",
-  nji18: "https://www.nji.nl/18-jaar-en-dan",
+  regelhulpJeugdhulp: "https://www.regelhulp.nl/onderwerpen/wetten-regels/jeugdwet/jeugdhulp-regelen",
+  nji18: "https://www.nji.nl/kennis/jeugd-naar-volwassenheid/18-worden-wat-moet-je-allemaal-regelen",
   rijksoverheidPrivacy: "https://www.rijksoverheid.nl/onderwerpen/privacy-en-persoonsgegevens",
   veiligThuis: "https://veiligthuis.nl/",
-  rijksoverheid112: "https://www.rijksoverheid.nl/onderwerpen/veiligheid-en-defensie/vraag-en-antwoord/wanneer-kan-ik-112-bellen",
+  rijksoverheid112: "https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/alarmnummer-112/wanneer-112-bellen",
   jeugdstem: "https://www.jeugdstem.nl/",
-  igjKlacht: "https://www.igj.nl/onderwerpen/klacht-of-vraag-over-zorg-of-jeugdhulp",
+  igjKlacht: "https://www.igj.nl/onderwerpen/klachten-en-melden/klacht-of-vraag-over-zorg-of-jeugdhulpverlening",
 } as const;
 
 export const generalYouthCareKnowledge: readonly KnowledgeEntry[] = [

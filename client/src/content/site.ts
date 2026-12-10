@@ -1001,7 +1001,7 @@ export const pages: Record<string, Page> = {
   },
   "/kennisplein": {
     ...knowledgePages["/kennisplein"],
-    title: "Kennisplein | Jeugdzorg, opvoeding en ondersteuning – Zorgkompas Groep",
+    title: "Kennisplein | Jeugdzorg en ondersteuning | Zorgkompas",
     description:
       "Betrouwbare informatie en hulporganisaties over jeugdzorg, opvoeding, mentale gezondheid, veiligheid en welzijn bij Zorgkompas Groep.",
     heading: "Kennis delen. Samen sterker.",
@@ -1039,18 +1039,20 @@ export const pages: Record<string, Page> = {
 };
 
 for (const category of knowledgeDirectoryCategories) {
+  const categoryTitle = category.id === "categorie-8"
+    ? "Scholing en professionele ontwikkeling | Zorgkompas"
+    : `${category.title} | Zorgkompas`;
+  const categoryDescription = `${category.description.split(". ")[0].replace(/[.!?]$/, ".")}`;
   pages[`/kennisplein/${category.id}`] = {
     ...pages["/kennisplein"],
-    title: `${category.title} | Kennisplein | Zorgkompas Groep`,
-    description: category.description,
+    title: categoryTitle,
+    description: categoryDescription,
     eyebrow: "Kennisplein",
     heading: category.title,
     intro: category.description,
   };
 }
 
-// Categorie-detailpagina's zijn aanvullende kennispleinroutes. Het bestaande
-// publieke routecontract blijft bewust stabiel voor de hoofdsite en sitemap.
 export const publicPaths = Object.keys(pages).filter(
-  path => path !== "/404" && !path.startsWith("/kennisplein/categorie-")
+  path => path !== "/404"
 );

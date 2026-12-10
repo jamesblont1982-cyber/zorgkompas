@@ -105,7 +105,7 @@ describe("concise, provider-specific care copy", () => {
       "De Eik",
       "Arnhem",
       "3 kamers in totaal",
-      "1 zelfstandige studio met een eigen badkamer en toilet",
+      "Eén daarvan is een zelfstandige studio met een eigen badkamer en toilet",
     ]) {
       expect(page).toContain(fact);
     }
@@ -294,7 +294,7 @@ describe("concise, provider-specific care copy", () => {
   });
 
   it("does not import competitors' care offers or clinical criteria", () => {
-    expect(publicPaths).toHaveLength(26);
+    expect(publicPaths).toHaveLength(34);
     const actual = JSON.stringify(Object.values(pages));
     expect(actual).not.toMatch(
       /Pluryn|Pactum|Next Level|buitenhuizen|JeugdzorgPlus|Jeugdzorg Plus|zak- en kleedgeld/

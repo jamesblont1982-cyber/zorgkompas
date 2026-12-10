@@ -261,7 +261,7 @@ describe("targeted publication preparation without publication", () => {
   });
 
   it("keeps meaningful route-specific SEO within practical length bounds", () => {
-    expect(publicPaths).toHaveLength(26);
+    expect(publicPaths).toHaveLength(34);
     for (const path of publicPaths) {
       expect(pages[path].title.length, `${path} title`).toBeGreaterThanOrEqual(
         30

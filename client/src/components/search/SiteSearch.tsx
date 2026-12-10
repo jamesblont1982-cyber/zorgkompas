@@ -3,6 +3,7 @@ import { ArrowUpRight, Search, X } from "lucide-react";
 import { Link } from "wouter";
 import type { Audience, SearchHit } from "../../lib/site-search";
 import { popularTopics } from "../../content/findability";
+import { consumeNavigationSearchQuery } from "../site/NavigationSearch";
 import "./search.css";
 
 type Engine = typeof import("../../lib/site-search");
@@ -29,7 +30,7 @@ export function excerpt(text: string, query: string): string {
 }
 
 export function SiteSearch() {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(() => consumeNavigationSearchQuery());
   const [audience, setAudience] = useState<Audience>("all");
   const [kind, setKind] = useState<"all" | "faq">("all");
   const [engine, setEngine] = useState<Engine | null>(null);

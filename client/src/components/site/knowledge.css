@@ -593,4 +593,82 @@
 .zk-knowledge-hub .zk-knowledge-downloads { margin-top: 34px; }
 .zk-knowledge-hub button:focus-visible, .zk-knowledge-hub a:focus-visible, .zk-knowledge-hub input:focus-visible { outline: 3px solid rgba(40,118,113,.3); outline-offset: 3px; }
 @media (max-width: 900px) { .zk-knowledge-directory-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); } .zk-knowledge-organization-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .zk-knowledge-directory-intro { display: block; padding: 25px 21px; } .zk-knowledge-directory-intro h2 { font-size: 32px; } .zk-knowledge-directory-intro p { font-size: 15px; } .zk-knowledge-directory-actions { margin-top: 16px; } .zk-knowledge-directory-search { padding: 20px 16px; } .zk-knowledge-directory-search-heading, .zk-knowledge-directory-section-heading, .zk-knowledge-directory-results-heading { display: block; } .zk-knowledge-directory-search-heading p, .zk-knowledge-directory-section-heading p { margin-top: 8px; } .zk-knowledge-search-row { flex-wrap: wrap; } .zk-knowledge-search-field { flex-basis: 100%; } .zk-knowledge-search-button { min-height: 44px; flex: 1; } .zk-knowledge-reset { flex: 1; } .zk-knowledge-directory-categories, .zk-knowledge-organization-grid { grid-template-columns: minmax(0, 1fr); } .zk-knowledge-directory-category { min-height: 82px; } .zk-knowledge-selected-category { display: block; } .zk-knowledge-directory-results-heading > p { margin-top: 10px; } }
+@media (max-width: 640px) {
+  .zk-knowledge-directory-intro { display: block; padding: 25px 21px; }
+  .zk-knowledge-directory-intro h2 { font-size: 32px; }
+  .zk-knowledge-directory-intro p { font-size: 15px; }
+  .zk-knowledge-directory-actions { margin-top: 16px; }
+  .zk-knowledge-directory-search { padding: 20px 16px; }
+  .zk-knowledge-directory-search-heading,
+  .zk-knowledge-directory-section-heading,
+  .zk-knowledge-directory-results-heading { display: block; }
+  .zk-knowledge-directory-search-heading p,
+  .zk-knowledge-directory-section-heading p { margin-top: 8px; }
+  .zk-knowledge-search-row { flex-wrap: wrap; }
+  .zk-knowledge-search-field { flex-basis: 100%; }
+  .zk-knowledge-search-button,
+  .zk-knowledge-reset { min-height: 44px; flex: 1; }
+  .zk-knowledge-clear-search { width: 40px; height: 40px; flex: none; }
+  .zk-knowledge-audience-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 12px;
+    padding-top: 18px;
+  }
+  .zk-knowledge-audience-filters legend { grid-column: 1 / -1; }
+  .zk-knowledge-audience-option {
+    min-height: 44px;
+    padding: 5px 0;
+    line-height: 1.35;
+  }
+  .zk-knowledge-quick-filters {
+    display: block;
+    padding-top: 14px;
+    margin-top: 13px;
+  }
+  .zk-knowledge-quick-filters > div {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    padding: 7px 2px 5px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+  .zk-knowledge-quick-filters button {
+    flex: 0 0 auto;
+    min-height: 40px;
+  }
+  .zk-knowledge-directory-categories,
+  .zk-knowledge-organization-grid { grid-template-columns: minmax(0, 1fr); }
+  .zk-knowledge-directory-category { min-height: 82px; }
+  .zk-knowledge-selected-category { display: block; }
+  .zk-knowledge-selected-category .zk-knowledge-link {
+    margin-top: 4px;
+  }
+  .zk-knowledge-directory-results-heading > p { margin-top: 10px; }
+  .zk-knowledge-organization-card {
+    padding: 18px;
+    border-radius: 11px;
+  }
+  .zk-knowledge-organization-card h3 {
+    margin-top: 14px;
+    font-size: 18px;
+  }
+  .zk-knowledge-organization-card p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .zk-knowledge-organization-link { min-height: 44px; }
+  .zk-knowledge-directory-disclaimer {
+    padding: 16px;
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 380px) {
+  .zk-knowledge-directory-search { padding-inline: 13px; }
+  .zk-knowledge-search-button,
+  .zk-knowledge-reset { padding-inline: 10px; font-size: 13px; }
+  .zk-knowledge-audience-filters { column-gap: 8px; }
+  .zk-knowledge-audience-option { font-size: 12px; }
+}

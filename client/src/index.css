@@ -3066,19 +3066,30 @@ main:focus {
   }
   .body-intro h2 {
     font-size: 27px;
+    line-height: 1.2;
   }
   .body-intro p {
     font-size: 14px;
+    line-height: 1.75;
   }
   .topic-grid {
     grid-template-columns: 1fr;
     gap: 16px;
   }
   .topic-card {
-    padding: 18px 20px;
+    padding: 18px 20px 16px;
   }
   .subpage .topic-card h3 {
     margin: 10px 0;
+  }
+  .topic-card p {
+    line-height: 1.7;
+  }
+  .topic-card .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-block: 8px;
   }
   .topic-card p:last-child {
     margin-bottom: 0;

@@ -187,7 +187,7 @@ describe("header dropdown navigation", () => {
       for (const child of item.children || [])
         expect(html).toContain(`href="${child.href}"`);
     }
-    expect((html.match(/aria-expanded="false"/g) || []).length).toBe(7);
+    expect((html.match(/aria-expanded="false"/g) || []).length).toBe(8);
     expect(html).toContain('class="nav-location-count"');
     expect(html).toContain('aria-label="2 woonlocaties"');
     expect(html).not.toContain('role="menu"');
