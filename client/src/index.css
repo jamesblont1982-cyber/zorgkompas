@@ -3422,7 +3422,7 @@ main:focus {
   overflow: hidden;
   background: #eadfd2 url("/images/zorgkompas-home-hero-1600.webp") center 42% / cover no-repeat;
   color: var(--navy);
-  padding: 22px 0 48px;
+  padding: 16px 0 30px;
   --focus-color: var(--navy);
 }
 .sub-hero::before {
@@ -3440,7 +3440,7 @@ main:focus {
 }
 .sub-hero .breadcrumbs {
   width: fit-content;
-  margin-bottom: 30px;
+  margin-bottom: 18px;
   padding: 7px 12px;
   border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: 999px;
@@ -3450,9 +3450,9 @@ main:focus {
 }
 .sub-hero-layout {
   grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
-  gap: 24px;
+  gap: 20px;
   align-items: stretch;
-  min-height: 360px;
+  min-height: 300px;
 }
 .sub-hero-layout > div:first-child,
 .sub-hero-layout > p,
@@ -3467,14 +3467,14 @@ main:focus {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(25px, 3.6vw, 44px);
+  padding: clamp(20px, 2.4vw, 28px);
 }
 .sub-hero-layout > p {
   align-self: end;
-  padding: 25px 27px;
+  padding: 20px 22px;
   color: #385666;
   font-size: 15px;
-  line-height: 1.8;
+  line-height: 1.7;
   margin: 0;
 }
 .care24-page .sub-hero-layout .care24-hero-summary {
@@ -3482,10 +3482,14 @@ main:focus {
   flex-direction: column;
   justify-content: center;
   align-self: end;
-  padding: 25px 27px;
+  padding: 20px 22px;
 }
 .sub-hero .eyebrow { color: #0b7073; }
-.sub-hero h1 { color: var(--navy); }
+.sub-hero h1 {
+  color: var(--navy);
+  font-size: clamp(32px, 3.2vw, 42px);
+  line-height: 1.08;
+}
 @media (max-width: 800px) {
   .sub-hero {
     background-position: 62% center;
@@ -3494,7 +3498,7 @@ main:focus {
     background: linear-gradient(180deg, rgba(255, 251, 247, 0.84) 0%, rgba(255, 251, 247, 0.62) 100%);
   }
   .sub-hero-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; min-height: 0; }
-  .sub-hero-layout > div:first-child { padding: 30px 24px; }
+  .sub-hero-layout > div:first-child { padding: 24px 20px; }
   .sub-hero-layout > p,
-  .care24-page .sub-hero-layout .care24-hero-summary { padding: 21px 23px; }
+  .care24-page .sub-hero-layout .care24-hero-summary { padding: 18px 20px; }
 }
