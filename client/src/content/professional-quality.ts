@@ -53,7 +53,7 @@ export const professionalsContent = {
       {
         label: "Wonen op locatie",
         title: "Wonen met 24-uursbegeleiding",
-        text: "Kleinschalig wonen in De Linde in Babberich of De Eik in Arnhem. Begeleiding bij het dagelijks leven en persoonlijke doelen; ’s nachts is er een slaapdienst. Dit is geen wakende nachtdienst.",
+        text: "Kleinschalig wonen in De Linde in Babberich, Gelderland (6 kamers: 3 kamers beneden en 3 studio’s boven) of De Eik in Arnhem. Begeleiding bij het dagelijks leven en persoonlijke doelen; ’s nachts is er een slaapdienst. Dit is geen wakende nachtdienst.",
         next: "Bespreek met ons welke ondersteuning, ook in de nacht, bij de concrete woonplek past.",
         href: "/24-uursbegeleiding",
         linkLabel: "Lees over wonen met begeleiding",

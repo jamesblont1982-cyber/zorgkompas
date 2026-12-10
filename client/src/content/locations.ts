@@ -19,9 +19,9 @@ export const woonlocaties: Woonlocatie[] = [
     roomCount: 6,
     studioCount: 3,
     summary:
-      "De Linde in Babberich: 3 kamers in de woongroep op de begane grond en 3 studio’s op de eerste verdieping.",
+      "De Linde in Babberich, Gelderland: 6 kamers, met 3 kamers beneden en 3 studio’s boven.",
     description:
-      "De Linde is een kleinschalige woonlocatie in Babberich. Op de begane grond bevinden zich de woongroep, een gemeenschappelijke woonkamer, keuken en drie slaapkamers. Op de eerste verdieping zijn drie studio’s. Samen bespreken we of deze woonomgeving en begeleiding bij jouw situatie passen.",
+      "De Linde is een kleinschalige woonlocatie in Babberich, Gelderland. Op de begane grond bevinden zich de woongroep, een gemeenschappelijke woonkamer, keuken en drie slaapkamers. Op de eerste verdieping zijn drie studio’s. Samen bespreken we of deze woonomgeving en begeleiding bij jouw situatie passen.",
     features: [
       {
         title: "3 kamers op de begane grond",
@@ -41,9 +41,9 @@ export const woonlocaties: Woonlocatie[] = [
     roomCount: 3,
     studioCount: 1,
     summary:
-      "3 kamers in Arnhem, waaronder 1 zelfstandige studio met een eigen badkamer en toilet.",
+      "De Eik in Arnhem, Gelderland: 3 kamers, waaronder 1 zelfstandige studio met een eigen badkamer en toilet.",
     description:
-      "De Eik ligt in de Arnhemse wijk Statenkwartier, aan de oostzijde van het centrum. De woonlocatie heeft 3 kamers in totaal. Eén daarvan is een zelfstandige studio met een eigen badkamer en toilet. Samen bespreken we of deze woonomgeving en de benodigde begeleiding bij jouw situatie passen.",
+      "De Eik ligt in de Arnhemse wijk Statenkwartier, aan de oostzijde van het centrum in Gelderland. De woonlocatie heeft 3 kamers in totaal. Eén daarvan is een zelfstandige studio met een eigen badkamer en toilet. Samen bespreken we of deze woonomgeving en de benodigde begeleiding bij jouw situatie passen.",
     features: [
       {
         title: "3 kamers in totaal",

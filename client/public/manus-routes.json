@@ -2,23 +2,23 @@
   "routes": [
     {
       "path": "/",
-      "title": "Wonen en begeleiding voor jongeren | Zorgkompas Groep"
+      "title": "Jeugdzorg Gelderland voor jongeren | Zorgkompas"
     },
     {
       "path": "/zorg-en-begeleiding",
-      "title": "Wonen of ambulante begeleiding | Zorgkompas Groep"
+      "title": "Jeugdzorg: wonen of ambulante begeleiding | Zorgkompas"
     },
     {
       "path": "/24-uursbegeleiding",
-      "title": "Begeleid wonen jongeren 12 tot 23 | Zorgkompas Groep"
+      "title": "Begeleid wonen in Gelderland voor jongeren | Zorgkompas"
     },
     {
       "path": "/ambulante-begeleiding",
-      "title": "Ambulante begeleiding voor jongeren | Zorgkompas Groep"
+      "title": "Ambulante jeugdzorg in Gelderland | Zorgkompas"
     },
     {
       "path": "/wonen-en-studios",
-      "title": "Een kamer of studio: onze woonplekken | Zorgkompas Groep"
+      "title": "Kamer of studio met begeleiding | Zorgkompas"
     },
     {
       "path": "/over-ons",
@@ -30,31 +30,31 @@
     },
     {
       "path": "/voor-jongeren",
-      "title": "Voor jongeren: wonen en begeleiding | Zorgkompas Groep"
+      "title": "Jeugdzorg voor jongeren van 12–23 jaar | Zorgkompas"
     },
     {
       "path": "/voor-ouders",
-      "title": "Voor ouders en naasten | Zorgkompas Groep"
+      "title": "Jeugdzorg voor ouders en naasten | Zorgkompas"
     },
     {
       "path": "/voor-verwijzers",
-      "title": "Voor verwijzers en gemeenten | Zorgkompas Groep"
+      "title": "Jeugdzorg voor verwijzers en gemeenten | Zorgkompas"
     },
     {
       "path": "/aanmelden",
-      "title": "Eerste contact en aanmelden | Zorgkompas Groep"
+      "title": "Aanmelden voor jeugdzorg | Zorgkompas"
     },
     {
       "path": "/locaties",
-      "title": "Woonlocaties in Babberich en Arnhem | Zorgkompas Groep"
+      "title": "Woonlocaties in Gelderland | Zorgkompas"
     },
     {
       "path": "/locaties/de-linde",
-      "title": "Begeleid wonen Babberich · De Linde | Zorgkompas Groep"
+      "title": "Begeleid wonen in Babberich | De Linde"
     },
     {
       "path": "/locaties/de-eik",
-      "title": "De Eik in Arnhem | Wonen met begeleiding | Zorgkompas Groep"
+      "title": "Begeleid wonen in Arnhem | De Eik"
     },
     {
       "path": "/kwaliteit",
@@ -66,7 +66,7 @@
     },
     {
       "path": "/contact",
-      "title": "Contact en eerste overleg | Zorgkompas Groep"
+      "title": "Contact over jeugdzorg | Zorgkompas"
     },
     {
       "path": "/privacy",

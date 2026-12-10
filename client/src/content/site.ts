@@ -121,9 +121,9 @@ export const pages: Record<string, Page> = {
     intro: homepageCopy.intro,
   },
   "/zorg-en-begeleiding": {
-    title: "Wonen of ambulante begeleiding | Zorgkompas Groep",
+    title: "Jeugdzorg: wonen of ambulante begeleiding | Zorgkompas",
     description:
-      "Wonen met 24-uursbegeleiding of ambulante begeleiding in de eigen omgeving voor jongeren van 12 tot 23 jaar. Ontdek wat bij jouw hulpvraag past.",
+      "Jeugdzorg voor jongeren van 12 tot 23 jaar: wonen met 24-uursbegeleiding in Babberich of Arnhem, of ambulante begeleiding thuis en in de wijk.",
     eyebrow: "Onze begeleiding",
     heading: "Wonen of ambulante begeleiding voor jongeren",
     intro:
@@ -148,9 +148,9 @@ export const pages: Record<string, Page> = {
     ],
   },
   "/24-uursbegeleiding": {
-    title: "Begeleid wonen jongeren 12 tot 23 | Zorgkompas Groep",
+    title: "Begeleid wonen in Gelderland voor jongeren | Zorgkompas",
     description:
-      "Wonen met 24-uursbegeleiding voor jongeren van 12 tot 23 jaar in Babberich of Arnhem. Lees over de woonlocaties, dagelijkse begeleiding en slaapdienst.",
+      "Begeleid wonen voor jongeren van 12 tot 23 jaar in Babberich of Arnhem, Gelderland. Lees over 24-uursbegeleiding, woonlocaties, dagelijks leven en slaapdienst.",
     eyebrow: "24-uursbegeleiding",
     heading: "24-uursbegeleiding voor jongeren van 12 tot 23 jaar",
     intro:
@@ -210,9 +210,9 @@ export const pages: Record<string, Page> = {
     ],
   },
   "/ambulante-begeleiding": {
-    title: "Ambulante begeleiding voor jongeren | Zorgkompas Groep",
+    title: "Ambulante jeugdzorg in Gelderland | Zorgkompas",
     description:
-      "Begeleiding thuis en in de wijk voor jongeren van 12 tot 23 jaar. Samen werken aan structuur, overzicht en zelfstandigheid.",
+      "Ambulante begeleiding voor jongeren van 12 tot 23 jaar thuis of in de wijk. Samen werken aan structuur, overzicht en zelfstandigheid in Gelderland.",
     eyebrow: "Ambulante begeleiding",
     heading: "Ambulante begeleiding voor jongeren van 12 tot 23 jaar",
     intro:
@@ -279,9 +279,9 @@ export const pages: Record<string, Page> = {
     ],
   },
   "/wonen-en-studios": {
-    title: "Een kamer of studio: onze woonplekken | Zorgkompas Groep",
+    title: "Kamer of studio met begeleiding | Zorgkompas",
     description:
-      "Vergelijk De Linde in Babberich: 6 kamers, waaronder 3 studio’s. De Eik in Arnhem: 3 kamers, inclusief 1 zelfstandige studio met een eigen badkamer en toilet.",
+      "Bekijk kamers en studio’s met begeleiding voor jongeren in De Linde in Babberich en De Eik in Arnhem. Vergelijk indeling en woonomgeving.",
     eyebrow: "Een kamer of studio",
     heading: "Welke woonplek past bij jou?",
     intro:
@@ -431,9 +431,9 @@ export const pages: Record<string, Page> = {
     ],
   },
   "/voor-jongeren": {
-    title: "Voor jongeren: wonen en begeleiding | Zorgkompas Groep",
+    title: "Jeugdzorg voor jongeren van 12–23 jaar | Zorgkompas",
     description:
-      "Ben je 12 tot 23 jaar en zoek je woon- of ambulante begeleiding? Lees over jouw doelen, het vaste aanspreekpunt, dagelijks oefenen en vragen stellen.",
+      "Informatie over jeugdzorg voor jongeren van 12 tot 23 jaar: wonen, ambulante begeleiding, doelen, privacy en eerste contact.",
     eyebrow: "Voor jongeren",
     heading: "Voor jongeren: wonen en ambulante begeleiding",
     intro:
@@ -512,9 +512,9 @@ export const pages: Record<string, Page> = {
     ],
   },
   "/voor-ouders": {
-    title: "Voor ouders en naasten | Zorgkompas Groep",
+    title: "Jeugdzorg voor ouders en naasten | Zorgkompas",
     description:
-      "Voor ouders en verzorgers van jongeren van 12 tot 23 jaar: passende begeleiding, kennismaken, uw betrokkenheid en afspraken over plannen en evaluaties.",
+      "Informatie voor ouders en naasten over jeugdzorg voor jongeren van 12 tot 23 jaar, wonen, ambulante begeleiding, betrokkenheid en privacy.",
     eyebrow: "Voor ouders & naasten",
     heading: "Voor ouders en naasten: samen werken aan passende begeleiding",
     intro:
@@ -602,9 +602,9 @@ export const pages: Record<string, Page> = {
     ],
   },
   "/voor-verwijzers": {
-    title: "Voor verwijzers en gemeenten | Zorgkompas Groep",
+    title: "Jeugdzorg voor verwijzers en gemeenten | Zorgkompas",
     description:
-      "Overleg over woon- of ambulante begeleiding voor jongeren van 12 tot 23 jaar: hulpvraag, slaapdienst bij wonen, plannen, evaluatie en afstemming vóór een start.",
+      "Overleg over jeugdzorg voor jongeren van 12 tot 23 jaar: wonen, ambulante begeleiding, hulpvraag, doelen, financiering en samenwerking.",
     eyebrow: "Voor verwijzers & gemeenten",
     heading: "Overleg voor verwijzers en gemeenten",
     intro:
@@ -663,9 +663,9 @@ export const pages: Record<string, Page> = {
     ],
   },
   "/aanmelden": {
-    title: "Eerste contact en aanmelden | Zorgkompas Groep",
+    title: "Aanmelden voor jeugdzorg | Zorgkompas",
     description:
-      "Een vraag over woon- of ambulante begeleiding voor 12–23 jaar? Lees wat helpt bij eerste contact en wat vóór een mogelijke start moet worden afgestemd.",
+      "Een eerste vraag over jeugdzorg voor jongeren van 12 tot 23 jaar? Lees hoe contact, verwijzing, passendheid en financiering worden afgestemd.",
     eyebrow: "Aanmelden",
     heading: "Eerste contact en aanmelden",
     intro:
@@ -725,13 +725,13 @@ export const pages: Record<string, Page> = {
     ],
   },
   "/locaties": {
-    title: "Woonlocaties in Babberich en Arnhem | Zorgkompas Groep",
+    title: "Woonlocaties in Gelderland | Zorgkompas",
     description:
-      "De Linde in Babberich: 3 kamers beneden en 3 studio’s boven. De Eik in Arnhem: 3 kamers inclusief 1 zelfstandige studio met een eigen badkamer en toilet.",
+      "Vergelijk woonlocaties met begeleiding voor jongeren in Babberich en Arnhem: De Linde en De Eik, met kamers, studio’s en persoonlijke ondersteuning.",
     eyebrow: "Onze woonlocaties",
-    heading: "Onze woonlocaties: De Linde en De Eik",
+    heading: "Woonlocaties in Gelderland: De Linde en De Eik",
     intro:
-      "Kleinschalig wonen met begeleiding voor jongeren van 12 tot 23 jaar. De Linde in Babberich en De Eik in Arnhem verschillen in plaats en kamerindeling. Bekijk de wooninformatie per huis.",
+      "Kleinschalig wonen met begeleiding voor jongeren van 12 tot 23 jaar in Gelderland. De Linde in Babberich en De Eik in Arnhem verschillen in omgeving en kamerindeling. Bekijk de wooninformatie per huis.",
     bodyTitle: "Twee huizen met een verschillende indeling",
     paragraphs: [
       "De Linde heeft 6 kamers: 3 kamers op de begane grond en 3 studio’s op de eerste verdieping. De Eik heeft 3 kamers in totaal, waaronder 1 zelfstandige studio met een eigen badkamer en toilet. Deze aantallen zijn geen aanduiding van beschikbare plekken; neem contact op voor de actuele mogelijkheden.",
@@ -767,18 +767,18 @@ export const pages: Record<string, Page> = {
     ],
   },
   "/locaties/de-linde": {
-    title: "Begeleid wonen Babberich · De Linde | Zorgkompas Groep",
+    title: "Begeleid wonen in Babberich | De Linde",
     description:
-      "Begeleid wonen voor jongeren van 12 tot 23 jaar in Babberich: De Linde heeft 6 kamers, 3 kamers op de begane grond en 3 studio’s op de eerste verdieping.",
+      "De Linde is een woonlocatie voor jongeren van 12 tot 23 jaar in Babberich, Gelderland. Bekijk de kamers, studio’s en begeleiding.",
     eyebrow: "De Linde · Babberich",
     heading: "De Linde: begeleid wonen in Babberich",
     intro:
       "De Linde is onze kleinschalige woonlocatie in Babberich voor jongeren van 12 tot 23 jaar. Er zijn 6 kamers in totaal: 3 kamers beneden en 3 studio’s boven. Samen werken aan persoonlijke doelen, met begeleiding bij het dagelijks wonen.",
   },
   "/locaties/de-eik": {
-    title: "De Eik in Arnhem | Wonen met begeleiding | Zorgkompas Groep",
+    title: "Begeleid wonen in Arnhem | De Eik",
     description:
-      "Wonen met begeleiding voor 12–23 jaar bij De Eik in Arnhem. 3 kamers, inclusief 1 zelfstandige studio met eigen badkamer en toilet. Lees over het wonen.",
+      "De Eik is een woonlocatie voor jongeren van 12 tot 23 jaar in Arnhem, Gelderland. Bekijk de kamers, studio en begeleiding.",
     eyebrow: "De Eik · Arnhem",
     heading: "De Eik: wonen met begeleiding in Arnhem",
     intro:
@@ -829,7 +829,7 @@ export const pages: Record<string, Page> = {
       "Begeleid jongeren van 12 tot 23 jaar bij wonen of in hun eigen omgeving. Bekijk onze vacatures voor Gedragswetenschapper, Jeugdzorgwerker C en Jeugdzorgwerker D en onze MBO- en HBO-stageroutes.",
   },
   "/contact": {
-    title: "Contact en eerste overleg | Zorgkompas Groep",
+    title: "Contact over jeugdzorg | Zorgkompas",
     description:
       "Bel, WhatsApp of mail Zorgkompas Groep voor een algemene vraag of overleg. Bekijk onze contactgegevens of maak een e-mailconcept dat u zelf verstuurt.",
     eyebrow: "Contact",

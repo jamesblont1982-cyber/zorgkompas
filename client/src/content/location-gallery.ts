@@ -208,10 +208,10 @@ export const locationGalleryExplanation = "";
 
 export const locationPresentation = {
   overview: {
-    heading: "Wonen in Babberich of Arnhem",
+    heading: "Wonen met begeleiding in Gelderland",
     comparisonHeading: "Vergelijk onze woonlocaties",
     intro:
-      "De Linde in Babberich en De Eik in Arnhem bieden kleinschalig wonen met begeleiding voor jongeren van 12 tot 23 jaar. De kamerindeling verschilt. Welke plek past, hangt ook af van de hulpvraag en de ondersteuning die nodig is.",
+      "De Linde in Babberich en De Eik in Arnhem bieden kleinschalig wonen met begeleiding voor jongeren van 12 tot 23 jaar in Gelderland. De kamerindeling en omgeving verschillen. Welke plek past, hangt ook af van de hulpvraag en de ondersteuning die nodig is.",
     supportHeading: "Niet alleen een kamer, ook begeleiding",
     supportText:
       "Een mentor of persoonlijk begeleider is je aanspreekpunt, met betrokkenheid van SKJ-geregistreerde medewerkers en onze GZ-psycholoog met BIG-registratie waar passend. Samen werk je aan persoonlijke doelen in een individueel begeleidingsplan. We evalueren hoe het gaat en stemmen af met ouders, naasten en betrokken professionals, passend bij jouw situatie en toestemming.",
