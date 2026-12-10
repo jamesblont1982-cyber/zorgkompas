@@ -178,11 +178,11 @@ export const informationCategories: InformationCategory[] = [
         kind: "download",
       },
       {
-        title: "Kennis & downloads",
+        title: "Kennisplein",
         description:
           "Bekijk de bestaande informatiepagina met uitleg en beschikbare downloads.",
         href: "/kennisplein",
-        label: "Naar Kennis & downloads",
+        label: "Naar Kennisplein",
         kind: "internal",
       },
     ],

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -21,6 +21,45 @@ import {
   preparationChecklist,
 } from "../../content/findability";
 import "./knowledge.css";
+
+type KnowledgeHubPanelId = "jongeren" | "ouders" | "rechten" | "documenten";
+
+const knowledgeHubGroups: readonly {
+  id: KnowledgeHubPanelId;
+  number: string;
+  title: string;
+  description: string;
+  sectionIds: readonly string[];
+}[] = [
+  {
+    id: "jongeren",
+    number: "01",
+    title: "Voor jongeren",
+    description: "Informatie over je volgende stap, wonen en begeleiding.",
+    sectionIds: ["volgende-stap", "wonen-en-begeleiding"],
+  },
+  {
+    id: "ouders",
+    number: "02",
+    title: "Voor ouders en familie",
+    description: "Samenwerken rondom de jongere en betrokken blijven.",
+    sectionIds: ["samen-rondom-jou"],
+  },
+  {
+    id: "rechten",
+    number: "03",
+    title: "Rechten, privacy, klachten en kwaliteit",
+    description: "Duidelijkheid over afspraken, inspraak en samenwerking.",
+    sectionIds: [],
+  },
+  {
+    id: "documenten",
+    number: "04",
+    title: "Documenten van Zorgkompas Groep",
+    description: "Praktische documenten om te bekijken of te downloaden.",
+    sectionIds: [],
+  },
+];
 
 export function EighteenContent() {
   return (
@@ -153,6 +192,15 @@ export function KnowledgeContent({
 }: {
   documents?: React.ReactNode;
 }) {
+  const [openPanel, setOpenPanel] = useState<KnowledgeHubPanelId | null>(null);
+  const panelRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (openPanel) {
+      panelRef.current?.focus();
+    }
+  }, [openPanel]);
+
   return (
     <div className="zk-knowledge zk-knowledge-hub">
       <div className="zk-knowledge-start">
@@ -162,65 +210,126 @@ export function KnowledgeContent({
             <Search size={17} aria-hidden="true" />
             {knowledgeLabels.search}
           </Link>
-          <a href="#downloads" className="zk-knowledge-link">
+          <a
+            href="#downloads"
+            className="zk-knowledge-link"
+            onClick={() => setOpenPanel("documenten")}
+          >
             <ArrowDown size={17} aria-hidden="true" />
             {knowledgeLabels.downloads}
           </a>
         </nav>
       </div>
-      <div className="zk-knowledge-categories">
-        {knowledgeSections.map(section => (
-          <section
-            className="zk-knowledge-category"
-            key={section.id}
-            aria-labelledby={`knowledge-${section.id}`}
-          >
-            <div className="zk-knowledge-category-heading">
-              <BookOpen size={22} aria-hidden="true" />
-              <div>
-                <h2 id={`knowledge-${section.id}`}>{section.title}</h2>
-                <p>{section.description}</p>
-              </div>
-            </div>
-            <ul>
-              {section.articleIds.map(id => {
-                const article = knowledgeArticles.find(item => item.id === id)!;
-                return (
-                  <li key={article.id}>
-                    <Link href={article.href} className="zk-knowledge-article">
-                      <div>
-                        <h3>{article.title}</h3>
-                        <p>{article.description}</p>
-                      </div>
-                      <ArrowUpRight size={20} aria-hidden="true" />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))}
+      <div className="zk-knowledge-category-chooser" aria-label="Kies een onderwerp">
+        {knowledgeHubGroups.map(group => {
+          const isOpen = openPanel === group.id;
+          const panelId =
+            group.id === "documenten" ? "downloads" : `knowledge-panel-${group.id}`;
+          return (
+            <button
+              className={`zk-knowledge-category-toggle${isOpen ? " is-open" : ""}`}
+              key={group.id}
+              type="button"
+              aria-controls={panelId}
+              aria-expanded={isOpen}
+              onClick={() => setOpenPanel(isOpen ? null : group.id)}
+            >
+              <span className="zk-knowledge-number" aria-hidden="true">
+                {group.number}
+              </span>
+              <span>
+                <h2>{group.title}</h2>
+                <p>{group.description}</p>
+              </span>
+              <ArrowDown size={20} aria-hidden="true" />
+            </button>
+          );
+        })}
       </div>
-      <section
-        className="zk-knowledge-downloads"
-        id="downloads"
-        aria-labelledby="knowledge-downloads-title"
-        tabIndex={-1}
-      >
-        <div className="zk-knowledge-downloads-heading">
-          <h2 id="knowledge-downloads-title">{knowledgeLabels.downloads}</h2>
-          <p>{knowledgeLabels.downloadIntro}</p>
-        </div>
-        {documents ?? (
-          <div className="zk-knowledge-documents-fallback">
-            <p>{knowledgeLabels.documentsFallback}</p>
-            <Link href="/contact" className="zk-knowledge-link">
-              {knowledgeLabels.documentsContact}
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
-        )}
-      </section>
+
+      {knowledgeHubGroups.map(group => {
+        const isOpen = openPanel === group.id;
+        const panelId =
+          group.id === "documenten" ? "downloads" : `knowledge-panel-${group.id}`;
+        const selectedSections = knowledgeSections.filter(section =>
+          group.sectionIds.includes(section.id)
+        );
+
+        return (
+          <section
+            className="zk-knowledge-panel"
+            id={panelId}
+            key={group.id}
+            aria-labelledby={`${panelId}-title`}
+            hidden={!isOpen}
+            ref={isOpen ? panelRef : undefined}
+            tabIndex={-1}
+          >
+            {group.id === "documenten" ? (
+              <div className="zk-knowledge-downloads-heading">
+                <h2 id={`${panelId}-title`}>{group.title}</h2>
+                <p>{knowledgeLabels.downloadIntro}</p>
+                {documents ?? (
+                  <div className="zk-knowledge-documents-fallback">
+                    <p>{knowledgeLabels.documentsFallback}</p>
+                    <Link href="/contact" className="zk-knowledge-link">
+                      {knowledgeLabels.documentsContact}
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <>
+                <div className="zk-knowledge-panel-heading">
+                  <h2 id={`${panelId}-title`}>{group.title}</h2>
+                  <p>{group.description}</p>
+                </div>
+                {selectedSections.length > 0 ? (
+                  selectedSections.map(section => (
+                    <section
+                      className="zk-knowledge-category"
+                      key={section.id}
+                      aria-labelledby={`knowledge-${section.id}`}
+                    >
+                      <div className="zk-knowledge-category-heading">
+                        <BookOpen size={22} aria-hidden="true" />
+                        <div>
+                          <h3 id={`knowledge-${section.id}`}>{section.title}</h3>
+                          <p>{section.description}</p>
+                        </div>
+                      </div>
+                      <ul>
+                        {section.articleIds.map(id => {
+                          const article = knowledgeArticles.find(item => item.id === id)!;
+                          return (
+                            <li key={article.id}>
+                              <Link href={article.href} className="zk-knowledge-article">
+                                <div>
+                                  <h4>{article.title}</h4>
+                                  <p>{article.description}</p>
+                                </div>
+                                <ArrowUpRight size={20} aria-hidden="true" />
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </section>
+                  ))
+                ) : (
+                  <div className="zk-knowledge-panel-empty">
+                    <p>
+                      Deze informatie wordt stap voor stap aangevuld met duidelijke
+                      uitleg en betrouwbare verwijzingen.
+                    </p>
+                  </div>
+                )}
+              </>
+            )}
+          </section>
+        );
+      })}
     </div>
   );
 }

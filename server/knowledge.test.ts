@@ -202,7 +202,7 @@ describe("18+ content rendered without browser APIs or JavaScript interaction", 
 });
 
 describe("knowledge hub and parent-owned downloads", () => {
-  it("renders useful linked existing content, search, downloads anchor and no filter UI", () => {
+  it("renders four collapsed hub categories with linked existing content", () => {
     const html = componentHtml(
       React.createElement(KnowledgeContent),
       "/kennisplein"
@@ -216,7 +216,17 @@ describe("knowledge hub and parent-owned downloads", () => {
     expect(html).toContain('href="/zoeken"');
     expect(html).toContain('href="#downloads"');
     expect(html).toContain('id="downloads"');
-    expect(html).not.toMatch(/<(input|form|button|select)\b/);
+    expect(html.match(/<button\b/g)).toHaveLength(4);
+    for (const panelId of [
+      "knowledge-panel-jongeren",
+      "knowledge-panel-ouders",
+      "knowledge-panel-rechten",
+      "downloads",
+    ]) {
+      expect(html).toContain(`id="${panelId}"`);
+    }
+    expect((html.match(/ hidden=""/g) || []).length).toBeGreaterThanOrEqual(4);
+    expect(html).not.toMatch(/<(input|form|select)\b/);
     expect(text).not.toMatch(/CMS|binnenkort|nog geen artikelen|filter/i);
   });
 

@@ -74,7 +74,7 @@ describe("approved light footer variant B", () => {
   it("keeps all unique link destinations and uses the approved shorter labels", () => {
     const html = footer();
     const hrefs = [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]);
-    expect(hrefs).toHaveLength(27);
+    expect(hrefs).toHaveLength(26);
     expect(new Set(hrefs).size).toBe(hrefs.length);
     expect(hrefs).toEqual([
       "/",
@@ -98,7 +98,6 @@ describe("approved light footer variant B", () => {
       "/voor-verwijzers",
       "/18-jaar-en-dan",
       "/kennisplein",
-      "/informatie-documenten",
       "/aanmelden",
       "/kwaliteit",
       "/privacy",
@@ -112,7 +111,6 @@ describe("approved light footer variant B", () => {
       "De Linde – Babberich",
       "De Eik – Arnhem",
       "Stages",
-      "Informatie &amp; documenten",
       "Privacyverklaring",
       "Klachtenregeling",
     ]) {
@@ -177,7 +175,7 @@ describe("approved light footer variant B", () => {
     expect(html).not.toContain('class="quality-note"');
   });
 
-  it("houdt privacy, klachtenregeling, toegankelijkheid, kwaliteit, kennis & downloads, 18+ en vacatures & stages compleet", () => {
+  it("houdt privacy, klachtenregeling, toegankelijkheid, kwaliteit, Kennisplein, 18+ en vacatures & stages compleet", () => {
     const privacy = render("/privacy");
     expect(privacy.status).toBe(200);
     expect(privacy.body).toContain("Autoriteit Persoonsgegevens");
