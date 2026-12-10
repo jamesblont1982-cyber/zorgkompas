@@ -55,6 +55,14 @@ export function Logo() {
     }
 
     event.preventDefault();
+    if (location === "/") {
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    }
     setIsCompassActive(true);
     if (navigationTimer.current !== null) {
       window.clearTimeout(navigationTimer.current);
