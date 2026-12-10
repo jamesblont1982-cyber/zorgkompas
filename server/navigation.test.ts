@@ -111,13 +111,15 @@ describe("header dropdown navigation", () => {
       .find(item => item.id === "over-ons")
       ?.children?.filter(child => child.href.startsWith("/werken-bij"));
     expect(children).toEqual([
-      { label: "Vacatures", href: "/werken-bij#vacancies-title" },
+      { label: "Vacatures", href: "/werken-bij" },
       { label: "Stages (MBO & HBO)", href: "/werken-bij#stages" },
     ]);
     expect(JSON.stringify(children)).not.toMatch(/vrijwilligers|\bWO\b|BBL/i);
     const html = markup(VacancyCards, "/werken-bij");
-    for (const child of children || [])
-      expect(html).toContain(`id="${child.href.split("#")[1]}"`);
+    for (const child of children || []) {
+      const fragment = child.href.split("#")[1];
+      if (fragment) expect(html).toContain(`id="${fragment}"`);
+    }
   });
 
   it("marks a grouped heading active on its existing child pages", () => {

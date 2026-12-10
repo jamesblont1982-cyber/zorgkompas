@@ -1,15 +1,24 @@
 import { lazy, Suspense } from "react";
 import { useLocation } from "wouter";
+import { Header } from "./components/site/Shell";
 
 const Home = lazy(() => import("./pages/Home"));
 const EmployeePortal = lazy(() => import("./pages/EmployeePortal"));
 
 function RouteLoading() {
   return (
-    <main className="route-loading" role="status" aria-busy="true" aria-live="polite">
-      <span className="route-loading-mark" aria-hidden="true" />
-      <span>Pagina laden…</span>
-    </main>
+    <>
+      <Header />
+      <main
+        className="route-loading"
+        role="status"
+        aria-busy="true"
+        aria-live="polite"
+      >
+        <span className="route-loading-mark" aria-hidden="true" />
+        <span>Pagina laden…</span>
+      </main>
+    </>
   );
 }
 

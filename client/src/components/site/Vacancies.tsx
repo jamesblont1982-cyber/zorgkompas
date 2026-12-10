@@ -131,7 +131,7 @@ export function VacancyCards() {
                     className="button button-dark"
                     aria-label={`Solliciteer voor de vacature ${vacancy.title}`}
                   >
-                    Solliciteer{" "}
+                    Solliciteer nu{" "}
                     <ArrowUpRight size={17} aria-hidden="true" />
                   </a>
                 </div>
