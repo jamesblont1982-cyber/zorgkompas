@@ -161,7 +161,7 @@ describe("nieuwe gratis websitefuncties", () => {
     ]);
     const contact = render("/contact").body;
     expect(contact).toContain(
-      "de website verstuurt of registreert geen aanvraag"
+      "De website verstuurt of registreert geen aanvraag."
     );
     expect(contact).toContain("geen online reservering");
     const form = contact.match(
