@@ -3414,3 +3414,76 @@ main:focus {
     line-height: 1.72;
   }
 }
+
+/* Publieke subpagina’s: rustige split hero met titel links en beeld rechts. */
+.sub-hero {
+  background: #f4eee7;
+  padding: 22px 0 48px;
+}
+.sub-hero::before { display: none; }
+.sub-hero > .container { max-width: 1240px; }
+.sub-hero .breadcrumbs {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  color: #426170;
+}
+.sub-hero-layout {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 0;
+  align-items: stretch;
+  min-height: 320px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fffaf5;
+  box-shadow: 0 18px 45px rgba(39, 58, 66, 0.13);
+}
+.sub-hero-layout > div:first-child,
+.sub-hero-layout > p,
+.sub-hero .care24-hero-summary {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.sub-hero-layout > div:first-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 44px;
+  background: #fffaf5;
+}
+.sub-hero-layout::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 320px;
+  background: linear-gradient(90deg, rgba(255, 250, 245, 0.08), rgba(255, 250, 245, 0) 28%), url("/images/zorgkompas-home-hero-1600.webp") center / cover no-repeat;
+}
+.sub-hero-layout > p {
+  display: none;
+}
+.care24-page .sub-hero-layout .care24-hero-summary {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1;
+  z-index: 1;
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: center;
+  padding: 44px;
+  background: rgba(255, 250, 245, 0.88);
+}
+.sub-hero .eyebrow { color: #0b7073; }
+.sub-hero h1 { color: var(--navy); }
+@media (max-width: 800px) {
+  .sub-hero-layout { display: flex; flex-direction: column; min-height: 0; }
+  .sub-hero-layout > div:first-child { padding: 30px 24px; }
+  .sub-hero-layout::after { min-height: 210px; order: 2; }
+  .care24-page .sub-hero-layout .care24-hero-summary {
+    order: 2;
+    padding: 30px 24px;
+  }
+}
