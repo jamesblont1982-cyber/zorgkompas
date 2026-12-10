@@ -598,7 +598,7 @@ export const knowledgeEntries: readonly KnowledgeEntry[] = [
     category: "team-werken",
     audiences: ["alle"],
     verifiedAt: KNOWLEDGE_LAST_VERIFIED,
-    sourcePaths: ["/ons-team", "/kwaliteit"],
+    sourcePaths: ["/ons-team"],
     title: {
       nl: "Ons team en deskundigheid (5 functies, BIG en SKJ)",
       en: "Our team and expertise (5 roles, BIG and SKJ)",
@@ -622,7 +622,7 @@ export const knowledgeEntries: readonly KnowledgeEntry[] = [
         },
       },
       {
-        href: "/kwaliteit",
+        href: "/ons-team",
         label: {
           nl: "Kwaliteit & registraties",
           en: "Quality & registrations",
@@ -1345,7 +1345,7 @@ export const knowledgeEntries: readonly KnowledgeEntry[] = [
     category: "kwaliteit-privacy",
     audiences: ["alle"],
     verifiedAt: KNOWLEDGE_LAST_VERIFIED,
-    sourcePaths: ["/kwaliteit", "/ons-team"],
+    sourcePaths: ["/ons-team"],
     title: {
       nl: "Kwaliteit, veiligheid en normen",
       en: "Quality, safety and standards",
@@ -1353,14 +1353,14 @@ export const knowledgeEntries: readonly KnowledgeEntry[] = [
       tr: "Kalite, güvenlik ve standartlar",
     },
     answer: {
-      nl: "Kwaliteit begint bij Zorgkompas met een betrouwbare relatie, duidelijke persoonlijke doelen, een vast aanspreekpunt en regelmatige evaluaties.\n\nOp onze kwaliteitspagina lichten we relevante landelijke normen en aandachtspunten toe — zoals het **JIJ-kader 2026** (IGJ), de **Meldcode huiselijk geweld en kindermishandeling**, VOG en passende deskundigheid (met BIG-geregistreerde GZ-psycholoog en SKJ-geregistreerde medewerkers), veilig medicatiegebruik en leren van signalen en incidenten. Landelijke normen en persoonsgebonden beroepsregistraties zijn geen claim van een organisatiebrede certificering.",
-      en: "At Zorgkompas, quality starts with a reliable relationship, clear personal goals, a fixed point of contact and regular evaluations.\n\nOur quality page explains relevant Dutch national frameworks such as the **JIJ-kader 2026** (Health and Youth Care Inspectorate), the **Meldcode** (reporting code for safety concerns), VOG screening, individual professional registrations (BIG-registered GZ-psycholoog and SKJ-registered staff), and learning from feedback. National standards and individual registrations are not claimed as an organization-wide certification.",
-      ar: "تبدأ الجودة في Zorgkompas بعلاقة موثوقة وأهداف شخصية واضحة وتقييم منتظم.\n\nتوضح صفحة الجودة المعايير الوطنية الهولندية مثل **JIJ-kader 2026** و**Meldcode** للسلامة وفحص السجل (VOG) والتسجيلات المهنية الفردية (BIG وSKJ). هذه ليست شهادة للمؤسسة ككل.",
-      tr: "Zorgkompas'ta kalite güvenilir bir ilişki, net kişisel hedefler, sabit bir irtibat kişisi ve düzenli değerlendirmelerle başlar.\n\nKalite sayfamızda **JIJ-kader 2026**, **Meldcode** güvenlik adımları, VOG ve bireysel mesleki kayıtlar (BIG kayıtlı GZ-psycholoog ve SKJ kayıtlı çalışanlar) açıklanır. Bunlar kurum geneli sertifika iddiası değildir.",
+      nl: "Kwaliteit begint bij Zorgkompas met een betrouwbare relatie, duidelijke persoonlijke doelen, een vast aanspreekpunt en regelmatige evaluaties.\n\nOp de pagina Ons team & deskundigheid lichten we relevante landelijke normen en aandachtspunten toe — zoals het **JIJ-kader 2026** (IGJ), de **Meldcode huiselijk geweld en kindermishandeling**, VOG en passende deskundigheid (met BIG-geregistreerde GZ-psycholoog en SKJ-geregistreerde medewerkers), veilig medicatiegebruik en leren van signalen en incidenten. Landelijke normen en persoonsgebonden beroepsregistraties zijn geen claim van een organisatiebrede certificering.",
+      en: "At Zorgkompas, quality starts with a reliable relationship, clear personal goals, a fixed point of contact and regular evaluations.\n\nOur team and expertise page explains relevant Dutch national frameworks such as the **JIJ-kader 2026** (Health and Youth Care Inspectorate), the **Meldcode** (reporting code for safety concerns), VOG screening, individual professional registrations (BIG-registered GZ-psycholoog and SKJ-registered staff), and learning from feedback. National standards and individual registrations are not claimed as an organization-wide certification.",
+      ar: "تبدأ الجودة في Zorgkompas بعلاقة موثوقة وأهداف شخصية واضحة وتقييم منتظم.\n\nتوضح صفحة الفريق والخبرة المعايير الوطنية الهولندية مثل **JIJ-kader 2026** و**Meldcode** للسلامة وفحص السجل (VOG) والتسجيلات المهنية الفردية (BIG وSKJ). هذه ليست شهادة للمؤسسة ككل.",
+      tr: "Zorgkompas'ta kalite güvenilir bir ilişki, net kişisel hedefler, sabit bir irtibat kişisi ve düzenli değerlendirmelerle başlar.\n\nEkip ve uzmanlık sayfamızda **JIJ-kader 2026**, **Meldcode** güvenlik adımları, VOG ve bireysel mesleki kayıtlar (BIG kayıtlı GZ-psycholoog ve SKJ kayıtlı çalışanlar) açıklanır. Bunlar kurum geneli sertifika iddiası değildir.",
     },
     links: [
       {
-        href: "/kwaliteit",
+        href: "/ons-team",
         label: {
           nl: "Lees over kwaliteit & veiligheid",
           en: "Read about quality & safety",
@@ -1950,7 +1950,7 @@ export const verifiedSourceInventory: readonly VerifiedSourceRecord[] = [
     coveredByEntryIds: ["achttien-jaar-en-dan"],
   },
   {
-    path: "/kwaliteit",
+    path: "/ons-team",
     label: "Kwaliteit en veiligheid",
     type: "pagina",
     checkedAt: KNOWLEDGE_LAST_VERIFIED,

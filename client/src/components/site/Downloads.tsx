@@ -54,7 +54,7 @@ export function DownloadLibrary() {
         <Link href="/locaties">beide woonlocaties</Link>,{" "}
         <Link href="/aanmelden">de aanmeldstappen</Link>,{" "}
         <Link href="/18-jaar-en-dan">18 jaar en dan?</Link>,{" "}
-        <Link href="/kwaliteit">kwaliteit & registraties</Link>,{" "}
+        <Link href="/ons-team">kwaliteit & registraties</Link>,{" "}
         <Link href="/klachten">klachtenregeling</Link>,{" "}
         <Link href="/privacy">privacyverklaring</Link> en{" "}
         <Link href="/toegankelijkheid">toegankelijkheid</Link>.

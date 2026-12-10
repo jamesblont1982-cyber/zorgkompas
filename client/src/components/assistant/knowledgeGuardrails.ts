@@ -293,7 +293,7 @@ export const knowledgeGuardrails: readonly KnowledgeGuardrail[] = [
         },
       },
       {
-        href: "/kwaliteit",
+        href: "/ons-team",
         label: {
           nl: "Kwaliteit & veiligheid",
           en: "Quality & safety",
@@ -339,7 +339,7 @@ export const knowledgeGuardrails: readonly KnowledgeGuardrail[] = [
         },
       },
       {
-        href: "/kwaliteit",
+        href: "/ons-team",
         label: {
           nl: "Kwaliteit & veiligheid",
           en: "Quality & safety",

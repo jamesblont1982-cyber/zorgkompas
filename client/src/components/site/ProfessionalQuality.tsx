@@ -298,7 +298,7 @@ export function ProfessionalsContent() {
           </TextLink>
           <TextLink href="/ons-team">{professional.plan.teamLabel}</TextLink>
           <TextLink href="/over-ons">{professional.plan.aboutLabel}</TextLink>
-          <TextLink href="/kwaliteit">
+          <TextLink href="/ons-team">
             {professional.plan.qualityLabel}
           </TextLink>
         </div>
@@ -378,7 +378,7 @@ export function ProfessionalsContent() {
             </article>
           ))}
         </div>
-        <TextLink href="/kwaliteit#kwaliteit-afspraken">
+        <TextLink href="/ons-team">
           {professional.documents.qualityLabel}
         </TextLink>
       </section>

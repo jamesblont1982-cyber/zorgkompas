@@ -74,7 +74,7 @@ describe("approved light footer variant B", () => {
   it("keeps all unique link destinations and uses the approved shorter labels", () => {
     const html = footer();
     const hrefs = [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]);
-    expect(hrefs).toHaveLength(26);
+    expect(hrefs).toHaveLength(25);
     expect(new Set(hrefs).size).toBe(hrefs.length);
     expect(hrefs).toEqual([
       "/",
@@ -99,7 +99,6 @@ describe("approved light footer variant B", () => {
       "/18-jaar-en-dan",
       "/kennisplein",
       "/aanmelden",
-      "/kwaliteit",
       "/privacy",
       "/klachten",
       "/toegankelijkheid",
@@ -191,10 +190,9 @@ describe("approved light footer variant B", () => {
     expect(toegankelijkheid.status).toBe(200);
     expect(toegankelijkheid.body).toContain("WCAG 2.2 AA");
 
-    const kwaliteit = render("/kwaliteit");
-    expect(kwaliteit.status).toBe(200);
-    expect(kwaliteit.body).toContain("https://www.bigregister.nl/");
-    expect(kwaliteit.body).toContain("088 555 1000");
+    const team = render("/ons-team");
+    expect(team.status).toBe(200);
+    expect(team.body).toContain("https://www.bigregister.nl/");
 
     for (const route of ["/kennisplein", "/18-jaar-en-dan", "/werken-bij"]) {
       expect(render(route).status).toBe(200);

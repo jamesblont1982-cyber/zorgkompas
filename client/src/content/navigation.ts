@@ -61,7 +61,6 @@ export const navigation: NavigationItem[] = [
     children: [
       { label: "Over Zorgkompas", href: "/over-ons" },
       { label: "Ons team & deskundigheid", href: "/ons-team" },
-      { label: "Kwaliteit & ondersteuning", href: "/kwaliteit" },
       { label: "Kennisplein", href: "/kennisplein" },
       { label: "Klachten", href: "/klachten" },
       { label: "Vacatures", href: "/werken-bij#vacancies-title" },

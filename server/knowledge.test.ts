@@ -81,9 +81,8 @@ describe("knowledge page data contract", () => {
       "/voor-jongeren",
       "/privacy",
       "/klachten",
-      "/kwaliteit",
     ];
-    expect(knowledgeArticles).toHaveLength(12);
+    expect(knowledgeArticles).toHaveLength(11);
     expect(knowledgeArticles.map(article => article.href).sort()).toEqual(
       existing.sort()
     );
@@ -111,7 +110,7 @@ describe("knowledge page data contract", () => {
     expect(
       knowledgeSections.find(section => section.id === "klachten-en-kwaliteit")!
         .articleIds
-    ).toEqual(["klachten", "kwaliteit"]);
+    ).toEqual(["klachten"]);
   });
 
   it("indexes all eighteen paragraphs, headings, next steps and cross-link labels", () => {

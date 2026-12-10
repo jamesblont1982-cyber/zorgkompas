@@ -659,8 +659,8 @@ export function QualitySection() {
               Ons team & registraties{" "}
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
-            <Link href="/kwaliteit" className="text-link">
-              Zo werken we aan kwaliteit{" "}
+            <Link href="/ons-team" className="text-link">
+              Ons team & deskundigheid{" "}
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
@@ -827,7 +827,6 @@ export function Footer() {
             <Link href="/18-jaar-en-dan">18 jaar en dan?</Link>
             <Link href="/kennisplein">Kennisplein</Link>
             <Link href="/aanmelden">Aanmelden</Link>
-            <Link href="/kwaliteit">Kwaliteit</Link>
           </FooterLinkGroup>
         </div>
         <div className="footer-bottom">

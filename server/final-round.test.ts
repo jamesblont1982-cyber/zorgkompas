@@ -212,17 +212,10 @@ describe("targeted publication preparation without publication", () => {
   });
 
   it("describes person-bound SKJ and does not infer organization status from logos", () => {
-    const html = main("/kwaliteit");
-    expect(html).toContain("Een SKJ-registratie is persoonsgebonden");
-    expect(html).toContain("niet een certificering van de organisatie");
-    expect(html).toContain("de vereiste registratie hangt af van de taken");
-    expect(html).toContain('href="https://skjeugd.nl/professionals/"');
-    expect(html).toContain(
-      "logo van Klachtenportaal Zorg (KPZ) bewijst op zichzelf geen actuele aansluiting"
-    );
-    expect(html).not.toMatch(
-      /onze SKJ-geregistreerde|HKZ-gecertificeerd|SBB-erkend/
-    );
+    const html = main("/ons-team");
+    expect(html).toContain("De registratie hoort bij de professional");
+    expect(html).toContain("niet bij de organisatie");
+    expect(html).not.toMatch(/HKZ-gecertificeerd|SBB-erkend|certificering van de organisatie/);
   });
 
   it("places safe information-sharing and decision-making beside the enrolment explanation", () => {
@@ -262,7 +255,7 @@ describe("targeted publication preparation without publication", () => {
   });
 
   it("keeps meaningful route-specific SEO within practical length bounds", () => {
-    expect(publicPaths).toHaveLength(34);
+    expect(publicPaths).toHaveLength(33);
     for (const path of publicPaths) {
       expect(pages[path].title.length, `${path} title`).toBeGreaterThanOrEqual(
         30

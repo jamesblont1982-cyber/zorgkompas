@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChevronRight, Compass, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ChevronRight, Compass } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { robotsDirectives } from "@shared/indexing";
@@ -18,10 +18,7 @@ import { ContactContent } from "../components/site/Contact";
 import { CareComparison } from "../components/site/Guidance";
 import { DayContent, TeamContent } from "../components/site/Experience";
 import { AdmissionRoute, JourneyLinks } from "../components/site/UserJourney";
-import {
-  ProfessionalsContent,
-  QualityContent,
-} from "../components/site/ProfessionalQuality";
+import { ProfessionalsContent } from "../components/site/ProfessionalQuality";
 import "../components/site/Refinement.css";
 import { pageSchema } from "../content/page-schema";
 import {
@@ -321,15 +318,6 @@ function StandardContent({ page, path }: { page: Page; path: string }) {
         </aside>
       )}
       {path === "/aanmelden" && <FactsheetLink />}
-      {path === "/kwaliteit" && (
-        <aside className="information-note">
-          <ShieldCheck size={22} aria-hidden="true" />
-          <p>
-            Vraag ons naar actuele kwaliteitsinformatie en de regeling die bij
-            jouw begeleiding hoort.
-          </p>
-        </aside>
-      )}
     </>
   );
 }
@@ -406,8 +394,6 @@ function Subpage({ page, path, knowledgeCategoryId }: { page: Page; path: string
             {page.faq && <Faq items={page.faq} formal />}
             <SourceLinks sources={page.sources} formal />
           </>
-        ) : path === "/kwaliteit" ? (
-          <QualityContent />
         ) : path === "/een-dag-bij-zorgkompas" ? (
           <DayContent />
         ) : path === "/ons-team" ? (

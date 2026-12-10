@@ -264,7 +264,7 @@ export const professionalsContent = {
       },
       {
         title: "Informatie en route-uitleg",
-        text: "De factsheet en de kwaliteitspagina helpen bij de voorbereiding, maar zijn geen formeel kwaliteitscertificaat of eigen beleidsregeling. De meldcodepagina beschrijft landelijke normuitleg; de klachten- en privacypagina’s beschrijven routes en aandachtspunten.",
+        text: "De factsheet en de pagina Ons team & deskundigheid helpt bij de voorbereiding, maar zijn geen formeel kwaliteitscertificaat of eigen beleidsregeling. De meldcodepagina beschrijft landelijke normuitleg; de klachten- en privacypagina’s beschrijven routes en aandachtspunten.",
       },
       {
         title: "Niet openbaar gepubliceerd",
@@ -462,10 +462,5 @@ export const extraProfessionalQualitySearchText: Record<string, string> = {
     "De Eik Arnhem 3 kamers waaronder 1 zelfstandige studio met een eigen badkamer en toilet",
     "KvK 95320938 AGB 98108646 Dorpsstraat 86 6909 AP Babberich bezoek op afspraak",
   ].join(" "),
-  "/kwaliteit": [
-    ...searchableText(qualityContent),
-    professionalQualitySources.jij.label,
-    professionalQualitySources.meldcode.label,
-    professionalQualitySources.meldcodeToezicht.label,
-  ].join(" "),
+
 };

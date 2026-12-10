@@ -112,7 +112,6 @@ describe("mobile footer disclosures", () => {
       ["/18-jaar-en-dan", "18 jaar en dan?"],
       ["/kennisplein", "Kennisplein"],
       ["/aanmelden", "Aanmelden"],
-      ["/kwaliteit", "Kwaliteit"],
     ]);
 
     const footer = html.slice(html.indexOf('<footer class="site-footer">'));
@@ -130,8 +129,8 @@ describe("mobile footer disclosures", () => {
       "/toegankelijkheid",
     ]);
     const hrefs = linkPairs(footer).map(([href]) => href);
-    expect(hrefs).toHaveLength(26);
-    expect(new Set(hrefs).size).toBe(26);
+    expect(hrefs).toHaveLength(25);
+    expect(new Set(hrefs).size).toBe(25);
   });
 
   it("keeps contact, address, safety, legal information and all original logos outside disclosures", () => {

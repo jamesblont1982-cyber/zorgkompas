@@ -65,10 +65,6 @@ export const contactPrompts: Record<
     heading: "Welke woonlocatie past?",
     label: "Bespreek een kennismaking",
   },
-  "/kwaliteit": {
-    heading: "Vragen over kwaliteit?",
-    label: "Stel je vraag",
-  },
   "/een-dag-bij-zorgkompas": {
     heading: "Wat wil jij leren in het dagelijks leven?",
     label: "Bespreek je vraag",

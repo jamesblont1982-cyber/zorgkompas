@@ -785,41 +785,6 @@ export const pages: Record<string, Page> = {
     intro:
       "Kleinschalig wonen met begeleiding voor jongeren van 12 tot 23 jaar in het Arnhemse Statenkwartier, aan de oostzijde van het centrum. De Eik heeft 3 kamers in totaal, inclusief 1 zelfstandige studio met een eigen badkamer en toilet.",
   },
-  "/kwaliteit": {
-    title: "Kwaliteit en veiligheid: normen en vragen | Zorgkompas Groep",
-    description:
-      "Lees over relevante normen voor kwaliteit en veiligheid in jeugdhulp, persoonlijke doelen en evaluatie, klachten en onafhankelijke ondersteuning.",
-    eyebrow: "Kwaliteit",
-    heading: "Kwaliteit en veiligheid van begeleiding",
-    intro:
-      "Kwaliteit begint bij zorgvuldig begeleiden en samen kijken wat helpt. Hier vindt u onze bevestigde uitgangspunten, relevante landelijke normen en routes voor vragen, zorgen en klachten. Een landelijke norm is geen bewijs van een eigen certificering of beleidsdocument.",
-    bodyTitle: "Doelen, voortgang en uw inbreng",
-    paragraphs: [
-      "Bij Zorgkompas werken jongeren van 12 tot 23 jaar met woon- of ambulante begeleiding aan persoonlijke doelen. Gentle Teaching en presentie geven richting: een betrouwbare relatie en aansluiten bij het dagelijks leven. Een mentor of persoonlijk begeleider is het vaste aanspreekpunt. We werken met een begeleidingsplan, evalueren de doelen en stemmen af met het betrokken netwerk waar dat passend en toegestaan is.",
-      "Heb je vragen over de deskundigheid van de betrokken begeleiders of over onze kwaliteitsafspraken? Neem contact met ons op. Jongeren en hun omgeving moeten ook weten waar zij met onvrede en zorgen terechtkunnen. Daarom maken we de route naar klachten en onafhankelijke ondersteuning zichtbaar.",
-    ],
-    topicsTitle: "Deskundigheid, feedback en onafhankelijke hulp",
-    topics: [
-      {
-        title: "Deskundigheid en kwaliteitsafspraken",
-        text: "Binnen Zorgkompas Groep zijn een BIG-geregistreerde GZ-psycholoog en SKJ-geregistreerde medewerkers betrokken. Zowel het BIG-register als SKJ zijn persoonsgebonden beroepsregistraties, geen certificering van de organisatie als geheel.",
-        href: "https://skjeugd.nl/professionals/",
-        label: "Over het SKJ-register",
-      },
-      {
-        title: "Jouw stem telt",
-        text: "Bespreek wat goed gaat en wat beter kan. Een vraag of klacht verdient een zorgvuldige reactie.",
-        href: "/klachten",
-        label: "Klachten en feedback",
-      },
-      {
-        title: "Onafhankelijke steun",
-        text: "JeugdStem biedt jongeren, ouders en pleegouders gratis, onafhankelijke informatie, advies en ondersteuning bij vragen of klachten over jeugdhulp (telefoon 088 555 1000 en chat via jeugdstem.nl).",
-        href: "https://jeugdstem.nl/",
-        label: "Naar JeugdStem",
-      },
-    ],
-  },
   "/werken-bij": {
     title: "Vacatures & MBO/HBO-stages | Zorgkompas Groep",
     description:

@@ -63,7 +63,6 @@ describe("source-based care content", () => {
       "/locaties",
       "/locaties/de-linde",
       "/locaties/de-eik",
-      "/kwaliteit",
       "/werken-bij",
       "/contact",
       "/privacy",
@@ -82,9 +81,9 @@ describe("source-based care content", () => {
       "/kennisplein/categorie-7",
       "/kennisplein/categorie-8",
     ];
-    expect(retainedPaths).toHaveLength(32);
-    expect(publicPaths).toHaveLength(34);
-    expect(new Set(publicPaths).size).toBe(34);
+    expect(retainedPaths).toHaveLength(31);
+    expect(publicPaths).toHaveLength(33);
+    expect(new Set(publicPaths).size).toBe(33);
     expect([...publicPaths].sort()).toEqual(
       [...retainedPaths, "/een-dag-bij-zorgkompas", "/ons-team"].sort()
     );

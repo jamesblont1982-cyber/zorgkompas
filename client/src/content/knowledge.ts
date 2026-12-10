@@ -165,9 +165,9 @@ export const knowledgeArticles: KnowledgeArticle[] = [
   },
   {
     id: "team",
-    title: "Ons team en deskundigheid",
+    title: "Ons team, deskundigheid en kwaliteitsafspraken",
     description:
-      "Wie denkt met je mee, welke afspraken maak je met je aanspreekpunt en hoe werken betrokkenen samen?",
+      "Wie denkt met je mee, welke deskundigheid is betrokken en hoe maak je afspraken over veilige begeleiding?",
     href: "/ons-team",
   },
   {
@@ -233,13 +233,6 @@ export const knowledgeArticles: KnowledgeArticle[] = [
       "Bekijk wat je kunt doen als je zorgen hebt of niet tevreden bent over begeleiding.",
     href: "/klachten",
   },
-  {
-    id: "kwaliteit",
-    title: "Kwaliteit en veiligheid",
-    description:
-      "Lees hoe doelen, deskundigheid, veiligheid en verbeteren van begeleiding worden besproken.",
-    href: "/kwaliteit",
-  },
 ];
 
 export const knowledgeSections = [
@@ -269,9 +262,9 @@ export const knowledgeSections = [
   },
   {
     id: "klachten-en-kwaliteit",
-    title: "Klachten en kwaliteit",
-    description: "Wat je kunt doen bij zorgen en hoe kwaliteit wordt besproken.",
-    articleIds: ["klachten", "kwaliteit"],
+    title: "Klachten en ondersteuning",
+    description: "Wat je kunt doen bij zorgen, klachten en onafhankelijke ondersteuning.",
+    articleIds: ["klachten"],
   },
 ];
 

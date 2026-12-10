@@ -47,7 +47,7 @@ describe("hulpwijzer en visuele aanmeldroute", () => {
     ]);
     for (const link of [...helpAudiences, ...helpOptions])
       expect(pages[link.href]).toBeDefined();
-    expect(publicPaths).toHaveLength(34);
+    expect(publicPaths).toHaveLength(33);
   });
   it("vervangt de oude homepagekeuzebalk met één zichtbare hulpwijzer en behoudt het fragment", () => {
     const html = main("/");

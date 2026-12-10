@@ -73,6 +73,7 @@ const legacyRedirects: Record<string, string> = {
   "/voor-ouders-en-verwijzers": "/voor-verwijzers",
   "/vacatures": "/werken-bij",
   "/klachtenregeling": "/klachten",
+  "/kwaliteit": "/ons-team",
 };
 
 export function createSsrHandler(options: SsrOptions): RequestHandler {

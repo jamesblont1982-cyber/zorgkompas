@@ -254,8 +254,8 @@ export const teamContent = {
       },
     ],
     link: {
-      href: "/kwaliteit",
-      label: "Lees over kwaliteit, veiligheid en vragen",
+      href: "/ons-team",
+      label: "Lees over deskundigheid en kwaliteitsafspraken",
     },
     complaintLink: {
       href: "/klachten",

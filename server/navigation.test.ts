@@ -127,7 +127,7 @@ describe("header dropdown navigation", () => {
       "/voor-ouders",
       "/voor-verwijzers",
       "/18-jaar-en-dan",
-      "/kwaliteit",
+      "/ons-team",
       "/werken-bij",
       "/locaties/de-linde",
       "/locaties/de-eik",

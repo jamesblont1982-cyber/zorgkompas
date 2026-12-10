@@ -38,7 +38,6 @@ const requiredSection4Paths = [
   "/aanmelden",
   "/kennisplein",
   "/18-jaar-en-dan",
-  "/kwaliteit",
   "/klachten",
   "/privacy",
   "/downloads/zorgkompas-aanmeldfactsheet.pdf",

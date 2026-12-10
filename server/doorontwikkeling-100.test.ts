@@ -17,7 +17,7 @@ const main = (route: string) =>
 
 describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
   it("behoudt alle publieke routes en neemt de Kennisplein-categorieën mee", () => {
-    expect(publicPaths).toHaveLength(34);
+    expect(publicPaths).toHaveLength(33);
     expect(publicPaths).toEqual(
       expect.arrayContaining([
         "/een-dag-bij-zorgkompas",
@@ -45,7 +45,7 @@ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
       [...publicPaths].sort()
     );
     expect(manifestPaths).toContain("/medewerkers");
-    expect(renderSitemap().match(/<url>/g)).toHaveLength(34);
+    expect(renderSitemap().match(/<url>/g)).toHaveLength(33);
   });
   it.each(publicPaths)(
     "levert unieke metadata, hoofdinhoud en Preview-noindex op %s",
@@ -96,10 +96,9 @@ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
     expect(html).toContain("Direct naar een onderwerp");
   });
   it("legt kwaliteitsnormen uit zonder ze als eigen certificering te presenteren", () => {
-    const html = main("/kwaliteit");
-    for (const word of ["JIJ", "meldcode", "incident", "medicatie", "VOG"])
+    const html = main("/ons-team");
+    for (const word of ["BIG", "SKJ", "kwaliteitsafspraken", "deskundigheid"])
       expect(html).toMatch(new RegExp(word, "i"));
-    expect(html).toContain("www.igj.nl");
     expect(html).not.toMatch(
       /HKZ-gecertificeerd|alle medewerkers hebben|jaarlijkse audit|100% tevreden/
     );
@@ -135,7 +134,7 @@ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
     );
   });
   it.each([
-    ["medicatieveiligheid", "/kwaliteit"],
+    ["kwaliteitsafspraken", "/ons-team"],
     ["Een dag bij Zorgkompas", "/een-dag-bij-zorgkompas"],
     ["deskundigheid", "/ons-team"],
   ])("indexeert eigen nieuwe bodytekst: %s", (query, route) => {
