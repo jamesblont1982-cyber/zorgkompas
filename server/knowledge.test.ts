@@ -18,6 +18,11 @@ import {
   knowledgeSections,
   knowledgeSources,
 } from "../client/src/content/knowledge";
+import {
+  knowledgeDirectoryAudiences,
+  knowledgeDirectoryCategories,
+  knowledgeDirectoryOrganizations,
+} from "../client/src/content/knowledge-directory";
 
 function componentHtml(component: React.ReactNode, path = "/18-jaar-en-dan") {
   return renderToStaticMarkup(
@@ -73,12 +78,16 @@ describe("knowledge page data contract", () => {
       "/ambulante-begeleiding",
       "/een-dag-bij-zorgkompas",
       "/ons-team",
+      "/voor-jongeren",
+      "/privacy",
+      "/klachten",
+      "/kwaliteit",
     ];
-    expect(knowledgeArticles).toHaveLength(8);
+    expect(knowledgeArticles).toHaveLength(12);
     expect(knowledgeArticles.map(article => article.href).sort()).toEqual(
       existing.sort()
     );
-    expect(knowledgeSections).toHaveLength(3);
+    expect(knowledgeSections).toHaveLength(5);
     const articleIds = knowledgeSections.flatMap(section => section.articleIds);
     expect(new Set(articleIds).size).toBe(knowledgeArticles.length);
     expect(articleIds.sort()).toEqual(
@@ -95,6 +104,14 @@ describe("knowledge page data contract", () => {
       knowledgeSections.find(section => section.id === "samen-rondom-jou")!
         .articleIds
     ).toContain("team");
+    expect(
+      knowledgeSections.find(section => section.id === "rechten-en-privacy")!
+        .articleIds
+    ).toEqual(["rechten", "privacy"]);
+    expect(
+      knowledgeSections.find(section => section.id === "klachten-en-kwaliteit")!
+        .articleIds
+    ).toEqual(["klachten", "kwaliteit"]);
   });
 
   it("indexes all eighteen paragraphs, headings, next steps and cross-link labels", () => {
@@ -201,33 +218,43 @@ describe("18+ content rendered without browser APIs or JavaScript interaction", 
   });
 });
 
-describe("knowledge hub and parent-owned downloads", () => {
-  it("renders four collapsed hub categories with linked existing content", () => {
+describe("interactive knowledge directory and parent-owned downloads", () => {
+  it("renders the definitive eight categories and all 49 unique organizations", () => {
     const html = componentHtml(
       React.createElement(KnowledgeContent),
       "/kennisplein"
     );
     const text = plainText(html);
-    for (const article of knowledgeArticles) {
-      expect(html).toContain(`href="${article.href}"`);
-      expect(text).toContain(article.title);
-      expect(text).toContain(article.description);
+    expect(knowledgeDirectoryCategories).toHaveLength(8);
+    expect(knowledgeDirectoryOrganizations).toHaveLength(49);
+    expect(new Set(knowledgeDirectoryOrganizations.map(item => item.id)).size).toBe(49);
+    expect(html.match(/class="zk-knowledge-directory-category/g)).toHaveLength(8);
+    for (const category of knowledgeDirectoryCategories) expect(text).toContain(category.title);
+    for (const organization of knowledgeDirectoryOrganizations) expect(text).toContain(organization.name);
+    expect(text).toContain("Kennis delen. Samen sterker.");
+    expect(text).toContain("49 organisaties gevonden");
+    expect(text).toContain("112");
+  });
+
+  it("contains searchable keywords, all audience filters and safe external links", () => {
+    const html = componentHtml(React.createElement(KnowledgeContent), "/kennisplein");
+    expect(html).toContain('type="search"');
+    expect(html).toContain("trauma");
+    expect(html).toContain("ADHD");
+    expect(html).toContain("privacy");
+    expect(html).toContain("medicatie");
+    for (const audience of knowledgeDirectoryAudiences) expect(html).toContain(audience);
+    for (const organization of knowledgeDirectoryOrganizations) {
+      expect(html).toContain(`href="${organization.url}"`);
+      expect(html).toContain('target="_blank"');
+      expect(html).toContain('rel="noopener noreferrer"');
     }
-    expect(html).toContain('href="/zoeken"');
-    expect(html).toContain('href="#downloads"');
-    expect(html).toContain('id="downloads"');
-    expect(html.match(/<button\b/g)).toHaveLength(4);
-    for (const panelId of [
-      "knowledge-panel-jongeren",
-      "knowledge-panel-ouders",
-      "knowledge-panel-rechten",
-      "downloads",
-    ]) {
-      expect(html).toContain(`id="${panelId}"`);
-    }
-    expect((html.match(/ hidden=""/g) || []).length).toBeGreaterThanOrEqual(4);
-    expect(html).not.toMatch(/<(input|form|select)\b/);
-    expect(text).not.toMatch(/CMS|binnenkort|nog geen artikelen|filter/i);
+    const componentSource = readFileSync(
+      new URL("../client/src/components/site/Knowledge.tsx", import.meta.url),
+      "utf8"
+    );
+    expect(componentSource).toContain("Wis filters");
+    expect(componentSource).toContain("Geen organisaties gevonden");
   });
 
   it("renders the supplied document library once and replaces the fallback without changing the downloads anchor", () => {

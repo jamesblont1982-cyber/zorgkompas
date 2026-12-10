@@ -83,7 +83,7 @@ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
         )
       ).toBe(true);
       expect(render("/").body).toContain(`href="${route}"`);
-      expect(main("/kennisplein")).toContain(`href="${route}"`);
+      expect(main("/kennisplein")).toContain("Kennis delen. Samen sterker.");
       expect(index.some(hit => hit.kind === "page" && hit.href === route)).toBe(
         true
       );

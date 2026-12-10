@@ -1,4 +1,5 @@
 import type { Page } from "./site";
+import { knowledgeDirectorySearchText } from "./knowledge-directory";
 
 export const knowledgeCheckedOn = "2026-12-05";
 export const knowledgeCheckedLabel = "5 december 2026";
@@ -211,6 +212,34 @@ export const knowledgeArticles: KnowledgeArticle[] = [
       "Over de hulpvraag, samenwerking, een passende route en wat vóór de start duidelijk moet zijn.",
     href: "/voor-verwijzers",
   },
+  {
+    id: "rechten",
+    title: "Jouw rechten en inspraak",
+    description:
+      "Lees hoe je kunt meepraten, vragen kunt stellen en ondersteuning kunt vragen die bij jou past.",
+    href: "/voor-jongeren",
+  },
+  {
+    id: "privacy",
+    title: "Privacy en veilig contact",
+    description:
+      "Lees welke informatie je deelt, hoe persoonsgegevens worden gebruikt en hoe je veilig contact opneemt.",
+    href: "/privacy",
+  },
+  {
+    id: "klachten",
+    title: "Klachten en onafhankelijke steun",
+    description:
+      "Bekijk wat je kunt doen als je zorgen hebt of niet tevreden bent over begeleiding.",
+    href: "/klachten",
+  },
+  {
+    id: "kwaliteit",
+    title: "Kwaliteit en veiligheid",
+    description:
+      "Lees hoe doelen, deskundigheid, veiligheid en verbeteren van begeleiding worden besproken.",
+    href: "/kwaliteit",
+  },
 ];
 
 export const knowledgeSections = [
@@ -231,6 +260,18 @@ export const knowledgeSections = [
     title: "Samen rondom de jongere",
     description: "Informatie voor naasten en professionals.",
     articleIds: ["ouders", "team", "verwijzers"],
+  },
+  {
+    id: "rechten-en-privacy",
+    title: "Rechten en privacy",
+    description: "Inspraak, veilig contact en omgaan met persoonsgegevens.",
+    articleIds: ["rechten", "privacy"],
+  },
+  {
+    id: "klachten-en-kwaliteit",
+    title: "Klachten en kwaliteit",
+    description: "Wat je kunt doen bij zorgen en hoe kwaliteit wordt besproken.",
+    articleIds: ["klachten", "kwaliteit"],
   },
 ];
 
@@ -274,13 +315,13 @@ export const knowledgePages: Record<string, Page> = {
     sources: Object.values(knowledgeSources),
   },
   "/kennisplein": {
-    title: "Kennisplein: wonen, begeleiding en 18+ | Zorgkompas Groep",
+    title: "Kennisplein | Jeugdzorg, opvoeding en ondersteuning – Zorgkompas Groep",
     description:
-      "Vind uitleg over 18 jaar worden, begeleid wonen, Gentle Teaching, zelfstandigheid en samenwerken met ouders en verwijzers. Met documenten en downloads.",
+      "Betrouwbare informatie en hulporganisaties over jeugdzorg, opvoeding, mentale gezondheid, veiligheid en welzijn bij Zorgkompas Groep.",
     eyebrow: "Kennisplein",
-    heading: "Duidelijke informatie, op jouw moment.",
+    heading: "Kennis delen. Samen sterker.",
     intro:
-      "Voor jongeren, ouders, naasten en verwijzers. Vind een onderwerp dat bij je vraag past en lees rustig verder.",
+      "Een verzameling betrouwbare informatiebronnen, organisaties en hulpmiddelen rondom jeugdzorg, opvoeding, ontwikkeling en welzijn.",
     paragraphs: [knowledgeLabels.hubIntro],
     topics: knowledgeArticles.map(article => ({
       title: article.title,
@@ -327,5 +368,6 @@ export const extraKnowledgeSearchText: Record<string, string> = {
       article.title,
       article.description,
     ]),
+    knowledgeDirectorySearchText,
   ].join(" "),
 };

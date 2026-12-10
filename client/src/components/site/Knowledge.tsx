@@ -1,10 +1,13 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  ExternalLink,
   Search,
+  SlidersHorizontal,
+  X,
 } from "lucide-react";
 import { Link } from "wouter";
 import {
@@ -20,6 +23,13 @@ import {
   eighteenStartRoutes,
   preparationChecklist,
 } from "../../content/findability";
+import {
+  knowledgeDirectoryAudiences,
+  knowledgeDirectoryCategories,
+  knowledgeDirectoryDisclaimer,
+  knowledgeDirectoryOrganizations,
+  type KnowledgeDirectoryAudience,
+} from "../../content/knowledge-directory";
 import "./knowledge.css";
 
 type KnowledgeHubPanelId = "jongeren" | "ouders" | "rechten" | "documenten";
@@ -49,8 +59,9 @@ const knowledgeHubGroups: readonly {
     id: "rechten",
     number: "03",
     title: "Rechten, privacy, klachten en kwaliteit",
-    description: "Duidelijkheid over afspraken, inspraak en samenwerking.",
-    sectionIds: [],
+    description:
+      "Lees over je rechten, privacy, klachten, kwaliteit en onafhankelijke steun.",
+    sectionIds: ["rechten-en-privacy", "klachten-en-kwaliteit"],
   },
   {
     id: "documenten",
@@ -192,144 +203,206 @@ export function KnowledgeContent({
 }: {
   documents?: React.ReactNode;
 }) {
-  const [openPanel, setOpenPanel] = useState<KnowledgeHubPanelId | null>(null);
-  const panelRef = useRef<HTMLElement | null>(null);
+  const [query, setQuery] = useState("");
+  const [audience, setAudience] = useState<KnowledgeDirectoryAudience | "">("");
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (openPanel) {
-      panelRef.current?.focus();
-    }
-  }, [openPanel]);
+  const categoryById = useMemo(
+    () => new Map(knowledgeDirectoryCategories.map(category => [category.id, category])),
+    []
+  );
+  const selectedCategory = selectedCategoryId
+    ? categoryById.get(selectedCategoryId)
+    : undefined;
+
+  const visibleOrganizations = useMemo(() => {
+    const normalizedQuery = query.trim().toLocaleLowerCase("nl-NL");
+    const categoryIds = selectedCategory
+      ? new Set(selectedCategory.organizationIds)
+      : undefined;
+    return knowledgeDirectoryOrganizations.filter(organization => {
+      if (categoryIds && !categoryIds.has(organization.id)) return false;
+      if (audience && !organization.audiences.includes(audience)) return false;
+      if (!normalizedQuery) return true;
+      const category = categoryById.get(organization.categoryId);
+      const haystack = [
+        organization.name,
+        organization.description,
+        organization.url,
+        ...organization.audiences,
+        ...organization.keywords,
+        category?.title || "",
+        category?.description || "",
+      ].join(" ").toLocaleLowerCase("nl-NL");
+      return haystack.includes(normalizedQuery);
+    });
+  }, [audience, categoryById, query, selectedCategory]);
+
+  const hasFilters = Boolean(query.trim() || audience || selectedCategoryId);
+  const resetFilters = () => {
+    setQuery("");
+    setAudience("");
+    setSelectedCategoryId(null);
+  };
 
   return (
     <div className="zk-knowledge zk-knowledge-hub">
-      <div className="zk-knowledge-start">
-        <p>{knowledgeLabels.hubIntro}</p>
-        <nav aria-label="Snel naar kennis en documenten">
-          <Link href="/zoeken" className="zk-knowledge-link">
-            <Search size={17} aria-hidden="true" />
-            {knowledgeLabels.search}
-          </Link>
-          <a
-            href="#downloads"
-            className="zk-knowledge-link"
-            onClick={() => setOpenPanel("documenten")}
-          >
-            <ArrowDown size={17} aria-hidden="true" />
-            {knowledgeLabels.downloads}
+      <section className="zk-knowledge-directory-intro" aria-labelledby="knowledge-directory-title">
+        <div>
+          <span className="eyebrow">Kennisplein</span>
+          <h2 id="knowledge-directory-title">Kennis delen. Samen sterker.</h2>
+          <p>
+            Een verzameling betrouwbare informatiebronnen, organisaties en hulpmiddelen rondom jeugdzorg, opvoeding, ontwikkeling en welzijn.
+          </p>
+        </div>
+        <div className="zk-knowledge-directory-actions">
+          <a href="#kennisplein-zoeken" className="zk-knowledge-link">
+            <Search size={17} aria-hidden="true" /> Zoek in het Kennisplein
           </a>
-        </nav>
-      </div>
-      <div className="zk-knowledge-category-chooser" aria-label="Kies een onderwerp">
-        {knowledgeHubGroups.map(group => {
-          const isOpen = openPanel === group.id;
-          const panelId =
-            group.id === "documenten" ? "downloads" : `knowledge-panel-${group.id}`;
-          return (
-            <button
-              className={`zk-knowledge-category-toggle${isOpen ? " is-open" : ""}`}
-              key={group.id}
-              type="button"
-              aria-controls={panelId}
-              aria-expanded={isOpen}
-              onClick={() => setOpenPanel(isOpen ? null : group.id)}
-            >
-              <span className="zk-knowledge-number" aria-hidden="true">
-                {group.number}
-              </span>
-              <span>
-                <h2>{group.title}</h2>
-                <p>{group.description}</p>
-              </span>
-              <ArrowDown size={20} aria-hidden="true" />
-            </button>
-          );
-        })}
-      </div>
+          <a href="#kennisplein-categorieen" className="zk-knowledge-link">
+            <ArrowDown size={17} aria-hidden="true" /> Bekijk categorieën
+          </a>
+        </div>
+      </section>
 
-      {knowledgeHubGroups.map(group => {
-        const isOpen = openPanel === group.id;
-        const panelId =
-          group.id === "documenten" ? "downloads" : `knowledge-panel-${group.id}`;
-        const selectedSections = knowledgeSections.filter(section =>
-          group.sectionIds.includes(section.id)
-        );
-
-        return (
-          <section
-            className="zk-knowledge-panel"
-            id={panelId}
-            key={group.id}
-            aria-labelledby={`${panelId}-title`}
-            hidden={!isOpen}
-            ref={isOpen ? panelRef : undefined}
-            tabIndex={-1}
-          >
-            {group.id === "documenten" ? (
-              <div className="zk-knowledge-downloads-heading">
-                <h2 id={`${panelId}-title`}>{group.title}</h2>
-                <p>{knowledgeLabels.downloadIntro}</p>
-                {documents ?? (
-                  <div className="zk-knowledge-documents-fallback">
-                    <p>{knowledgeLabels.documentsFallback}</p>
-                    <Link href="/contact" className="zk-knowledge-link">
-                      {knowledgeLabels.documentsContact}
-                      <ArrowRight size={16} aria-hidden="true" />
-                    </Link>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <>
-                <div className="zk-knowledge-panel-heading">
-                  <h2 id={`${panelId}-title`}>{group.title}</h2>
-                  <p>{group.description}</p>
-                </div>
-                {selectedSections.length > 0 ? (
-                  selectedSections.map(section => (
-                    <section
-                      className="zk-knowledge-category"
-                      key={section.id}
-                      aria-labelledby={`knowledge-${section.id}`}
-                    >
-                      <div className="zk-knowledge-category-heading">
-                        <BookOpen size={22} aria-hidden="true" />
-                        <div>
-                          <h3 id={`knowledge-${section.id}`}>{section.title}</h3>
-                          <p>{section.description}</p>
-                        </div>
-                      </div>
-                      <ul>
-                        {section.articleIds.map(id => {
-                          const article = knowledgeArticles.find(item => item.id === id)!;
-                          return (
-                            <li key={article.id}>
-                              <Link href={article.href} className="zk-knowledge-article">
-                                <div>
-                                  <h4>{article.title}</h4>
-                                  <p>{article.description}</p>
-                                </div>
-                                <ArrowUpRight size={20} aria-hidden="true" />
-                              </Link>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </section>
-                  ))
-                ) : (
-                  <div className="zk-knowledge-panel-empty">
-                    <p>
-                      Deze informatie wordt stap voor stap aangevuld met duidelijke
-                      uitleg en betrouwbare verwijzingen.
-                    </p>
-                  </div>
-                )}
-              </>
+      <section className="zk-knowledge-directory-search" id="kennisplein-zoeken" aria-labelledby="knowledge-search-title">
+        <div className="zk-knowledge-directory-search-heading">
+          <div>
+            <span className="eyebrow"><SlidersHorizontal size={15} aria-hidden="true" /> Vind betrouwbare informatie</span>
+            <h2 id="knowledge-search-title">Waar ben je naar op zoek?</h2>
+          </div>
+          <p>Zoek op organisatienaam, onderwerp, doelgroep of omschrijving.</p>
+        </div>
+        <div className="zk-knowledge-search-row">
+          <label className="zk-knowledge-search-field">
+            <span className="sr-only">Zoek op naam, onderwerp of omschrijving</span>
+            <Search size={19} aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={event => setQuery(event.target.value)}
+              placeholder="Bijvoorbeeld trauma, ADHD, privacy of medicatie"
+              autoComplete="off"
+            />
+            {query && (
+              <button type="button" className="zk-knowledge-clear-search" onClick={() => setQuery("")} aria-label="Wis zoekopdracht">
+                <X size={18} aria-hidden="true" />
+              </button>
             )}
-          </section>
-        );
-      })}
+          </label>
+          <button type="button" className="zk-knowledge-search-button" onClick={() => document.getElementById("knowledge-results-title")?.scrollIntoView({ behavior: "smooth", block: "start" })}>
+            Zoeken
+          </button>
+          {hasFilters && (
+            <button type="button" className="zk-knowledge-reset" onClick={resetFilters}>
+              Wis filters
+            </button>
+          )}
+        </div>
+        <fieldset className="zk-knowledge-audience-filters">
+          <legend>Filter op doelgroep</legend>
+          <button type="button" className={`zk-knowledge-audience-option${!audience ? " is-active" : ""}`} aria-pressed={!audience} onClick={() => setAudience("")}>
+            <span aria-hidden="true" className="zk-knowledge-check">{!audience ? "✓" : ""}</span> Alle doelgroepen
+          </button>
+          {knowledgeDirectoryAudiences.map(option => (
+            <button type="button" key={option} className={`zk-knowledge-audience-option${audience === option ? " is-active" : ""}`} aria-pressed={audience === option} onClick={() => setAudience(audience === option ? "" : option)}>
+              <span aria-hidden="true" className="zk-knowledge-check">{audience === option ? "✓" : ""}</span> {option}
+            </button>
+          ))}
+        </fieldset>
+      </section>
+
+      <section id="kennisplein-categorieen" aria-labelledby="knowledge-categories-title">
+        <div className="zk-knowledge-directory-section-heading">
+          <div>
+            <span className="eyebrow">Overzicht</span>
+            <h2 id="knowledge-categories-title">Kies een onderwerp</h2>
+          </div>
+          <p>Open een categorie om de organisaties en hulpbronnen te bekijken.</p>
+        </div>
+        <div className="zk-knowledge-directory-categories">
+          {knowledgeDirectoryCategories.map(category => {
+            const isSelected = selectedCategoryId === category.id;
+            return (
+              <button
+                key={category.id}
+                type="button"
+                className={`zk-knowledge-directory-category${isSelected ? " is-selected" : ""}`}
+                aria-pressed={isSelected}
+                onClick={() => setSelectedCategoryId(isSelected ? null : category.id)}
+              >
+                <span className="zk-knowledge-number" aria-hidden="true">{category.number}</span>
+                <span>
+                  <strong>{category.title}</strong>
+                  <small>{category.description}</small>
+                </span>
+                <ArrowDown size={19} aria-hidden="true" />
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="zk-knowledge-directory-results" aria-labelledby="knowledge-results-title" aria-live="polite">
+        <div className="zk-knowledge-directory-results-heading">
+          <div>
+            <span className="eyebrow">Resultaten</span>
+            <h2 id="knowledge-results-title">
+              {selectedCategory ? selectedCategory.title : "Externe kennis en hulporganisaties"}
+            </h2>
+          </div>
+          <p>{visibleOrganizations.length} {visibleOrganizations.length === 1 ? "organisatie" : "organisaties"} gevonden</p>
+        </div>
+        {selectedCategory && (
+          <div className="zk-knowledge-selected-category">
+            <p>{selectedCategory.description}</p>
+            <button type="button" className="zk-knowledge-link" onClick={() => setSelectedCategoryId(null)}>
+              <ArrowRight size={16} aria-hidden="true" /> Terug naar alle organisaties
+            </button>
+          </div>
+        )}
+        {visibleOrganizations.length > 0 ? (
+          <div className="zk-knowledge-organization-grid">
+            {visibleOrganizations.map(organization => (
+              <article className="zk-knowledge-organization-card" key={organization.id}>
+                <div className="zk-knowledge-organization-card-top">
+                  <span className="zk-knowledge-organization-category">{categoryById.get(organization.categoryId)?.title}</span>
+                  <ExternalLink size={18} aria-hidden="true" />
+                </div>
+                <h3>{organization.name}</h3>
+                <p>{organization.description}</p>
+                <div className="zk-knowledge-audience-tags" aria-label="Doelgroepen">
+                  {organization.audiences.map(item => <span key={item}>{item}</span>)}
+                </div>
+                <a className="zk-knowledge-organization-link" href={organization.url} target="_blank" rel="noopener noreferrer">
+                  Bezoek website <ExternalLink size={16} aria-hidden="true" />
+                </a>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="zk-knowledge-no-results">
+            <h3>Geen organisaties gevonden</h3>
+            <p>Probeer een andere zoekterm of kies een andere doelgroep.</p>
+            <button type="button" className="zk-knowledge-reset" onClick={resetFilters}>Wis zoekopdracht en filters</button>
+          </div>
+        )}
+      </section>
+
+      <aside className="zk-knowledge-directory-disclaimer" aria-label="Belangrijke informatie">
+        <p>{knowledgeDirectoryDisclaimer}</p>
+      </aside>
+
+      {documents && (
+        <section className="zk-knowledge-downloads" id="downloads" aria-labelledby="knowledge-downloads-title">
+          <div className="zk-knowledge-downloads-heading">
+            <span className="eyebrow">Zorgkompas Groep</span>
+            <h2 id="knowledge-downloads-title">Documenten van Zorgkompas Groep</h2>
+            <p>Bekijk bestaande informatie en documenten van Zorgkompas Groep.</p>
+          </div>
+          {documents}
+        </section>
+      )}
     </div>
   );
 }

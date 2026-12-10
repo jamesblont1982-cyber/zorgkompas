@@ -1000,12 +1000,12 @@ export const pages: Record<string, Page> = {
   },
   "/kennisplein": {
     ...knowledgePages["/kennisplein"],
-    title: "Kennisplein: wonen, begeleiding en 18+ | Zorgkompas Groep",
+    title: "Kennisplein | Jeugdzorg, opvoeding en ondersteuning – Zorgkompas Groep",
     description:
-      "Vind de weg naar uitleg over wonen, ambulante begeleiding, 18 jaar worden en samenwerken met ouders en verwijzers. Bekijk ook de aanmeldfactsheet.",
-    heading: "Kennisplein: wonen, begeleiding en 18 jaar worden",
+      "Betrouwbare informatie en hulporganisaties over jeugdzorg, opvoeding, mentale gezondheid, veiligheid en welzijn bij Zorgkompas Groep.",
+    heading: "Kennis delen. Samen sterker.",
     intro:
-      "Een wegwijzer naar uitleg op onze website, voor jongeren, ouders, naasten en verwijzers. Zorgkompas biedt woon- en ambulante begeleiding voor 12–23 jaar. Kies het onderwerp dat bij uw vraag past en lees verder.",
+      "Een verzameling betrouwbare informatiebronnen, organisaties en hulpmiddelen rondom jeugdzorg, opvoeding, ontwikkeling en welzijn.",
   },
   "/informatie-documenten": {
     title: "Informatie & documenten | Zorgkompas Groep",
