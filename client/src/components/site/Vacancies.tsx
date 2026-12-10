@@ -129,9 +129,9 @@ export function VacancyCards() {
                   <a
                     href={vacancyEmailHref(vacancy.title)}
                     className="button button-dark"
-                    aria-label={`Maak een mailconcept voor de vacature ${vacancy.title}`}
+                    aria-label={`Solliciteer voor de vacature ${vacancy.title}`}
                   >
-                    Maak mailconcept{" "}
+                    Solliciteer{" "}
                     <ArrowUpRight size={17} aria-hidden="true" />
                   </a>
                 </div>

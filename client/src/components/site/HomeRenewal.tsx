@@ -217,6 +217,8 @@ export function HomeRenewal() {
                 width={hero.width}
                 height={hero.height}
                 alt={hero.alt}
+                loading="eager"
+                decoding="async"
                 fetchPriority="high"
               />
             </div>

@@ -33,7 +33,7 @@ const employeePortalMeta: Pick<Page, "title" | "description"> = {
 
 function RouteLoading() {
   return (
-    <main className="route-loading" aria-busy="true" aria-live="polite">
+    <main className="route-loading" role="status" aria-busy="true" aria-live="polite">
       <span className="route-loading-mark" aria-hidden="true" />
       <span>Pagina laden…</span>
     </main>

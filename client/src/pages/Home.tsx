@@ -126,6 +126,18 @@ function HomePage() {
 }
 
 function scheduleNonCriticalLoad(load: () => void) {
+  type IdleCapableWindow = Window & {
+    requestIdleCallback?: (
+      callback: () => void,
+      options?: { timeout: number }
+    ) => number;
+    cancelIdleCallback?: (handle: number) => void;
+  };
+  const idleWindow = window as IdleCapableWindow;
+  if (idleWindow.requestIdleCallback) {
+    const handle = idleWindow.requestIdleCallback(load, { timeout: 2500 });
+    return () => idleWindow.cancelIdleCallback?.(handle);
+  }
   const timer = window.setTimeout(load, 1200);
   return () => window.clearTimeout(timer);
 }

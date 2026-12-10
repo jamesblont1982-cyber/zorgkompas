@@ -154,7 +154,7 @@ describe("source-based Zorgkompas vacancies and stages", () => {
         vacancyEmailHref(vacancy.title).replaceAll("&", "&amp;")
       );
     }
-    expect(occurrences(html, ">Maak mailconcept ")).toBe(3);
+    expect(occurrences(html, ">Solliciteer ")).toBe(3);
     expect(html).toContain("Je verstuurt het zelf.");
     expect(html).not.toContain("<form");
     expect(html).not.toContain('type="file"');
