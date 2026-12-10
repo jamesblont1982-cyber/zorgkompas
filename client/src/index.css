@@ -3263,3 +3263,154 @@ main:focus {
   --color-border: var(--line);
   --radius-lg: 0.6rem;
 }
+
+/* Frisse publieke subpagina-hero: beeldrijk in plaats van de oude mintkleurige tekstbalk. */
+.sub-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #eadfd2 url("/images/zorgkompas-home-hero-1600.webp") center 42% / cover no-repeat;
+  color: var(--navy);
+  padding: 22px 0 48px;
+  --focus-color: var(--navy);
+}
+
+.sub-hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, rgba(255, 251, 247, 0.88) 0%, rgba(255, 251, 247, 0.72) 42%, rgba(255, 251, 247, 0.18) 100%);
+  pointer-events: none;
+}
+
+.sub-hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.sub-hero .breadcrumbs {
+  width: fit-content;
+  margin-bottom: 30px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #294c5d;
+  box-shadow: 0 4px 18px rgba(25, 49, 61, 0.08);
+}
+
+.sub-hero .breadcrumbs a:hover {
+  color: #0c6570;
+}
+
+.sub-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.sub-hero-layout > div:first-child,
+.sub-hero-layout > p,
+.sub-hero .care24-hero-summary {
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  background: rgba(255, 252, 249, 0.92);
+  box-shadow: 0 16px 40px rgba(24, 47, 59, 0.12);
+  backdrop-filter: blur(6px);
+}
+
+.sub-hero-layout > div:first-child {
+  padding: clamp(25px, 3.6vw, 44px);
+}
+
+.sub-hero .eyebrow {
+  color: #0b7073;
+  margin-bottom: 14px;
+}
+
+.sub-hero h1 {
+  color: var(--navy);
+  font-size: clamp(35px, 4vw, 53px);
+  letter-spacing: -0.035em;
+  margin: 0;
+  max-width: 700px;
+}
+
+.sub-hero-layout > p,
+.sub-hero .care24-hero-summary {
+  align-self: end;
+  padding: 25px 27px;
+  color: #385666;
+}
+
+.sub-hero-layout > p {
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.sub-hero .care24-hero-summary > p {
+  margin: 0 0 18px;
+  color: #385666;
+}
+
+.sub-hero .care24-hero-actions .button {
+  box-shadow: 0 8px 18px rgba(16, 52, 72, 0.12);
+}
+
+@media (max-width: 800px) {
+  .sub-hero {
+    background-position: 62% center;
+  }
+
+  .sub-hero::before {
+    background: linear-gradient(180deg, rgba(255, 251, 247, 0.9) 0%, rgba(255, 251, 247, 0.7) 100%);
+  }
+
+  .sub-hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .sub-hero-layout > div:first-child {
+    padding: 25px 23px;
+  }
+
+  .sub-hero-layout > p,
+  .sub-hero .care24-hero-summary {
+    padding: 21px 23px;
+  }
+}
+
+@media (max-width: 640px) {
+  .sub-hero {
+    padding: 16px 0 30px;
+    background-position: 58% center;
+  }
+
+  .sub-hero .breadcrumbs {
+    margin-bottom: 19px;
+    padding: 6px 10px;
+  }
+
+  .sub-hero h1 {
+    font-size: clamp(32px, 9vw, 42px);
+    line-height: 1.08;
+    margin-bottom: 0;
+  }
+
+  .sub-hero-layout > div:first-child {
+    border-radius: 15px;
+    padding: 22px 19px;
+  }
+
+  .sub-hero-layout > p,
+  .sub-hero .care24-hero-summary {
+    border-radius: 15px;
+    padding: 18px 19px;
+    font-size: 14px;
+    line-height: 1.72;
+  }
+}
