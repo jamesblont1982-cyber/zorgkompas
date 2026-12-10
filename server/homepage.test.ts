@@ -42,13 +42,13 @@ describe("compact homepage", () => {
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
     const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1];
     expect(text(heading)).toBe(
-      "Jeugdzorg in Gelderland die met je meebeweegt."
+      "Geen vaste route. Wel een kompas dat met je meebeweegt."
     );
     expect(pages["/"].heading).toBe(
-      "Jeugdzorg in Gelderland die met je meebeweegt."
+      "Geen vaste route. Wel een kompas dat met je meebeweegt."
     );
     expect(heading).toContain(
-      '<span class="headline-initial">J</span>eugdzorg'
+      '<span class="headline-initial">G</span>een'
     );
     expect(heading).not.toContain("<br");
     expect(pages["/"].intro).toBe(
