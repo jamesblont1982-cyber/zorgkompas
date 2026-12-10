@@ -230,25 +230,40 @@ describe("interactive knowledge directory and parent-owned downloads", () => {
     expect(new Set(knowledgeDirectoryOrganizations.map(item => item.id)).size).toBe(49);
     expect(html.match(/class="zk-knowledge-directory-category/g)).toHaveLength(8);
     for (const category of knowledgeDirectoryCategories) expect(text).toContain(category.title);
-    for (const organization of knowledgeDirectoryOrganizations) expect(text).toContain(organization.name);
-    expect(text).toContain("Kennis delen. Samen sterker.");
-    expect(text).toContain("49 organisaties gevonden");
+    expect(html).toContain('href="/kennisplein/categorie-1"');
+    expect(text).toContain("Waar ben je naar op zoek?");
+    expect(text).not.toContain("49 organisaties gevonden");
     expect(text).toContain("112");
   });
 
-  it("contains searchable keywords, all audience filters and safe external links", () => {
+  it("renders a category detail page with its organizations and safe external links", () => {
+    const html = componentHtml(
+      React.createElement(KnowledgeContent, { categoryId: "categorie-1" }),
+      "/kennisplein/categorie-1"
+    );
+    const text = plainText(html);
+    expect(text).toContain("Jeugdzorg, opvoeding en ontwikkeling");
+    expect(text).toContain(`${knowledgeDirectoryCategories[0].organizationIds.length} organisaties gevonden`);
+    expect(text).toContain("Snelfilter op onderwerp");
+    expect(html).toContain('aria-label="Snelfilters binnen dit thema"');
+    expect(html).toContain("trauma");
+    for (const organization of knowledgeDirectoryOrganizations.filter(item => item.categoryId === "categorie-1")) {
+      expect(text).toContain(organization.name);
+      expect(html).toContain(`href="${organization.url}"`);
+      expect(html).toContain('target="_blank"');
+      expect(html).toContain('rel="noopener noreferrer"');
+    }
+    expect(html).toContain('href="/kennisplein"');
+  });
+
+  it("contains searchable keywords and all audience filters on the start page", () => {
     const html = componentHtml(React.createElement(KnowledgeContent), "/kennisplein");
     expect(html).toContain('type="search"');
     expect(html).toContain("trauma");
     expect(html).toContain("ADHD");
     expect(html).toContain("privacy");
-    expect(html).toContain("medicatie");
+    expect(html).toContain("Medicatie");
     for (const audience of knowledgeDirectoryAudiences) expect(html).toContain(audience);
-    for (const organization of knowledgeDirectoryOrganizations) {
-      expect(html).toContain(`href="${organization.url}"`);
-      expect(html).toContain('target="_blank"');
-      expect(html).toContain('rel="noopener noreferrer"');
-    }
     const componentSource = readFileSync(
       new URL("../client/src/components/site/Knowledge.tsx", import.meta.url),
       "utf8"

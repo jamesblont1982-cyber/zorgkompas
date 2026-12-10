@@ -3,10 +3,17 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  Brain,
   BookOpen,
   ExternalLink,
+  Heart,
+  HeartHandshake,
+  Pill,
   Search,
+  Scale,
+  Shield,
   SlidersHorizontal,
+  UsersRound,
   X,
 } from "lucide-react";
 import { Link } from "wouter";
@@ -71,6 +78,17 @@ const knowledgeHubGroups: readonly {
     sectionIds: [],
   },
 ];
+
+const knowledgeDirectoryIcons = [
+  UsersRound,
+  Shield,
+  Brain,
+  HeartHandshake,
+  Pill,
+  Scale,
+  Heart,
+  BookOpen,
+] as const;
 
 export function EighteenContent() {
   return (
@@ -200,12 +218,14 @@ export function EighteenContent() {
 
 export function KnowledgeContent({
   documents,
+  categoryId,
 }: {
   documents?: React.ReactNode;
+  categoryId?: string;
 }) {
   const [query, setQuery] = useState("");
   const [audience, setAudience] = useState<KnowledgeDirectoryAudience | "">("");
-  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(categoryId ?? null);
 
   const categoryById = useMemo(
     () => new Map(knowledgeDirectoryCategories.map(category => [category.id, category])),
@@ -214,6 +234,22 @@ export function KnowledgeContent({
   const selectedCategory = selectedCategoryId
     ? categoryById.get(selectedCategoryId)
     : undefined;
+
+  const quickTopics = useMemo(() => {
+    if (!selectedCategory) return [];
+    const organizationIds = new Set(selectedCategory.organizationIds);
+    const seen = new Set<string>();
+    return knowledgeDirectoryOrganizations
+      .filter(organization => organizationIds.has(organization.id))
+      .flatMap(organization => organization.keywords)
+      .filter(topic => {
+        const normalized = topic.toLocaleLowerCase("nl-NL");
+        if (seen.has(normalized)) return false;
+        seen.add(normalized);
+        return true;
+      })
+      .slice(0, 6);
+  }, [selectedCategory]);
 
   const visibleOrganizations = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("nl-NL");
@@ -238,6 +274,7 @@ export function KnowledgeContent({
     });
   }, [audience, categoryById, query, selectedCategory]);
 
+  const isCategoryPage = Boolean(categoryId);
   const hasFilters = Boolean(query.trim() || audience || selectedCategoryId);
   const resetFilters = () => {
     setQuery("");
@@ -247,24 +284,6 @@ export function KnowledgeContent({
 
   return (
     <div className="zk-knowledge zk-knowledge-hub">
-      <section className="zk-knowledge-directory-intro" aria-labelledby="knowledge-directory-title">
-        <div>
-          <span className="eyebrow">Kennisplein</span>
-          <h2 id="knowledge-directory-title">Kennis delen. Samen sterker.</h2>
-          <p>
-            Een verzameling betrouwbare informatiebronnen, organisaties en hulpmiddelen rondom jeugdzorg, opvoeding, ontwikkeling en welzijn.
-          </p>
-        </div>
-        <div className="zk-knowledge-directory-actions">
-          <a href="#kennisplein-zoeken" className="zk-knowledge-link">
-            <Search size={17} aria-hidden="true" /> Zoek in het Kennisplein
-          </a>
-          <a href="#kennisplein-categorieen" className="zk-knowledge-link">
-            <ArrowDown size={17} aria-hidden="true" /> Bekijk categorieën
-          </a>
-        </div>
-      </section>
-
       <section className="zk-knowledge-directory-search" id="kennisplein-zoeken" aria-labelledby="knowledge-search-title">
         <div className="zk-knowledge-directory-search-heading">
           <div>
@@ -281,7 +300,7 @@ export function KnowledgeContent({
               type="search"
               value={query}
               onChange={event => setQuery(event.target.value)}
-              placeholder="Bijvoorbeeld trauma, ADHD, privacy of medicatie"
+              placeholder="Zoek op onderwerp, organisatie of trefwoord (bijv. ADHD, trauma of Veilig Thuis)"
               autoComplete="off"
             />
             {query && (
@@ -310,40 +329,67 @@ export function KnowledgeContent({
             </button>
           ))}
         </fieldset>
+        {quickTopics.length > 0 && (
+          <div className="zk-knowledge-quick-filters" aria-label="Snelfilters binnen dit thema">
+            <span>Snelfilter op onderwerp</span>
+            <div>
+              {quickTopics.map(topic => {
+                const isActive = query.localeCompare(topic, undefined, { sensitivity: "accent" }) === 0;
+                return (
+                  <button
+                    type="button"
+                    key={topic}
+                    className={isActive ? "is-active" : ""}
+                    aria-pressed={isActive}
+                    onClick={() => setQuery(isActive ? "" : topic)}
+                  >
+                    {topic}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </section>
 
-      <section id="kennisplein-categorieen" aria-labelledby="knowledge-categories-title">
+      {isCategoryPage && selectedCategory && (
+        <Link href="/kennisplein" className="zk-knowledge-directory-back">
+          <ArrowRight size={16} aria-hidden="true" /> Terug naar alle thema's
+        </Link>
+      )}
+
+      {!isCategoryPage && <section id="kennisplein-categorieen" aria-labelledby="knowledge-categories-title">
         <div className="zk-knowledge-directory-section-heading">
           <div>
             <span className="eyebrow">Overzicht</span>
-            <h2 id="knowledge-categories-title">Kies een onderwerp</h2>
+            <h2 id="knowledge-categories-title">Blader op thema</h2>
           </div>
           <p>Open een categorie om de organisaties en hulpbronnen te bekijken.</p>
         </div>
         <div className="zk-knowledge-directory-categories">
-          {knowledgeDirectoryCategories.map(category => {
-            const isSelected = selectedCategoryId === category.id;
+          {knowledgeDirectoryCategories.map((category, index) => {
             return (
-              <button
+              <Link
                 key={category.id}
-                type="button"
-                className={`zk-knowledge-directory-category${isSelected ? " is-selected" : ""}`}
-                aria-pressed={isSelected}
-                onClick={() => setSelectedCategoryId(isSelected ? null : category.id)}
+                href={`/kennisplein/${category.id}`}
+                className="zk-knowledge-directory-category"
               >
-                <span className="zk-knowledge-number" aria-hidden="true">{category.number}</span>
+                {(() => {
+                  const Icon = knowledgeDirectoryIcons[index];
+                  return <span className="zk-knowledge-directory-icon" aria-hidden="true"><Icon size={23} strokeWidth={1.8} /></span>;
+                })()}
                 <span>
                   <strong>{category.title}</strong>
-                  <small>{category.description}</small>
+                  <small>{category.description.split(". ")[0]}.</small>
                 </span>
-                <ArrowDown size={19} aria-hidden="true" />
-              </button>
+                <ArrowRight size={19} aria-hidden="true" />
+              </Link>
             );
           })}
         </div>
-      </section>
+      </section>}
 
-      <section className="zk-knowledge-directory-results" aria-labelledby="knowledge-results-title" aria-live="polite">
+      {(isCategoryPage || hasFilters) && <section className="zk-knowledge-directory-results" aria-labelledby="knowledge-results-title" aria-live="polite">
         <div className="zk-knowledge-directory-results-heading">
           <div>
             <span className="eyebrow">Resultaten</span>
@@ -387,7 +433,7 @@ export function KnowledgeContent({
             <button type="button" className="zk-knowledge-reset" onClick={resetFilters}>Wis zoekopdracht en filters</button>
           </div>
         )}
-      </section>
+      </section>}
 
       <aside className="zk-knowledge-directory-disclaimer" aria-label="Belangrijke informatie">
         <p>{knowledgeDirectoryDisclaimer}</p>

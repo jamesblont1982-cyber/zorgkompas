@@ -29,6 +29,7 @@ import {
   LocationsOverview,
 } from "../components/site/Locations";
 import { woonlocaties } from "../content/locations";
+import { knowledgeDirectoryCategories } from "../content/knowledge-directory";
 import { contactPrompts, formalPaths } from "../content/contact";
 import {
   care,
@@ -333,7 +334,7 @@ function StandardContent({ page, path }: { page: Page; path: string }) {
   );
 }
 
-function Subpage({ page, path }: { page: Page; path: string }) {
+function Subpage({ page, path, knowledgeCategoryId }: { page: Page; path: string; knowledgeCategoryId?: string }) {
   const isMissing = path === "/404";
   const isCare24 = path === "/24-uursbegeleiding";
   const location = woonlocaties.find(item => item.href === path);
@@ -394,8 +395,8 @@ function Subpage({ page, path }: { page: Page; path: string }) {
           <SiteSearch />
         ) : path === "/18-jaar-en-dan" ? (
           <EighteenContent />
-        ) : path === "/kennisplein" ? (
-          <KnowledgeContent documents={<DownloadLibrary />} />
+        ) : path === "/kennisplein" || knowledgeCategoryId ? (
+          <KnowledgeContent documents={<DownloadLibrary />} categoryId={knowledgeCategoryId} />
         ) : path === "/informatie-documenten" ? (
           <InformationDocumentsContent />
         ) : path === "/voor-verwijzers" ? (
@@ -437,8 +438,21 @@ function Subpage({ page, path }: { page: Page; path: string }) {
 
 export default function Home() {
   const [location] = useLocation();
-  const path = pages[location] ? location : "/404";
-  const page = pages[path];
+  const categoryMatch = location.match(/^\/kennisplein\/(categorie-[1-8])$/);
+  const category = categoryMatch
+    ? knowledgeDirectoryCategories.find(item => item.id === categoryMatch[1])
+    : undefined;
+  const path = pages[location] || category ? location : "/404";
+  const page = category
+    ? {
+        ...pages["/kennisplein"],
+        title: `${category.title} | Kennisplein | Zorgkompas Groep`,
+        description: category.description,
+        eyebrow: "Kennisplein",
+        heading: category.title,
+        intro: category.description,
+      }
+    : pages[path] || pages["/404"];
   useRouteFocus(path);
   useEffect(() => {
     document.title = page.title;
@@ -481,7 +495,7 @@ export default function Home() {
       {path === "/" ? (
         <HomePage />
       ) : (
-        <Subpage key={path} page={page} path={path} />
+        <Subpage key={path} page={page} path={path} knowledgeCategoryId={category?.id} />
       )}
       <Footer />
       <DeferredAssistant />

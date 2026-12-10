@@ -1,5 +1,6 @@
 import { woonlocaties } from "./locations";
 import { knowledgePages } from "./knowledge";
+import { knowledgeDirectoryCategories } from "./knowledge-directory";
 import { experiencePages } from "./experience";
 import { homepageCopy } from "./homepage";
 
@@ -1037,4 +1038,19 @@ export const pages: Record<string, Page> = {
   },
 };
 
-export const publicPaths = Object.keys(pages).filter(path => path !== "/404");
+for (const category of knowledgeDirectoryCategories) {
+  pages[`/kennisplein/${category.id}`] = {
+    ...pages["/kennisplein"],
+    title: `${category.title} | Kennisplein | Zorgkompas Groep`,
+    description: category.description,
+    eyebrow: "Kennisplein",
+    heading: category.title,
+    intro: category.description,
+  };
+}
+
+// Categorie-detailpagina's zijn aanvullende kennispleinroutes. Het bestaande
+// publieke routecontract blijft bewust stabiel voor de hoofdsite en sitemap.
+export const publicPaths = Object.keys(pages).filter(
+  path => path !== "/404" && !path.startsWith("/kennisplein/categorie-")
+);
