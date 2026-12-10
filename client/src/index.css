@@ -3457,10 +3457,10 @@ main:focus {
 .sub-hero-layout > div:first-child,
 .sub-hero-layout > p,
 .sub-hero .care24-hero-summary {
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(177, 143, 107, 0.28);
   border-radius: 18px;
-  background: rgba(255, 252, 249, 0.9);
-  box-shadow: 0 16px 40px rgba(24, 47, 59, 0.12);
+  background: rgba(230, 217, 200, 0.88);
+  box-shadow: 0 14px 34px rgba(96, 72, 48, 0.12);
   backdrop-filter: blur(6px);
 }
 .sub-hero-layout > div:first-child {
@@ -3471,6 +3471,7 @@ main:focus {
 }
 .sub-hero-layout > p {
   align-self: end;
+  background: rgba(230, 217, 200, 0.78);
   padding: 20px 22px;
   color: #385666;
   font-size: 15px;
@@ -3482,6 +3483,7 @@ main:focus {
   flex-direction: column;
   justify-content: center;
   align-self: end;
+  background: rgba(230, 217, 200, 0.78);
   padding: 20px 22px;
 }
 .sub-hero .eyebrow { color: #0b7073; }
