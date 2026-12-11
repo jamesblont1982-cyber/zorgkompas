@@ -12,6 +12,7 @@ export function LindeGallery() {
   const [isInteractionPaused, setIsInteractionPaused] = useState(false);
   const [isReducedMotion, setIsReducedMotion] = useState(false);
   const touchStartX = useRef<number | null>(null);
+  const isHoveringRef = useRef(false);
   const openerRef = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const lightboxRef = useRef<HTMLDivElement | null>(null);
@@ -135,13 +136,20 @@ export function LindeGallery() {
           if (!(event.target as HTMLElement).closest(".linde-gallery-control-toggle")) setIsInteractionPaused(true);
         }}
         onMouseEnter={() => {
-          if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) setIsInteractionPaused(true);
+          if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !isHoveringRef.current) {
+            // WebKit may emit another enter event when the play/pause SVG changes.
+            // Only entering the carousel boundary should create a hover pause.
+            isHoveringRef.current = true;
+            setIsInteractionPaused(true);
+          }
         }}
         onMouseLeave={event => {
+          if (event.currentTarget.matches(":hover")) return;
+          isHoveringRef.current = false;
           if (!event.currentTarget.contains(document.activeElement)) setIsInteractionPaused(false);
         }}
         onBlurCapture={event => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsInteractionPaused(false);
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null) && !isHoveringRef.current) setIsInteractionPaused(false);
         }}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
