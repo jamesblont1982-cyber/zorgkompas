@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { render } from "../client/src/entry-server";
 import { pages } from "../client/src/content/site";
 import { heroImages } from "../client/src/content/hero-images";
@@ -66,5 +66,14 @@ describe("central reference-based subpage heroes", () => {
       expect(html,path).not.toContain("hero-uniform/");
       expect(html,path).toContain('class="eighteen-hero-image"');
     }
+  });
+  it("serves a lightweight mobile De Eik environment image while retaining its original desktop source", () => {
+    const image=heroImages["/locaties/de-eik"];
+    const html=render("/locaties/de-eik").body;
+    expect(image.src).toBe("/omgeving/arnhem-jansplaats.webp");
+    expect(image.mobileSrc).toBe("/omgeving/arnhem-jansplaats-hero-mobile.webp");
+    expect(html).toContain('<source media="(max-width: 640px)" srcSet="/omgeving/arnhem-jansplaats-hero-mobile.webp"');
+    expect(statSync(`client/public${image.mobileSrc}`).size).toBeLessThan(64*1024);
+    expect(image.alt).toContain("geen locatiefoto van De Eik");
   });
 });

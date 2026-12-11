@@ -36,6 +36,35 @@
   object-position: var(--hero-image-focus, 64% 36%);
 }
 
+/* Hover feedback only: text and imagery are visible immediately. The overlay
+   sits behind content inside the existing panel stacking context. */
+.uniform-hero .eighteen-hero-panel::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(43, 137, 132, 0.12);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .uniform-hero .eighteen-hero-panel::before {
+    transition: opacity 220ms ease;
+  }
+  .uniform-hero .eighteen-hero-panel:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uniform-hero .eighteen-hero-panel::before {
+    transition: none;
+  }
+}
+
 .hero-continuation {
   padding-top: 24px;
 }

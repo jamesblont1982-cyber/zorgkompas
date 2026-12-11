@@ -52,6 +52,7 @@ const parents: HeroImage = {
 };
 const arnhem: HeroImage = {
   src: "/omgeving/arnhem-jansplaats.webp",
+  mobileSrc: "/omgeving/arnhem-jansplaats-hero-mobile.webp",
   width: 1280, height: 720,
   alt: "Jansplaats in de Arnhemse binnenstad; een omgevingsbeeld, geen locatiefoto van De Eik",
 };
