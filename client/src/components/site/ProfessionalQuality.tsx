@@ -266,10 +266,6 @@ export function ProfessionalsContent() {
               <span>E-mail</span>
               <strong>{site.email}</strong>
             </a>
-            <a className="zk-referrer-contact-method" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
-              <span>WhatsApp</span>
-              <strong>Algemene vragen en eerste contact</strong>
-            </a>
           </div>
         </div>
         <div className="zk-referrer-contact-actions">

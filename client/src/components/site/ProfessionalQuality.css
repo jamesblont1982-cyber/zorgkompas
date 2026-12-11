@@ -848,7 +848,7 @@
 .zk-referrer-contact h2 { margin-bottom: 12px; }
 .zk-referrer-contact-methods {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-top: 22px;
 }
@@ -869,8 +869,9 @@
 }
 .zk-referrer-contact-method:hover { border-color: var(--teal-dark); background: #fff; transform: translateY(-2px); }
 .zk-referrer-contact-method:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
-.zk-referrer-contact-method span { color: var(--teal-dark); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.zk-referrer-contact-method span { color: var(--teal-dark); font-size: 12px; font-weight: 700; letter-spacing: .02em; }
 .zk-referrer-contact-method strong { overflow-wrap: anywhere; font-size: 13px; line-height: 1.35; }
+.zk-referrer-contact-method[href^="mailto:"] strong { white-space: nowrap; }
 .zk-referrer-contact-actions { margin-top: 0; align-items: stretch; }
 .zk-referrer-contact-actions .button { width: 100%; justify-content: space-between; }
 .zk-referrer-contact-actions .zk-pq-note { width: 100%; margin-top: 2px; }
