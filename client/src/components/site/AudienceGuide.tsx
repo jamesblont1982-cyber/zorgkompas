@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
+import { heroImages } from "../../content/hero-images";
 import { ResponsiveRail } from "./ResponsiveRail";
 import "./AudienceGuide.css";
 
@@ -263,6 +264,7 @@ function LinkCards({ links }: { links: GuideLink[] }) {
 export function AudienceGuideContent({ mode }: { mode: AudienceMode }) {
   const copy = guideCopy[mode];
   const isFormal = mode === "parents";
+  const welcomeImage = isFormal ? heroImages["/voor-ouders"] : undefined;
 
   return (
     <div className={`zk-audience-guide zk-audience-guide--${mode}`}>
@@ -285,15 +287,33 @@ export function AudienceGuideContent({ mode }: { mode: AudienceMode }) {
           </div>
         </div>
         <figure className="zk-audience-welcome-image">
-          <img
-            src="/images/locations/de-linde/02-woonkamer.webp"
-            alt={copy.imageAlt}
-            width="1448"
-            height="1086"
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption>Een huiselijke plek om te wonen, te oefenen en tot rust te komen.</figcaption>
+          {welcomeImage ? (
+            <picture>
+              <source media="(max-width: 640px)" srcSet={welcomeImage.mobileSrc} />
+              <source media="(max-width: 1023px)" srcSet={welcomeImage.tabletSrc} />
+              <img
+                src={welcomeImage.src}
+                alt={welcomeImage.alt}
+                width={welcomeImage.width}
+                height={welcomeImage.height}
+                loading="lazy"
+                decoding="async"
+                style={{ aspectRatio: "16 / 9", height: "auto" }}
+              />
+            </picture>
+          ) : (
+            <img
+              src="/images/locations/de-linde/02-woonkamer.webp"
+              alt={copy.imageAlt}
+              width="1448"
+              height="1086"
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+          <figcaption>
+            {isFormal ? "Samen in gesprek, met aandacht voor de jongere." : "Een huiselijke plek om te wonen, te oefenen en tot rust te komen."}
+          </figcaption>
         </figure>
       </section>
 
