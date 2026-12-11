@@ -1,10 +1,11 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useMemo, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
   Brain,
   BookOpen,
+  Download,
   ExternalLink,
   Heart,
   HeartHandshake,
@@ -28,7 +29,6 @@ import {
 } from "../../content/knowledge";
 import {
   eighteenStartRoutes,
-  preparationChecklist,
 } from "../../content/findability";
 import {
   knowledgeDirectoryAudiences,
@@ -50,120 +50,285 @@ const knowledgeDirectoryIcons = [
   BookOpen,
 ] as const;
 
+const lifeAreas = [
+  {
+    id: "toekomstplan",
+    title: "Begeleiding & toekomstplan",
+    question: "Welke steun blijft nodig en wie houdt het overzicht?",
+    sectionIds: ["toekomstplan"],
+  },
+  {
+    id: "wonen-en-dagritme",
+    title: "Wonen & dagritme",
+    question: "Welke plek en welk ritme passen bij jou?",
+    sectionIds: ["wonen-en-dagritme"],
+  },
+  {
+    id: "school-en-werk",
+    title: "School, werk & daginvulling",
+    question: "Wat wil je de komende maanden leren, doen of opbouwen?",
+    sectionIds: ["school-en-werk"],
+  },
+  {
+    id: "geld-en-post",
+    title: "Geld & administratie",
+    question: "Hoe houd je overzicht over geld, post en vaste uitgaven?",
+    sectionIds: ["geld-en-post"],
+  },
+  {
+    id: "gezondheid-en-digitaal",
+    title: "Gezondheid, zorgverzekering & DigiD",
+    question: "Wat moet je regelen en waar vind je officiële uitleg?",
+    sectionIds: ["zorgverzekering", "digid"],
+  },
+  {
+    id: "belangrijke-mensen",
+    title: "Belangrijke mensen, stem & privacy",
+    question: "Wie denkt mee en welke informatie mag met wie worden gedeeld?",
+    sectionIds: ["eigen-keuzes", "ouders-en-naasten"],
+  },
+] as const;
+
+const continuationRoutes = [
+  ["De gemeente", "Vraag welke mogelijkheden er zijn en welke route bij jou past."],
+  ["De Wmo", "Ondersteuning vanuit de Wet maatschappelijke ondersteuning."],
+  ["Je zorgverzekering", "Zorg die vanuit de Zorgverzekeringswet vergoed kan worden."],
+  ["De Wlz", "Voor langdurige zorg bij een blijvende zorgbehoefte."],
+  ["Verlengde jeugdhulp", "Alleen onder voorwaarden mogelijk tot maximaal 23 jaar."],
+] as const;
+
+const conversationQuestions = [
+  "Welke ondersteuning blijft na mijn 18e nodig?",
+  "Wie helpt het vervolg voor te bereiden?",
+  "Is er een aanvraag of beoordeling nodig?",
+  "Welke informatie moet ik aanleveren?",
+  "Wanneer kijken we opnieuw naar de voortgang?",
+  "Waar kan ik onafhankelijke cliëntondersteuning krijgen?",
+];
+
+const nextActions = [
+  "Kies iemand die met je meedenkt.",
+  "Schrijf op wat jij belangrijk vindt.",
+  "Noteer één vraag over wonen of begeleiding.",
+  "Controleer wat je al hebt geregeld.",
+  "Plan een vervolggesprek.",
+];
+
 export function EighteenContent() {
+  const sectionById = useMemo(
+    () => new Map(eighteenSections.map(section => [section.id, section])),
+    []
+  );
+
+  const renderSection = (sectionId: string) => {
+    const section = sectionById.get(sectionId);
+    if (!section) return null;
+    const isContinuation = section.id === "ondersteuning-na-18";
+    return (
+      <section
+        className={`zk-eighteen-section${isContinuation ? " zk-eighteen-continuation" : ""}`}
+        id={section.id}
+        key={section.id}
+        aria-labelledby={`${section.id}-title`}
+        tabIndex={-1}
+      >
+        <div className="zk-eighteen-section-heading">
+          <span className="zk-eighteen-section-label">{section.shortTitle}</span>
+          <h3 id={`${section.id}-title`}>{section.title}</h3>
+          {section.paragraphs.map(paragraph => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+        {isContinuation && (
+          <div className="zk-eighteen-route-grid" aria-label="Mogelijke routes na 18 jaar">
+            {continuationRoutes.map(([title, text]) => (
+              <div className="zk-eighteen-route" key={title}>
+                <strong>{title}</strong>
+                <span>{text}</span>
+              </div>
+            ))}
+          </div>
+        )}
+        <div className="zk-knowledge-step">
+          <strong>{knowledgeLabels.nextStep}</strong>
+          <p>{section.nextStep}</p>
+        </div>
+        {section.link && (
+          <Link className="zk-knowledge-link" href={section.link.href}>
+            {section.link.label}
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        )}
+        {section.source && (
+          <a
+            className="zk-knowledge-link zk-knowledge-source"
+            href={knowledgeSources[section.source].href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>
+              {knowledgeLabels.source}: {knowledgeSources[section.source].label}
+            </span>
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        )}
+      </section>
+    );
+  };
+
   return (
     <div className="zk-knowledge zk-eighteen">
-      <div className="zk-eighteen-start">
+      <section className="zk-eighteen-welcome" aria-labelledby="eighteen-welcome-title">
+        <div>
+          <span className="eyebrow">Stap voor stap naar 18+</span>
+          <h2 id="eighteen-welcome-title">Begin met overzicht, niet met alles tegelijk</h2>
+          <p>
+            Een toekomstplan helpt om samen te kiezen wat nu belangrijk is. Gebruik deze pagina als voorbereiding op een gesprek.
+          </p>
+        </div>
+        <a
+          className="zk-eighteen-checklist"
+          href="/downloads/gespreksagenda-18-jaar-en-dan.pdf"
+          download
+        >
+          <Download size={20} aria-hidden="true" />
+          <span>
+            <strong>Download de gespreksagenda</strong>
+            <small>Printbare checklist van 1 A4 voor de zes leefgebieden</small>
+          </span>
+          <ArrowUpRight size={17} aria-hidden="true" />
+        </a>
+      </section>
+
+      <section className="zk-eighteen-start" aria-label="Kies waar je begint">
         {eighteenStartRoutes.map(route => (
-          <section key={route.href}>
+          <div key={route.href}>
+            <span className="zk-eighteen-start-index">0{route.href.includes("ondersteuning") ? "2" : "1"}</span>
             <h2>{route.title}</h2>
             <p>{route.text}</p>
             <a href={route.href} className="zk-knowledge-link">
               {route.label}
               <ArrowDown size={16} aria-hidden="true" />
             </a>
-          </section>
+          </div>
         ))}
-      </div>
-      <nav
-        className="zk-knowledge-toc"
-        aria-labelledby="eighteen-contents-title"
-      >
-        <div>
+      </section>
+
+      <nav className="zk-eighteen-guide" aria-labelledby="eighteen-guide-title">
+        <div className="zk-eighteen-guide-intro">
           <span className="eyebrow">{knowledgeLabels.stepsEyebrow}</span>
-          <h2 id="eighteen-contents-title">{knowledgeLabels.contents}</h2>
+          <h2 id="eighteen-guide-title">Zes leefgebieden om samen te bespreken</h2>
           <p>{knowledgeLabels.contentsIntro}</p>
         </div>
-        <ol>
-          {eighteenSections.map((section, index) => (
-            <li key={section.id}>
-              <a href={`#${section.id}`}>
-                <span className="zk-knowledge-number" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {section.shortTitle}
-                <ArrowDown size={15} aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-      <section className="zk-preparation" aria-labelledby="preparation-title">
-        <h2 id="preparation-title">Maak je volgende stap klein</h2>
-        <p>
-          Gebruik deze vier vragen in je eigen notities of in een gesprek. Je
-          hoeft hier niets in te vullen.
-        </p>
-        <ol>
-          {preparationChecklist.map(item => (
-            <li key={item.title}>
-              <strong>{item.title}</strong>
-              <span>{item.text}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
-      <div className="zk-eighteen-sections">
-        {eighteenSections.map((section, index) => (
-          <section
-            className="zk-eighteen-section"
-            id={section.id}
-            key={section.id}
-            aria-labelledby={`${section.id}-title`}
-            tabIndex={-1}
-          >
-            <span className="zk-knowledge-number" aria-hidden="true">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            <div>
-              <h2 id={`${section.id}-title`}>{section.title}</h2>
-              {section.paragraphs.map(paragraph => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              <div className="zk-knowledge-step">
-                <strong>{knowledgeLabels.nextStep}</strong>
-                <p>{section.nextStep}</p>
-              </div>
-              {section.link && (
-                <Link className="zk-knowledge-link" href={section.link.href}>
-                  {section.link.label}
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              )}
-              {section.source && (
-                <a
-                  className="zk-knowledge-link zk-knowledge-source"
-                  href={knowledgeSources[section.source].href}
-                >
-                  <span>
-                    {knowledgeLabels.source}:{" "}
-                    {knowledgeSources[section.source].label}
+        <div className="zk-eighteen-life-area-grid">
+          {lifeAreas.map((area, index) => (
+            <a className="zk-eighteen-life-area" href={`#${area.sectionIds[0]}`} key={area.id}>
+              <span className="zk-eighteen-life-area-number">{String(index + 1).padStart(2, "0")}</span>
+              <span>
+                <strong>{area.title}</strong>
+                <small>{area.question}</small>
+                {area.sectionIds.length > 1 && (
+                  <span className="zk-eighteen-life-area-subtopics">
+                    {area.sectionIds.map(sectionId => {
+                      const section = sectionById.get(sectionId);
+                      return section ? (
+                        <a href={`#${section.id}`} key={section.id}>
+                          {section.shortTitle}
+                        </a>
+                      ) : null;
+                    })}
                   </span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-              )}
+                )}
+              </span>
+              <ArrowDown size={16} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+        <div className="zk-eighteen-extra-links" aria-label="Ook belangrijk">
+          <span>Ook belangrijk:</span>
+          {(["ondersteuning-na-18", "eigen-keuzes", "ouders-en-naasten"] as const).map(sectionId => {
+            const section = sectionById.get(sectionId);
+            return section ? (
+              <a href={`#${section.id}`} key={section.id}>{section.shortTitle}</a>
+            ) : null;
+          })}
+        </div>
+      </nav>
+
+      <div className="zk-eighteen-sections">
+        {lifeAreas.map(area => (
+          <section className="zk-eighteen-area" key={area.id} aria-labelledby={`${area.id}-heading-title`}>
+            <header className="zk-eighteen-area-header">
+              <span className="zk-eighteen-area-rule" aria-hidden="true" />
+              <div>
+                <span className="zk-eighteen-area-kicker">Leefgebied</span>
+                <h2 id={`${area.id}-heading-title`}>{area.title}</h2>
+                <p>{area.question}</p>
+              </div>
+            </header>
+            <div className="zk-eighteen-area-content">
+              {area.sectionIds.map(sectionId => renderSection(sectionId))}
             </div>
           </section>
         ))}
+        {renderSection("ondersteuning-na-18")}
       </div>
-      <aside
-        className="zk-knowledge-boundary"
-        aria-label="Over deze informatie"
-      >
+
+      <section className="zk-eighteen-conversation" id="vervolg" aria-labelledby="vervolg-title" tabIndex={-1}>
+        <div>
+          <span className="eyebrow">Het gesprek</span>
+          <h2 id="vervolg-title">Wie regelt het vervolg?</h2>
+          <p>Neem deze vragen mee naar een gesprek met je begeleider, gemeente of verwijzer.</p>
+        </div>
+        <ol>
+          {conversationQuestions.map(question => <li key={question}>{question}</li>)}
+        </ol>
+        <p className="zk-eighteen-callout"><strong>Kernvraag:</strong> wie regelt het vervolg, wat moet ik doen en wanneer spreken we elkaar opnieuw?</p>
+      </section>
+
+      <section className="zk-eighteen-next" aria-labelledby="eighteen-next-title">
+        <div className="zk-eighteen-next-copy">
+          <span className="eyebrow">Jouw volgende stap</span>
+          <h2 id="eighteen-next-title">Kies één kleine volgende stap</h2>
+          <p>Niet alles vandaag. Wel één stap die haalbaar is.</p>
+        </div>
+        <ol>
+          {nextActions.map(action => <li key={action}>{action}</li>)}
+        </ol>
+        <div className="zk-eighteen-safe-contact">
+          <strong>Veilig contact opnemen</strong>
+          <p>Stel gerust een algemene vraag over wonen, begeleiding of de periode rond je 18e. Stuur geen BSN, dossier, wachtwoord of medische informatie via gewone e-mail of WhatsApp. Een eerste contact is geen toezegging over zorg, een plek, financiering of een startdatum.</p>
+          <Link href="/contact" className="zk-knowledge-link">Neem contact op <ArrowRight size={16} aria-hidden="true" /></Link>
+        </div>
+      </section>
+
+      <aside className="zk-knowledge-boundary" aria-label="Over deze informatie">
         <p>{knowledgeLabels.boundary}</p>
         <p className="zk-knowledge-date">
-          {knowledgeLabels.checked}{" "}
-          <time dateTime={knowledgeCheckedOn}>{knowledgeCheckedLabel}</time>.
+          {knowledgeLabels.checked} <time dateTime={knowledgeCheckedOn}>{knowledgeCheckedLabel}</time>.
         </p>
       </aside>
+
+      <section className="zk-eighteen-sources" aria-labelledby="eighteen-sources-title">
+        <div>
+          <span className="eyebrow">Officiële uitleg</span>
+          <h2 id="eighteen-sources-title">Lees verder bij de overheid</h2>
+        </div>
+        <div className="zk-eighteen-source-list">
+          {Object.values(knowledgeSources).map(source => (
+            <a href={source.href} target="_blank" rel="noopener noreferrer" key={source.href}>
+              {source.label}
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      </section>
+
       <Link href="/kennisplein" className="zk-knowledge-link">
         {knowledgeLabels.backToHub}
         <ArrowRight size={16} aria-hidden="true" />
       </Link>
-      <nav
-        className="zk-eighteen-care"
-        aria-label="Begeleiding bij je volgende stap"
-      >
+      <nav className="zk-eighteen-care" aria-label="Begeleiding bij je volgende stap">
         <h2>Begeleiding bij wonen of in je eigen omgeving</h2>
         <Link href="/24-uursbegeleiding" className="zk-knowledge-link">
           Wonen met begeleiding <ArrowRight size={16} aria-hidden="true" />
