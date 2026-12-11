@@ -347,15 +347,26 @@ function Subpage({ page, path, knowledgeCategoryId }: { page: Page; path: string
       <section className={`sub-hero${isEighteen ? " eighteen-hero" : ""}`} aria-labelledby={isEighteen ? "eighteen-hero-title" : undefined}>
         <div className="container">
           {isEighteen ? (
-            <div className="eighteen-hero-panel">
-              <span className="eighteen-hero-kicker">VOORLICHTING · ZORGKOMPAS GROEP</span>
-              <h1 id="eighteen-hero-title">18 jaar, en dan?</h1>
-              <p className="eighteen-hero-lead">Jouw volgende stap. Niet alles alleen.</p>
-              <div className="eighteen-hero-rule" aria-hidden="true" />
-              <p className="eighteen-hero-note">
-                Voor jongeren, ouders en naasten. Een voorlichtingsbijeenkomst over de stap naar 18 jaar.
-              </p>
-            </div>
+            <>
+              <img
+                className="eighteen-hero-image"
+                src="/images/eighteen-hero-girl.webp"
+                width={1600}
+                height={901}
+                alt="Jonge vrouw zit in een warme woonruimte bij een raam"
+                fetchPriority="high"
+                decoding="async"
+              />
+              <div className="eighteen-hero-panel">
+                <span className="eighteen-hero-kicker">VOORLICHTING · ZORGKOMPAS GROEP</span>
+                <h1 id="eighteen-hero-title">18 jaar, en dan?</h1>
+                <p className="eighteen-hero-lead">Jouw toekomst. Jouw keuzes. Wij denken met je mee.</p>
+                <div className="eighteen-hero-rule" aria-hidden="true" />
+                <p className="eighteen-hero-note">
+                  Voor jongeren, ouders en naasten. Een voorlichtingsbijeenkomst over de stap naar 18 jaar.
+                </p>
+              </div>
+            </>
           ) : (
             <>
               <nav className="breadcrumbs" aria-label="Broodkruimelnavigatie">
