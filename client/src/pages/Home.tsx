@@ -152,11 +152,11 @@ function DeferredAccessibilityTools({ path }: { path: string }) {
     const cancel = scheduleNonCriticalLoad(() => {
       void import("../components/accessibility/AccessibilityTools").then(module =>
         setComponent(() => module.AccessibilityTools)
-      );
+      ).catch(() => undefined);
     });
     return cancel;
   }, []);
-  return Component ? <Component path={path} /> : <span className="sr-only">Leesstand</span>;
+  return Component ? <Component path={path} /> : <div className="site-tools-placeholder" aria-hidden="true" />;
 }
 
 function DeferredAssistant() {
@@ -165,7 +165,7 @@ function DeferredAssistant() {
     const cancel = scheduleNonCriticalLoad(() => {
       void import("../components/assistant/ZorgkompasAssistant").then(module =>
         setComponent(() => module.ZorgkompasAssistant)
-      );
+      ).catch(() => undefined);
     });
     return cancel;
   }, []);

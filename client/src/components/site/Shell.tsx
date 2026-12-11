@@ -10,7 +10,8 @@ import {
   X,
 } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "wouter";
+import { useLocation } from "wouter";
+import { SiteLink as Link } from "./SiteLink";
 import { site } from "../../content/site";
 import { safeContactNote } from "../../content/contact";
 import { contactChannels } from "../../content/contact-channels";
@@ -23,11 +24,11 @@ import "./LogoCompass.css";
 import "./Responsive.css";
 
 const preloadEmployeePortal = () => {
-  void import("../../pages/EmployeePortal");
+  void import("../../pages/EmployeePortal").catch(() => undefined);
 };
 
 const preloadHome = () => {
-  void import("../../pages/Home");
+  void import("../../pages/Home").catch(() => undefined);
 };
 
 export function Logo() {
@@ -567,11 +568,7 @@ export function Header() {
                     );
                     return (
                       <li key={child.href}>
-                        {child.href.includes("#") ? (
-                          <a {...props}>{content}</a>
-                        ) : (
-                          <Link {...props}>{content}</Link>
-                        )}
+                        <Link {...props}>{content}</Link>
                       </li>
                     );
                   })}

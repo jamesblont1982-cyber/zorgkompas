@@ -31,6 +31,33 @@ body {
   font: 16px/1.65 var(--body);
   -webkit-font-smoothing: antialiased;
 }
+.page-load-recovery {
+  position: fixed;
+  z-index: 10000;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: min(640px, calc(100% - 32px));
+  padding: 20px;
+  background: var(--cream);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgb(18 59 99 / 15%);
+}
+.page-load-recovery p {
+  margin: 0 0 12px;
+}
+.site-tools-placeholder {
+  height: 51px;
+  border-bottom: 1px solid var(--line);
+  background: var(--cream);
+}
+@media (max-width: 365px) {
+  .site-tools-placeholder {
+    height: 95px;
+  }
+}
 .route-loading {
   display: grid;
   place-items: center;

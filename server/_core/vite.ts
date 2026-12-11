@@ -9,6 +9,7 @@ import viteConfig from "../../vite.config";
 import type * as SsrEntry from "../../client/src/entry-server";
 import { site } from "../../client/src/content/site";
 import { isCanonicalProduction, type IndexingContext } from "../../shared/indexing";
+import { applyRouteStyles } from "./route-styles";
 
 type SsrModule = Pick<typeof SsrEntry, "render" | "renderSitemap" | "renderRobots">;
 type RenderResult = ReturnType<SsrModule["render"]>;
@@ -169,11 +170,18 @@ export function serveStatic(app: Express) {
   }
   const ssrPath = path.resolve(distPath, "..", "ssr.js");
   let entryPromise: Promise<SsrModule> | undefined;
+  let templatePromise: Promise<string> | undefined;
+  const assetsPath = path.resolve(distPath, "assets");
+  const styleAssets = fs.existsSync(assetsPath) ? fs.readdirSync(assetsPath) : [];
   const handler = createSsrHandler({
     isProduction: process.env.NODE_ENV === "production",
     // A URL import is deliberately resolved at runtime, outside the server bundle.
     loadModule: () => entryPromise ??= import(pathToFileURL(ssrPath).href),
-    loadTemplate: () => fs.promises.readFile(path.resolve(distPath, "index.html"), "utf-8"),
+    loadTemplate: async url => applyRouteStyles(
+      await (templatePromise ??= fs.promises.readFile(path.resolve(distPath, "index.html"), "utf-8")),
+      url,
+      styleAssets
+    ),
   });
 
   app.get(["/sitemap.xml", "/robots.txt", "/index.html"], handler);

@@ -9,6 +9,7 @@ import {
   X,
 } from "lucide-react";
 import { useLocation } from "wouter";
+import { canNavigateInPlace, navigateWithinSite } from "../../lib/site-navigation";
 import {
   ASSISTANT_LANGUAGES,
   assistantUiCopy,
@@ -310,19 +311,11 @@ export function ZorgkompasAssistant() {
     event: React.MouseEvent<HTMLAnchorElement>,
     href: string
   ) => {
-    if (isExternalOrFileLink(href)) {
+    if (isExternalOrFileLink(href) || !canNavigateInPlace(event)) {
       return;
     }
     event.preventDefault();
-    const [pathname, hash] = href.split("#");
-    navigate(pathname || "/");
-    if (hash) {
-      window.setTimeout(() => {
-        document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
-      }, 120);
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    navigateWithinSite(href, navigate);
     if (window.matchMedia("(max-width: 640px)").matches) {
       setIsOpen(false);
     }

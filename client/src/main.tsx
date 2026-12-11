@@ -4,7 +4,12 @@ import { httpBatchLink } from "@trpc/client";
 import superjson from "superjson";
 import App from "./App";
 import "./index.css";
+import "./components/site/HomeRenewal.css";
+import "./components/site/SubpageHero.css";
+import "./components/site/Refinement.css";
 import { trpc } from "./lib/trpc";
+import { PageLoadBoundary } from "./components/site/PageLoadBoundary";
+import { showPageLoadRecovery } from "./lib/page-load-recovery";
 
 const queryClient = new QueryClient();
 const trpcClient = trpc.createClient({
@@ -19,7 +24,9 @@ const trpcClient = trpc.createClient({
 const root = document.getElementById("root")!;
 const application = (
   <trpc.Provider client={trpcClient} queryClient={queryClient}>
-    <App />
+    <PageLoadBoundary>
+      <App />
+    </PageLoadBoundary>
   </trpc.Provider>
 );
 
@@ -30,11 +37,11 @@ void import(
     window.location.pathname.startsWith("/medewerkers/onderdelen/")
     ? "./pages/EmployeePortal"
     : "./pages/Home"
-).finally(() => {
+).then(() => {
   document.getElementById("initial-loading")?.remove();
   if (root.hasChildNodes()) {
     hydrateRoot(root, application);
   } else {
     createRoot(root).render(application);
   }
-});
+}).catch(showPageLoadRecovery);
