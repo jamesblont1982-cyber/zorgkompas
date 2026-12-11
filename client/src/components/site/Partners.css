@@ -79,6 +79,24 @@
   }
 }
 
+@media (pointer: coarse) {
+  .partners-marquee {
+    overflow-x: auto;
+    overflow-y: hidden;
+    mask-image: none;
+    scrollbar-width: thin;
+  }
+
+  .partners-track {
+    animation: none;
+    will-change: auto;
+  }
+
+  .partners-row[aria-hidden="true"] {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
   .partners-section {
     --partner-slot: 194px;

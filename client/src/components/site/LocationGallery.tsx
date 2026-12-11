@@ -13,11 +13,13 @@ function GalleryPhoto({
   index,
   total,
   showPosition = false,
+  isHidden = false,
 }: {
   image: (typeof locationGalleries)[Woonlocatie["id"]]["images"][number];
   index: number;
   total: number;
   showPosition?: boolean;
+  isHidden?: boolean;
 }) {
   return (
     <figure className="location-gallery-photo">
@@ -38,18 +40,20 @@ function GalleryPhoto({
         </span>
         <span className="location-gallery-credit">
           Foto:{" "}
-          <a
-            href={image.sourceHref}
-            target="_blank"
-            rel="noopener noreferrer"
+            <a
+              href={image.sourceHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={isHidden ? -1 : undefined}
           >
             {image.author}
           </a>
           {" · "}
-          <a
-            href={image.licenseHref}
-            target="_blank"
-            rel="noopener noreferrer"
+            <a
+              href={image.licenseHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={isHidden ? -1 : undefined}
           >
             {image.license}
           </a>
@@ -86,13 +90,25 @@ function LocationCarousel({
     goTo(activeIndex + (distance > 0 ? 1 : -1));
   };
 
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      goTo(activeIndex + (event.key === "ArrowRight" ? 1 : -1));
+    }
+  };
+
   return (
     <div className="location-carousel">
       <div
         className="location-carousel-viewport"
+        tabIndex={0}
+        aria-label={`Fotovenster van ${title}. Gebruik links en rechts om foto’s te bekijken.`}
         aria-live="polite"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
+        onTouchCancel={() => { touchStartX.current = null; }}
+        onKeyDown={handleKeyDown}
       >
         <div
           className="location-carousel-track"
@@ -103,12 +119,14 @@ function LocationCarousel({
               className="location-carousel-slide"
               key={image.id}
               aria-hidden={index !== activeIndex}
+              inert={index !== activeIndex}
             >
               <GalleryPhoto
                 image={image}
                 index={index}
                 total={images.length}
                 showPosition
+                isHidden={index !== activeIndex}
               />
             </div>
           ))}
@@ -132,7 +150,6 @@ function LocationCarousel({
       </div>
       <div
         className="location-carousel-dots"
-        role="tablist"
         aria-label={`Foto’s van ${title}`}
       >
         {images.map((image, index) => (
@@ -140,8 +157,7 @@ function LocationCarousel({
             key={image.id}
             className={`location-carousel-dot${index === activeIndex ? " is-active" : ""}`}
             type="button"
-            role="tab"
-            aria-selected={index === activeIndex}
+            aria-current={index === activeIndex ? "true" : undefined}
             aria-label={`Foto ${index + 1} van ${images.length}`}
             onClick={() => goTo(index)}
           />

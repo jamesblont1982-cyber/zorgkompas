@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
+import { ResponsiveRail } from "./ResponsiveRail";
 import "./AudienceGuide.css";
 
 type AudienceMode = "youth" | "parents";
@@ -247,7 +248,7 @@ function Overview({ mode }: { mode: AudienceMode }) {
 
 function LinkCards({ links }: { links: GuideLink[] }) {
   return (
-    <div className="zk-audience-link-grid">
+    <ResponsiveRail className="zk-audience-link-grid" label="Verder lezen over jouw onderwerp">
       {links.map(link => (
         <article className="zk-audience-link-card" key={link.title}>
           <h3>{link.title}</h3>
@@ -255,7 +256,7 @@ function LinkCards({ links }: { links: GuideLink[] }) {
           <ActionLink href={link.href}>{link.label}</ActionLink>
         </article>
       ))}
-    </div>
+    </ResponsiveRail>
   );
 }
 

@@ -20,7 +20,9 @@ import { DayContent, TeamContent } from "../components/site/Experience";
 import { AdmissionRoute } from "../components/site/UserJourney";
 import { AudienceGuideContent } from "../components/site/AudienceGuide";
 import { ProfessionalsContent } from "../components/site/ProfessionalQuality";
+import { ResponsiveRail } from "../components/site/ResponsiveRail";
 import "../components/site/Refinement.css";
+import "../components/site/Responsive.css";
 import { pageSchema } from "../content/page-schema";
 import {
   LocationDetail,
@@ -169,24 +171,20 @@ function DeferredAssistant() {
   return Component ? <Component /> : null;
 }
 
-function TopicCards({ topics }: { topics: Topic[] }) {
+function TopicCards({ topics, swipe = false, label }: { topics: Topic[]; swipe?: boolean; label: string }) {
+  const className = `topic-grid${topics.length >= 4 && topics.length % 2 === 0 ? " zk-topic-grid-balanced" : ""}`;
+  const cards = topics.map((topic, index) => (
+    <article className="topic-card" key={topic.title}>
+      <span className="card-number">0{index + 1}</span>
+      <h3>{topic.title}</h3>
+      <p>{topic.text}</p>
+      {topic.href && <ActionLink href={topic.href}>{topic.label || "Meer informatie"}</ActionLink>}
+    </article>
+  ));
   return (
-    <div
-      className={`topic-grid${topics.length >= 4 && topics.length % 2 === 0 ? " zk-topic-grid-balanced" : ""}`}
-    >
-      {topics.map((topic, index) => (
-        <article className="topic-card" key={topic.title}>
-          <span className="card-number">0{index + 1}</span>
-          <h3>{topic.title}</h3>
-          <p>{topic.text}</p>
-          {topic.href && (
-            <ActionLink href={topic.href}>
-              {topic.label || "Meer informatie"}
-            </ActionLink>
-          )}
-        </article>
-      ))}
-    </div>
+    swipe && topics.length > 2
+      ? <ResponsiveRail className={className} label={label}>{cards}</ResponsiveRail>
+      : <div className={className}>{cards}</div>
   );
 }
 
@@ -264,7 +262,8 @@ function StandardContent({ page, path }: { page: Page; path: string }) {
                 {page.topicsTitle || topicHeading[path]}
               </h2>
             )}
-            <TopicCards topics={page.topics} />
+            <TopicCards topics={page.topics} label={page.topicsTitle || topicHeading[path] || "Onderwerpen"}
+              swipe={["/24-uursbegeleiding", "/ambulante-begeleiding", "/wonen-en-studios", "/over-ons", "/werkwijze"].includes(path)} />
           </>
         )
       )}

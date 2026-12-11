@@ -778,6 +778,11 @@
   border: 1px solid rgba(191,217,212,.9);
   border-radius: 8px;
 }
+.zk-eighteen-life-area-main {
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
 .zk-eighteen-life-area:hover,
 .zk-eighteen-life-area:focus-visible { background: #fff; border-color: #287671; outline: none; }
 .zk-eighteen-life-area-number { color: #287671; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
@@ -786,7 +791,7 @@
 .zk-eighteen-life-area strong { font-size: 13px; line-height: 1.35; }
 .zk-eighteen-life-area small { margin-top: 4px; color: #526773; font-size: 11px; line-height: 1.4; }
  .zk-eighteen-life-area > svg { margin-top: 2px; color: #287671; }
-.zk-eighteen-life-area-subtopics { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 7px; }
+.zk-eighteen-life-area-subtopics { display: flex; flex-wrap: wrap; grid-column: 2 / -1; gap: 4px 10px; margin-top: -3px; }
 .zk-eighteen-life-area-subtopics a { color: #287671; font-size: 10px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 .zk-eighteen-extra-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-top: 16px; color: #385864; font-size: 12px; }
 .zk-eighteen-extra-links span { font-weight: 700; }
@@ -811,6 +816,17 @@
 }
 .zk-eighteen .zk-eighteen-section:first-child { margin-top: 19px; }
 .zk-eighteen .zk-eighteen-section-heading { max-width: 72ch; }
+.zk-eighteen .zk-eighteen-section-heading > h3.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 .zk-eighteen .zk-eighteen-section h3 { margin: 5px 0 10px; font-size: clamp(21px, 2.3vw, 29px); }
 .zk-eighteen .zk-eighteen-section p { font-size: 15px; line-height: 1.7; }
 .zk-eighteen .zk-eighteen-section p:last-child { margin-bottom: 0; }
@@ -927,4 +943,14 @@
   .zk-eighteen-next { grid-template-columns: minmax(0, 1fr); }
   .zk-eighteen-safe-contact { grid-column: auto; }
   .zk-eighteen-budget-fields label { grid-template-columns: minmax(0, 1fr) 106px; }
+  .zk-eighteen-life-area { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .zk-eighteen-life-area-subtopics { grid-column: 2 / -1; }
+  .zk-eighteen-budget-result { align-items: flex-start; flex-wrap: wrap; }
+  .zk-eighteen-budget-result strong { margin-left: auto; }
+}
+
+@media (max-width: 360px) {
+  .zk-eighteen-budget-fields label { grid-template-columns: minmax(0, 1fr) 98px; gap: 7px; }
+  .zk-eighteen-budget-result strong { margin-left: 0; }
+  .zk-eighteen-area-checks button { min-height: 44px; }
 }

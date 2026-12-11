@@ -27,6 +27,7 @@ import {
   teamRegistrations,
 } from "../../content/team";
 import "./Experience.css";
+import { MobileDisclosure } from "./MobileDisclosure";
 
 function ExperienceAction({ link }: { link: ExperienceLink }) {
   return (
@@ -382,12 +383,11 @@ export function TeamContent() {
         </div>
         <div className="zk-team-expertise-questions">
           {teamExpertiseQuestions.map(section => (
-            <article key={section.title}>
-              <h3>{section.title}</h3>
+            <MobileDisclosure key={section.title} title={section.title} className="zk-team-expertise-question">
               {section.paragraphs.map(paragraph => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
-            </article>
+            </MobileDisclosure>
           ))}
         </div>
       </section>

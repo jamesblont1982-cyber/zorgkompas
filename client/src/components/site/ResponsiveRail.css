@@ -1,0 +1,34 @@
+.responsive-collection { min-width: 0; width: 100%; }
+.responsive-rail-controls { display: none; }
+.responsive-rail-controls[hidden] { display: none; }
+@media (max-width: 640px) {
+  .responsive-collection .responsive-rail-controls:not([hidden]) {
+    display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
+    color: var(--navy); font: 500 12px/1.4 var(--body);
+  }
+  .responsive-rail-controls > span:first-child { margin-right: auto; max-width: 140px; }
+  .responsive-rail-position { min-width: 38px; text-align: center; font-variant-numeric: tabular-nums; }
+  .responsive-rail-controls button {
+    display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px;
+    border: 1px solid var(--line); border-radius: 50%; color: var(--navy);
+    background: var(--cream); cursor: pointer; padding: 0;
+  }
+  .responsive-rail-controls button:disabled { opacity: .4; cursor: default; }
+  .responsive-rail-controls button:not(:disabled):hover { background: var(--mint); }
+  .responsive-collection .responsive-track {
+    display: flex; flex-wrap: nowrap; gap: 12px; min-width: 0; max-width: 100%;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+    scroll-padding-inline: 2px; padding: 2px 2px 10px; margin-inline: 0;
+    scrollbar-width: thin; scrollbar-color: var(--teal) transparent;
+  }
+  .responsive-collection .responsive-track > * {
+    flex: 0 0 87%; min-width: 0; max-width: none; scroll-snap-align: start;
+    margin-block: 0; height: auto; overflow-wrap: anywhere;
+  }
+  .responsive-collection .responsive-track > :last-child { scroll-snap-align: end; }
+  .responsive-track:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+}
+@media print {
+  .responsive-collection .responsive-track { display: block; overflow: visible; }
+  .responsive-rail-controls { display: none !important; }
+}

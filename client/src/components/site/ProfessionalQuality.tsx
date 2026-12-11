@@ -8,6 +8,7 @@ import {
   qualityContent as quality,
 } from "../../content/professional-quality";
 import { FactsheetLink } from "./Downloads";
+import { ResponsiveRail } from "./ResponsiveRail";
 import "./ProfessionalQuality.css";
 
 type OverviewItem = { readonly id: string; readonly label: string };
@@ -155,7 +156,7 @@ export function ProfessionalsContent() {
           <h2 id="professionals-aanbod-heading">{professional.offer.heading}</h2>
           <p>{professional.offer.intro}</p>
         </div>
-        <div className="zk-referrer-offer-grid">
+        <ResponsiveRail className="zk-referrer-offer-grid" label="Zorgaanbod voor verwijzers">
           {professional.offer.items.map(item => (
             <article
               className={`zk-referrer-offer-card${item.title === "Eén crisiskamer" ? " is-crisis" : ""}`}
@@ -168,7 +169,7 @@ export function ProfessionalsContent() {
               <TextLink href={item.href}>{item.linkLabel}</TextLink>
             </article>
           ))}
-        </div>
+        </ResponsiveRail>
       </section>
 
       <section

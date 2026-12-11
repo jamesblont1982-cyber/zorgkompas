@@ -118,7 +118,7 @@ function InformationSlider({
   const move = (direction: -1 | 1) => {
     sliderRef.current?.scrollBy({
       left: direction * (sliderRef.current.clientWidth * 0.8),
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   };
 
@@ -129,7 +129,7 @@ function InformationSlider({
     const gap = Number.parseFloat(getComputedStyle(slider).columnGap) || 10;
     slider.scrollTo({
       left: index * (firstCard.getBoundingClientRect().width + gap),
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
   };
 
@@ -144,7 +144,16 @@ function InformationSlider({
           <ChevronRight size={16} aria-hidden="true" />
         </button>
       </div>
-      <div className="zk-information-links" ref={sliderRef}>
+      <div className="zk-information-links" ref={sliderRef} tabIndex={0} aria-label={label}
+        onKeyDown={event => {
+          if (event.target !== event.currentTarget) return;
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault(); move(event.key === "ArrowLeft" ? -1 : 1);
+          }
+          if (event.key === "Home" || event.key === "End") {
+            event.preventDefault(); goTo(event.key === "Home" ? 0 : itemCount - 1);
+          }
+        }}>
         {children}
       </div>
       <div className="zk-information-slider-dots" aria-label={`${label} positie`}>

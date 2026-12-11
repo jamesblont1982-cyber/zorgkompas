@@ -20,6 +20,7 @@ import { isNavigationActive, navigation } from "../../content/navigation";
 import "./Footer.css";
 import "./Header.css";
 import "./LogoCompass.css";
+import "./Responsive.css";
 
 const preloadEmployeePortal = () => {
   void import("../../pages/EmployeePortal");

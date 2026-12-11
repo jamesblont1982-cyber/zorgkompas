@@ -38,6 +38,8 @@ import {
   type KnowledgeDirectoryAudience,
 } from "../../content/knowledge-directory";
 import "./knowledge.css";
+import { MobileDisclosure } from "./MobileDisclosure";
+import { ResponsiveRail } from "./ResponsiveRail";
 
 const knowledgeDirectoryIcons = [
   UsersRound,
@@ -152,46 +154,52 @@ export function EighteenContent() {
         aria-labelledby={`${section.id}-title`}
         tabIndex={-1}
       >
-        <div className="zk-eighteen-section-heading">
-          <span className="zk-eighteen-section-label">{section.shortTitle}</span>
-          <h3 id={`${section.id}-title`}>{section.title}</h3>
-          {section.paragraphs.map(paragraph => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-        {isContinuation && (
-          <div className="zk-eighteen-route-grid" aria-label="Mogelijke routes na 18 jaar">
-            {continuationRoutes.map(([title, text]) => (
-              <div className="zk-eighteen-route" key={title}>
-                <strong>{title}</strong>
-                <span>{text}</span>
-              </div>
-            ))}
+        <h3 id={`${section.id}-title`} className="sr-only">{section.title}</h3>
+        {isContinuation ? (
+          <div className="zk-eighteen-section-heading">
+            <h2>{section.title}</h2>
+            {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           </div>
+        ) : (
+          <MobileDisclosure anchorId={section.id} title={section.title} eyebrow={section.shortTitle} className="zk-eighteen-section-disclosure">
+            <div className="zk-eighteen-section-heading">
+              {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          </MobileDisclosure>
         )}
-        <div className="zk-knowledge-step">
-          <strong>{knowledgeLabels.nextStep}</strong>
-          <p>{section.nextStep}</p>
-        </div>
-        {section.link && (
-          <Link className="zk-knowledge-link" href={section.link.href}>
-            {section.link.label}
-            <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        )}
-        {section.source && (
-          <a
-            className="zk-knowledge-link zk-knowledge-source"
-            href={knowledgeSources[section.source].href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>
-              {knowledgeLabels.source}: {knowledgeSources[section.source].label}
-            </span>
-            <ArrowUpRight size={15} aria-hidden="true" />
-          </a>
-        )}
+          {isContinuation && (
+            <ResponsiveRail className="zk-eighteen-route-grid" label="Mogelijke routes na 18 jaar">
+              {continuationRoutes.map(([title, text]) => (
+                <div className="zk-eighteen-route" key={title}>
+                  <strong>{title}</strong>
+                  <span>{text}</span>
+                </div>
+              ))}
+            </ResponsiveRail>
+          )}
+          <div className="zk-knowledge-step">
+            <strong>{knowledgeLabels.nextStep}</strong>
+            <p>{section.nextStep}</p>
+          </div>
+          {section.link && (
+            <Link className="zk-knowledge-link" href={section.link.href}>
+              {section.link.label}
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          )}
+          {section.source && (
+            <a
+              className="zk-knowledge-link zk-knowledge-source"
+              href={knowledgeSources[section.source].href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>
+                {knowledgeLabels.source}: {knowledgeSources[section.source].label}
+              </span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          )}
       </section>
     );
   };
@@ -242,26 +250,22 @@ export function EighteenContent() {
         </div>
         <div className="zk-eighteen-life-area-grid">
           {lifeAreas.map((area, index) => (
-            <a className="zk-eighteen-life-area" href={`#${area.sectionIds[0]}`} key={area.id}>
+            <div className="zk-eighteen-life-area" key={area.id}>
               <span className="zk-eighteen-life-area-number">{String(index + 1).padStart(2, "0")}</span>
-              <span>
+              <a className="zk-eighteen-life-area-main" href={`#${area.sectionIds[0]}`}>
                 <strong>{area.title}</strong>
                 <small>{area.question}</small>
-                {area.sectionIds.length > 1 && (
-                  <span className="zk-eighteen-life-area-subtopics">
-                    {area.sectionIds.map(sectionId => {
-                      const section = sectionById.get(sectionId);
-                      return section ? (
-                        <a href={`#${section.id}`} key={section.id}>
-                          {section.shortTitle}
-                        </a>
-                      ) : null;
-                    })}
-                  </span>
-                )}
-              </span>
+              </a>
+              {area.sectionIds.length > 1 && (
+                <span className="zk-eighteen-life-area-subtopics">
+                  {area.sectionIds.map(sectionId => {
+                    const section = sectionById.get(sectionId);
+                    return section ? <a href={`#${section.id}`} key={section.id}>{section.shortTitle}</a> : null;
+                  })}
+                </span>
+              )}
               <ArrowDown size={16} aria-hidden="true" />
-            </a>
+            </div>
           ))}
         </div>
         <div className="zk-eighteen-extra-links" aria-label="Ook belangrijk">

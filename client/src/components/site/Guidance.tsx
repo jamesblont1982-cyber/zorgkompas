@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowUpRight, Building2, HeartHandshake } from "lucide-react";
 import { Link } from "wouter";
 import { fitDiscussion, guidanceOptions } from "../../content/guidance";
+import { ResponsiveRail } from "./ResponsiveRail";
 import "./Guidance.css";
 
 export function CareComparison() {
@@ -19,7 +20,7 @@ export function CareComparison() {
           begeleiding, geen afzonderlijk zorgproduct.
         </p>
       </div>
-      <div className="zk-guidance-options">
+      <ResponsiveRail className="zk-guidance-options" label="Vergelijk de twee begeleidingsvormen">
         {guidanceOptions.map((option, index) => (
           <article
             className={`zk-guidance-option zk-guidance-${option.id}`}
@@ -48,7 +49,7 @@ export function CareComparison() {
             </Link>
           </article>
         ))}
-      </div>
+      </ResponsiveRail>
       <aside className="zk-guidance-fit" aria-labelledby="guidance-fit-title">
         <div>
           <h2 id="guidance-fit-title">{fitDiscussion.title}</h2>

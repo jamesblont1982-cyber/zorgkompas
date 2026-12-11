@@ -155,16 +155,28 @@
 }
 
 .linde-gallery-dot {
-  width: 8px;
-  height: 8px;
+  position: relative;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
+  background: transparent;
+}
+
+.linde-gallery-dot::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: #b8c8c3;
+  transform: translate(-50%, -50%);
   transition: width 180ms ease, background 180ms ease;
 }
 
-.linde-gallery-dot.is-active {
+.linde-gallery-dot.is-active::before {
   width: 24px;
   border-radius: 999px;
   background: #287671;
@@ -225,21 +237,12 @@
     font-size: 15px;
   }
 
-  .linde-gallery-control {
-    width: 36px;
-    height: 36px;
-  }
-
   .linde-gallery-control-prev {
     left: 9px;
   }
 
   .linde-gallery-control-next {
     right: 9px;
-  }
-
-  .linde-gallery-control-toggle {
-    bottom: 12px;
   }
 
   .linde-gallery-fullscreen-hint {

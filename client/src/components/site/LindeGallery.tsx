@@ -10,8 +10,17 @@ export function LindeGallery() {
   const [fullscreenIndex, setFullscreenIndex] = useState<number | null>(null);
   const [isManuallyPaused, setIsManuallyPaused] = useState(false);
   const [isInteractionPaused, setIsInteractionPaused] = useState(false);
+  const [isReducedMotion, setIsReducedMotion] = useState(false);
+  const [isCoarsePointer, setIsCoarsePointer] = useState(false);
+  const [hasRequestedPlayback, setHasRequestedPlayback] = useState(false);
   const touchStartX = useRef<number | null>(null);
-  const isPaused = isManuallyPaused || isInteractionPaused;
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
+  const lightboxRef = useRef<HTMLDivElement | null>(null);
+  const bodyOverflowRef = useRef("");
+  const wasFullscreenRef = useRef(false);
+  const autoplayAllowed = !isReducedMotion && (!isCoarsePointer || hasRequestedPlayback);
+  const isPaused = isManuallyPaused || isInteractionPaused || !autoplayAllowed;
 
   const goTo = (index: number) => {
     setActiveIndex((index + gallery.images.length) % gallery.images.length);
@@ -21,37 +30,98 @@ export function LindeGallery() {
     touchStartX.current = event.touches[0]?.clientX ?? null;
   };
 
+  const handleTouchCancel = () => {
+    touchStartX.current = null;
+  };
+
   const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
     if (touchStartX.current === null) return;
     const endX = event.changedTouches[0]?.clientX ?? touchStartX.current;
     const distance = touchStartX.current - endX;
     touchStartX.current = null;
-    if (Math.abs(distance) >= 45) goTo(activeIndex + (distance > 0 ? 1 : -1));
+    if (Math.abs(distance) >= 45) {
+      setIsInteractionPaused(true);
+      goTo(activeIndex + (distance > 0 ? 1 : -1));
+    }
   };
 
   useEffect(() => {
-    if (fullscreenIndex !== null || isPaused) return;
+    const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const coarseQuery = window.matchMedia("(pointer: coarse)");
+    const updateQueries = () => {
+      setIsReducedMotion(reducedQuery.matches);
+      setIsCoarsePointer(coarseQuery.matches);
+    };
+    updateQueries();
+    reducedQuery.addEventListener("change", updateQueries);
+    coarseQuery.addEventListener("change", updateQueries);
+    return () => {
+      reducedQuery.removeEventListener("change", updateQueries);
+      coarseQuery.removeEventListener("change", updateQueries);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!autoplayAllowed || fullscreenIndex !== null || isPaused) return;
     const timer = window.setInterval(() => {
       setActiveIndex(index => (index + 1) % gallery.images.length);
     }, 2000);
     return () => window.clearInterval(timer);
-  }, [fullscreenIndex, isPaused]);
+  }, [autoplayAllowed, fullscreenIndex, isPaused]);
 
   useEffect(() => {
     if (fullscreenIndex === null) return;
+    closeRef.current?.focus();
+    bodyOverflowRef.current = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setFullscreenIndex(null);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setFullscreenIndex(null);
+        return;
+      }
       if (event.key === "ArrowLeft") {
+        event.preventDefault();
         setFullscreenIndex(index => index === null ? null : (index - 1 + gallery.images.length) % gallery.images.length);
+        return;
       }
       if (event.key === "ArrowRight") {
+        event.preventDefault();
         setFullscreenIndex(index => index === null ? null : (index + 1) % gallery.images.length);
+        return;
+      }
+      if (event.key !== "Tab" || !lightboxRef.current) return;
+      const focusable = Array.from(lightboxRef.current.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+      ));
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
     document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = bodyOverflowRef.current;
+    };
   }, [fullscreenIndex]);
 
+  useEffect(() => {
+    if (fullscreenIndex !== null) {
+      wasFullscreenRef.current = true;
+    } else if (wasFullscreenRef.current) {
+      wasFullscreenRef.current = false;
+      openerRef.current?.focus();
+    }
+  }, [fullscreenIndex]);
+
+  const closeFullscreen = () => setFullscreenIndex(null);
   const activeImage = gallery.images[activeIndex];
 
   return (
@@ -70,31 +140,26 @@ export function LindeGallery() {
         aria-live={isPaused ? "polite" : "off"}
         aria-label="Fotocarrousel van De Linde"
         onFocusCapture={() => setIsInteractionPaused(true)}
+        onMouseEnter={() => setIsInteractionPaused(true)}
         onBlurCapture={event => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-            setIsInteractionPaused(false);
-          }
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsInteractionPaused(true);
         }}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
+        onTouchCancel={handleTouchCancel}
       >
         <div className="linde-gallery-slide">
           <button
+            ref={openerRef}
             className="linde-gallery-image-button"
             type="button"
             onClick={() => setFullscreenIndex(activeIndex)}
             aria-label={`Open foto op volledig scherm: ${activeImage.caption}`}
           >
-            <span
-              className="linde-gallery-image-backdrop"
-              style={{ backgroundImage: `url(${activeImage.src})` }}
-              aria-hidden="true"
-            />
+            <span className="linde-gallery-image-backdrop" style={{ backgroundImage: `url(${activeImage.src})` }} aria-hidden="true" />
             <img
               src={activeImage.src}
-              srcSet={activeImage.mobileSrc
-                ? `${activeImage.mobileSrc} ${activeImage.mobileWidth ?? 768}w, ${activeImage.src} ${activeImage.width}w`
-                : undefined}
+              srcSet={activeImage.mobileSrc ? `${activeImage.mobileSrc} ${activeImage.mobileWidth ?? 768}w, ${activeImage.src} ${activeImage.width}w` : undefined}
               sizes="(max-width: 680px) calc(100vw - 32px), 100vw"
               width={activeImage.width}
               height={activeImage.height}
@@ -103,84 +168,47 @@ export function LindeGallery() {
               fetchPriority={activeIndex === 0 ? "high" : "auto"}
               decoding="async"
             />
-            <span className="linde-gallery-fullscreen-hint" aria-hidden="true">
-              <Maximize2 size={18} />
-            </span>
+            <span className="linde-gallery-fullscreen-hint" aria-hidden="true"><Maximize2 size={18} /></span>
           </button>
           <div className="linde-gallery-caption">
             <span>{activeImage.caption} ({activeIndex + 1} van {gallery.images.length})</span>
             <small>Foto: {activeImage.author}</small>
           </div>
         </div>
-        <button
-          className="linde-gallery-control linde-gallery-control-prev"
-          type="button"
-          onClick={() => goTo(activeIndex - 1)}
-          aria-label="Vorige foto van De Linde"
-        >
-          <ChevronLeft size={23} aria-hidden="true" />
-        </button>
-        <button
-          className="linde-gallery-control linde-gallery-control-next"
-          type="button"
-          onClick={() => goTo(activeIndex + 1)}
-          aria-label="Volgende foto van De Linde"
-        >
-          <ChevronRight size={23} aria-hidden="true" />
-        </button>
+        <button className="linde-gallery-control linde-gallery-control-prev" type="button" onClick={() => goTo(activeIndex - 1)} aria-label="Vorige foto van De Linde"><ChevronLeft size={23} aria-hidden="true" /></button>
+        <button className="linde-gallery-control linde-gallery-control-next" type="button" onClick={() => goTo(activeIndex + 1)} aria-label="Volgende foto van De Linde"><ChevronRight size={23} aria-hidden="true" /></button>
         <button
           className="linde-gallery-control linde-gallery-control-toggle"
           type="button"
-          aria-pressed={isManuallyPaused}
-          aria-label={isManuallyPaused ? "Foto’s automatisch afspelen" : "Fotocarrousel pauzeren"}
+          aria-pressed={!isPaused}
+          disabled={isReducedMotion}
+          aria-label={isReducedMotion ? "Automatisch afspelen uit: minder beweging ingesteld" : isPaused ? "Foto’s automatisch afspelen" : "Fotocarrousel pauzeren"}
           onClick={() => {
-            setIsManuallyPaused(paused => !paused);
+            setHasRequestedPlayback(true);
+            setIsManuallyPaused(!isPaused);
             setIsInteractionPaused(false);
           }}
         >
-          {isManuallyPaused ? <Play size={19} aria-hidden="true" /> : <Pause size={19} aria-hidden="true" />}
+          {isPaused ? <Play size={19} aria-hidden="true" /> : <Pause size={19} aria-hidden="true" />}
         </button>
       </div>
-      <div className="linde-gallery-dots" role="tablist" aria-label="Foto’s van De Linde">
+      <div className="linde-gallery-dots" aria-label="Foto’s van De Linde">
         {gallery.images.map((image, index) => (
-          <button
-            key={image.id}
-            className={`linde-gallery-dot${index === activeIndex ? " is-active" : ""}`}
-            type="button"
-            role="tab"
-            aria-selected={index === activeIndex}
-            aria-label={`Foto ${index + 1} van ${gallery.images.length}: ${image.caption}`}
-            onClick={() => goTo(index)}
-          />
+          <button key={image.id} className={`linde-gallery-dot${index === activeIndex ? " is-active" : ""}`} type="button" aria-current={index === activeIndex ? "true" : undefined} aria-label={`Foto ${index + 1} van ${gallery.images.length}: ${image.caption}`} onClick={() => goTo(index)} />
         ))}
       </div>
       {fullscreenIndex !== null && (
         <div
+          ref={lightboxRef}
           className="linde-gallery-lightbox"
           role="dialog"
           aria-modal="true"
           aria-labelledby="linde-gallery-lightbox-title"
-          onClick={event => {
-            if (event.target === event.currentTarget) setFullscreenIndex(null);
-          }}
+          onClick={event => { if (event.target === event.currentTarget) closeFullscreen(); }}
         >
-          <button
-            className="linde-gallery-lightbox-close"
-            type="button"
-            onClick={() => setFullscreenIndex(null)}
-            aria-label="Sluit fullscreen-weergave"
-          >
-            <X size={25} aria-hidden="true" />
-          </button>
-          <img
-            src={gallery.images[fullscreenIndex].src}
-            width={gallery.images[fullscreenIndex].width}
-            height={gallery.images[fullscreenIndex].height}
-            alt={gallery.images[fullscreenIndex].alt}
-          />
-          <p id="linde-gallery-lightbox-title">
-            {gallery.images[fullscreenIndex].caption} · {fullscreenIndex + 1} van {gallery.images.length}
-          </p>
+          <button ref={closeRef} className="linde-gallery-lightbox-close" type="button" onClick={closeFullscreen} aria-label="Sluit fullscreen-weergave"><X size={25} aria-hidden="true" /></button>
+          <img src={gallery.images[fullscreenIndex].src} width={gallery.images[fullscreenIndex].width} height={gallery.images[fullscreenIndex].height} alt={gallery.images[fullscreenIndex].alt} />
+          <p id="linde-gallery-lightbox-title">{gallery.images[fullscreenIndex].caption} · {fullscreenIndex + 1} van {gallery.images.length}</p>
         </div>
       )}
     </section>

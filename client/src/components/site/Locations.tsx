@@ -8,6 +8,7 @@ import { BabberichEnvironment } from "./BabberichEnvironment";
 import { ArnhemEnvironment } from "./ArnhemEnvironment";
 import { LocationGallery } from "./LocationGallery";
 import { LindeGallery } from "./LindeGallery";
+import { ResponsiveRail } from "./ResponsiveRail";
 import "./LocationGallery.css";
 
 export { extraLocationSearchText } from "../../content/location-gallery";
@@ -148,7 +149,7 @@ export function LocationDetail({ location }: { location: Location }) {
           </div>
           <p>{guidance.intro}</p>
         </div>
-        <div className="location-guidance-topics">
+        <ResponsiveRail className="location-guidance-topics" label={`Begeleiding bij ${location.name}`}>
           {guidance.topics.map((topic, index) => (
             <article key={topic.title}>
               <span className="location-guidance-number" aria-hidden="true">
@@ -158,7 +159,7 @@ export function LocationDetail({ location }: { location: Location }) {
               <p>{topic.text}</p>
             </article>
           ))}
-        </div>
+        </ResponsiveRail>
         <p className="location-night-note">{guidance.nightNote}</p>
         <LocationGuidanceLinks />
       </section>

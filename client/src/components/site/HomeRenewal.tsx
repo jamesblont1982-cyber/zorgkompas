@@ -152,6 +152,9 @@ function SliderDots({
 }) {
   return (
     <div className="home-slider-dots" role="group" aria-label={groupLabel}>
+      <button type="button" className="home-slider-arrow" disabled={activeIndex === 0} onClick={() => onSelect(activeIndex - 1)} aria-label={`Vorige kaart: ${groupLabel}`}>
+        <ArrowUpRight size={18} style={{ transform: "rotate(-135deg)" }} aria-hidden="true" />
+      </button>
       {items.map((title, index) => {
         const active = index === activeIndex;
         return (
@@ -167,6 +170,9 @@ function SliderDots({
           </button>
         );
       })}
+      <button type="button" className="home-slider-arrow" disabled={activeIndex === items.length - 1} onClick={() => onSelect(activeIndex + 1)} aria-label={`Volgende kaart: ${groupLabel}`}>
+        <ArrowUpRight size={18} style={{ transform: "rotate(45deg)" }} aria-hidden="true" />
+      </button>
     </div>
   );
 }
