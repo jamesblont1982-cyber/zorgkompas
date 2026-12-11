@@ -21,6 +21,7 @@ import { AdmissionRoute } from "../components/site/UserJourney";
 import { AudienceGuideContent } from "../components/site/AudienceGuide";
 import { ProfessionalsContent } from "../components/site/ProfessionalQuality";
 import { ResponsiveRail } from "../components/site/ResponsiveRail";
+import { ParentsHero } from "../components/site/ParentsHero";
 import "../components/site/Refinement.css";
 import "../components/site/Responsive.css";
 import { pageSchema } from "../content/page-schema";
@@ -336,6 +337,7 @@ function Subpage({ page, path, knowledgeCategoryId }: { page: Page; path: string
   const isMissing = path === "/404";
   const isCare24 = path === "/24-uursbegeleiding";
   const isEighteen = path === "/18-jaar-en-dan";
+  const isParents = path === "/voor-ouders";
   const location = woonlocaties.find(item => item.href === path);
   return (
     <main
@@ -343,9 +345,11 @@ function Subpage({ page, path, knowledgeCategoryId }: { page: Page; path: string
       className={`subpage${path === "/werken-bij" ? " vacancies-page" : ""}${isCare24 ? " care24-page" : ""}${isEighteen ? " eighteen-page" : ""}${location ? ` location-page location-page-${location.id}` : ""}`}
       tabIndex={-1}
     >
-      <section className={`sub-hero${isEighteen ? " eighteen-hero" : ""}`} aria-labelledby={isEighteen ? "eighteen-hero-title" : undefined}>
+      <section className={`sub-hero${isEighteen ? " eighteen-hero" : ""}${isParents ? " parents-hero" : ""}`} aria-labelledby={isEighteen ? "eighteen-hero-title" : isParents ? "parents-hero-title" : undefined}>
         <div className="container">
-          {isEighteen ? (
+          {isParents ? (
+            <ParentsHero page={page} />
+          ) : isEighteen ? (
             <>
               <img
                 className="eighteen-hero-image"

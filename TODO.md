@@ -35,3 +35,12 @@
 ## Drie vervangende De Linde-beelden — 11 december 2026
 
 - [x] Alleen de laatste drie foto’s van De Linde vervangen door de drie aangeleverde beelden, in de aangeleverde volgorde. Eerste drie foto’s, overige pagina’s, huisstijl en galerijbediening behouden; afbeeldingen zonder inhoudelijke bewerking geoptimaliseerd voor mobiel en desktop.
+
+## Hero Ouders & naasten — 11 december 2026
+
+- [x] Alleen de hero van `/voor-ouders` vernieuwen met exact de aangeleverde optie-4-afbeelding; brede 16:9-verhouding, afzonderlijke desktop-, tablet- en mobiele uitsneden. Alle personen en gezichten natuurlijk zichtbaar; warm, huiselijk en professioneel; goede kwaliteit en snelle laadtijd.
+- [x] Hoofdtitel exact ‘Ouders & naasten: samen betrokken.’; ondertitel exact ‘Ook voor u zijn wij er. Met aandacht, open communicatie en samenwerking werken we samen aan de ontwikkeling van uw kind.’ Bestaande typografie en kleuren; rustig leesbaar, links op de afbeelding alleen wanneer voldoende rustige ruimte aanwezig is; geen extra decoraties, tegels of animaties.
+- [x] Alle belangrijke informatie over ouderbetrokkenheid, communicatie, contact en samenwerking behouden; geen nieuwe informatie of onbevestigde toezeggingen toevoegen. Alle andere pagina’s ongemoeid laten.
+- [x] Eindresultaat controleren op desktop, mobiel en tablet: tekstcontrast, leesbaarheid, uitsnede, laadsnelheid en consistentie. Gericht opslaan als checkpoint zonder oudere ongerelateerde wijzigingen of nieuwe publicatie.
+
+Validatie: elf browserbreedtes 360–1920 px zonder runtimefouten of paginabrede overflow, correcte beeldvarianten en 16:9-beeldweergave. Tekstcontrast minimaal 4,5:1. WebP-bestanden 31.814 / 51.134 / 61.184 bytes voor mobiel / tablet / desktop. Alle overige pagerenders en de volledige inhoud onder de ouders-hero byte-identiek aan de nulmeting. Vier blijvende hero-regressies en één tijdelijke vergelijkingscontrole geslaagd; geïsoleerde TypeScript-check en productiebuild geslaagd. Tekst naast de foto op desktop/tablet en eronder op mobiel, omdat links in de foto een persoon zit en geen veilige tekstruimte aanwezig is.

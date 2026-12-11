@@ -515,9 +515,9 @@ export const pages: Record<string, Page> = {
     description:
       "Informatie voor ouders en naasten over jeugdzorg voor jongeren van 12 tot 23 jaar, wonen, ambulante begeleiding, betrokkenheid en privacy.",
     eyebrow: "Voor ouders & naasten",
-    heading: "Voor ouders en naasten: samen werken aan passende begeleiding",
+    heading: "Ouders & naasten: samen betrokken.",
     intro:
-      "Zoekt u woon- of ambulante begeleiding voor een jongere van 12 tot 23 jaar? Hier leest u wat de jongere kan oefenen, hoe we doelen volgen en welke rol u en het netwerk kunnen hebben.",
+      "Ook voor u zijn wij er. Met aandacht, open communicatie en samenwerking werken we samen aan de ontwikkeling van uw kind.",
     bodyTitle: "De jongere centraal in wonen en begeleiding",
     paragraphs: [
       "Zorgkompas Groep begeleidt jongeren van 12 tot 23 jaar bij wonen, structuur en het dagelijks leven. Samen bespreken we welke ondersteuning en omgeving aansluiten.",
