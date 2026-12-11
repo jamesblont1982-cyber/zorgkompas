@@ -76,107 +76,40 @@ describe("targeted publication preparation without publication", () => {
       expect(html).toContain(`href="${href}"`);
   });
 
-  it("renders equivalent professional night, plan, network and funding content with one central FAQ and source note", () => {
+  it("renders the compact professional page with clear offer, collaboration and funding information", () => {
     const html = main("/voor-verwijzers");
-    expect(html).toContain("Waar wilt u beginnen?");
-    expect(html).toContain(
-      "Kies via de hulpwijzer welke informatie u zoekt"
-    );
-    expect(html).toContain(
-      "In een eerste overleg verkennen wij samen of onze begeleiding passend is"
-    );
-    expect(html).toContain(
-      "wij kijken samen met u of de hulpvraag en benodigde ondersteuning aansluiten op ons aanbod"
-    );
-    expect(html).not.toContain("Eerste overleg verkent passendheid");
-    const offer = section(html, "professionals-aanbod");
-    expect(offer).toContain("Twee vormen van begeleiding");
-    expect(offer).toContain("’s nachts is er een slaapdienst");
-    expect(offer).toContain("Dit is geen wakende nachtdienst");
-    expect(offer).toContain(
-      "Bespreek met ons welke ondersteuning, ook in de nacht"
-    );
-    expect(offer).toContain("3 kamers beneden en 3 studio’s boven");
-    expect(offer).toContain("De studio is één van de 3 kamers van De Eik");
-    expect(offer).toContain("niet een extra kamer of afzonderlijk zorgproduct");
-
-    const plan = section(html, "professionals-plan");
-    for (const text of [
-      "Gentle Teaching",
-      "presentiebenadering",
-      "mentor of persoonlijk begeleider",
-      "Persoonlijke doelen",
-      "Bij evaluaties",
-      "wat moet worden bijgesteld",
-      "geen vaste rapportagefrequentie, trajectduur of digitaal portaal beloofd",
-      "Samen met ouders en netwerk",
-      "leeftijd, bevoegdheid, toestemming en geldende regels",
-      "niet automatisch toegang tot alle gegevens",
-      "Illustratieve voorbeelden, geen vast programma",
-    ])
-      expect(plan).toContain(text);
-    for (const item of professionalsContent.plan.coordination) {
-      expect(plan).toContain(item.title);
-      expect(plan).toContain(item.text);
-    }
-
-    const beforeStart = section(html, "professionals-voor-start");
-    expect(beforeStart).toContain("wie mag over de hulp beslissen");
-    expect(beforeStart).toContain("afgesproken veilige route");
-    expect(beforeStart).toContain(
-      "Bespreek eerst of Zorgkompas binnen die route kan leveren"
-    );
-
-    const funding = section(html, "professionals-financiering");
-    for (const text of [
-      "Stem de financiering vooraf af",
-      "Stem ook af wie de zorg betaalt",
-      "Stem per route en gemeente met ons af welke leveringsafspraken gelden",
-      "Jeugdhulp loopt niet automatisch door tot 23 jaar",
-      "leeftijd alleen geeft geen recht op een vervolgroute",
-      "Zorgkompas Groep heeft op dit moment nog geen gemeentelijke contracten afgesloten",
-      "toekomstige samenwerkingsmogelijkheden en afspraken met gemeenten",
-      "Aanmelden op basis van een PGB is mogelijk",
-      "Een PGB-aanvraag leidt niet automatisch tot acceptatie of een start",
-      "Tarieven en aanvullende productinformatie verstrekken wij uitsluitend op aanvraag",
-      "Er staan daarom geen bedragen of prijslijsten op deze website",
-      "Een eerste contact, verwijzing of PGB-aanvraag is geen toezegging",
-    ])
-      expect(funding).toContain(text);
-
+    expect(html).not.toContain('class="zk-journey-links"');
+    expect(html).toContain("Voor verwijzers &amp; gemeenten");
+    expect(html).toContain("kleinschalige woonbegeleiding en ambulante ondersteuning");
+    expect(html).toContain("Wonen met 24-uursbegeleiding");
+    expect(html).toContain("Ambulante begeleiding");
+    expect(html).toContain("Eén crisiskamer");
+    expect(html).toContain("geen wakende nachtdienst");
+    expect(html).toContain("acute crisissituatie of voor tijdelijke opvang na een crisis");
+    expect(html).toContain("Doelgroep en passendheid");
+    expect(html).toContain("De woonomgeving en veiligheid.");
+    expect(html).toContain("Eerste overleg");
+    expect(html).toContain("Passendheid");
+    expect(html).toContain("Vervolgafspraken");
+    expect(html).toContain("momenteel geen gemeentelijke contracten afgesloten");
+    expect(html).toContain("PGB-aanvragen worden individueel beoordeeld");
+    expect(html).toContain("Tarieven en productinformatie zijn op aanvraag beschikbaar");
+    expect(html).toContain("SKJ-geregistreerde medewerkers");
+    expect(html).toContain("GZ-psycholoog met BIG-registratie");
+    expect(html).toContain("KvK 95320938");
+    expect(html).toContain("AGB 98108646");
+    expect(html).toContain("factsheet &amp; downloads");
+    expect(html).toContain("Bespreek een hulpvraag");
+    expect(html).toContain("Informeer naar mogelijke plaatsing of crisisplaatsing");
+    expect(html).toContain("Deel cliëntdossiers, BSN-nummers en medische gegevens niet");
+    expect(html).not.toContain("crisisafdeling");
+    expect(html).not.toContain("directe beschikbaarheid");
     expect(html.match(/class="faq-section"/g) || []).toHaveLength(1);
+    expect(pages["/voor-verwijzers"].faq).toHaveLength(3);
     for (const item of pages["/voor-verwijzers"].faq!) {
-      expect(html.split(`<summary>${item.question}`).length - 1).toBe(1);
+      expect(html).toContain(item.question);
       expect(html).toContain(item.answer);
     }
-    expect(html).toContain(
-      "Wij bespreken ook of Zorgkompas binnen die route kan leveren"
-    );
-    const sources = html.match(/<p class="source-note">([\s\S]*?)<\/p>/g)!;
-    expect(sources).toHaveLength(1);
-    for (const source of pages["/voor-verwijzers"].sources!) {
-      expect(sources[0]).toContain(`href="${source.href}"`);
-      expect(sources[0]).toContain(source.label);
-    }
-    expect(sources[0]).toContain(
-      "Bespreek uw zorgroute met uw gemeente of verwijzer"
-    );
-    const documents = section(html, "professionals-documenten");
-    for (const text of [
-      "Welke informatie en documenten zijn er?",
-      "Openbaar op deze website",
-      "Informatie en route-uitleg",
-      "geen formeel kwaliteitscertificaat of eigen beleidsregeling",
-      "Niet openbaar gepubliceerd",
-      "Vraag ons welke actuele afspraken of documenten op de betreffende begeleiding van toepassing zijn",
-    ])
-      expect(documents).toContain(text);
-    expect(documents).not.toMatch(
-      /HKZ-gecertificeerd|aangesloten bij Klachtenportaal Zorg|eigen meldcode is openbaar beschikbaar/
-    );
-    expect(documents).not.toContain('class="zk-document"');
-    expect(documents).not.toContain("Aanmeldfactsheet Zorgkompas Groep");
-    // The rich component replaces the old three-card block; no duplicated topics.
     expect(html).not.toContain('class="topic-grid"');
   });
 

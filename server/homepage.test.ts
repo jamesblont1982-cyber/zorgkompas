@@ -391,15 +391,18 @@ describe("compact homepage", () => {
   });
 
   it("keeps safe first contact beside the form and referrer actions without a public emergency guarantee", () => {
-    for (const path of ["/contact", "/voor-verwijzers"]) {
-      const html = markup(path);
-      expect(html).toContain(safeContactNote);
-      expect(html).toContain(firstContactNote);
-      expect(html).toContain('href="/aanmelden"');
-      expect(html).toContain('href="tel:+31614262385"');
-      expect(html).toContain('href="https://wa.me/31614262385"');
-      expect(html).not.toMatch(/24\/7|spoedtelefoon|08.30–17.30/);
-    }
+    const contactPage = markup("/contact");
+    expect(contactPage).toContain(safeContactNote);
+    expect(contactPage).toContain(firstContactNote);
+    expect(contactPage).toContain('href="/aanmelden"');
+    expect(contactPage).toContain('href="tel:+31614262385"');
+    expect(contactPage).toContain('href="https://wa.me/31614262385"');
+    expect(contactPage).not.toMatch(/24\/7|spoedtelefoon|08.30–17.30/);
+    const referrerPage = main(markup("/voor-verwijzers"));
+    expect(referrerPage).toContain("Deel cliëntdossiers, BSN-nummers en medische gegevens niet");
+    expect(referrerPage).toContain('href="mailto:info@zorgkompasgroep.nl"');
+    expect(referrerPage).toContain("+31 6 14262385");
+    expect(referrerPage).not.toMatch(/24\/7|spoedtelefoon|08.30–17.30/);
     for (const path of ["/", "/contact", "/voor-verwijzers"]) {
       const footer = markup(path).match(
         /<footer class="site-footer"[\s\S]*?<\/footer>/
@@ -450,31 +453,38 @@ describe("compact homepage", () => {
     }
   });
 
-
-  it("publishes one cautious crisis-room option for referrers and preserves funding clarity", () => {
+  it("publishes the compact six-part referrer page with cautious crisis and funding information", () => {
     const html = main(markup("/voor-verwijzers"));
-    expect(html.match(/id="professionals-crisiskamer"/g)).toHaveLength(1);
-    expect(html).toContain(
-      "Zorgkompas Groep beschikt op locatie De Linde over één afzonderlijke crisiskamer."
-    );
-    expect(html).toContain(
-      "acute crisissituatie bevinden of tijdelijk een veilige opvangplek nodig hebben na een crisis"
-    );
-    expect(html).toContain(
-      "Gemeenten en verwijzers kunnen rechtstreeks contact opnemen om de mogelijkheden voor een crisisplaatsing te bespreken."
-    );
-    expect(html).toContain(
-      "Plaatsing hangt af van de hulpvraag, passendheid en actuele beschikbaarheid."
-    );
+    expect(html.match(/class="zk-pq-section zk-referrer-section"/g)).toHaveLength(4);
+    expect(html).toContain("Voor verwijzers &amp; gemeenten");
+    expect(html).toContain("12 tot 23 jaar");
+    expect(html).toContain("De Linde · Babberich");
+    expect(html).toContain("De Eik · Arnhem");
+    expect(html).toContain("Arnhem, Zevenaar");
+    expect(html).toContain("Één op De Linde");
+    expect(html).toContain("Wonen met 24-uursbegeleiding");
+    expect(html).toContain("Ambulante begeleiding");
+    expect(html).toContain("Eén crisiskamer");
+    expect(html).toContain("precies één afzonderlijke crisiskamer op locatie De Linde");
+    expect(html).toContain("acute crisissituatie of voor tijdelijke opvang na een crisis");
+    expect(html).toContain("Gemeenten en verwijzers kunnen rechtstreeks contact opnemen");
+    expect(html).toContain("Plaatsing is afhankelijk van de hulpvraag, passendheid en actuele beschikbaarheid");
     expect(html).toContain('href="/contact#contact-vraag"');
     expect(html).toContain("Informeer naar crisisplaatsing");
+    expect(html).toContain("Informeer naar mogelijke plaatsing of crisisplaatsing");
     expect(html).not.toContain("crisisafdeling");
     expect(html).not.toContain("directe beschikbaarheid");
-    expect(html).toContain("heeft op dit moment nog geen gemeentelijke contracten afgesloten");
+    expect(html).toContain("momenteel geen gemeentelijke contracten afgesloten");
     expect(html).toContain("toekomstige samenwerkingsmogelijkheden");
-    expect(html).toContain("Iedere aanvraag wordt afzonderlijk beoordeeld");
-    expect(html).toContain("Tarieven en aanvullende productinformatie verstrekken wij uitsluitend op aanvraag");
+    expect(html).toContain("PGB-aanvragen worden individueel beoordeeld");
+    expect(html).toContain("Tarieven en productinformatie zijn op aanvraag beschikbaar");
+    expect(html).toContain("SKJ-geregistreerde medewerkers");
+    expect(html).toContain("BIG-registratie");
+    expect(html).toContain("KvK 95320938");
+    expect(html).toContain("AGB 98108646");
+    expect(html).toContain("Eerste overleg");
+    expect(html).toContain("Passendheid");
+    expect(html).toContain("Vervolgafspraken");
     expect(pages["/voor-verwijzers"].faq).toHaveLength(3);
-    expect(pages["/voor-verwijzers"].faq!.length).toBeLessThanOrEqual(7);
   });
 });

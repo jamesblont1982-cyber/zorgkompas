@@ -8,7 +8,6 @@ import {
   qualityContent as quality,
 } from "../../content/professional-quality";
 import { FactsheetLink } from "./Downloads";
-import { ContactMethods } from "./Contact";
 import "./ProfessionalQuality.css";
 
 type OverviewItem = { readonly id: string; readonly label: string };
@@ -94,317 +93,178 @@ function MailAction({
   );
 }
 
-function ProfessionalContact() {
-  const contact = professional.contact;
-  return (
-    <aside
-      className="zk-pq-contact"
-      id="professionals-contact"
-      aria-labelledby="professionals-contact-heading"
-    >
-      <span className="zk-pq-eyebrow">{contact.eyebrow}</span>
-      <h3 id="professionals-contact-heading">{contact.title}</h3>
-      <p>{contact.text}</p>
-      <ContactMethods compact />
-      <p className="zk-pq-note" id="professionals-mail-note">
-        {contact.mailNote}
-      </p>
-      <p className="zk-pq-note" id="professionals-contact-safety">
-        <strong>{contact.safeNote}</strong> {contact.safeNext}
-      </p>
-      <p className="zk-pq-note">{contact.firstNote}</p>
-      <p className="zk-pq-note">
-        {contact.fallback} {site.email}
-      </p>
-      <TextLink href="/contact">{contact.contactLabel}</TextLink>
-    </aside>
-  );
-}
-
 /** Pagina-inhoud binnen de bestaande Subpage-container; geen eigen H1/main. */
 export function ProfessionalsContent() {
   return (
-    <div className="zk-pq zk-pq--professional">
+    <div className="zk-pq zk-pq--professional zk-referrer-page">
       <PageOverview
         label={professional.overviewLabel}
         items={professional.overview}
       />
-      <div className="zk-pq-intro-layout">
-        <div className="zk-pq-introduction">
-          <span className="zk-pq-eyebrow">
-            {professional.introduction.eyebrow}
-          </span>
-          <h2>{professional.introduction.heading}</h2>
-          <p>{professional.introduction.text}</p>
-          <div
-            className="zk-pq-path-summary"
-            aria-label="Onderwerpen voor het verwijzersoverleg"
-          >
-            <span>Hulpvraag</span>
-            <span>Passend aanbod</span>
-            <span>Duidelijke afspraken</span>
-          </div>
-          <FactsheetLink />
-        </div>
-        <ProfessionalContact />
-      </div>
 
-      <section
-        className="zk-pq-section"
-        id="professionals-aanbod"
-        aria-labelledby="professionals-aanbod-heading"
-      >
-        <div className="zk-pq-section-head">
-          <h2 id="professionals-aanbod-heading">
-            {professional.offer.heading}
-          </h2>
-          <p>{professional.offer.intro}</p>
-        </div>
-        <div className="zk-pq-grid zk-pq-grid--two zk-pq-grid--swipe-small">
-          {professional.offer.items.map(item => (
-            <article className="zk-pq-card zk-pq-offer" key={item.title}>
-              <span className="zk-pq-eyebrow">{item.label}</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              <p className="zk-pq-card-next">{item.next}</p>
-              <TextLink href={item.href}>{item.linkLabel}</TextLink>
-            </article>
-          ))}
-        </div>
-        <div className="zk-pq-locations zk-pq-grid--swipe-small">
-          {woonlocaties.map(location => (
-            <article key={location.id}>
-              <h3>
-                {location.name} <span>· {location.city}</span>
-              </h3>
-              <p>{location.summary}</p>
-              <TextLink href={location.href}>Bekijk {location.name}</TextLink>
-            </article>
-          ))}
-        </div>
-        <p className="zk-pq-note">{professional.offer.locationNote}</p>
-        <aside className="zk-pq-highlight">
-          <h3>{professional.offer.matching.title}</h3>
-          <p>{professional.offer.matching.text}</p>
-          <p className="zk-pq-note">{professional.offer.matching.note}</p>
-          <TextLink href="/locaties">
-            {professional.offer.matching.linkLabel}
-          </TextLink>
-        </aside>
-      </section>
-
-      <section
-        className="zk-pq-section zk-pq-crisis"
-        id="professionals-crisiskamer"
-        aria-labelledby="professionals-crisiskamer-heading"
-      >
-        <span className="zk-pq-eyebrow">{professional.crisisRoom.eyebrow}</span>
-        <div className="zk-pq-crisis-layout">
+      <section className="zk-referrer-intro" aria-label="Kerninformatie voor verwijzers">
+        <dl className="zk-referrer-facts">
           <div>
-            <h2 id="professionals-crisiskamer-heading">
-              {professional.crisisRoom.heading}
-            </h2>
-            <p>{professional.crisisRoom.text}</p>
-            <p className="zk-pq-note">{professional.crisisRoom.note}</p>
+            <dt>Doelgroep</dt>
+            <dd>12 tot 23 jaar</dd>
           </div>
-          <Link
-            href={professional.crisisRoom.href}
-            className="button button-teal zk-pq-crisis-action"
-          >
-            {professional.crisisRoom.linkLabel}
+          <div>
+            <dt>Woonlocaties</dt>
+            <dd>De Linde · Babberich<br />De Eik · Arnhem</dd>
+          </div>
+          <div>
+            <dt>Ambulante begeleiding</dt>
+            <dd>Arnhem, Zevenaar<br />en omgeving</dd>
+          </div>
+          <div>
+            <dt>Crisiskamer</dt>
+            <dd>Één op De Linde</dd>
+          </div>
+        </dl>
+        <div className="zk-referrer-actions">
+          <Link href="/contact#contact-vraag" className="button button-teal">
+            Bespreek een hulpvraag
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+          <Link href="/zorg-en-begeleiding" className="button button-dark">
+            Bekijk ons zorgaanbod
             <ArrowUpRight size={17} aria-hidden="true" />
           </Link>
         </div>
       </section>
 
       <section
-        className="zk-pq-section"
-        id="professionals-voorbereiden"
-        aria-labelledby="professionals-voorbereiden-heading"
+        className="zk-pq-section zk-referrer-section"
+        id="professionals-aanbod"
+        aria-labelledby="professionals-aanbod-heading"
       >
-        <span className="zk-pq-eyebrow">
-          {professional.preparation.eyebrow}
-        </span>
         <div className="zk-pq-section-head">
-          <h2 id="professionals-voorbereiden-heading">
-            {professional.preparation.heading}
-          </h2>
-          <p>{professional.preparation.intro}</p>
+          <span className="zk-pq-eyebrow">01 · Zorgaanbod</span>
+          <h2 id="professionals-aanbod-heading">{professional.offer.heading}</h2>
+          <p>{professional.offer.intro}</p>
         </div>
-        <ul className="zk-pq-checklist">
-          {professional.preparation.items.map(item => (
-            <li key={item}>
-              <Check size={18} aria-hidden="true" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="zk-pq-note">
-          <strong>{professional.contact.safeNote}</strong>{" "}
-          {professional.contact.safeNext}
-        </p>
-        <ol className="zk-pq-steps">
-          {professional.preparation.steps.map(item => (
-            <li key={item.title}>
+        <div className="zk-referrer-offer-grid">
+          {professional.offer.items.map(item => (
+            <article
+              className={`zk-referrer-offer-card${item.title === "Eén crisiskamer" ? " is-crisis" : ""}`}
+              key={item.title}
+            >
+              <span className="zk-pq-eyebrow">{item.label}</span>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
+              {"note" in item && <p className="zk-pq-note">{item.note}</p>}
+              <TextLink href={item.href}>{item.linkLabel}</TextLink>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section
+        className="zk-pq-section zk-referrer-section"
+        id="professionals-passendheid"
+        aria-labelledby="professionals-passendheid-heading"
+      >
+        <div className="zk-referrer-two-column">
+          <div>
+            <span className="zk-pq-eyebrow">02 · {professional.suitability.eyebrow}</span>
+            <h2 id="professionals-passendheid-heading">{professional.suitability.heading}</h2>
+            <p>{professional.suitability.intro}</p>
+          </div>
+          <div>
+            <ul className="zk-referrer-checklist">
+              {professional.suitability.items.map(item => (
+                <li key={item}><Check size={17} aria-hidden="true" />{item}</li>
+              ))}
+            </ul>
+            <p className="zk-pq-note">{professional.suitability.note}</p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="zk-pq-section zk-referrer-section"
+        id="professionals-aanmelden"
+        aria-labelledby="professionals-aanmelden-heading"
+      >
+        <div className="zk-pq-section-head">
+          <span className="zk-pq-eyebrow">03 · {professional.admission.eyebrow}</span>
+          <h2 id="professionals-aanmelden-heading">{professional.admission.heading}</h2>
+          <p>{professional.admission.intro}</p>
+        </div>
+        <ol className="zk-referrer-steps">
+          {professional.admission.steps.map(step => (
+            <li key={step.title}>
+              <span aria-hidden="true" />
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
             </li>
           ))}
         </ol>
-        <TextLink href="/aanmelden">
-          {professional.preparation.linkLabel}
-        </TextLink>
-      </section>
-
-      <section
-        className="zk-pq-section"
-        id="professionals-voor-start"
-        aria-labelledby="professionals-voor-start-heading"
-      >
-        <span className="zk-pq-eyebrow">
-          {professional.beforeStart.eyebrow}
-        </span>
-        <div className="zk-pq-section-head">
-          <h2 id="professionals-voor-start-heading">
-            {professional.beforeStart.heading}
-          </h2>
-          <p>{professional.beforeStart.intro}</p>
-        </div>
-        <div className="zk-pq-grid zk-pq-grid--two zk-pq-grid--plain">
-          {professional.beforeStart.items.map(item => (
-            <article className="zk-pq-topic" key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          ))}
+        <div className="zk-referrer-note-row">
+          <p><strong>Handig bij het eerste overleg.</strong> {professional.admission.useful}</p>
+          <p className="zk-pq-note">{professional.admission.note}</p>
         </div>
       </section>
 
       <section
-        className="zk-pq-section"
-        id="professionals-plan"
-        aria-labelledby="professionals-plan-heading"
-      >
-        <span className="zk-pq-eyebrow">{professional.plan.eyebrow}</span>
-        <div className="zk-pq-section-head">
-          <h2 id="professionals-plan-heading">{professional.plan.heading}</h2>
-          <p>{professional.plan.intro}</p>
-          <p>{professional.plan.text}</p>
-        </div>
-        <h3 className="zk-pq-subheading">{professional.plan.examplesTitle}</h3>
-        <p className="zk-pq-note">{professional.plan.examplesNote}</p>
-        <div className="zk-pq-grid zk-pq-grid--three zk-pq-examples zk-pq-grid--swipe-small">
-          {professional.plan.examples.map(example => (
-            <article className="zk-pq-card" key={example.title}>
-              <h3>{example.title}</h3>
-              <dl>
-                {(["goal", "step", "people", "progress"] as const).map(key => (
-                  <div key={key}>
-                    <dt>{professional.plan.exampleLabels[key]}</dt>
-                    <dd>{example[key]}</dd>
-                  </div>
-                ))}
-              </dl>
-            </article>
-          ))}
-        </div>
-        <div className="zk-pq-grid zk-pq-grid--three zk-pq-grid--plain">
-          {professional.plan.coordination.map(item => (
-            <article className="zk-pq-topic" key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          ))}
-        </div>
-        <div className="zk-pq-link-row">
-          <TextLink href="/werkwijze">
-            {professional.plan.workingLabel}
-          </TextLink>
-          <TextLink href="/ons-team">{professional.plan.teamLabel}</TextLink>
-          <TextLink href="/over-ons">{professional.plan.aboutLabel}</TextLink>
-          <TextLink href="/ons-team">
-            {professional.plan.qualityLabel}
-          </TextLink>
-        </div>
-      </section>
-
-      <section
-        className="zk-pq-section"
+        className="zk-pq-section zk-referrer-section"
         id="professionals-financiering"
         aria-labelledby="professionals-financiering-heading"
       >
-        <span className="zk-pq-eyebrow">{professional.funding.eyebrow}</span>
         <div className="zk-pq-section-head">
-          <h2 id="professionals-financiering-heading">
-            {professional.funding.heading}
-          </h2>
-          <p>{professional.funding.intro}</p>
+          <span className="zk-pq-eyebrow">04 · {professional.fundingQuality.eyebrow}</span>
+          <h2 id="professionals-financiering-heading">{professional.fundingQuality.heading}</h2>
         </div>
-        <div className="zk-pq-grid zk-pq-grid--three zk-pq-grid--plain">
-          {professional.funding.items.map(item => (
-            <article className="zk-pq-topic" key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          ))}
-        </div>
-        <p className="zk-pq-note zk-pq-rule-note">
-          {professional.funding.routeNote}
-        </p>
-        <div className="zk-pq-funding-links">
-          <TextLink href="/18-jaar-en-dan">
-            {professional.funding.transitionLabel}
-          </TextLink>
-          <div className="zk-pq-sources">
-            <SourceLink source={sources.toegang} />
-            <SourceLink source={sources.achttien} />
+        <div className="zk-referrer-two-column zk-referrer-funding">
+          <div>
+            <h3>{professional.fundingQuality.fundingTitle}</h3>
+            <ul className="zk-referrer-bullet-list">
+              {professional.fundingQuality.fundingItems.map(item => <li key={item}>{item}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3>{professional.fundingQuality.qualityTitle}</h3>
+            <p>{professional.fundingQuality.qualityText}</p>
+            <p className="zk-referrer-registration">{professional.fundingQuality.registration}</p>
+            <p className="zk-pq-note">{professional.fundingQuality.documentText}</p>
+            <FactsheetLink />
+            <div className="zk-referrer-links">
+              <TextLink href="/ons-team">Ons team & deskundigheid</TextLink>
+              <TextLink href="/werkwijze">Werkwijze en kwaliteit</TextLink>
+            </div>
           </div>
         </div>
       </section>
 
       <section
-        className="zk-pq-section"
-        id="professionals-documenten"
-        aria-labelledby="professionals-documenten-heading"
+        className="zk-referrer-contact"
+        id="professionals-contact"
+        aria-labelledby="professionals-contact-heading"
       >
-        <span className="zk-pq-eyebrow">{professional.documents.eyebrow}</span>
-        <h2 id="professionals-documenten-heading">
-          {professional.documents.heading}
-        </h2>
-        <dl className="zk-pq-registrations">
-          <div>
-            <dt>{professional.documents.kvkLabel}</dt>
-            <dd>{site.kvk}</dd>
-          </div>
-          <div>
-            <dt>{professional.documents.agbLabel}</dt>
-            <dd>{site.agb}</dd>
-          </div>
-          <div>
-            <dt>{professional.documents.addressLabel}</dt>
-            <dd>
-              {site.address}
-              <br />
-              {site.postalCode} {site.city}
-            </dd>
-          </div>
-        </dl>
-        <p className="zk-pq-note">{professional.documents.registrationNote}</p>
-        <p className="zk-pq-note">{professional.documents.qualityNote}</p>
-        <h3 className="zk-pq-subheading">
-          {professional.documents.statusTitle}
-        </h3>
-        <div className="zk-pq-grid zk-pq-grid--three zk-pq-grid--plain">
-          {professional.documents.statusItems.map(item => (
-            <article className="zk-pq-topic" key={item.title}>
-              <h4>{item.title}</h4>
-              <p>{item.text}</p>
-            </article>
-          ))}
+        <div>
+          <span className="zk-pq-eyebrow">05 · {professional.contact.eyebrow}</span>
+          <h2 id="professionals-contact-heading">{professional.contact.heading}</h2>
+          <p>{professional.contact.text}</p>
+          <p className="zk-referrer-contact-details">
+            <a href={`mailto:${site.email}`}>{site.email}</a><br />
+            <a href={site.tel}>{site.phone}</a>
+            <br />
+            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+              WhatsApp voor een eerste vraag
+            </a>
+          </p>
         </div>
-        <TextLink href="/ons-team">
-          {professional.documents.qualityLabel}
-        </TextLink>
+        <div className="zk-referrer-contact-actions">
+          <Link href="/contact#contact-vraag" className="button button-teal">
+            {professional.contact.questionLabel}
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+          <Link href="/contact#contact-vraag" className="button button-dark">
+            {professional.contact.crisisLabel}
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+          <p className="zk-pq-note">{professional.contact.safety}</p>
+        </div>
       </section>
     </div>
   );

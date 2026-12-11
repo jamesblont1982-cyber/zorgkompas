@@ -161,7 +161,7 @@ describe("bevestigde teampagina en registratiegrenzen", () => {
       if (route !== "/ons-team") {
         expect(content, route).toContain('href="/ons-team"');
       }
-      if (!route.startsWith("/locaties")) {
+      if (!route.startsWith("/locaties") && route !== "/voor-verwijzers") {
         expect(content, route).toContain('href="/locaties"');
       }
     }

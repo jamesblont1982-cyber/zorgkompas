@@ -603,49 +603,28 @@ export const pages: Record<string, Page> = {
     ],
   },
   "/voor-verwijzers": {
-    title: "Jeugdzorg voor verwijzers en gemeenten | Zorgkompas",
+    title: "Voor verwijzers & gemeenten | Zorgkompas Groep",
     description:
-      "Overleg over jeugdzorg voor jongeren van 12 tot 23 jaar: wonen, ambulante begeleiding, hulpvraag, doelen, financiering en samenwerking.",
+      "Informatie voor verwijzers en gemeenten over wonen, ambulante begeleiding en crisisplaatsing voor jongeren van 12 tot 23 jaar.",
     eyebrow: "Voor verwijzers & gemeenten",
-    heading: "Overleg voor verwijzers en gemeenten",
+    heading: "Voor verwijzers & gemeenten",
     intro:
-      "Zorgkompas biedt kleinschalige woon- en ambulante begeleiding voor jongeren van 12 tot 23 jaar. Bij 24-uurswoonbegeleiding is er een slaapdienst. In een eerste overleg verkennen wij samen of onze begeleiding passend is; dat bevestigt geen plaatsing of financiering.",
-    topicsTitle: "Begeleiding, doelen en netwerkafstemming",
-    topics: [
-      {
-        title: "Begeleiding en ondersteuning in de nacht",
-        text: "Vanuit Gentle Teaching en presentie begeleiden wij jongeren bij het oefenen in het dagelijks leven. Een mentor of persoonlijk begeleider is het vaste aanspreekpunt. Bij de 24-uurswoonbegeleiding is ’s nachts een slaapdienst aanwezig, geen voortdurend wakkere dienst. Bespreek vooraf met ons of de benodigde ondersteuning daarbij past.",
-        href: "/24-uursbegeleiding",
-        label: "Over wonen met begeleiding",
-      },
-      {
-        title: "Begeleidingsplan en evaluaties",
-        text: "Wij stemmen doelen, ondersteuning en afspraken per jongere af. Bespreek bij de start met ons wie het plan met de jongere opstelt, wanneer evaluaties plaatsvinden en hoe bijstellingen worden vastgelegd. Er is geen vaste trajectduur voor iedereen.",
-        href: "/werkwijze",
-        label: "Lees over begeleidingsplan en evaluaties",
-      },
-      {
-        title: "Samenwerking en afstemming",
-        text: "We bespreken wie het aanspreekpunt is en welke rol ouders, gemeente, school en andere betrokken professionals hebben. Informatie delen en deelname aan overleg hangen af van leeftijd, bevoegdheid, toestemming en de geldende afspraken.",
-        href: "/aanmelden",
-        label: "Afstemmen vóór de start",
-      },
-    ],
+      "Zorgkompas Groep biedt kleinschalige woonbegeleiding en ambulante ondersteuning aan jongeren van 12 tot 23 jaar. Samen met gemeenten en verwijzers onderzoeken we welke ondersteuning aansluit bij de hulpvraag en mogelijkheden van de jongere.",
     faq: [
       {
-        question: "Welke informatie is nodig voor de eerste beoordeling?",
+        question: "Welke informatie is nuttig voor een eerste overleg?",
         answer:
-          "Voor een eerste overleg ontvangen wij graag de leeftijd, woonplaats, woon- of begeleidingsvraag, huidige ondersteuning en gewenste vervolgstap. Bespreek ook met ons de benodigde intensiteit en aandachtspunten voor veiligheid en daginvulling. Wij geven daarna aan welke verwijzing, beschikking of rapportage nodig is en hoe u die veilig kunt delen.",
+          "De leeftijdsgroep, woonplaats, ondersteuningsvraag en reeds betrokken hulpverlening helpen om de eerste vraag te verkennen. Deel nog geen cliëntdossier, BSN of medische gegevens via gewone e-mail of WhatsApp.",
       },
       {
-        question: "Hoe worden passendheid en financiering afgestemd?",
+        question: "Hoe bepalen we of het aanbod past?",
         answer:
-          "Een beschikbare plek is niet voldoende: wij kijken samen met u of de hulpvraag en benodigde ondersteuning aansluiten op ons aanbod en de concrete woonomgeving. Bespreek vóór de start de bevoegde financieringsroute, benodigde toestemming of besluitvorming en het mogelijke startmoment. Wij bespreken ook of Zorgkompas binnen die route kan leveren. Een eerste overleg is nog geen bevestiging van plaatsing of financiering.",
+          "We bespreken samen de hulpvraag, benodigde intensiteit, woonomgeving en veiligheid, daginvulling, persoonlijke ontwikkeling en de wensen van de jongere en betrokkenen. Een eerste gesprek geeft geen garantie op plaatsing of financiering.",
       },
       {
-        question: "Wat verdient aandacht bij de overgang naar 18+?",
+        question: "Is er een crisiskamer beschikbaar?",
         answer:
-          "Bespreek ruim vóór de 18e verjaardag welke ondersteuning nodig blijft en wie het vervolg coördineert. Jeugdhulp stopt meestal bij 18; verlenging kan alleen onder voorwaarden. De landelijke vervolgroutes op ‘18 jaar, en dan?’ zijn geen bevestiging dat Zorgkompas binnen iedere route levert. Stem bevoegdheden, financiering en de wensen en stappen in het toekomstplan afzonderlijk af.",
+          "Zorgkompas Groep heeft één afzonderlijke crisiskamer op De Linde. Informeer rechtstreeks naar de actuele mogelijkheden; plaatsing hangt af van de hulpvraag, passendheid en actuele beschikbaarheid.",
       },
     ],
     sources: [
@@ -656,10 +635,6 @@ export const pages: Record<string, Page> = {
       {
         label: "Jeugdhulp vanaf 18 jaar — Regelhulp/VWS",
         href: "https://www.regelhulp.nl/onderwerpen/zorg-organiseren/van-jeugd-naar-18/vanuit-de-jeugdwet",
-      },
-      {
-        label: "Een toekomstplan maken — Regelhulp/VWS",
-        href: "https://www.regelhulp.nl/onderwerpen/zorg-organiseren/van-jeugd-naar-18/toekomstplan-jeugd",
       },
     ],
   },

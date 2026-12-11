@@ -164,15 +164,15 @@ describe("concise, provider-specific care copy", () => {
 
   it("keeps referrer cards and the complaints introduction consistent in address", () => {
     const referrer = main("/voor-verwijzers");
-    expect(professionalsContent.offer.items).toHaveLength(2);
+    expect(professionalsContent.offer.items).toHaveLength(3);
     for (const item of professionalsContent.offer.items) {
       expect(referrer).toContain(item.title);
       expect(referrer).toContain(item.text);
       expect(referrer).toContain(`href="${item.href}"`);
     }
-    expect(referrer).toContain("Jongeren oefenen met structuur");
-    expect(referrer).toContain("hun eigen dagelijks leven");
-    expect(referrer).toContain("In de eigen omgeving");
+    expect(referrer).toContain("structuur, praktische vaardigheden");
+    expect(referrer).toContain("in de eigen omgeving");
+    expect(referrer).toContain("Arnhem, Zevenaar en omgeving");
     expect(referrer).not.toContain("jouw dagelijks leven");
     expect(referrer).not.toContain("In je eigen omgeving");
     expect(main("/zorg-en-begeleiding")).toContain(

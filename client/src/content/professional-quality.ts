@@ -33,255 +33,107 @@ export const downloadFactsheet = downloads.find(
 export const professionalsContent = {
   overviewLabel: "Snel naar het onderwerp",
   overview: [
-    { id: "professionals-aanbod", label: "Aanbod & matching" },
-    { id: "professionals-crisiskamer", label: "Crisiskamer De Linde" },
-    { id: "professionals-voorbereiden", label: "Eerste overleg" },
-    { id: "professionals-voor-start", label: "Vóór de start" },
-    { id: "professionals-plan", label: "Plan & netwerk" },
-    { id: "professionals-financiering", label: "Financiering" },
-    { id: "professionals-documenten", label: "Gegevens & downloads" },
+    { id: "professionals-aanbod", label: "Zorgaanbod" },
+    { id: "professionals-passendheid", label: "Doelgroep & passendheid" },
+    { id: "professionals-aanmelden", label: "Aanmelden & samenwerken" },
+    { id: "professionals-financiering", label: "Financiering & kwaliteit" },
+    { id: "professionals-contact", label: "Contact" },
   ],
-  introduction: {
-    eyebrow: "Voor gemeenten en verwijzers",
-    heading: "Van hulpvraag naar passende begeleiding",
-    text: "Voor jeugdconsulenten, verwijzers, gecertificeerde instellingen en gedragswetenschappers. Hier vindt u ons aanbod en de onderwerpen die helpen om samen met de jongere een vervolgstap te bepalen.",
-  },
   offer: {
-    heading: "Twee vormen van begeleiding, één persoonlijk vertrekpunt",
+    heading: "Ons zorgaanbod",
     intro:
-      "Zorgkompas Groep begeleidt jongeren van 12 tot 23 jaar. Wat de jongere nodig heeft bij wonen en in het dagelijks leven bepaalt welke vorm we samen verkennen.",
+      "Kleinschalige begeleiding voor jongeren van 12 tot 23 jaar. We bespreken per hulpvraag welke ondersteuning en omgeving aansluiten.",
     items: [
       {
-        label: "Wonen op locatie",
+        label: "Wonen",
         title: "Wonen met 24-uursbegeleiding",
-        text: "Kleinschalig wonen in De Linde in Babberich, Gelderland (6 kamers: 3 kamers beneden en 3 studio’s boven) of De Eik in Arnhem. Begeleiding bij het dagelijks leven en persoonlijke doelen; ’s nachts is er een slaapdienst. Dit is geen wakende nachtdienst.",
-        next: "Bespreek met ons welke ondersteuning, ook in de nacht, bij de concrete woonplek past.",
+        text: "Kleinschalige woonbegeleiding op De Linde in Babberich en De Eik in Arnhem. We ondersteunen bij het dagelijks leven en persoonlijke ontwikkeling. ’s Nachts is er een slaapdienst; dit is geen wakende nachtdienst.",
         href: "/24-uursbegeleiding",
-        linkLabel: "Lees over wonen met begeleiding",
+        linkLabel: "Meer over wonen met begeleiding",
       },
       {
         label: "In de eigen omgeving",
         title: "Ambulante begeleiding",
-        text: "Ondersteuning bijvoorbeeld thuis of in de wijk. Jongeren oefenen met structuur, afspraken, praktische vaardigheden en meer zelfstandigheid in hun eigen dagelijks leven.",
-        next: "Stem met ons de inzet, frequentie, duur en bereikbaarheid af. De slaapdienst bij wonen zegt niets over ambulante bereikbaarheid.",
+        text: "Begeleiding in de eigen omgeving, gericht op structuur, praktische vaardigheden, persoonlijke doelen en zelfstandigheid. Het werkgebied is Arnhem, Zevenaar en omgeving; de concrete mogelijkheden stemmen we per hulpvraag af.",
         href: "/ambulante-begeleiding",
-        linkLabel: "Lees over ambulante begeleiding",
+        linkLabel: "Meer over ambulante begeleiding",
+      },
+      {
+        label: "De Linde",
+        title: "Eén crisiskamer",
+        text: "Zorgkompas Groep beschikt over precies één afzonderlijke crisiskamer op locatie De Linde. Deze kan worden ingezet bij een acute crisissituatie of voor tijdelijke opvang na een crisis.",
+        note: "Gemeenten en verwijzers kunnen rechtstreeks contact opnemen. Plaatsing is afhankelijk van de hulpvraag, passendheid en actuele beschikbaarheid.",
+        href: "/contact#contact-vraag",
+        linkLabel: "Informeer naar crisisplaatsing",
       },
     ],
-    locationNote:
-      "De studio is één van de 3 kamers van De Eik, niet een extra kamer of afzonderlijk zorgproduct. Kamergetallen beschrijven de indeling, niet de actuele beschikbaarheid.",
-    matching: {
-      title: "Een passende match gaat verder dan een woonruimte",
-      text: "We verkennen wat de jongere zelf wil, wat al goed gaat en waar ondersteuning nodig is. Bespreek met ons de benodigde nabijheid en intensiteit van begeleiding, daginvulling, woonomgeving en de rol van bestaande hulp. Zo wordt duidelijk of ons aanbod aansluit of dat aanvullende of andere ondersteuning nodig is.",
-      note: "De leeftijdsgroep en het aanbod zijn het vertrekpunt; een eerste overleg is geen toelatingsbesluit. Specifieke passendheidsgrenzen en actuele mogelijkheden worden in het overleg afgestemd.",
-      linkLabel: "Vergelijk de woonlocaties",
-    },
   },
-  crisisRoom: {
-    eyebrow: "Tijdelijke opvang bij een crisissituatie",
-    heading: "Eén afzonderlijke crisiskamer op De Linde",
-    text: "Zorgkompas Groep beschikt op locatie De Linde over één afzonderlijke crisiskamer. Deze kan worden ingezet voor jongeren die zich in een acute crisissituatie bevinden of tijdelijk een veilige opvangplek nodig hebben na een crisis. Gemeenten en verwijzers kunnen rechtstreeks contact opnemen om de mogelijkheden voor een crisisplaatsing te bespreken.",
-    note: "Plaatsing hangt af van de hulpvraag, passendheid en actuele beschikbaarheid. Een contactmoment geeft geen garantie op directe plaatsing.",
-    linkLabel: "Informeer naar crisisplaatsing",
-    href: "/contact#contact-vraag",
-  },
-  preparation: {
-    eyebrow: "Een korte eerste verkenning",
-    heading: "Wat helpt bij het eerste overleg?",
+  suitability: {
+    eyebrow: "Doelgroep en passendheid",
+    heading: "Samen bekijken wat aansluit",
     intro:
-      "U kunt een korte hoofdlijn voorbereiden. Het gaat eerst om de begeleidingsvraag, niet om het overdragen van een dossier.",
+      "Het aanbod is gericht op jongeren van 12 tot 23 jaar. In een eerste overleg kijken we samen met de jongere en betrokkenen naar de hulpvraag en de ondersteuning die nodig is.",
     items: [
-      "De leeftijdsgroep en betrokken gemeente, zonder naam of geboortedatum van de jongere.",
-      "Gaat het om wonen of begeleiding in de eigen omgeving? Wat wil de jongere kunnen of veranderen?",
-      "Welke steun is op hoofdlijnen nodig en welke ondersteuning is al betrokken?",
-      "Wie denkt mee: jongere, ouders of naasten, gemeente, verwijzer en andere professionals?",
-      "Welke vervolgstap zoekt u: oriënterend overleg, kennismaking of nadere afstemming?",
+      "De hulpvraag en ondersteuningsbehoefte.",
+      "De benodigde intensiteit van begeleiding.",
+      "De woonomgeving en veiligheid.",
+      "Daginvulling en persoonlijke ontwikkeling.",
+      "De wensen van de jongere en betrokkenen.",
     ],
+    note:
+      "Leeftijd en aanbod zijn het vertrekpunt. Een eerste overleg is geen toelatingsbesluit en bevat geen toezegging over plaatsing.",
+  },
+  admission: {
+    eyebrow: "Aanmelden en samenwerken",
+    heading: "In drie stappen naar een vervolggesprek",
+    intro:
+      "We werken zorgvuldig samen met gemeenten, jeugdconsulenten, verwijzers en andere betrokken professionals.",
     steps: [
       {
-        title: "Eerst overleggen",
-        text: "Deel de algemene vraag en bespreek of ons aanbod een zinvolle richting is. Spreek af wie contact houdt over het vervolg.",
+        title: "Eerste overleg",
+        text: "Bespreek de hulpvraag en de gewenste ondersteuning.",
       },
       {
-        title: "Kennismaking voorbereiden",
-        text: "Spreek af wie met de jongere deelneemt, welke vragen worden besproken en welke aanvullende informatie werkelijk nodig is.",
+        title: "Passendheid",
+        text: "Bekijk samen of het aanbod aansluit bij de jongere en de situatie.",
       },
       {
-        title: "De mogelijke start afstemmen",
-        text: "Bespreek vóór een mogelijke start wat passend is, welke begeleiding nodig is, welke mogelijkheden er zijn en welke financierings- en informatieafspraken gelden.",
+        title: "Vervolgafspraken",
+        text: "Stem begeleiding, financiering, benodigde documenten en een mogelijke start af.",
       },
     ],
-    linkLabel: "Lees de aanmeldstappen",
+    useful:
+      "Voor een eerste overleg zijn de leeftijdsgroep, woonplaats, ondersteuningsvraag en reeds betrokken hulpverlening nuttig.",
+    note:
+      "Een eerste gesprek geeft geen garantie op plaatsing of financiering. Deel nog geen dossier, BSN of medische gegevens via gewone e-mail of WhatsApp.",
+  },
+  fundingQuality: {
+    eyebrow: "Financiering en kwaliteit",
+    heading: "Zakelijke duidelijkheid voor het vervolg",
+    fundingTitle: "Financiering",
+    fundingItems: [
+      "Zorgkompas Groep heeft momenteel geen gemeentelijke contracten afgesloten.",
+      "We staan open voor gesprekken over toekomstige samenwerkingsmogelijkheden.",
+      "PGB-aanvragen worden individueel beoordeeld.",
+      "Tarieven en productinformatie zijn op aanvraag beschikbaar.",
+      "De financieringsroute wordt vooraf besproken.",
+    ],
+    qualityTitle: "Kwaliteit en organisatiegegevens",
+    qualityText:
+      "Binnen Zorgkompas Groep werken SKJ-geregistreerde medewerkers en is een GZ-psycholoog met BIG-registratie betrokken. Deze beroepsregistraties zijn persoonsgebonden en geen registratie van de organisatie als geheel.",
+    registration: "KvK 95320938 · AGB 98108646",
+    documentText:
+      "De aanmeldfactsheet en bestaande openbare kwaliteitsinformatie zijn beschikbaar. Alleen daadwerkelijk beschikbare documenten worden aangeboden.",
   },
   contact: {
-    eyebrow: "Eerste overleg",
-    title: "Bespreek de hoofdlijn met ons",
-    text: "Gebruik het algemene contactadres voor een eerste vraag. Spreek in het overleg af wie het vervolg coördineert; er wordt hier geen afzonderlijke verwijzerscontactpersoon toegezegd.",
-    label: "Mail ons",
-    subject: "Eerste overleg verwijzer — Zorgkompas Groep",
-    body: "Wilt u met mij afstemmen wat een passende vervolgstap is voor wonen of ambulante begeleiding? Het onderwerp is:\n\n",
-    mailNote:
-      "Bij ‘Mail ons’ opent uw eigen mailapp. U controleert en verstuurt uw bericht zelf. De website verstuurt niets en bevestigt geen ontvangst.",
-    safeNote: safeContactNote,
-    safeNext:
-      "Bespreek eerst welke informatie nodig is en hoe u die veilig kunt delen.",
-    firstNote: firstContactNote,
-    fallback: "Opent uw mailapp niet? Gebruik dit e-mailadres:",
-    callLabel: "Bel ons",
-    contactLabel: "Alle contactmogelijkheden",
-  },
-  beforeStart: {
-    eyebrow: "Van verkenning naar afspraken",
-    heading: "Dit moet vóór de start duidelijk zijn",
-    intro:
-      "Bespreek deze onderwerpen samen. Een verwijzing of een beschikbare kamer vervangt niet de afstemming over passende begeleiding.",
-    items: [
-      {
-        title: "Begeleiding en praktische afspraken",
-        text: "Welke inzet en ondersteuning zijn nodig? Bespreek daginvulling, woon- of contactafspraken, de slaapdienst bij wonen en hoe de jongere hulp vraagt. Spreek ook het aanspreekpunt, vervanging en bereikbaarheid af.",
-      },
-      {
-        title: "Kennismaking en besluitvorming",
-        text: "Wie neemt deel en wie mag over de hulp beslissen? Houd rekening met leeftijd, gezag of vertegenwoordiging, de wensen van de jongere en de benodigde toestemming.",
-      },
-      {
-        title: "Informatie en samenwerking",
-        text: "Welke samenvatting of documenten zijn noodzakelijk, met wie mag informatie worden gedeeld en via welke afgesproken veilige route? Een gewone e-mail of WhatsApp is geen dossierkanaal.",
-      },
-      {
-        title: "Toegang, levering en start",
-        text: "Welke gemeente of verwijzer is betrokken? Welke verwijzing, toestemming of beschikking en leveringsafspraken zijn nodig? Bespreek eerst of Zorgkompas binnen die route kan leveren en spreek pas daarna het mogelijke startmoment af.",
-      },
-    ],
-  },
-  plan: {
-    eyebrow: "Doelen die in het dagelijks leven herkenbaar zijn",
-    heading: "Persoonlijk plan, voortgang en netwerk",
-    intro:
-      "Gentle Teaching en de presentiebenadering vormen de basis: eerst een betrouwbare relatie, aandachtig luisteren en aansluiten bij het dagelijks leven. De jongere heeft een mentor of persoonlijk begeleider als vast aanspreekpunt.",
-    text: "Persoonlijke doelen, passende ondersteuning en afspraken met betrokkenen geven richting aan de begeleiding. Bij evaluaties bespreken de jongere en begeleider wat lukt, wat moeilijk blijft en wat moet worden bijgesteld. De ervaring van de jongere hoort daarbij.",
-    examplesTitle: "Zo kan een doel concreet worden",
-    examplesNote:
-      "Illustratieve voorbeelden, geen vast programma, planformat of gegarandeerd resultaat. Doelen en stappen verschillen per jongere.",
-    exampleLabels: {
-      goal: "Doel",
-      step: "Kleine stap",
-      people: "Betrokkenen",
-      progress: "Voortgang",
-    },
-    examples: [
-      {
-        title: "Meer overzicht in de dag",
-        goal: "Afspraken voor school of werk beter kunnen overzien.",
-        step: "Samen een overzicht maken en oefenen met het voorbereiden van een afspraak.",
-        people:
-          "De jongere en begeleider; school of werk kan waar passend meedenken.",
-        progress:
-          "Wat lukt zelfstandig, wanneer helpt een herinnering en wat moet eenvoudiger?",
-      },
-      {
-        title: "Zelf een maaltijd voorbereiden",
-        goal: "Meer zelfstandigheid bij boodschappen en koken.",
-        step: "Een maaltijd kiezen, een boodschappenlijst maken en samen de bereiding oefenen.",
-        people:
-          "De jongere en begeleider; een naaste kan op een afgesproken manier aansluiten.",
-        progress:
-          "Welke stappen gaan al zonder hulp en waarbij is nog steun nodig?",
-      },
-      {
-        title: "Overzicht over geld en post",
-        goal: "Beter begrijpen welke vaste uitgaven en afspraken er zijn.",
-        step: "Post ordenen en met begeleiding een eenvoudig overzicht van inkomsten en uitgaven maken.",
-        people:
-          "De jongere, begeleider en zo nodig een al betrokken ondersteuner.",
-        progress:
-          "Kan de jongere uitleggen wat betaald moet worden en op tijd hulp vragen?",
-      },
-    ],
-    coordination: [
-      {
-        title: "Evaluaties en terugkoppeling",
-        text: "Spreek samen af wie de doelen en afspraken vastlegt, wanneer evaluaties plaatsvinden en hoe de voortgang wordt teruggekoppeld. Spreek ook af wie bijstellingen bewaakt. Er wordt geen vaste rapportagefrequentie, trajectduur of digitaal portaal beloofd.",
-      },
-      {
-        title: "Samen met ouders en netwerk",
-        text: "We betrekken ouders, naasten, gemeente, school en andere professionals waar dat passend is. Stem rollen, overleg en informatieafspraken af op leeftijd, bevoegdheid, toestemming en geldende regels. Betrokkenheid betekent niet automatisch toegang tot alle gegevens.",
-      },
-      {
-        title: "Team en beroepsregistraties",
-        text: "Binnen Zorgkompas Groep werken SKJ-geregistreerde medewerkers en is een GZ-psycholoog met BIG-registratie betrokken. Registraties zijn persoonsgebonden en gelden voor de betreffende professional, niet voor de organisatie als geheel. Bespreek tijdens het eerste overleg welke deskundigheid bij de begeleidingsvraag aansluit.",
-      },
-    ],
-    workingLabel: "Meer over onze werkwijze",
-    teamLabel: "Ons team en deskundigheid",
-    aboutLabel: "Over Zorgkompas Groep",
-    qualityLabel: "Kwaliteit en ondersteuning",
-  },
-  funding: {
-    eyebrow: "Afstemming over de route voor de individuele jongere",
-    heading: "Financiering, werkgebied en contractering",
-    intro:
-      "Stem de financiering vooraf af met de betrokken gemeente of verwijzer. De doelgroep 12 tot 23 jaar zegt niet welke wettelijke route, vergoeding of leveringsafspraak voor iedere jongere geldt.",
-    items: [
-      {
-        title: "Gemeente en toegang",
-        text: "Bespreek samen wie bevoegd is en welke verwijzing, toestemming, beschikking of andere besluitvorming nodig is. Stem ook af wie de zorg betaalt, welke omvang en duur zijn afgesproken en of er eventuele kosten voor de jongere gelden.",
-      },
-      {
-        title: "Levering en werkgebied",
-        text: "De woonlocaties liggen in Babberich en Arnhem. Bespreek afzonderlijk of ambulante begeleiding in de betreffende woonplaats mogelijk is. Stem per route en gemeente met ons af welke leveringsafspraken gelden; hier staat geen lijst met actuele contractregio’s of tarieven.",
-      },
-      {
-        title: "Ruim vóór 18 jaar",
-        text: "Bespreek welke ondersteuning nodig blijft, wie het vervolg coördineert en welke nieuwe toestemming, beschikking of leveringsafspraak nodig kan zijn. Jeugdhulp loopt niet automatisch door tot 23 jaar; leeftijd alleen geeft geen recht op een vervolgroute.",
-      },
-      {
-        title: "Gemeentelijke contracten en samenwerking",
-        text: "Zorgkompas Groep heeft op dit moment nog geen gemeentelijke contracten afgesloten. We staan open voor gesprekken over toekomstige samenwerkingsmogelijkheden en afspraken met gemeenten en andere verwijzers.",
-      },
-      {
-        title: "Persoonsgebonden budget (PGB)",
-        text: "Aanmelden op basis van een PGB is mogelijk. Iedere aanvraag wordt afzonderlijk beoordeeld op de ondersteuningsvraag, de passendheid van het zorgaanbod en de geldende PGB-voorwaarden. Een PGB-aanvraag leidt niet automatisch tot acceptatie of een start.",
-      },
-      {
-        title: "Tarieven en productinformatie",
-        text: "Tarieven en aanvullende productinformatie verstrekken wij uitsluitend op aanvraag. Er staan daarom geen bedragen of prijslijsten op deze website. Neem contact op voor informatie over de relevante begeleiding, financieringsroute en benodigde productinformatie.",
-      },
-    ],
-    routeNote:
-      "De financieringsroute moet vóór een mogelijke start worden besproken en beoordeeld. Een eerste contact, verwijzing of PGB-aanvraag is geen toezegging over vergoeding, levering, plaatsing of een startdatum.",
-    transitionLabel: "18 jaar en dan?",
-  },
-  documents: {
-    eyebrow: "Praktische gegevens voor uw voorbereiding",
-    heading: "Registratiegegevens en beschikbare documenten",
-    kvkLabel: "KvK-nummer",
-    agbLabel: "AGB-code",
-    addressLabel: "Openbaar bezoekadres · op afspraak",
-    registrationNote:
-      "KvK-nummer en AGB-code identificeren de organisatie. Ze zijn geen bewijs van contractering, certificering of toestemming om binnen iedere zorgroute te leveren. Het bezoekadres is niet automatisch een woonadres.",
-    downloadsTitle: "Aanmeldfactsheet en bewerkbare bron",
-    downloadsText:
-      "De beschikbare factsheet vat begeleiding, woonlocaties en de eerste aanmeldstappen samen. U kunt de PDF openen of downloaden en de bestaande ODT-bron gebruiken.",
-    qualityNote:
-      "Dit is een aanmeldfactsheet, geen kwaliteitscertificaat of formele beleidsregeling. Vraag afzonderlijk naar actuele kwaliteits- en leveringsafspraken; daarvoor worden hier geen onbevestigde documenten aangeboden.",
-    statusTitle: "Welke informatie en documenten zijn er?",
-    statusItems: [
-      {
-        title: "Openbaar op deze website",
-        text: "De aanmeldfactsheet (PDF en bewerkbare ODT-bron) is openbaar beschikbaar. Ook de pagina’s over kwaliteit, meldcode, klachten en privacy geven openbare informatie en routes.",
-      },
-      {
-        title: "Informatie en route-uitleg",
-        text: "De factsheet en de pagina Ons team & deskundigheid helpt bij de voorbereiding, maar zijn geen formeel kwaliteitscertificaat of eigen beleidsregeling. De meldcodepagina beschrijft landelijke normuitleg; de klachten- en privacypagina’s beschrijven routes en aandachtspunten.",
-      },
-      {
-        title: "Niet openbaar gepubliceerd",
-        text: "Eigen gedateerde kwaliteits-, veiligheids-, meldcode-, incident-, medicatie- en cliëntveiligheidsdocumenten, protocollen, werkinstructies en verantwoordingsinformatie worden niet als openbare downloads aangeboden. Vraag ons welke actuele afspraken of documenten op de betreffende begeleiding van toepassing zijn en of inzage mogelijk is.",
-      },
-    ],
-    downloadLabel: "Download de aanmeldfactsheet (PDF)",
-    qualityLabel: "Lees over kwaliteit en actuele afspraken",
+    eyebrow: "Contact en aanmelden",
+    heading: "Bespreek de hulpvraag met ons",
+    text:
+      "Neem rechtstreeks contact op voor een eerste overleg, een mogelijke plaatsing of een mogelijke crisisplaatsing.",
+    questionLabel: "Bespreek een hulpvraag",
+    crisisLabel: "Informeer naar mogelijke plaatsing of crisisplaatsing",
+    safety:
+      "Deel cliëntdossiers, BSN-nummers en medische gegevens niet via gewone e-mail of WhatsApp. Bespreek eerst welke informatie nodig is en hoe die veilig kan worden gedeeld.",
   },
 } as const;
 

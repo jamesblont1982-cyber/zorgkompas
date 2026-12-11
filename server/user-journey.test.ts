@@ -153,7 +153,7 @@ describe("hulpwijzer en visuele aanmeldroute", () => {
     );
     expect(route).toContain('href="/contact"');
   });
-  it.each(["/voor-jongeren", "/voor-ouders", "/voor-verwijzers"])(
+  it.each(["/voor-jongeren", "/voor-ouders"])(
     "verwijst op %s naar hulpwijzer en bestaande aanmeldpagina",
     route => {
       const html = main(route);
