@@ -11,15 +11,13 @@ export function LindeGallery() {
   const [isManuallyPaused, setIsManuallyPaused] = useState(false);
   const [isInteractionPaused, setIsInteractionPaused] = useState(false);
   const [isReducedMotion, setIsReducedMotion] = useState(false);
-  const [isCoarsePointer, setIsCoarsePointer] = useState(false);
-  const [hasRequestedPlayback, setHasRequestedPlayback] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const lightboxRef = useRef<HTMLDivElement | null>(null);
   const bodyOverflowRef = useRef("");
   const wasFullscreenRef = useRef(false);
-  const autoplayAllowed = !isReducedMotion && (!isCoarsePointer || hasRequestedPlayback);
+  const autoplayAllowed = !isReducedMotion;
   const isPaused = isManuallyPaused || isInteractionPaused || !autoplayAllowed;
 
   const goTo = (index: number) => {
@@ -47,17 +45,11 @@ export function LindeGallery() {
 
   useEffect(() => {
     const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const coarseQuery = window.matchMedia("(pointer: coarse)");
-    const updateQueries = () => {
-      setIsReducedMotion(reducedQuery.matches);
-      setIsCoarsePointer(coarseQuery.matches);
-    };
+    const updateQueries = () => setIsReducedMotion(reducedQuery.matches);
     updateQueries();
     reducedQuery.addEventListener("change", updateQueries);
-    coarseQuery.addEventListener("change", updateQueries);
     return () => {
       reducedQuery.removeEventListener("change", updateQueries);
-      coarseQuery.removeEventListener("change", updateQueries);
     };
   }, []);
 
@@ -139,10 +131,17 @@ export function LindeGallery() {
         className="linde-gallery-carousel"
         aria-live={isPaused ? "polite" : "off"}
         aria-label="Fotocarrousel van De Linde"
-        onFocusCapture={() => setIsInteractionPaused(true)}
-        onMouseEnter={() => setIsInteractionPaused(true)}
+        onFocusCapture={event => {
+          if (!(event.target as HTMLElement).closest(".linde-gallery-control-toggle")) setIsInteractionPaused(true);
+        }}
+        onMouseEnter={() => {
+          if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) setIsInteractionPaused(true);
+        }}
+        onMouseLeave={event => {
+          if (!event.currentTarget.contains(document.activeElement)) setIsInteractionPaused(false);
+        }}
         onBlurCapture={event => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsInteractionPaused(true);
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsInteractionPaused(false);
         }}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
@@ -175,22 +174,23 @@ export function LindeGallery() {
             <small>Foto: {activeImage.author}</small>
           </div>
         </div>
-        <button className="linde-gallery-control linde-gallery-control-prev" type="button" onClick={() => goTo(activeIndex - 1)} aria-label="Vorige foto van De Linde"><ChevronLeft size={23} aria-hidden="true" /></button>
-        <button className="linde-gallery-control linde-gallery-control-next" type="button" onClick={() => goTo(activeIndex + 1)} aria-label="Volgende foto van De Linde"><ChevronRight size={23} aria-hidden="true" /></button>
-        <button
-          className="linde-gallery-control linde-gallery-control-toggle"
-          type="button"
-          aria-pressed={!isPaused}
-          disabled={isReducedMotion}
-          aria-label={isReducedMotion ? "Automatisch afspelen uit: minder beweging ingesteld" : isPaused ? "Foto’s automatisch afspelen" : "Fotocarrousel pauzeren"}
-          onClick={() => {
-            setHasRequestedPlayback(true);
-            setIsManuallyPaused(!isPaused);
-            setIsInteractionPaused(false);
-          }}
-        >
-          {isPaused ? <Play size={19} aria-hidden="true" /> : <Pause size={19} aria-hidden="true" />}
-        </button>
+        <div className="linde-gallery-controls" role="group" aria-label="Fotocarrousel bedienen">
+          <button className="linde-gallery-control linde-gallery-control-prev" type="button" onClick={() => goTo(activeIndex - 1)} aria-label="Vorige foto van De Linde"><ChevronLeft size={23} aria-hidden="true" /></button>
+          <button
+            className="linde-gallery-control linde-gallery-control-toggle"
+            type="button"
+            aria-pressed={!isPaused}
+            disabled={isReducedMotion}
+            aria-label={isReducedMotion ? "Automatisch afspelen uit: minder beweging ingesteld" : isPaused ? "Foto’s automatisch afspelen" : "Fotocarrousel pauzeren"}
+            onClick={() => {
+              setIsManuallyPaused(!isPaused);
+              setIsInteractionPaused(false);
+            }}
+          >
+            {isPaused ? <Play size={19} aria-hidden="true" /> : <Pause size={19} aria-hidden="true" />}
+          </button>
+          <button className="linde-gallery-control linde-gallery-control-next" type="button" onClick={() => goTo(activeIndex + 1)} aria-label="Volgende foto van De Linde"><ChevronRight size={23} aria-hidden="true" /></button>
+        </div>
       </div>
       <div className="linde-gallery-dots" aria-label="Foto’s van De Linde">
         {gallery.images.map((image, index) => (
