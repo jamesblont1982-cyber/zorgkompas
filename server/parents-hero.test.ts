@@ -76,4 +76,13 @@ describe("central reference-based subpage heroes", () => {
     expect(statSync(`client/public${image.mobileSrc}`).size).toBeLessThan(64*1024);
     expect(image.alt).toContain("geen locatiefoto van De Eik");
   });
+  it("uses the supplied meeting photograph and exact referrer hero copy without replacing page content", () => {
+    const html=render("/voor-verwijzers").body;
+    expect(html).toContain("Samen werken aan passende jeugdhulp.");
+    expect(html).toContain("Een betrouwbare partner voor verwijzers en gemeenten. Samen zetten we ons in voor passende, veilige en doelgerichte jeugdhulp.");
+    for(const variant of ["desktop","tablet","mobile"]) expect(html).toContain(`verwijzers-gemeenten-20261211-${variant}.webp`);
+    expect(heroImages["/voor-verwijzers"].alt).toContain("blonde vrouw rechts");
+    expect(html).toContain(pages["/voor-verwijzers"].heading.replaceAll("&","&amp;"));
+    expect(html).toContain('class="container hero-continuation"');
+  });
 });

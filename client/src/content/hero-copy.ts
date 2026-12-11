@@ -8,7 +8,7 @@ export const heroCopy: Record<string, HeroCopy> = {
   "/werkwijze": { title: "Samen groeien", subtitle: "Vertrouwen als basis. Kleine stappen vooruit." },
   "/voor-jongeren": { title: "Voor jou", subtitle: "Jouw vragen. Jouw doelen. Wij denken mee." },
   "/voor-ouders": { title: "Samen betrokken", subtitle: "Ook voor u zijn wij er. Samen rond uw kind." },
-  "/voor-verwijzers": { title: "Samen afstemmen", subtitle: "De hulpvraag centraal. Duidelijkheid voor het vervolg." },
+  "/voor-verwijzers": { title: "Samen werken aan passende jeugdhulp.", subtitle: "Een betrouwbare partner voor verwijzers en gemeenten. Samen zetten we ons in voor passende, veilige en doelgerichte jeugdhulp." },
   "/aanmelden": { title: "Eerste contact", subtitle: "Vertel uw vraag. Samen kijken wat passend is." },
   "/locaties": { title: "Onze locaties", subtitle: "De Linde en De Eik. Twee plekken, één kompas." },
   "/locaties/de-linde": { title: "De Linde", subtitle: "Wonen in Babberich. Begeleiding dichtbij." },

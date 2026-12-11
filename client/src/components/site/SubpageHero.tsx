@@ -19,7 +19,11 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
   const copy = heroCopy[path] || heroCopy["/over-ons"];
   return (
     <>
-      <section className={`sub-hero eighteen-hero${reference ? "" : " uniform-hero"}`} aria-labelledby={reference ? "eighteen-hero-title" : "subpage-hero-title"}>
+      <section
+        className={`sub-hero eighteen-hero${reference ? "" : " uniform-hero"}`}
+        aria-labelledby={reference ? "eighteen-hero-title" : "subpage-hero-title"}
+        data-hero-page={path === "/voor-verwijzers" ? "referrers" : undefined}
+      >
         <div className="container">
           {reference ? (
             <>

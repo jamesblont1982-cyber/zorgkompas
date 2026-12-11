@@ -121,3 +121,18 @@
     padding-top: 20px;
   }
 }
+
+/* The supplied referrer copy is longer than the compact reference copy.
+   Keep the reference frame/panel; adjust text only on small screens. */
+.uniform-hero[data-hero-page="referrers"] .eighteen-hero-rule {
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .subpage .uniform-hero[data-hero-page="referrers"] h1 {
+    font-size: clamp(30px, 8vw, 50px);
+  }
+  .subpage .uniform-hero[data-hero-page="referrers"] .eighteen-hero-lead {
+    font-size: 17px;
+  }
+}

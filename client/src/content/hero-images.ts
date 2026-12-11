@@ -50,6 +50,15 @@ const parents: HeroImage = {
   focus: "100% 0%",
   mobileFocus: "100% 0%",
 };
+const referrers: HeroImage = {
+  src: "/images/referrers/verwijzers-gemeenten-20261211-desktop.webp",
+  tabletSrc: "/images/referrers/verwijzers-gemeenten-20261211-tablet.webp",
+  mobileSrc: "/images/referrers/verwijzers-gemeenten-20261211-mobile.webp",
+  width: 1600, height: 901,
+  alt: "Een donkerharige vrouw links, een man in het midden en een blonde vrouw rechts in gesprek aan een vergadertafel",
+  focus: "75% 8%",
+  mobileFocus: "88% 8%",
+};
 const arnhem: HeroImage = {
   src: "/omgeving/arnhem-jansplaats.webp",
   mobileSrc: "/omgeving/arnhem-jansplaats-hero-mobile.webp",
@@ -68,7 +77,7 @@ export const heroImages: Record<string, HeroImage> = {
   "/werkwijze": conversation,
   "/voor-jongeren": bedroom,
   "/voor-ouders": parents,
-  "/voor-verwijzers": conversation,
+  "/voor-verwijzers": referrers,
   "/aanmelden": conversation,
   "/locaties": lindeOutside,
   "/locaties/de-linde": lindeOutside,
