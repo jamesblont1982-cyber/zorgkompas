@@ -257,14 +257,20 @@ export function ProfessionalsContent() {
           <span className="zk-pq-eyebrow">05 · {professional.contact.eyebrow}</span>
           <h2 id="professionals-contact-heading">{professional.contact.heading}</h2>
           <p>{professional.contact.text}</p>
-          <p className="zk-referrer-contact-details">
-            <a href={`mailto:${site.email}`}>{site.email}</a><br />
-            <a href={site.tel}>{site.phone}</a>
-            <br />
-            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
-              WhatsApp voor een eerste vraag
+          <div className="zk-referrer-contact-methods" aria-label="Contactmogelijkheden">
+            <a className="zk-referrer-contact-method" href={site.tel}>
+              <span>Telefoon</span>
+              <strong>{site.phone}</strong>
             </a>
-          </p>
+            <a className="zk-referrer-contact-method" href={`mailto:${site.email}`}>
+              <span>E-mail</span>
+              <strong>{site.email}</strong>
+            </a>
+            <a className="zk-referrer-contact-method" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+              <span>WhatsApp</span>
+              <strong>Algemene vragen en eerste contact</strong>
+            </a>
+          </div>
         </div>
         <div className="zk-referrer-contact-actions">
           <Link href="/contact#contact-vraag" className="button button-teal">

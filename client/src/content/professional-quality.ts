@@ -109,7 +109,7 @@ export const professionalsContent = {
   },
   fundingQuality: {
     eyebrow: "Financiering en kwaliteit",
-    heading: "Zakelijke duidelijkheid voor het vervolg",
+    heading: "Duidelijkheid over het vervolg",
     fundingTitle: "Financiering",
     fundingItems: [
       "Zorgkompas Groep heeft momenteel geen gemeentelijke contracten afgesloten.",
@@ -129,7 +129,7 @@ export const professionalsContent = {
     eyebrow: "Contact en aanmelden",
     heading: "Bespreek de hulpvraag met ons",
     text:
-      "Neem rechtstreeks contact op voor een eerste overleg, een mogelijke plaatsing of een mogelijke crisisplaatsing.",
+      "Na het eerste overleg bespreken we samen de passendheid, benodigde begeleiding, financieringsroute en vervolgstappen. Afspraken worden vooraf helder afgestemd.",
     questionLabel: "Bespreek een hulpvraag",
     crisisLabel: "Informeer naar mogelijke plaatsing of crisisplaatsing",
     safety:
