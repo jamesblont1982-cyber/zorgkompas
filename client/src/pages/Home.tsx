@@ -336,46 +336,61 @@ function StandardContent({ page, path }: { page: Page; path: string }) {
 function Subpage({ page, path, knowledgeCategoryId }: { page: Page; path: string; knowledgeCategoryId?: string }) {
   const isMissing = path === "/404";
   const isCare24 = path === "/24-uursbegeleiding";
+  const isEighteen = path === "/18-jaar-en-dan";
   const location = woonlocaties.find(item => item.href === path);
   return (
     <main
       id="main-content"
-      className={`subpage${path === "/werken-bij" ? " vacancies-page" : ""}${isCare24 ? " care24-page" : ""}${location ? ` location-page location-page-${location.id}` : ""}`}
+      className={`subpage${path === "/werken-bij" ? " vacancies-page" : ""}${isCare24 ? " care24-page" : ""}${isEighteen ? " eighteen-page" : ""}${location ? ` location-page location-page-${location.id}` : ""}`}
       tabIndex={-1}
     >
-      <section className="sub-hero">
+      <section className={`sub-hero${isEighteen ? " eighteen-hero" : ""}`} aria-labelledby={isEighteen ? "eighteen-hero-title" : undefined}>
         <div className="container">
-          <nav className="breadcrumbs" aria-label="Broodkruimelnavigatie">
-            <Link href="/">Home</Link>
-            <ChevronRight size={14} aria-hidden="true" />
-            {location && (
-              <>
-                <Link href="/locaties">Woonlocaties</Link>
-                <ChevronRight size={14} aria-hidden="true" />
-              </>
-            )}
-            <span aria-current="page">{page.eyebrow}</span>
-          </nav>
-          <div className="sub-hero-layout">
-            <div>
-              <span className="eyebrow">{page.eyebrow}</span>
-              <h1>{page.heading}</h1>
+          {isEighteen ? (
+            <div className="eighteen-hero-panel">
+              <span className="eighteen-hero-kicker">VOORLICHTING · ZORGKOMPAS GROEP</span>
+              <h1 id="eighteen-hero-title">18 jaar, en dan?</h1>
+              <p className="eighteen-hero-lead">Jouw volgende stap. Niet alles alleen.</p>
+              <div className="eighteen-hero-rule" aria-hidden="true" />
+              <p className="eighteen-hero-note">
+                Voor jongeren, ouders en naasten. Een voorlichtingsbijeenkomst over de stap naar 18 jaar.
+              </p>
             </div>
-            {isCare24 ? (
-              <div className="care24-hero-summary">
-                <p>{page.intro}</p>
-                <div className="care24-hero-actions">
-                  <Link href="/contact" className="button button-teal">
-                    Bespreek of deze woonvorm past
-                    <ArrowUpRight size={18} aria-hidden="true" />
-                  </Link>
-                  <ActionLink href="/aanmelden">Zo werkt aanmelden</ActionLink>
+          ) : (
+            <>
+              <nav className="breadcrumbs" aria-label="Broodkruimelnavigatie">
+                <Link href="/">Home</Link>
+                <ChevronRight size={14} aria-hidden="true" />
+                {location && (
+                  <>
+                    <Link href="/locaties">Woonlocaties</Link>
+                    <ChevronRight size={14} aria-hidden="true" />
+                  </>
+                )}
+                <span aria-current="page">{page.eyebrow}</span>
+              </nav>
+              <div className="sub-hero-layout">
+                <div>
+                  <span className="eyebrow">{page.eyebrow}</span>
+                  <h1>{page.heading}</h1>
                 </div>
+                {isCare24 ? (
+                  <div className="care24-hero-summary">
+                    <p>{page.intro}</p>
+                    <div className="care24-hero-actions">
+                      <Link href="/contact" className="button button-teal">
+                        Bespreek of deze woonvorm past
+                        <ArrowUpRight size={18} aria-hidden="true" />
+                      </Link>
+                      <ActionLink href="/aanmelden">Zo werkt aanmelden</ActionLink>
+                    </div>
+                  </div>
+                ) : (
+                  page.intro && <p>{page.intro}</p>
+                )}
               </div>
-            ) : (
-              page.intro && <p>{page.intro}</p>
-            )}
-          </div>
+            </>
+          )}
         </div>
       </section>
       <div className="container sub-content">
