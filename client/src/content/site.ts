@@ -434,71 +434,69 @@ export const pages: Record<string, Page> = {
   "/voor-jongeren": {
     title: "Jeugdzorg voor jongeren van 12–23 jaar | Zorgkompas",
     description:
-      "Informatie over jeugdzorg voor jongeren van 12 tot 23 jaar: wonen, ambulante begeleiding, doelen, privacy en eerste contact.",
+      "Informatie voor jongeren van 12 tot 23 jaar over wonen, begeleiding, dagelijks leven, doelen, privacy en eerste contact.",
     eyebrow: "Voor jongeren",
     heading: "Voor jongeren: wonen en ambulante begeleiding",
     intro:
       "Ben je tussen 12 en 23 jaar en zoek je hulp bij wonen of het dagelijks leven? Je hoeft nog niet precies te weten wat je nodig hebt. Vertel wat je wilt veranderen; we luisteren en denken met je mee.",
-    bodyTitle: "Waar wil jij aan werken?",
+    bodyTitle: "Wonen, begeleiding en jouw doelen",
     paragraphs: [
-      "In een eerste gesprek leren we elkaar kennen. Wat gaat goed? Wat vind je moeilijk? Wat wil je anders? Je mag vragen stellen en iemand meenemen die je vertrouwt.",
-      "Woon je bij Zorgkompas, dan krijg je ondersteuning op een kleinschalige woonplek: De Linde in Babberich (6 kamers: 3 kamers op de begane grond en 3 studio’s op de eerste verdieping) of De Eik in Arnhem (3 kamers in totaal, waaronder 1 zelfstandige studio met een eigen badkamer en toilet). Bij onze 24-uursbegeleiding is er een slaapdienst; de afspraken over hulp en bereikbaarheid bespreken we vooraf. Met ambulante begeleiding krijg je steun in je eigen omgeving, bijvoorbeeld thuis of in de wijk, zonder bij ons te wonen.",
-      "Als begeleiding passend is, kies je met je begeleider doelen. Misschien wil je een dagritme opbouwen, zelf koken, boodschappen doen, je huishouden of geld regelen, omgaan met gevoelens, naar school of werk gaan of contact met anderen onderhouden. We oefenen in kleine stappen en evalueren samen wat helpt. Vanuit Gentle Teaching en presentie blijven we luisteren en respectvol begeleiden als iets niet lukt. Je mag vertellen wat je prettig vindt en wat niet.",
+      "Bij Zorgkompas Groep gaat begeleiding over het gewone leven: een veilige plek, duidelijke afspraken en stap voor stap oefenen met wat voor jou belangrijk is.",
+      "Je kunt wonen op De Linde in Babberich of De Eik in Arnhem. Er zijn kamers en studio’s en je krijgt begeleiding bij het dagelijks wonen. ’s Nachts is er een slaapdienst. Ambulante begeleiding kan thuis of in je eigen omgeving plaatsvinden.",
+      "School of werk, koken, boodschappen, huishouden, afspraken, vrije tijd en rust kunnen onderdeel zijn van je dag. Er is geen vast programma dat voor iedereen hetzelfde is.",
+      "Samen met je mentor of persoonlijk begeleider kies je haalbare doelen. Je oefent in kleine stappen en bespreekt regelmatig wat lukt en welke steun nog nodig is.",
+      "Jij mag vragen stellen, aangeven wat prettig voelt en meebeslissen over je doelen en afspraken. We bespreken welke informatie nodig is en met wie die mag worden gedeeld.",
+      "We sluiten aan bij wat er op dat moment speelt. We maken geen grote beloftes, maar bespreken concreet wat kan helpen en wanneer we samen terugkijken.",
     ],
-    topicsTitle: "Jouw vragen, keuzes en mensen om je heen",
+    topicsTitle: "Praktisch verder",
     topics: [
       {
-        title: "Jouw keuzes en vragen",
-        text: "Je mening doet ertoe. Vraag om uitleg bij doelen en afspraken en vertel wat jij wilt oefenen. We bespreken ook wie kan meedenken en welke informatie met ouders, naasten of professionals gedeeld mag worden.",
-        href: "/werkwijze",
-        label: "Zo werken we aan jouw doelen",
-      },
-      {
-        title: "Wie is er voor jou?",
-        text: "Je mentor of persoonlijk begeleider is je vaste aanspreekpunt. Waar nodig denken ook SKJ-geregistreerde medewerkers en onze GZ-psycholoog met BIG-registratie mee over passende ondersteuning.",
-        href: "/ons-team",
-        label: "Lees over ons team en deskundigheid",
-      },
-      {
-        title: "Onze woonlocaties: De Linde en De Eik",
-        text: "Wonen in een dorpse omgeving in Babberich of dicht bij de stad in Arnhem? Bekijk de kamerindeling en omgeving van beide woonlocaties.",
+        title: "Wonen bij Zorgkompas",
+        text: "Je kunt wonen op De Linde in Babberich of De Eik in Arnhem. Er zijn kamers en studio’s en je krijgt begeleiding bij het dagelijks wonen. ’s Nachts is er een slaapdienst.",
         href: "/locaties",
-        label: "Bekijk De Linde en De Eik",
+        label: "Bekijk de woonlocaties",
       },
       {
-        title: "Een dag bij Zorgkompas",
-        text: "Hoe passen school of werk, praktische taken, contact en rust in een dag? Bekijk een illustratief dagverloop, geen vast rooster voor iedere jongere.",
+        title: "Een gewone dag",
+        text: "School of werk, koken, boodschappen, huishouden, afspraken, vrije tijd en rust kunnen allemaal onderdeel zijn van je dag. Er is geen vast programma dat voor iedereen hetzelfde is.",
         href: "/een-dag-bij-zorgkompas",
         label: "Bekijk een voorbeeld van een dag",
       },
       {
-        title: "Iemand die luistert",
-        text: "Je kunt met je begeleider praten. Wil je liever iemand onafhankelijk spreken? JeugdStem biedt gratis ondersteuning bij vragen of klachten over jeugdhulp.",
-        href: "https://jeugdstem.nl/",
-        label: "Naar JeugdStem",
+        title: "Jouw persoonlijke doelen",
+        text: "Samen met je mentor of persoonlijk begeleider kies je haalbare doelen. Je oefent in kleine stappen en bespreekt regelmatig wat lukt en welke steun nog nodig is.",
+        href: "/werkwijze",
+        label: "Lees hoe we werken",
       },
       {
         title: "Als iets niet goed voelt",
-        text: "Je mag altijd zeggen dat je ergens ontevreden over bent. Lees welke stappen je kunt zetten.",
+        text: "Je mag vertellen wanneer je ergens ontevreden over bent of je niet gehoord voelt.",
         href: "/klachten",
-        label: "Vragen en klachten",
+        label: "Bekijk vragen en klachten",
+      },
+      {
+        title: "Bijna 18 of al volwassen",
+        text: "Bespreek op tijd welke ondersteuning en voorbereiding nodig zijn voor de volgende stap.",
+        href: "/18-jaar-en-dan",
+        label: "Lees over 18 jaar en dan?",
+      },
+      {
+        title: "Iemand onafhankelijk spreken",
+        text: "JeugdStem biedt jongeren gratis en onafhankelijke informatie en ondersteuning bij vragen over rechten en klachten.",
+        href: "https://jeugdstem.nl/",
+        label: "Naar JeugdStem",
       },
     ],
     faq: [
       {
         question: "Moet ik meteen mijn hele verhaal vertellen?",
         answer:
-          "Nee. Vertel bij een eerste contact alleen wat nodig is om je vraag te begrijpen. De contacthulp maakt een mailconcept dat je zelf verstuurt; er wordt niet automatisch iets aangemeld. Deel geen BSN, medische informatie of dossier via gewone e-mail of WhatsApp. Bespreek eerst hoe je gevoelige informatie veilig kunt delen.",
+          "Nee. Vertel bij een eerste contact alleen wat nodig is om je vraag te begrijpen. Deel geen BSN, dossier of medische informatie via gewone e-mail of WhatsApp. Bespreek eerst hoe gevoelige informatie veilig kan worden gedeeld.",
       },
       {
         question: "Wat verandert er als ik 18 jaar word?",
         answer:
-          "Jeugdhulp stopt meestal bij 18 jaar. Verlenging tot maximaal 23 jaar kan alleen onder voorwaarden en gebeurt niet automatisch. Onze doelgroep 12–23 betekent dus niet dat je hulp vanzelf doorgaat. Bespreek op tijd met je begeleider, gemeente of verwijzer wat nodig blijft. De pagina ‘18 jaar, en dan?’ legt de landelijke vervolgroutes en voorbereiding uit.",
-      },
-      {
-        question: "Hoe bereid ik me voor op mijn volgende woonstap?",
-        answer:
-          "Zet je wensen voor wonen, school of werk, geld en steun op een rij met iemand die je vertrouwt. Regelhulp adviseert rond 16 jaar te beginnen met een toekomstplan. Vraag je begeleider en gemeente wie helpt om de stappen te bewaken. Op ‘18 jaar, en dan?’ vind je onderwerpen om samen te bespreken; de website regelt geen vervolgplek.",
+          "Jeugdhulp stopt meestal bij 18 jaar. Verlenging tot maximaal 23 jaar kan alleen onder voorwaarden en gaat niet vanzelf. Bespreek op tijd met je begeleider, gemeente of verwijzer wat nodig blijft.",
       },
     ],
     sources: [
@@ -520,71 +518,65 @@ export const pages: Record<string, Page> = {
     heading: "Voor ouders en naasten: samen werken aan passende begeleiding",
     intro:
       "Zoekt u woon- of ambulante begeleiding voor een jongere van 12 tot 23 jaar? Hier leest u wat de jongere kan oefenen, hoe we doelen volgen en welke rol u en het netwerk kunnen hebben.",
-    bodyTitle: "Uw rol, contact en evaluaties",
+    bodyTitle: "De jongere centraal in wonen en begeleiding",
     paragraphs: [
-      "Wij begeleiden jongeren die ondersteuning nodig hebben bij wonen, structuur en het dagelijks leven. Wonen met begeleiding vindt plaats in De Linde in Babberich (6 kamers: 3 kamers op de begane grond en 3 studio’s op de eerste verdieping) of De Eik in het Arnhemse Statenkwartier (3 kamers in totaal, waaronder 1 zelfstandige studio met een eigen badkamer en toilet); ambulante begeleiding vindt bijvoorbeeld thuis of in de wijk plaats. Samen beoordelen we of de hulpvraag en de benodigde ondersteuning aansluiten op ons aanbod.",
-      "Gentle Teaching en presentie betekenen: vertrouwen opbouwen, aandachtig luisteren en aansluiten bij de jongere. Dat wordt concreet bij dagritme, omgaan met emoties, huishouden, koken, boodschappen, geld, school, werk en sociale contacten. De mentor of persoonlijk begeleider is het vaste aanspreekpunt. We werken met een persoonlijk begeleidingsplan en evalueren samen de doelen en passende steun. Bij de 24-uurswoonbegeleiding is er ’s nachts een slaapdienst; ambulante contact- en bereikbaarheidsafspraken worden apart besproken.",
-      "Ouders en naasten kennen een jongere op een andere manier dan een begeleider. Die kennis is waardevol bij doelen en evaluaties. We bespreken uw rol, contact en het delen van informatie met het betrokken netwerk. Wensen, leeftijd, gezag of wettelijke vertegenwoordiging, toestemming en privacy spelen daarbij mee. Betrokken zijn betekent niet automatisch toegang hebben tot alle gegevens.",
+      "Zorgkompas Groep begeleidt jongeren van 12 tot 23 jaar bij wonen, structuur en het dagelijks leven. Samen bespreken we welke ondersteuning en omgeving aansluiten.",
+      "Wonen met begeleiding vindt plaats op De Linde in Babberich of De Eik in Arnhem. Ambulante begeleiding kan thuis of in de eigen omgeving plaatsvinden.",
+      "Begeleiding kan gaan over dagritme, huishouden, koken, boodschappen, geld, school, werk, sociale contacten en persoonlijke ontwikkeling. Doelen worden samen besproken.",
+      "Uw kennis van de jongere kan helpen bij het begrijpen van de hulpvraag, het kiezen van doelen en het volgen van de ontwikkeling.",
+      "We bespreken wie het aanspreekpunt is, hoe contactmomenten verlopen en op welke manier u kunt meedenken bij doelen en evaluaties. De afspraken sluiten aan op de wensen en positie van de jongere.",
+      "We bespreken vooraf welke informatie nodig is en met wie die mag worden gedeeld. Leeftijd, gezag of wettelijke vertegenwoordiging, toestemming, wensen van de jongere en geldende privacyregels spelen daarbij mee.",
+      "We sluiten aan bij wat er op dat moment speelt. We maken geen grote beloftes, maar bespreken concreet wat kan helpen en wanneer we samen terugkijken.",
     ],
-    topicsTitle: "Wat wilt u weten over de begeleiding?",
+    topicsTitle: "Praktisch verder",
     topics: [
       {
-        title: "Passende begeleiding",
-        text: "Wonen met begeleiding of ondersteuning in de eigen omgeving: de hulpvraag bepaalt wat nodig is. Bekijk de verschillen en bespreek welke begeleiding en woonomgeving passen.",
+        title: "Wonen of begeleiding in de eigen omgeving",
+        text: "Wonen met begeleiding vindt plaats op De Linde in Babberich of De Eik in Arnhem. Ambulante begeleiding kan thuis of in de eigen omgeving plaatsvinden.",
         href: "/zorg-en-begeleiding",
         label: "Vergelijk de begeleiding",
       },
       {
-        title: "Woonlocaties: De Linde en De Eik",
-        text: "Bekijk de kamerindeling, begeleiding en woonomgeving van De Linde in Babberich en De Eik in Arnhem.",
-        href: "/locaties",
-        label: "Vergelijk onze woonlocaties",
-      },
-      {
-        title: "Kennismaken en aanmelden",
-        text: "U kunt eerst een vraag stellen. De contacthulp opent een mailconcept dat u zelf verstuurt. Bij een mogelijke kennismaking bespreken we vragen en verwachtingen; passendheid, beschikbaarheid en financiering moeten vóór een start duidelijk zijn. Een eerste gesprek is geen zorgtoezegging.",
-        href: "/aanmelden",
-        label: "Eerste contact en aanmelden",
-      },
-      {
-        title: "Begeleidingsplan en evaluaties",
-        text: "In het begeleidingsplan staan doelen en passende ondersteuning. Bespreek hoe u betrokken wordt, welke informatie gedeeld mag worden en wanneer de voortgang wordt geëvalueerd. Nieuwe afspraken sluiten aan op wat de jongere nodig heeft.",
-        href: "/werkwijze",
-        label: "Onze werkwijze",
-      },
-      {
-        title: "Een indruk van het dagelijks leven",
-        text: "Lees hoe persoonlijke doelen kunnen terugkomen in school of werk, praktische taken, contact en rust. Het dagverloop is een illustratie, geen voorgeschreven programma voor iedere jongere.",
+        title: "Dagelijks leven en doelen",
+        text: "Begeleiding kan gaan over dagritme, huishouden, koken, boodschappen, geld, school, werk, sociale contacten en persoonlijke ontwikkeling. Doelen worden samen besproken.",
         href: "/een-dag-bij-zorgkompas",
-        label: "Een dag bij Zorgkompas",
+        label: "Bekijk een voorbeeld van een dag",
       },
       {
-        title: "Het vaste aanspreekpunt en deskundigheid",
-        text: "De mentor of persoonlijk begeleider verbindt vragen, doelen en afspraken. Waar nodig denken SKJ-geregistreerde medewerkers en onze GZ-psycholoog met BIG-registratie mee.",
-        href: "/ons-team",
-        label: "Ons team en de begeleidingsrollen",
+        title: "Woonlocaties en aanspreekpunt",
+        text: "Een mentor of persoonlijk begeleider is het vaste aanspreekpunt. Waar nodig denken andere deskundigen mee. Welke rol u krijgt, bespreken we samen met de jongere.",
+        href: "/locaties",
+        label: "Bekijk De Linde en De Eik",
+      },
+      {
+        title: "Eerste contact en aanmelden",
+        text: "U kunt eerst een algemene vraag stellen. Een eerste gesprek is geen formele aanmelding en geen toezegging van zorg of een plek.",
+        href: "/aanmelden",
+        label: "Lees hoe aanmelden werkt",
+      },
+      {
+        title: "Bijna 18 of al volwassen",
+        text: "Bespreek tijdig welke ondersteuning nodig blijft en wie helpt om het vervolg voor te bereiden.",
+        href: "/18-jaar-en-dan",
+        label: "Lees over 18 jaar en dan?",
+      },
+      {
+        title: "Vragen of zorgen",
+        text: "Bespreek een vraag eerst met het afgesproken aanspreekpunt. Voor onafhankelijke informatie over rechten en klachten kunt u terecht bij JeugdStem.",
+        href: "/klachten",
+        label: "Bekijk vragen en klachten",
       },
     ],
     faq: [
       {
         question: "Welke vragen helpen bij een kennismaking?",
         answer:
-          "Vertel wat de jongere zelf wil, wat thuis en op school goed gaat en waar steun nodig is. Vraag naar dagelijkse begeleiding, oudercontact, privacy en huisafspraken. Deel alleen informatie voor de eerste verkenning; een dossier volgt via een afgesproken veilige route.",
+          "Een beeld van wat de jongere zelf wil, wat goed gaat en waar ondersteuning nodig is. Deel alleen informatie die nodig is voor de eerste verkenning; gevoelige gegevens volgen via een afgesproken veilige route.",
       },
       {
         question: "Hoe blijft u betrokken bij de begeleiding?",
         answer:
-          "We maken afspraken over het aanspreekpunt, contactmomenten en informatie die gedeeld mag worden. Leeftijd, gezag of wettelijke vertegenwoordiging, wensen, toestemming en wettelijke regels spelen mee. Ouders en naasten kunnen waardevolle informatie geven, maar hebben niet in iedere situatie automatisch toegang tot alle gegevens.",
-      },
-      {
-        question: "Wat moet worden geregeld vóór de jongere 18 wordt?",
-        answer:
-          "Bespreek tijdig welke ondersteuning nodig blijft en wie het vervolg helpt organiseren. Jeugdhulp stopt meestal bij 18 jaar; verlenging tot maximaal 23 jaar is alleen onder voorwaarden mogelijk en niet automatisch. De doelgroep van Zorgkompas is geen garantie op voortzetting of financiering. Op ‘18 jaar, en dan?’ staan de landelijke routes en praktische regelzaken, met officiële bronnen.",
-      },
-      {
-        question: "Wie kan onafhankelijk meedenken over de zorgroute?",
-        answer:
-          "Vraag de gemeente naar onafhankelijke cliëntondersteuning bij het voorbereiden van zorg en een toekomstplan. Voor vragen over rechten en klachten in jeugdhulp kunnen jongeren en ouders ook terecht bij JeugdStem.",
+          "We maken afspraken over het aanspreekpunt, contactmomenten en informatie die gedeeld mag worden. Uw rol en de wensen van de jongere staan daarbij centraal.",
       },
     ],
     sources: [

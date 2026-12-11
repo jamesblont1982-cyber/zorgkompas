@@ -17,7 +17,8 @@ import { InformationDocumentsContent } from "../components/site/InformationDocum
 import { ContactContent } from "../components/site/Contact";
 import { CareComparison } from "../components/site/Guidance";
 import { DayContent, TeamContent } from "../components/site/Experience";
-import { AdmissionRoute, JourneyLinks } from "../components/site/UserJourney";
+import { AdmissionRoute } from "../components/site/UserJourney";
+import { AudienceGuideContent } from "../components/site/AudienceGuide";
 import { ProfessionalsContent } from "../components/site/ProfessionalQuality";
 import "../components/site/Refinement.css";
 import { pageSchema } from "../content/page-schema";
@@ -232,8 +233,6 @@ function StandardContent({ page, path }: { page: Page; path: string }) {
   };
   return (
     <>
-      {path === "/voor-jongeren" && <JourneyLinks mode="youth" />}
-      {path === "/voor-ouders" && <JourneyLinks mode="formal" />}
       {path === "/aanmelden" && <AdmissionRoute />}
       {page.bodyTitle && (
         <div className="body-intro">
@@ -405,6 +404,10 @@ function Subpage({ page, path, knowledgeCategoryId }: { page: Page; path: string
             {page.faq && <Faq items={page.faq} formal />}
             <SourceLinks sources={page.sources} formal />
           </>
+        ) : path === "/voor-jongeren" ? (
+          <AudienceGuideContent mode="youth" />
+        ) : path === "/voor-ouders" ? (
+          <AudienceGuideContent mode="parents" />
         ) : path === "/een-dag-bij-zorgkompas" ? (
           <DayContent />
         ) : path === "/ons-team" ? (
@@ -427,6 +430,8 @@ function Subpage({ page, path, knowledgeCategoryId }: { page: Page; path: string
         "/toegankelijkheid",
         "/zoeken",
         "/kennisplein",
+        "/voor-jongeren",
+        "/voor-ouders",
         ...woonlocaties.map(item => item.href),
       ].includes(path) && <ContactBanner path={path} />}
     </main>

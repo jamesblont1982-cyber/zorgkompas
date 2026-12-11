@@ -66,14 +66,22 @@ describe("targeted publication preparation without publication", () => {
     const html = main("/voor-ouders");
     for (const text of [
       "12 tot 23 jaar",
-      "Kennismaken en aanmelden",
-      "Begeleidingsplan en evaluaties",
+      "De jongere centraal in wonen en begeleiding",
+      "Dagelijks leven en doelen",
       "gezag of wettelijke vertegenwoordiging",
-      "niet in iedere situatie automatisch toegang",
+      "Betrokkenheid betekent niet automatisch toegang tot alle gegevens",
     ])
       expect(html).toContain(text);
-    for (const href of ["/zorg-en-begeleiding", "/aanmelden", "/werkwijze"])
+    for (const href of [
+      "/zorg-en-begeleiding",
+      "/aanmelden",
+      "/werkwijze",
+      "/18-jaar-en-dan",
+      "/klachten",
+    ])
       expect(html).toContain(`href="${href}"`);
+    expect(html).toContain('class="zk-audience-contact"');
+    expect(html).not.toContain('class="contact-banner"');
   });
 
   it("renders the compact professional page with clear offer, collaboration and funding information", () => {

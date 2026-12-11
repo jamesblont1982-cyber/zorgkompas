@@ -55,6 +55,16 @@ describe("concise, provider-specific care copy", () => {
         expect(html).not.toContain('class="contact-banner"');
         continue;
       }
+      if (path === "/voor-jongeren" || path === "/voor-ouders") {
+        const html = main(path);
+        expect(html).toContain('class="zk-audience-contact"');
+        expect(html).toContain(
+          path === "/voor-ouders" ? "Stel uw vraag" : "Stel je vraag"
+        );
+        expect(html).toContain('href="/contact#contact-vraag"');
+        expect(html).not.toContain('class="contact-banner"');
+        continue;
+      }
       const banner = main(path).match(
         /<section class="contact-banner">([\s\S]*?)<\/section>/
       )![1];
@@ -66,7 +76,12 @@ describe("concise, provider-specific care copy", () => {
   });
 
   it("uses formal question links and source notes on parent and professional pages", () => {
-    for (const path of ["/voor-ouders", "/voor-verwijzers", "/aanmelden"]) {
+    const audience = main("/voor-ouders");
+    expect(audience).toContain('class="zk-audience-contact"');
+    expect(audience).toContain("Stel uw vraag");
+    expect(audience).not.toContain('class="faq-intro"');
+
+    for (const path of ["/voor-verwijzers", "/aanmelden"]) {
       const html = main(path);
       const intro = html.match(/<div class="faq-intro">([\s\S]*?)<\/div>/)![1];
       expect(intro).toContain("Stel uw vraag");
@@ -262,8 +277,7 @@ describe("concise, provider-specific care copy", () => {
 
   it("preserves independent youth rights and conditional 18-plus information", () => {
     for (const [path, limitation] of [
-      ["/voor-jongeren", "niet dat je hulp vanzelf doorgaat"],
-      ["/voor-ouders", "geen garantie op voortzetting of financiering"],
+      ["/voor-jongeren", "gaat niet vanzelf"],
       ["/aanmelden", "geen recht op jeugdhulp tot 23"],
     ]) {
       const item = pages[path].faq!.find(item => item.question.includes("18"))!;
@@ -281,6 +295,8 @@ describe("concise, provider-specific care copy", () => {
         )
       ).toBe(true);
     }
+    expect(main("/voor-ouders")).toContain("Bijna 18 of al volwassen");
+    expect(main("/voor-ouders")).toContain('href="/18-jaar-en-dan"');
     const transition = main("/18-jaar-en-dan");
     expect(transition).toContain(
       "alleen onder voorwaarden mogelijk tot maximaal 23 jaar"

@@ -154,13 +154,14 @@ describe("hulpwijzer en visuele aanmeldroute", () => {
     expect(route).toContain('href="/contact"');
   });
   it.each(["/voor-jongeren", "/voor-ouders"])(
-    "verwijst op %s naar hulpwijzer en bestaande aanmeldpagina",
+    "verwijst op %s via de nieuwe doelgroep-overview naar de bestaande aanmeldpagina",
     route => {
       const html = main(route);
-      expect(html.match(/class="zk-journey-links"/g)).toHaveLength(1);
-      expect(html).toContain('href="/#voor-wie"');
-      expect(html).toContain("Bekijk de aanmeldroute");
+      expect(html).toContain('class="zk-audience-overview"');
+      expect(html).toContain('href="#audience-contact"');
+      expect(html).toContain('href="/contact#contact-vraag"');
       expect(html).toContain('href="/aanmelden"');
+      expect(html).not.toContain('class="zk-journey-links"');
     }
   );
   it("houdt animatie beperkt en respecteert verminderde beweging", () => {

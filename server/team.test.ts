@@ -154,7 +154,9 @@ describe("bevestigde teampagina en registratiegrenzen", () => {
       const rendered = render(route);
       expect(rendered.status).toBe(200);
       const content = rendered.body.match(/<main[\s\S]*?<\/main>/)![0];
-      if (route !== "/locaties/de-linde" && route !== "/locaties/de-eik") {
+      if (
+        !["/voor-jongeren", "/voor-ouders", "/locaties/de-linde", "/locaties/de-eik"].includes(route)
+      ) {
         expect(content, route).toContain("GZ-psycholoog met BIG-registratie");
         expect(content, route).toContain("SKJ-geregistreerde medewerkers");
       }

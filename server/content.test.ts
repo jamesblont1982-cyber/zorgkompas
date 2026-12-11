@@ -34,11 +34,8 @@ describe("source-based care content", () => {
     )!;
     expect(faq.answer).toContain("stopt meestal bij 18 jaar");
     expect(faq.answer).toContain("onder voorwaarden");
-    expect(faq.answer).toContain("niet automatisch");
+    expect(faq.answer).toContain("gaat niet vanzelf");
     expect(faq.answer).toContain("maximaal 23 jaar");
-    expect(faq.answer).toContain(
-      "Onze doelgroep 12–23 betekent dus niet dat je hulp vanzelf doorgaat"
-    );
     expect(faq.answer).toContain("gemeente of verwijzer");
     expect(
       pages["/voor-jongeren"].sources!.some(source =>
