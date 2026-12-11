@@ -148,7 +148,7 @@ describe("knowledge page data contract", () => {
   });
 });
 
-describe("18+ content rendered without browser APIs or JavaScript interaction", () => {
+describe("18+ content rendered with safe local interaction", () => {
   const html = componentHtml(React.createElement(EighteenContent));
   const text = plainText(html);
 
@@ -165,7 +165,11 @@ describe("18+ content rendered without browser APIs or JavaScript interaction", 
         expect(text).toContain(paragraph);
       expect(text).toContain(section.nextStep);
     }
-    expect(html).not.toMatch(/<(form|input|textarea|select|button|h1|main)\b/);
+    expect(html).toContain('aria-label="Voortgang van de gesprekscheck"');
+    expect(html).toContain('aria-live="polite"');
+    expect(html).not.toMatch(/<(h1|main)\b/);
+    expect(html).not.toMatch(/<(form|input)[^>]+\s(?:action|method)=/i);
+    expect(html).not.toMatch(/\b(?:window|document)\./);
   });
 
   it("qualifies age limits, financing and continuation without guarantees or individual advice", () => {

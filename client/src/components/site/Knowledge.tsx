@@ -115,10 +115,30 @@ const nextActions = [
 ];
 
 export function EighteenContent() {
+  const [checkedAreas, setCheckedAreas] = useState<Set<string>>(() => new Set());
+  const [budget, setBudget] = useState({ income: "", fixed: "", other: "" });
   const sectionById = useMemo(
     () => new Map(eighteenSections.map(section => [section.id, section])),
     []
   );
+
+  const checkedAreaCount = checkedAreas.size;
+  const progressPercentage = Math.round((checkedAreaCount / lifeAreas.length) * 100);
+  const amount = (value: string) => Math.max(0, Number.parseFloat(value.replace(",", ".")) || 0);
+  const monthlyRemainder = amount(budget.income) - amount(budget.fixed) - amount(budget.other);
+  const formatEuro = (value: number) => `EUR ${value.toLocaleString("nl-NL", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+
+  const toggleArea = (areaId: string) => {
+    setCheckedAreas(previous => {
+      const next = new Set(previous);
+      if (next.has(areaId)) next.delete(areaId);
+      else next.add(areaId);
+      return next;
+    });
+  };
 
   const renderSection = (sectionId: string) => {
     const section = sectionById.get(sectionId);
@@ -254,6 +274,84 @@ export function EighteenContent() {
           })}
         </div>
       </nav>
+
+      <section className="zk-eighteen-tools" aria-labelledby="eighteen-tools-title">
+        <div className="zk-eighteen-tools-heading">
+          <span className="eyebrow">Interactief voorbereiden</span>
+          <h2 id="eighteen-tools-title">Maak het gesprek concreet</h2>
+          <p>Vink aan welke leefgebieden je al hebt bekeken en gebruik de maandplanner alleen als eerste schatting.</p>
+        </div>
+        <div className="zk-eighteen-tool-grid">
+          <section className="zk-eighteen-tool-card" aria-labelledby="eighteen-progress-title">
+            <div className="zk-eighteen-tool-card-heading">
+              <div>
+                <span className="zk-eighteen-tool-kicker">1 · Gesprekscheck</span>
+                <h3 id="eighteen-progress-title">Wat wil je meenemen?</h3>
+              </div>
+              <strong>{checkedAreaCount}/6</strong>
+            </div>
+            <div
+              className="zk-eighteen-progress"
+              role="progressbar"
+              aria-label="Voortgang van de gesprekscheck"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progressPercentage}
+            >
+              <span style={{ width: `${progressPercentage}%` }} />
+            </div>
+            <div className="zk-eighteen-area-checks" role="group" aria-label="Leefgebieden afvinken">
+              {lifeAreas.map(area => (
+                <button
+                  type="button"
+                  className={checkedAreas.has(area.id) ? "is-checked" : ""}
+                  aria-pressed={checkedAreas.has(area.id)}
+                  key={area.id}
+                  onClick={() => toggleArea(area.id)}
+                >
+                  <span aria-hidden="true">{checkedAreas.has(area.id) ? "✓" : ""}</span>
+                  {area.title}
+                </button>
+              ))}
+            </div>
+            <button type="button" className="zk-eighteen-tool-reset" onClick={() => setCheckedAreas(new Set())} disabled={checkedAreaCount === 0}>
+              Wis afvinklijst
+            </button>
+          </section>
+
+          <form className="zk-eighteen-tool-card" aria-labelledby="eighteen-budget-title" onSubmit={event => event.preventDefault()}>
+            <div className="zk-eighteen-tool-card-heading">
+              <div>
+                <span className="zk-eighteen-tool-kicker">2 · Rekenhulp</span>
+                <h3 id="eighteen-budget-title">Maandplanner in het kort</h3>
+              </div>
+            </div>
+            <p className="zk-eighteen-tool-intro">Schat wat er na je vaste en andere maanduitgaven overblijft. Dit is geen berekening van recht op zorg, toeslagen of uitkering.</p>
+            <div className="zk-eighteen-budget-fields">
+              <label>
+                <span>Wat komt er per maand binnen?</span>
+                <span className="zk-eighteen-number-input"><span aria-hidden="true">EUR</span><input type="number" min="0" step="0.01" inputMode="decimal" value={budget.income} onChange={event => setBudget({ ...budget, income: event.target.value })} placeholder="0,00" /></span>
+              </label>
+              <label>
+                <span>Vaste uitgaven per maand</span>
+                <span className="zk-eighteen-number-input"><span aria-hidden="true">EUR</span><input type="number" min="0" step="0.01" inputMode="decimal" value={budget.fixed} onChange={event => setBudget({ ...budget, fixed: event.target.value })} placeholder="0,00" /></span>
+              </label>
+              <label>
+                <span>Andere uitgaven per maand</span>
+                <span className="zk-eighteen-number-input"><span aria-hidden="true">EUR</span><input type="number" min="0" step="0.01" inputMode="decimal" value={budget.other} onChange={event => setBudget({ ...budget, other: event.target.value })} placeholder="0,00" /></span>
+              </label>
+            </div>
+            <output className={`zk-eighteen-budget-result${monthlyRemainder < 0 ? " is-negative" : ""}`} aria-live="polite">
+              <span>Geschatte ruimte na deze uitgaven</span>
+              <strong>{formatEuro(monthlyRemainder)}</strong>
+            </output>
+            <p className="zk-eighteen-tool-note">Deze bedragen blijven in je browser en worden niet opgeslagen of verstuurd. Deel geen BSN, wachtwoord of medische informatie.</p>
+            <button type="button" className="zk-eighteen-tool-reset" onClick={() => setBudget({ income: "", fixed: "", other: "" })} disabled={!budget.income && !budget.fixed && !budget.other}>
+              Wis bedragen
+            </button>
+          </form>
+        </div>
+      </section>
 
       <div className="zk-eighteen-sections">
         {lifeAreas.map(area => (
