@@ -29,11 +29,11 @@
   overflow-wrap: anywhere;
 }
 
-/* Responsive photo canvases retain the full original photo in the right-hand
-   image area. Contain prevents edge loss at intermediate screen widths. */
+/* One real source photo covers the complete hero, behind the same translucent
+   panel as the reference. No separate photo window or blurred filler. */
 .subpage .uniform-hero .eighteen-hero-image {
-  object-fit: contain;
-  object-position: center;
+  object-fit: cover;
+  object-position: var(--hero-image-focus, 64% 36%);
 }
 
 .hero-continuation {
@@ -77,6 +77,9 @@
   }
   .subpage .sub-hero.uniform-hero h1 {
     font-size: clamp(38px, 11vw, 50px);
+  }
+  .subpage .uniform-hero .eighteen-hero-image {
+    object-position: var(--hero-image-focus-mobile, 45% 36%);
   }
 }
 

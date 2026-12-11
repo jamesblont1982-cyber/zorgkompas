@@ -5,6 +5,8 @@ export type HeroImage = {
   width: number;
   height: number;
   alt: string;
+  focus?: string;
+  mobileFocus?: string;
 };
 
 const lindeRoom: HeroImage = {
@@ -36,6 +38,8 @@ const conversation: HeroImage = {
   mobileSrc: "/images/zorgkompas-home-hero-768.webp",
   width: 1600, height: 800,
   alt: "Een jongere en begeleider in gesprek in een warme woonkamer",
+  focus: "64% 32%",
+  mobileFocus: "55% 32%",
 };
 const parents: HeroImage = {
   src: "/images/parents/ouders-naasten-20261211-desktop.webp",
@@ -43,6 +47,8 @@ const parents: HeroImage = {
   mobileSrc: "/images/parents/ouders-naasten-20261211-mobile.webp",
   width: 1024, height: 576,
   alt: "Een jongere en twee vrouwen in gesprek in een warme, huiselijke woonkamer",
+  focus: "100% 0%",
+  mobileFocus: "100% 0%",
 };
 const arnhem: HeroImage = {
   src: "/omgeving/arnhem-jansplaats.webp",
@@ -82,10 +88,4 @@ export const heroImages: Record<string, HeroImage> = {
 for (let index = 1; index <= 8; index += 1) {
   heroImages[`/kennisplein/categorie-${index}`] =
     [kitchen, lindeOutside, bedroom, conversation, kitchen, lindeRoom, conversation, bedroom][index - 1];
-}
-
-export const heroSourceWidths = [360, 375, 390, 414, 430, 768, 800, 820, 1024, 1180, 1280, 1440, 1920];
-export function heroSource(image: HeroImage, width: number): string {
-  const name = image.src.split("/").pop()!.replace(/\.webp$/, "");
-  return `/images/hero-uniform/${name}-${width}.webp`;
 }

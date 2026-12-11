@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { render } from "../client/src/entry-server";
 import { pages } from "../client/src/content/site";
 import { heroImages } from "../client/src/content/hero-images";
@@ -32,8 +32,9 @@ describe("central reference-based subpage heroes", () => {
   });
   it("retains the approved parent photograph and exact copy, without changing page content", () => {
     const html = render("/voor-ouders").body;
-    expect(html).toContain("ouders-naasten-20261211-desktop-1920.webp");
-    expect(html).toContain("ouders-naasten-20261211-desktop-390.webp");
+    expect(html).toContain("ouders-naasten-20261211-desktop.webp");
+    expect(html).toContain("ouders-naasten-20261211-mobile.webp");
+    expect(html).not.toContain("hero-uniform/");
     expect(html).toContain("Ouders &amp; naasten: samen betrokken.");
     expect(html).toContain("Ook voor u zijn wij er. Met aandacht, open communicatie en samenwerking werken we samen aan de ontwikkeling van uw kind.");
     expect(html).toContain("Samen houden we zicht op wat de jongere nodig heeft");
@@ -55,5 +56,15 @@ describe("central reference-based subpage heroes", () => {
     expect(html).toContain("Zo werkt aanmelden");
     expect(heroImages["/locaties/de-linde"].src).toContain("de-linde/01-buitenaanzicht");
     expect(heroImages["/locaties/de-eik"].alt).toContain("geen locatiefoto van De Eik");
+  });
+  it("uses one complete cover photograph behind the translucent reference panel, not a right-side canvas", () => {
+    const css=readFileSync("client/src/components/site/SubpageHero.css","utf8");
+    expect(css).toContain("object-fit: cover");
+    expect(css).not.toContain("object-fit: contain");
+    for (const path of Object.keys(pages).filter(p=>p!=="/")) {
+      const html=render(path).body;
+      expect(html,path).not.toContain("hero-uniform/");
+      expect(html,path).toContain('class="eighteen-hero-image"');
+    }
   });
 });

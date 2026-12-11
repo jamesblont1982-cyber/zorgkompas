@@ -2,7 +2,7 @@ import React from "react";
 import { ChevronRight } from "lucide-react";
 import { Link } from "wouter";
 import type { Page } from "../../content/site";
-import { heroImages, heroSource, heroSourceWidths } from "../../content/hero-images";
+import { heroImages } from "../../content/hero-images";
 import { heroCopy } from "../../content/hero-copy";
 import "./SubpageHero.css";
 
@@ -44,15 +44,17 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
             </>
           ) : (
             <>
-              <picture className="uniform-hero-media">
-                {heroSourceWidths.map(width => (
-                  <source key={width} media={`(max-width: ${width}px)`} srcSet={heroSource(image, width)} />
-                ))}
+              <picture className="uniform-hero-media" style={{
+                "--hero-image-focus": image.focus || "64% 36%",
+                "--hero-image-focus-mobile": image.mobileFocus || "45% 36%",
+              } as React.CSSProperties}>
+                {image.mobileSrc && <source media="(max-width: 640px)" srcSet={image.mobileSrc} />}
+                {image.tabletSrc && <source media="(max-width: 1023px)" srcSet={image.tabletSrc} />}
                 <img
                   className="eighteen-hero-image"
-                  src={heroSource(image, 1920)}
-                  width={1920}
-                  height={300}
+                  src={image.src}
+                  width={image.width}
+                  height={image.height}
                   alt={image.alt}
                   fetchPriority="high"
                   decoding="async"
