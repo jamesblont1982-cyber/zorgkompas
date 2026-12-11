@@ -4,6 +4,8 @@ import { Link } from "wouter";
 import { downloads } from "../../content/downloads";
 import "./function-additions.css";
 
+const factsheet = downloads.find(document => document.id === "aanmeldfactsheet");
+
 export function DownloadLibrary() {
   return (
     <div className="zk-downloads">
@@ -73,6 +75,15 @@ export function FactsheetLink() {
           Onze begeleiding, woonlocaties en de aanmeldroute in één factsheet van
           twee A4-pagina’s.
         </p>
+        {factsheet && (
+          <a
+            className="button button-dark button-small"
+            href={factsheet.href}
+            download
+          >
+            Download PDF <Download size={16} aria-hidden="true" />
+          </a>
+        )}
         <Link href="/informatie-documenten#zorgkompas-documenten" className="text-link">
           Bekijk de factsheet & downloads{" "}
           <ArrowUpRight size={17} aria-hidden="true" />

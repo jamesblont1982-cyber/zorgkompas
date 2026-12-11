@@ -15,17 +15,28 @@ type OverviewItem = { readonly id: string; readonly label: string };
 function PageOverview({
   label,
   items,
+  variant,
 }: {
   label: string;
   items: readonly OverviewItem[];
+  variant?: "referrer";
 }) {
   return (
-    <nav className="zk-pq-overview" aria-label={label}>
+    <nav
+      className={`zk-pq-overview${variant ? ` zk-pq-overview--${variant}` : ""}`}
+      aria-label={label}
+    >
       <span>{label}</span>
       <ul>
         {items.map(item => (
-          <li key={item.id}>
-            <a href={`#${item.id}`}>{item.label}</a>
+          <li
+            key={item.id}
+            className={variant ? "zk-referrer-overview-item" : undefined}
+          >
+            <a href={`#${item.id}`}>
+              <span>{item.label}</span>
+              {variant && <ArrowUpRight size={16} aria-hidden="true" />}
+            </a>
           </li>
         ))}
       </ul>
@@ -100,6 +111,7 @@ export function ProfessionalsContent() {
       <PageOverview
         label={professional.overviewLabel}
         items={professional.overview}
+        variant="referrer"
       />
 
       <section className="zk-referrer-intro" aria-label="Kerninformatie voor verwijzers">

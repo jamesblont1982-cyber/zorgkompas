@@ -8,9 +8,9 @@ export const downloads = [
     sourceHref: "/downloads/zorgkompas-aanmeldfactsheet.odt",
     type: "PDF",
     language: "Nederlands",
-    version: "1.0",
-    date: "5 december 2026",
+    version: "1.1",
+    date: "11 december 2026",
     pages: 2,
-    bytes: 76138,
+    bytes: 196897,
   },
 ] as const;
