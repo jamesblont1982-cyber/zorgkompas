@@ -11,6 +11,6 @@ export const downloads = [
     version: "1.1",
     date: "11 december 2026",
     pages: 2,
-    bytes: 196897,
+    bytes: 197046,
   },
 ] as const;
