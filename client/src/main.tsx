@@ -31,6 +31,7 @@ void import(
     ? "./pages/EmployeePortal"
     : "./pages/Home"
 ).finally(() => {
+  document.getElementById("initial-loading")?.remove();
   if (root.hasChildNodes()) {
     hydrateRoot(root, application);
   } else {
