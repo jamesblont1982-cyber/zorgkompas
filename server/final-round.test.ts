@@ -98,7 +98,7 @@ describe("targeted publication preparation without publication", () => {
     expect(html).toContain("GZ-psycholoog met BIG-registratie");
     expect(html).toContain("KvK 95320938");
     expect(html).toContain("AGB 98108646");
-    expect(html).toContain("factsheet &amp; downloads");
+    expect(html).toContain("Bekijk PDF");
     expect(html).toContain("Bespreek een hulpvraag");
     expect(html).toContain("Informeer naar mogelijke plaatsing of crisisplaatsing");
     expect(html).toContain("Deel cliëntdossiers, BSN-nummers en medische gegevens niet");

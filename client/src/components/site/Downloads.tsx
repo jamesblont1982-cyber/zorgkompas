@@ -79,15 +79,13 @@ export function FactsheetLink() {
           <a
             className="button button-dark button-small"
             href={factsheet.href}
-            download
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Bekijk de Aanmeldfactsheet als PDF in een nieuw tabblad"
           >
-            Download PDF <Download size={16} aria-hidden="true" />
+            Bekijk PDF <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         )}
-        <Link href="/informatie-documenten#zorgkompas-documenten" className="text-link">
-          Bekijk de factsheet & downloads{" "}
-          <ArrowUpRight size={17} aria-hidden="true" />
-        </Link>
       </div>
     </aside>
   );
