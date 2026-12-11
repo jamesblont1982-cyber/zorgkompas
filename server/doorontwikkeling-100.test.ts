@@ -165,7 +165,13 @@ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
     expect(html).not.toContain("Tijdelijke voorbeeldfotografie");
     for (const image of gallery.images) {
       expect(image.alt).not.toMatch(/voorbeeldfoto|geen echte locatiefoto/i);
-      expect(image.src).toMatch(/\.webp$/);
+      if (["linde-woonkamer", "linde-keuken-eethoek"].includes(image.id)) {
+        expect(image.src).toMatch(/-20261211\.jpeg$/);
+        expect(image.mobileSrc).toMatch(/-20261211-mobile\.webp$/);
+        expect(image).toMatchObject({ width: 1448, height: 1086 });
+      } else {
+        expect(image.src).toMatch(/\.webp$/);
+      }
     }
   });
 

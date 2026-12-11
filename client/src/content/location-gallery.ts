@@ -114,8 +114,8 @@ const lindePhotos: LocationGalleryImage[] = [
   },
   {
     id: "linde-woonkamer",
-    src: "/images/locations/de-linde/02-woonkamer.webp",
-    mobileSrc: "/images/locations/de-linde/02-woonkamer-mobile.webp",
+    src: "/images/locations/de-linde/02-woonkamer-20261211.jpeg",
+    mobileSrc: "/images/locations/de-linde/02-woonkamer-20261211-mobile.webp",
     mobileWidth: 768,
     width: 1448,
     height: 1086,
@@ -128,8 +128,8 @@ const lindePhotos: LocationGalleryImage[] = [
   },
   {
     id: "linde-keuken-eethoek",
-    src: "/images/locations/de-linde/03-keuken-eethoek.webp",
-    mobileSrc: "/images/locations/de-linde/03-keuken-eethoek-mobile.webp",
+    src: "/images/locations/de-linde/03-keuken-eethoek-20261211.jpeg",
+    mobileSrc: "/images/locations/de-linde/03-keuken-eethoek-20261211-mobile.webp",
     mobileWidth: 768,
     width: 1448,
     height: 1086,
