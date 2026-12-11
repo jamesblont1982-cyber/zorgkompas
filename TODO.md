@@ -31,3 +31,7 @@
 - [x] Geen ongewenste horizontale pagina-overflow, afgesneden tekst, onleesbare tekst, te kleine primaire knoppen of overlappende onderdelen. Horizontaal scrollen uitsluitend binnen herkenbare kaart-, galerij- of tabellenreeksen.
 - [x] Schermmatrix uitgevoerd op mobiel 360, 375, 390, 414, 430 px; tablet 768, 820, 1024, 1180 px met staande en liggende controles; desktop 1280, 1440, 1920 px. Sliders, swipen, menu, accordions, knoppen, filters en lokale 18-plus rekenhulp daadwerkelijk getest.
 - [x] Alleen opdrachtgebonden wijzigingen gecommit en naar origin/main gepusht. Oudere ongerelateerde lokale wijzigingen behouden en niet meegenomen. Resultaat met bewijs en resterende beperkingen opgeleverd; publicatie is afzonderlijk van opslaan.
+
+## Drie vervangende De Linde-beelden — 11 december 2026
+
+- [x] Alleen de laatste drie foto’s van De Linde vervangen door de drie aangeleverde beelden, in de aangeleverde volgorde. Eerste drie foto’s, overige pagina’s, huisstijl en galerijbediening behouden; afbeeldingen zonder inhoudelijke bewerking geoptimaliseerd voor mobiel en desktop.
