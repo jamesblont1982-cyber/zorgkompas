@@ -1,0 +1,16 @@
+
+ RUN  v2.1.9 /home/ubuntu/zorgkompas
+
+ ✓ server/knowledge.test.ts (11 tests) 77ms
+ ✓ server/navigation.test.ts (14 tests) 190ms
+ ✓ server/navigation-search.test.ts (2 tests) 20ms
+ ✓ server/responsive-ui.test.ts (6 tests) 377ms
+ ✓ server/mobile-layout.test.ts (7 tests) 850ms
+   ✓ mobile-first refinements without losing care information > preserves image proportions and all five full quality logos above every footer 387ms
+ ✓ server/new-functions.test.ts (36 tests) 1859ms
+   ✓ nieuwe gratis websitefuncties > vindt de drie Linde-studio’s maar wijst zelfstandigheid en eigen sanitair uitsluitend aan De Eik toe 442ms
+
+ Test Files  6 passed (6)
+      Tests  76 passed (76)
+   Start at  10:50:54
+   Duration  3.72s (transform 1.74s, setup 0ms, collect 5.47s, tests 3.37s, environment 2ms, prepare 724ms)

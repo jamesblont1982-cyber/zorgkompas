@@ -1,0 +1,37 @@
+
+> zorgkompas@1.0.0 build /tmp/zorgkompas-responsive-candidate
+> vite build && esbuild client/src/entry-server.tsx --platform=node --packages=external --bundle --format=esm --jsx=automatic --external:react --external:react/* --external:react-dom --external:react-dom/* --outfile=dist/ssr.js && esbuild server/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist
+
+vite v7.3.7 building client environment for production...
+<script src="/api/platform/config.js"> in "/index.html" can't be bundled without type="module" attribute
+transforming...
+✓ 1758 modules transformed.
+rendering chunks...
+computing gzip size...
+../dist/public/api/platform/config.js                     0.09 kB
+../dist/public/index.html                                 6.15 kB │ gzip:   1.94 kB
+../dist/public/assets/AccessibilityTools-Cz-Czwhl.css     3.61 kB │ gzip:   1.17 kB
+../dist/public/assets/ZorgkompasAssistant-BVR9E0Qw.css   14.01 kB │ gzip:   3.18 kB
+../dist/public/assets/EmployeePortal-BhuVMWTc.css        33.42 kB │ gzip:   5.61 kB
+../dist/public/assets/Home-DBjA6nSb.css                 129.87 kB │ gzip:  21.68 kB
+../dist/public/assets/index-B8I0cGlR.css                184.17 kB │ gzip:  32.18 kB
+../dist/public/assets/file-text-DI9CYY16.js               0.54 kB │ gzip:   0.32 kB
+../dist/public/assets/users-round-DuJ2fmpp.js             1.27 kB │ gzip:   0.65 kB
+../dist/public/assets/DocumentPreview-CKlYvZkm.js         2.14 kB │ gzip:   0.63 kB
+../dist/public/assets/DocumentsLibrary-Dyo-lmH4.js        8.51 kB │ gzip:   2.42 kB
+../dist/public/assets/AccessibilityTools-DfIsFmub.js     13.51 kB │ gzip:   4.21 kB
+../dist/public/assets/site-search-CbxVwThI.js            23.98 kB │ gzip:   9.00 kB
+../dist/public/assets/EmployeePortal-B6Phqffz.js         70.99 kB │ gzip:  11.96 kB
+../dist/public/assets/ZorgkompasAssistant-_rV2Bvm3.js   191.75 kB │ gzip:  59.05 kB
+../dist/public/assets/Home-DtmlPVbG.js                  222.90 kB │ gzip:  47.93 kB
+../dist/public/assets/index-DIAtvvqu.js                 445.27 kB │ gzip: 131.51 kB
+✓ built in 5.42s
+
+  dist/ssr.js   915.5kb
+  dist/ssr.css  257.8kb
+
+⚡ Done in 25ms
+
+  dist/index.js  209.0kb
+
+⚡ Done in 8ms

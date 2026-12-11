@@ -1,0 +1,42 @@
+after: /24-uursbegeleiding (16 schermen)
+after: /zorg-en-begeleiding (16 schermen)
+after: / (16 schermen)
+after: /wonen-en-studios (16 schermen)
+after: /over-ons (16 schermen)
+after: /ambulante-begeleiding (16 schermen)
+after: /werkwijze (16 schermen)
+after: /voor-ouders (16 schermen)
+after: /voor-jongeren (16 schermen)
+after: /locaties (16 schermen)
+after: /aanmelden (16 schermen)
+after: /voor-verwijzers (16 schermen)
+after: /werken-bij (16 schermen)
+after: /locaties/de-eik (16 schermen)
+after: /locaties/de-linde (16 schermen)
+after: /contact (16 schermen)
+after: /privacy (16 schermen)
+after: /klachten (16 schermen)
+after: /toegankelijkheid (16 schermen)
+after: /kennisplein (16 schermen)
+after: /18-jaar-en-dan (16 schermen)
+after: /kennisplein/categorie-1 (16 schermen)
+after: /kennisplein/categorie-2 (16 schermen)
+after: /kennisplein/categorie-3 (16 schermen)
+after: /kennisplein/categorie-4 (16 schermen)
+after: /kennisplein/categorie-5 (16 schermen)
+after: /kennisplein/categorie-6 (16 schermen)
+after: /kennisplein/categorie-7 (16 schermen)
+after: /informatie-documenten (16 schermen)
+after: /kennisplein/categorie-8 (16 schermen)
+after: /zoeken (16 schermen)
+after: /een-dag-bij-zorgkompas (16 schermen)
+after: /ons-team (16 schermen)
+after: /medewerkers (16 schermen)
+{
+  "routes": 34,
+  "checks": 544,
+  "failed": [],
+  "pageOverflow": [],
+  "runtimeErrors": [],
+  "output": "/home/ubuntu/zorgkompas/audit/responsive/after.json"
+}

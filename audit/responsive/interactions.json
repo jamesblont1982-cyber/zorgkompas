@@ -1,0 +1,189 @@
+[
+  {
+    "name": "Railbediening /24-uursbegeleiding",
+    "passed": true,
+    "detail": {
+      "collections": 1,
+      "arrows": true,
+      "keyboard": true,
+      "tabletGrid": true
+    }
+  },
+  {
+    "name": "Railbediening /ambulante-begeleiding",
+    "passed": true,
+    "detail": {
+      "collections": 1,
+      "arrows": true,
+      "keyboard": true,
+      "tabletGrid": true
+    }
+  },
+  {
+    "name": "Railbediening /over-ons",
+    "passed": true,
+    "detail": {
+      "collections": 1,
+      "arrows": true,
+      "keyboard": true,
+      "tabletGrid": true
+    }
+  },
+  {
+    "name": "Railbediening /werkwijze",
+    "passed": true,
+    "detail": {
+      "collections": 1,
+      "arrows": true,
+      "keyboard": true,
+      "tabletGrid": true
+    }
+  },
+  {
+    "name": "Railbediening /voor-jongeren",
+    "passed": true,
+    "detail": {
+      "collections": 2,
+      "arrows": true,
+      "keyboard": true,
+      "tabletGrid": true
+    }
+  },
+  {
+    "name": "Railbediening /voor-ouders",
+    "passed": true,
+    "detail": {
+      "collections": 2,
+      "arrows": true,
+      "keyboard": true,
+      "tabletGrid": true
+    }
+  },
+  {
+    "name": "Railbediening /voor-verwijzers",
+    "passed": true,
+    "detail": {
+      "collections": 1,
+      "arrows": true,
+      "keyboard": true,
+      "tabletGrid": true
+    }
+  },
+  {
+    "name": "Railbediening /zorg-en-begeleiding",
+    "passed": true,
+    "detail": {
+      "collections": 1,
+      "arrows": true,
+      "keyboard": true,
+      "tabletGrid": true
+    }
+  },
+  {
+    "name": "Railbediening /locaties/de-linde",
+    "passed": true,
+    "detail": {
+      "collections": 1,
+      "arrows": true,
+      "keyboard": true,
+      "tabletGrid": true
+    }
+  },
+  {
+    "name": "Railbediening /locaties/de-eik",
+    "passed": true,
+    "detail": {
+      "collections": 1,
+      "arrows": true,
+      "keyboard": true,
+      "tabletGrid": true
+    }
+  },
+  {
+    "name": "Railbediening /18-jaar-en-dan",
+    "passed": true,
+    "detail": {
+      "collections": 1,
+      "arrows": true,
+      "keyboard": true,
+      "tabletGrid": true
+    }
+  },
+  {
+    "name": "Echte touch-swipe",
+    "passed": true,
+    "detail": "Native Chromium touch-swipe scrollt de kaarttrack"
+  },
+  {
+    "name": "Menu 360",
+    "passed": true,
+    "detail": {
+      "submenuEscape": true,
+      "menuEscape": true,
+      "routeClose": true,
+      "scrollHideReveal": true,
+      "width": 360
+    }
+  },
+  {
+    "name": "Menu 820",
+    "passed": true,
+    "detail": {
+      "submenuEscape": true,
+      "menuEscape": true,
+      "routeClose": true,
+      "scrollHideReveal": true,
+      "width": 820
+    }
+  },
+  {
+    "name": "Menu 1180",
+    "passed": true,
+    "detail": {
+      "submenuEscape": true,
+      "menuEscape": true,
+      "routeClose": true,
+      "scrollHideReveal": true,
+      "width": 1180
+    }
+  },
+  {
+    "name": "18-plus disclosures en diepe links",
+    "passed": true,
+    "detail": "Native toggles, hashklik, diepe link, resizebehoud en zichtbare vervolgstap"
+  },
+  {
+    "name": "18-plus lokale rekenhulp",
+    "passed": true,
+    "detail": "Afvinken/reset en positieve/negatieve maandplanner zonder verzending"
+  },
+  {
+    "name": "Kennisplein zoeken en filters",
+    "passed": true,
+    "detail": "Zoeken, wissen, themanavigatie en doelgroepfilter"
+  },
+  {
+    "name": "Fotogalerijen en fullscreen",
+    "passed": true,
+    "detail": "Touch/reduced-motion stil, fotoknoppen, fullscreen focus/Tab/Escape, terugfocus en inert-slides"
+  },
+  {
+    "name": "Expliciet galerij afspelen",
+    "passed": true,
+    "detail": "Autoplay op touch alleen na expliciete play-keuze"
+  },
+  {
+    "name": "Documenten, footer en FAQ",
+    "passed": true,
+    "detail": "Documentpijlen/toetsen, PDF HTTP/MIME, factsheet, footerdisclosure en FAQ"
+  },
+  {
+    "name": "Homepage kaarten en logo",
+    "passed": true,
+    "detail": {
+      "homepageArrows": true,
+      "bothLocationsSectionHeight": 718,
+      "logoReturnsTop": true
+    }
+  }
+]

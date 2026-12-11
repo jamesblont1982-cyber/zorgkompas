@@ -1,0 +1,15 @@
+after: /medewerkers (16 schermen)
+after: / (16 schermen)
+{
+  "routes": 34,
+  "recheckedRoutes": [
+    "/",
+    "/medewerkers"
+  ],
+  "checks": 544,
+  "failed": [],
+  "pageOverflow": [],
+  "runtimeErrors": [],
+  "smallControlFindings": [],
+  "output": "/home/ubuntu/zorgkompas/audit/responsive/after.json"
+}

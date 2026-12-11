@@ -1,0 +1,22 @@
+=== candidate-tests.log ===
+ ✓ server/knowledge.test.ts (11 tests) 78ms
+ ✓ server/navigation.test.ts (14 tests) 262ms
+ ✓ server/responsive-ui.test.ts (6 tests) 427ms
+ ✓ server/mobile-layout.test.ts (7 tests) 1001ms
+   ✓ mobile-first refinements without losing care information > preserves image proportions and all five full quality logos above every footer 463ms
+   ✓ nieuwe gratis websitefuncties > vindt de drie Linde-studio’s maar wijst zelfstandigheid en eigen sanitair uitsluitend aan De Eik toe 469ms
+ FAIL  server/new-functions.test.ts > nieuwe gratis websitefuncties > behoudt directe mailacties zonder fictieve ontvangst of agenda
+- Expected
+- De website verstuurt of registreert geen aanvraag.
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 72 passed (73)
+   Start at  10:47:19
+   Duration  4.06s (transform 1.82s, setup 0ms, collect 5.89s, tests 3.68s, environment 7ms, prepare 671ms)
+=== baseline-existing-test.log ===
+ FAIL  server/new-functions.test.ts > nieuwe gratis websitefuncties > behoudt directe mailacties zonder fictieve ontvangst of agenda
+- Expected
+- De website verstuurt of registreert geen aanvraag.
+ Test Files  1 failed (1)
+      Tests  1 failed | 34 skipped (35)
+   Start at  10:48:18
+   Duration  1.89s (transform 835ms, setup 0ms, collect 1.37s, tests 68ms, environment 1ms, prepare 99ms)

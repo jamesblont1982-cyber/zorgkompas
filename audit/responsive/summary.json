@@ -1,0 +1,20 @@
+{
+  "datum": "2026-12-11",
+  "baselineCommit": "75c0350fc02201ce58367c44375422359fea7d49",
+  "implementatieCommit": "5d1486d020b0b486503aec4626c6dd58bb554582",
+  "routes": 34,
+  "routeSchermcontroles": 544,
+  "matrixFouten": 0,
+  "interactietests": 22,
+  "interactietestsGeslaagd": 22,
+  "werkboomRegressietestsGeslaagd": 76,
+  "nieuweResponsiveRenderTestsGeslaagd": 6,
+  "isolatedCandidate": {
+    "typecheck": "passed",
+    "build": "passed",
+    "regressietestsGeslaagd": 72,
+    "bestaandeTestMismatch": 1,
+    "baselineMismatchOpnieuwBevestigd": true
+  },
+  "publicatieGestart": false
+}

@@ -1,0 +1,7 @@
+PASS Homepage kaarten en logo
+{
+  "cases": 22,
+  "passed": 22,
+  "failed": [],
+  "output": "/home/ubuntu/zorgkompas/audit/responsive/interactions.json"
+}
