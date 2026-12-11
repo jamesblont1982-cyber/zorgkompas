@@ -17,12 +17,16 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
   const reference = path === "/18-jaar-en-dan";
   const image = heroImages[path] || heroImages["/over-ons"];
   const copy = heroCopy[path] || heroCopy["/over-ons"];
+  const titleLength = (reference ? "18 jaar, en dan?" : copy.title).length;
+  const titleSize = titleLength > 24 ? "long" : titleLength > 18 ? "medium" : "short";
   return (
     <>
       <section
         className={`sub-hero eighteen-hero${reference ? "" : " uniform-hero"}`}
         aria-labelledby={reference ? "eighteen-hero-title" : "subpage-hero-title"}
         data-hero-page={path === "/voor-verwijzers" ? "referrers" : path === "/voor-jongeren" ? "youth" : undefined}
+        data-hero-title-length={titleSize}
+        data-hero-copy-length={!reference && copy.subtitle.length > 95 ? "long" : undefined}
       >
         <div className="container">
           {reference ? (

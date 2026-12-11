@@ -144,3 +144,46 @@
     font-size: 17px;
   }
 }
+
+/* Text-only phone refinements. The existing reference hero already wraps
+   naturally; retain its typography so even its content-sized 320px frame and
+   photograph remain unchanged. No frame, panel, image or tablet rules change. */
+@media (max-width: 640px) {
+  .subpage .sub-hero.eighteen-hero .eighteen-hero-panel h1 {
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+    white-space: normal;
+  }
+
+  .subpage .sub-hero.uniform-hero .eighteen-hero-panel h1 {
+    max-width: 100%;
+    font-size: clamp(28px, 7.6vw, 36px);
+    line-height: 1.14;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .subpage .sub-hero.uniform-hero[data-hero-title-length="medium"] .eighteen-hero-panel h1 {
+    font-size: clamp(26px, 7.2vw, 34px);
+  }
+
+  .subpage .sub-hero.uniform-hero[data-hero-title-length="long"] .eighteen-hero-panel h1 {
+    font-size: clamp(23px, 6.6vw, 30px);
+  }
+
+  .subpage .sub-hero.uniform-hero .eighteen-hero-lead {
+    max-width: 100%;
+    font-size: clamp(16px, 4.2vw, 17px);
+    line-height: 1.4;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+    text-wrap: pretty;
+  }
+
+  .subpage .sub-hero.uniform-hero[data-hero-copy-length="long"] .eighteen-hero-lead {
+    font-size: clamp(14.5px, 3.8vw, 16px);
+    line-height: 1.3;
+  }
+}
