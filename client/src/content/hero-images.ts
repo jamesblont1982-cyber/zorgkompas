@@ -59,6 +59,15 @@ const referrers: HeroImage = {
   focus: "75% 8%",
   mobileFocus: "88% 8%",
 };
+const youth: HeroImage = {
+  src: "/images/youth/jongeren-20261211-desktop.webp",
+  tabletSrc: "/images/youth/jongeren-20261211-tablet.webp",
+  mobileSrc: "/images/youth/jongeren-20261211-mobile.webp",
+  width: 1600, height: 901,
+  alt: "Een jongere met donker krullend haar en een donkere hoodie, ontspannen zittend in een moderne groene omgeving",
+  focus: "72% 10%",
+  mobileFocus: "49% 0%",
+};
 const arnhem: HeroImage = {
   src: "/omgeving/arnhem-jansplaats.webp",
   mobileSrc: "/omgeving/arnhem-jansplaats-hero-mobile.webp",
@@ -75,7 +84,7 @@ export const heroImages: Record<string, HeroImage> = {
   "/over-ons": lindeOutside,
   // No approved walking-path image is present: retain the existing source.
   "/werkwijze": conversation,
-  "/voor-jongeren": bedroom,
+  "/voor-jongeren": youth,
   "/voor-ouders": parents,
   "/voor-verwijzers": referrers,
   "/aanmelden": conversation,

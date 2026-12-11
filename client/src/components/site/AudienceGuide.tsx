@@ -264,7 +264,7 @@ function LinkCards({ links }: { links: GuideLink[] }) {
 export function AudienceGuideContent({ mode }: { mode: AudienceMode }) {
   const copy = guideCopy[mode];
   const isFormal = mode === "parents";
-  const welcomeImage = isFormal ? heroImages["/voor-ouders"] : undefined;
+  const welcomeImage = heroImages[isFormal ? "/voor-ouders" : "/voor-jongeren"];
 
   return (
     <div className={`zk-audience-guide zk-audience-guide--${mode}`}>
@@ -312,7 +312,7 @@ export function AudienceGuideContent({ mode }: { mode: AudienceMode }) {
             />
           )}
           <figcaption>
-            {isFormal ? "Samen in gesprek, met aandacht voor de jongere." : "Een huiselijke plek om te wonen, te oefenen en tot rust te komen."}
+            {isFormal ? "Samen in gesprek, met aandacht voor de jongere." : "Een ontspannen moment in een groene omgeving."}
           </figcaption>
         </figure>
       </section>

@@ -136,3 +136,11 @@
     font-size: 17px;
   }
 }
+
+/* Preserve the reference title, frame and panel. On narrow phones only,
+   use the existing referrer subtitle size so the full youth copy fits. */
+@media (max-width: 380px) {
+  .subpage .uniform-hero[data-hero-page="youth"] .eighteen-hero-lead {
+    font-size: 17px;
+  }
+}

@@ -6,7 +6,7 @@ export const heroCopy: Record<string, HeroCopy> = {
   "/wonen-en-studios": { title: "Een eigen plek", subtitle: "Een kamer of studio. Ruimte om te groeien." },
   "/over-ons": { title: "Over ons", subtitle: "Zorg met richting. Samen voor jongeren." },
   "/werkwijze": { title: "Samen groeien", subtitle: "Vertrouwen als basis. Kleine stappen vooruit." },
-  "/voor-jongeren": { title: "Voor jou", subtitle: "Jouw vragen. Jouw doelen. Wij denken mee." },
+  "/voor-jongeren": { title: "Jouw leven. Jouw keuzes. Jouw toekomst.", subtitle: "Een plek waar je jezelf kunt ontwikkelen, ontdekken en groeien." },
   "/voor-ouders": { title: "Samen betrokken", subtitle: "Ook voor u zijn wij er. Samen rond uw kind." },
   "/voor-verwijzers": { title: "Samen werken aan passende jeugdhulp.", subtitle: "Een betrouwbare partner voor verwijzers en gemeenten. Samen zetten we ons in voor passende, veilige en doelgerichte jeugdhulp." },
   "/aanmelden": { title: "Eerste contact", subtitle: "Vertel uw vraag. Samen kijken wat passend is." },

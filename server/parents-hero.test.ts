@@ -41,7 +41,7 @@ describe("central reference-based subpage heroes", () => {
     expect(html).toContain("contactmomenten");
     expect(html).toContain("toestemming");
   });
-  it("reuses the parent hero photograph for the second photo while keeping the youth photograph", () => {
+  it("reuses each audience hero photograph for its second photo", () => {
     const parents = render("/voor-ouders").body;
     const figure = parents.match(/<figure class="zk-audience-welcome-image">[\s\S]*?<\/figure>/)?.[0];
     expect(figure).toBeDefined();
@@ -52,8 +52,8 @@ describe("central reference-based subpage heroes", () => {
     expect(figure).toContain('aspect-ratio:16 / 9;height:auto');
     expect(figure).not.toContain("de-linde/02-woonkamer.webp");
     const youth = render("/voor-jongeren").body.match(/<figure class="zk-audience-welcome-image">[\s\S]*?<\/figure>/)?.[0];
-    expect(youth).toContain("de-linde/02-woonkamer.webp");
-    expect(youth).toContain("Een huiselijke plek om te wonen, te oefenen en tot rust te komen.");
+    expect(youth).toContain(heroImages["/voor-jongeren"].src);
+    expect(youth).toContain("Een ontspannen moment in een groene omgeving.");
   });
   it("maps every non-reference subpage to an existing local public asset", () => {
     for (const path of Object.keys(pages).filter(p=>p!=="/" && p!=="/18-jaar-en-dan")) {

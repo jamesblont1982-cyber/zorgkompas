@@ -22,7 +22,7 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
       <section
         className={`sub-hero eighteen-hero${reference ? "" : " uniform-hero"}`}
         aria-labelledby={reference ? "eighteen-hero-title" : "subpage-hero-title"}
-        data-hero-page={path === "/voor-verwijzers" ? "referrers" : undefined}
+        data-hero-page={path === "/voor-verwijzers" ? "referrers" : path === "/voor-jongeren" ? "youth" : undefined}
       >
         <div className="container">
           {reference ? (
