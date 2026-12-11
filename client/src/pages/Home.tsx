@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChevronRight, Compass } from "lucide-react";
+import { ArrowUpRight, Compass } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { robotsDirectives } from "@shared/indexing";
@@ -21,7 +21,7 @@ import { AdmissionRoute } from "../components/site/UserJourney";
 import { AudienceGuideContent } from "../components/site/AudienceGuide";
 import { ProfessionalsContent } from "../components/site/ProfessionalQuality";
 import { ResponsiveRail } from "../components/site/ResponsiveRail";
-import { ParentsHero } from "../components/site/ParentsHero";
+import { SubpageHero } from "../components/site/SubpageHero";
 import "../components/site/Refinement.css";
 import "../components/site/Responsive.css";
 import { pageSchema } from "../content/page-schema";
@@ -337,7 +337,6 @@ function Subpage({ page, path, knowledgeCategoryId }: { page: Page; path: string
   const isMissing = path === "/404";
   const isCare24 = path === "/24-uursbegeleiding";
   const isEighteen = path === "/18-jaar-en-dan";
-  const isParents = path === "/voor-ouders";
   const location = woonlocaties.find(item => item.href === path);
   return (
     <main
@@ -345,68 +344,20 @@ function Subpage({ page, path, knowledgeCategoryId }: { page: Page; path: string
       className={`subpage${path === "/werken-bij" ? " vacancies-page" : ""}${isCare24 ? " care24-page" : ""}${isEighteen ? " eighteen-page" : ""}${location ? ` location-page location-page-${location.id}` : ""}`}
       tabIndex={-1}
     >
-      <section className={`sub-hero${isEighteen ? " eighteen-hero" : ""}${isParents ? " parents-hero" : ""}`} aria-labelledby={isEighteen ? "eighteen-hero-title" : isParents ? "parents-hero-title" : undefined}>
-        <div className="container">
-          {isParents ? (
-            <ParentsHero page={page} />
-          ) : isEighteen ? (
-            <>
-              <img
-                className="eighteen-hero-image"
-                src="/images/eighteen-hero-girl.webp"
-                width={1600}
-                height={901}
-                alt="Jonge vrouw zit in een warme woonruimte bij een raam"
-                fetchPriority="high"
-                decoding="async"
-              />
-              <div className="eighteen-hero-panel">
-                <span className="eighteen-hero-kicker">VOORLICHTING · ZORGKOMPAS GROEP</span>
-                <h1 id="eighteen-hero-title">18 jaar, en dan?</h1>
-                <p className="eighteen-hero-lead">Jouw toekomst. Jouw keuzes. Wij denken met je mee.</p>
-                <div className="eighteen-hero-rule" aria-hidden="true" />
-                <p className="eighteen-hero-note">
-                  Voor jongeren, ouders en naasten. Een voorlichtingsbijeenkomst over de stap naar 18 jaar.
-                </p>
-              </div>
-            </>
-          ) : (
-            <>
-              <nav className="breadcrumbs" aria-label="Broodkruimelnavigatie">
-                <Link href="/">Home</Link>
-                <ChevronRight size={14} aria-hidden="true" />
-                {location && (
-                  <>
-                    <Link href="/locaties">Woonlocaties</Link>
-                    <ChevronRight size={14} aria-hidden="true" />
-                  </>
-                )}
-                <span aria-current="page">{page.eyebrow}</span>
-              </nav>
-              <div className="sub-hero-layout">
-                <div>
-                  <span className="eyebrow">{page.eyebrow}</span>
-                  <h1>{page.heading}</h1>
-                </div>
-                {isCare24 ? (
-                  <div className="care24-hero-summary">
-                    <p>{page.intro}</p>
-                    <div className="care24-hero-actions">
-                      <Link href="/contact" className="button button-teal">
-                        Bespreek of deze woonvorm past
-                        <ArrowUpRight size={18} aria-hidden="true" />
-                      </Link>
-                      <ActionLink href="/aanmelden">Zo werkt aanmelden</ActionLink>
-                    </div>
-                  </div>
-                ) : (
-                  page.intro && <p>{page.intro}</p>
-                )}
-              </div>
-            </>
-          )}
-        </div>
-      </section>
+      <SubpageHero
+        page={page}
+        path={path}
+        locationBreadcrumb={Boolean(location)}
+        actions={isCare24 ? (
+          <>
+            <Link href="/contact" className="button button-teal">
+              Bespreek of deze woonvorm past
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </Link>
+            <ActionLink href="/aanmelden">Zo werkt aanmelden</ActionLink>
+          </>
+        ) : undefined}
+      />
       <div className="container sub-content">
         {isMissing ? (
           <div className="missing-page">

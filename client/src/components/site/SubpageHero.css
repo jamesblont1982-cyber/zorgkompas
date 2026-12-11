@@ -1,0 +1,91 @@
+/* The original .eighteen-hero rules are the design source.
+   None of these scoped rules touch the reference page. */
+.subpage .sub-hero.uniform-hero,
+.subpage .uniform-hero > .container,
+.subpage .uniform-hero .eighteen-hero-panel {
+  height: 300px;
+  min-height: 300px;
+}
+
+.subpage .sub-hero.uniform-hero {
+  padding: 0;
+}
+
+.uniform-hero .uniform-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.subpage .sub-hero.uniform-hero h1 {
+  max-width: 620px;
+  margin: 0;
+  color: #17385f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 4vw, 54px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  overflow-wrap: anywhere;
+}
+
+/* Responsive photo canvases retain the full original photo in the right-hand
+   image area. Contain prevents edge loss at intermediate screen widths. */
+.subpage .uniform-hero .eighteen-hero-image {
+  object-fit: contain;
+  object-position: center;
+}
+
+.hero-continuation {
+  padding-top: 24px;
+}
+
+.hero-continuation .breadcrumbs {
+  margin: 0 0 20px;
+  color: var(--navy);
+}
+
+.hero-continuation h2 {
+  max-width: 38ch;
+  margin: 0 0 12px;
+  color: var(--navy);
+  font-size: clamp(24px, 2.3vw, 32px);
+  line-height: 1.2;
+}
+
+.hero-continuation > p {
+  max-width: 78ch;
+  margin: 0;
+  color: #385666;
+  line-height: 1.7;
+}
+
+.hero-continuation .uniform-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 20px;
+}
+
+@media (max-width: 800px) {
+  .subpage .sub-hero.uniform-hero,
+  .subpage .uniform-hero > .container,
+  .subpage .uniform-hero .eighteen-hero-panel {
+    height: 360px;
+    min-height: 360px;
+  }
+  .subpage .sub-hero.uniform-hero h1 {
+    font-size: clamp(38px, 11vw, 50px);
+  }
+}
+
+@media (max-width: 640px) {
+  .subpage .uniform-hero .eighteen-hero-panel {
+    width: 68%;
+    padding-inline: 18px;
+  }
+  .hero-continuation {
+    padding-top: 20px;
+  }
+}

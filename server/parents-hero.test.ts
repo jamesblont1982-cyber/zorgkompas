@@ -1,46 +1,59 @@
 import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
 import { render } from "../client/src/entry-server";
 import { pages } from "../client/src/content/site";
+import { heroImages } from "../client/src/content/hero-images";
+import { heroCopy } from "../client/src/content/hero-copy";
 
-const html = render("/voor-ouders").body;
-const hero = html.match(/<section class="sub-hero parents-hero"[\s\S]*?<\/section>/)?.[0] || "";
-
-describe("Ouders & naasten hero", () => {
-  it("renders the supplied heading and introduction exactly once in its labelled hero", () => {
-    expect(hero).toContain('aria-labelledby="parents-hero-title"');
-    expect(hero).toContain('id="parents-hero-title">Ouders &amp; naasten: samen betrokken.</h1>');
-    expect(hero).toContain(pages["/voor-ouders"].intro);
-    expect(hero.match(/<h1\b/g)).toHaveLength(1);
-    expect(hero).toContain('aria-label="Broodkruimelnavigatie"');
-  });
-
-  it("offers three 16:9 image variants without lazy loading the hero", () => {
-    expect(hero).toContain('media="(max-width: 600px)"');
-    expect(hero).toContain('media="(max-width: 1023px)"');
-    for (const variant of ["mobile", "tablet", "desktop"]) {
-      expect(hero).toContain(`/images/parents/ouders-naasten-20261211-${variant}.webp`);
+describe("central reference-based subpage heroes", () => {
+  it("uses the central reference layout and keeps all existing titles, introductions and breadcrumb links", () => {
+    for (const [path, page] of Object.entries(pages)) {
+      if (path === "/" || path === "/18-jaar-en-dan") continue;
+      const html = render(path).body;
+      expect(html, path).toContain('class="sub-hero eighteen-hero uniform-hero"');
+      expect(html, path).toContain('aria-labelledby="subpage-hero-title"');
+      expect(html, path).toContain('class="eighteen-hero-panel"');
+      expect(html, path).toContain('class="eighteen-hero-lead"');
+      expect(html, path).toContain(page.heading.replaceAll("&", "&amp;"));
+      expect(html, path).toContain(heroCopy[path].title.replaceAll("&", "&amp;"));
+      expect(html, path).toContain('class="container hero-continuation"');
+      expect(html, path).toContain('aria-label="Broodkruimelnavigatie"');
+      expect(html, path).toContain('fetchPriority="high"');
     }
-    expect(hero).toContain('width="1024" height="576"');
-    expect(hero).toContain('fetchPriority="high"');
-    expect(hero).not.toContain('loading="lazy"');
-    expect(hero).toContain('alt="Een jongere en twee vrouwen in gesprek in een warme, huiselijke woonkamer"');
   });
-
-  it("retains involvement, communication, privacy and contact information below the hero", () => {
-    const content = html.split('<div class="container sub-content">')[1];
-    expect(content).toContain("Samen houden we zicht op wat de jongere nodig heeft");
-    expect(content).toContain("De jongere centraal in wonen en begeleiding");
-    expect(content).toContain('href="/contact#contact-vraag"');
-    expect(content).toContain('href="/aanmelden"');
-    expect(content).toContain("toestemming");
-    expect(content).toContain("contactmomenten");
+  it("keeps the exact existing reference image, visible copy and reference-only classes", () => {
+    const html = render("/18-jaar-en-dan").body;
+    expect(html).toContain('class="sub-hero eighteen-hero"');
+    expect(html).not.toContain("uniform-hero");
+    expect(html).toContain('src="/images/eighteen-hero-girl.webp" width="1600" height="901"');
+    expect(html).toContain('id="eighteen-hero-title">18 jaar, en dan?</h1>');
+    expect(html).toContain("Jouw toekomst. Jouw keuzes. Wij denken met je mee.");
+    expect(html).toContain("Voor jongeren, ouders en naasten. Een voorlichtingsbijeenkomst over de stap naar 18 jaar.");
   });
-
-  it("does not introduce the parents hero or its image into other page bodies", () => {
-    for (const path of Object.keys(pages).filter(path => path !== "/voor-ouders")) {
-      const other = render(path).body;
-      expect(other).not.toContain("parents-hero");
-      expect(other).not.toContain("ouders-naasten-20261211");
+  it("retains the approved parent photograph and exact copy, without changing page content", () => {
+    const html = render("/voor-ouders").body;
+    expect(html).toContain("ouders-naasten-20261211-desktop-1920.webp");
+    expect(html).toContain("ouders-naasten-20261211-desktop-390.webp");
+    expect(html).toContain("Ouders &amp; naasten: samen betrokken.");
+    expect(html).toContain("Ook voor u zijn wij er. Met aandacht, open communicatie en samenwerking werken we samen aan de ontwikkeling van uw kind.");
+    expect(html).toContain("Samen houden we zicht op wat de jongere nodig heeft");
+    expect(html).toContain("contactmomenten");
+    expect(html).toContain("toestemming");
+  });
+  it("maps every non-reference subpage to an existing local public asset", () => {
+    for (const path of Object.keys(pages).filter(p=>p!=="/" && p!=="/18-jaar-en-dan")) {
+      const image=heroImages[path];
+      expect(image,path).toBeDefined();
+      for (const src of [image.src,image.mobileSrc,image.tabletSrc].filter(Boolean)) {
+        expect(existsSync(`client/public${src}`),String(src)).toBe(true);
+      }
     }
+  });
+  it("retains existing care24 actions and genuine location attribution", () => {
+    const html = render("/24-uursbegeleiding").body;
+    expect(html).toContain("Bespreek of deze woonvorm past");
+    expect(html).toContain("Zo werkt aanmelden");
+    expect(heroImages["/locaties/de-linde"].src).toContain("de-linde/01-buitenaanzicht");
+    expect(heroImages["/locaties/de-eik"].alt).toContain("geen locatiefoto van De Eik");
   });
 });
