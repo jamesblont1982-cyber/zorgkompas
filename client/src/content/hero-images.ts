@@ -48,6 +48,13 @@ const kitchen: HeroImage = {
   width: 1448, height: 1086,
   alt: "Gemeenschappelijke keuken en eethoek van De Linde",
 };
+const aboutUs: HeroImage = {
+  src: "/images/heroes/over-ons-20261212-clean.png",
+  width: 1920, height: 850,
+  alt: "Origineel Zorgkompas-logo aan de muur in een warme binnenruimte",
+  focus: "74% 50%",
+  mobileFocus: "78% 50%",
+};
 const careGuidance: HeroImage = {
   src: "/images/heroes/zorg-en-begeleiding-hero.png",
   width: 1671, height: 941,
@@ -116,9 +123,8 @@ export const heroImages: Record<string, HeroImage> = {
   "/24-uursbegeleiding": guidance24Hour,
   "/ambulante-begeleiding": ambulantGuidance,
   "/wonen-en-studios": roomsAndStudios,
-  "/over-ons": lindeOutside,
-  // No approved walking-path image is present: retain the existing source.
-  "/werkwijze": conversation,
+  "/over-ons": aboutUs,
+  "/werkwijze": aboutUs,
   "/voor-jongeren": youth,
   "/voor-ouders": parents,
   "/voor-verwijzers": referrers,
