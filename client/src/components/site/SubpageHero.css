@@ -36,6 +36,22 @@
   object-position: var(--hero-image-focus, 64% 36%);
 }
 
+/* The five supplied block photographs must remain fully visible on the right;
+   contain preserves their complete 16:9 composition instead of cropping it. */
+.subpage .uniform-hero[data-hero-page="blocks"] .uniform-hero-media {
+  left: 50%;
+  background: #eadfd2;
+}
+
+.subpage .uniform-hero[data-hero-page="blocks"] .eighteen-hero-panel {
+  width: min(50%, 680px);
+}
+
+.subpage .uniform-hero[data-hero-page="blocks"] .eighteen-hero-image {
+  object-fit: contain;
+  object-position: center center;
+}
+
 /* Hover feedback only: text and imagery are visible immediately. The overlay
    sits behind content inside the existing panel stacking context. */
 .uniform-hero .eighteen-hero-panel::before {
@@ -110,6 +126,15 @@
   .subpage .uniform-hero .eighteen-hero-image {
     object-position: var(--hero-image-focus-mobile, 45% 36%);
   }
+
+  .subpage .uniform-hero[data-hero-page="blocks"] .uniform-hero-media {
+    left: 50%;
+  }
+
+  .subpage .uniform-hero[data-hero-page="blocks"] .eighteen-hero-panel {
+    width: 50%;
+    padding-inline: 16px;
+  }
 }
 
 @media (max-width: 640px) {
@@ -120,12 +145,6 @@
   .hero-continuation {
     padding-top: 20px;
   }
-}
-
-/* The supplied referrer copy is longer than the compact reference copy.
-   Keep the reference frame/panel; adjust text only on small screens. */
-.uniform-hero[data-hero-page="referrers"] .eighteen-hero-rule {
-  flex-shrink: 0;
 }
 
 @media (max-width: 640px) {

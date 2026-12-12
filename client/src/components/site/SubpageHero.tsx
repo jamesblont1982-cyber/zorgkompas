@@ -13,10 +13,24 @@ type Props = {
   actions?: React.ReactNode;
 };
 
+function HeroTitle({ id, title }: { id: string; title: string }) {
+  const [firstWord, ...remainingWords] = title.split(" ");
+  return (
+    <h1 id={id}>
+      <span className="headline-first-word">
+        <span className="headline-initial">{firstWord.charAt(0)}</span>
+        {firstWord.slice(1)}
+      </span>
+      {remainingWords.length > 0 ? ` ${remainingWords.join(" ")}` : null}
+    </h1>
+  );
+}
+
 export function SubpageHero({ page, path, locationBreadcrumb = false, actions }: Props) {
   const reference = path === "/18-jaar-en-dan";
   const image = heroImages[path] || heroImages["/over-ons"];
   const copy = heroCopy[path] || heroCopy["/over-ons"];
+  const blockHero = ["/over-ons", "/ons-team", "/kennisplein", "/werken-bij", "/klachten"].includes(path);
   const titleLength = (reference ? "18 jaar, en dan?" : copy.title).length;
   const titleSize = titleLength > 24 ? "long" : titleLength > 18 ? "medium" : "short";
   return (
@@ -24,7 +38,7 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
       <section
         className={`sub-hero eighteen-hero${reference ? "" : " uniform-hero"}`}
         aria-labelledby={reference ? "eighteen-hero-title" : "subpage-hero-title"}
-        data-hero-page={path === "/voor-verwijzers" ? "referrers" : path === "/voor-jongeren" ? "youth" : undefined}
+        data-hero-page={blockHero ? "blocks" : path === "/voor-verwijzers" ? "referrers" : path === "/voor-jongeren" ? "youth" : undefined}
         data-hero-title-length={titleSize}
         data-hero-copy-length={!reference && copy.subtitle.length > 95 ? "long" : undefined}
       >
@@ -42,9 +56,8 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
               />
               <div className="eighteen-hero-panel">
                 <span className="eighteen-hero-kicker">VOORLICHTING · ZORGKOMPAS GROEP</span>
-                <h1 id="eighteen-hero-title">18 jaar, en dan?</h1>
+                <HeroTitle id="eighteen-hero-title" title="18 jaar, en dan?" />
                 <p className="eighteen-hero-lead">Jouw toekomst. Jouw keuzes. Wij denken met je mee.</p>
-                <div className="eighteen-hero-rule" aria-hidden="true" />
                 <p className="eighteen-hero-note">
                   Voor jongeren, ouders en naasten. Een voorlichtingsbijeenkomst over de stap naar 18 jaar.
                 </p>
@@ -70,9 +83,8 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
               </picture>
               <div className="eighteen-hero-panel">
                 <span className="eighteen-hero-kicker">VOORLICHTING · ZORGKOMPAS GROEP</span>
-                <h1 id="subpage-hero-title">{copy.title}</h1>
+                <HeroTitle id="subpage-hero-title" title={copy.title} />
                 <p className="eighteen-hero-lead">{copy.subtitle}</p>
-                <div className="eighteen-hero-rule" aria-hidden="true" />
               </div>
             </>
           )}
