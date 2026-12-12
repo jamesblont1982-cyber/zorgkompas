@@ -55,6 +55,41 @@ const aboutUs: HeroImage = {
   focus: "74% 50%",
   mobileFocus: "78% 50%",
 };
+const newAboutUs: HeroImage = {
+  src: "/images/heroes/over-zorgkompas-20261213.png",
+  width: 1672, height: 941,
+  alt: "Zorgkompas-logo op een houten blok in een warme binnenruimte",
+  focus: "76% 52%",
+  mobileFocus: "80% 52%",
+};
+const team: HeroImage = {
+  src: "/images/heroes/ons-team-20261213.jpeg",
+  width: 1600, height: 900,
+  alt: "Houten blokken met een persoonssymbool in een warme binnenruimte",
+  focus: "76% 52%",
+  mobileFocus: "80% 52%",
+};
+const newVacancies: HeroImage = {
+  src: "/images/heroes/vacatures-20261213.jpeg",
+  width: 1600, height: 900,
+  alt: "Houten blok met afstudeerhoed bovenop boeken",
+  focus: "76% 52%",
+  mobileFocus: "80% 52%",
+};
+const newComplaints: HeroImage = {
+  src: "/images/heroes/klachten-20261213.jpeg",
+  width: 1600, height: 900,
+  alt: "Houten blokken met communicatie- en handdruksymbolen",
+  focus: "76% 52%",
+  mobileFocus: "80% 52%",
+};
+const newKnowledge: HeroImage = {
+  src: "/images/heroes/kennisplein-20261213.jpeg",
+  width: 1600, height: 900,
+  alt: "Houten blokken met een communicatiesymbool in een warme binnenruimte",
+  focus: "76% 52%",
+  mobileFocus: "80% 52%",
+};
 const careGuidance: HeroImage = {
   src: "/images/heroes/zorg-en-begeleiding-hero.png",
   width: 1671, height: 941,
@@ -123,7 +158,7 @@ export const heroImages: Record<string, HeroImage> = {
   "/24-uursbegeleiding": guidance24Hour,
   "/ambulante-begeleiding": ambulantGuidance,
   "/wonen-en-studios": roomsAndStudios,
-  "/over-ons": aboutUs,
+  "/over-ons": newAboutUs,
   "/werkwijze": aboutUs,
   "/voor-jongeren": youth,
   "/voor-ouders": parents,
@@ -133,16 +168,16 @@ export const heroImages: Record<string, HeroImage> = {
   "/locaties/de-linde": lindeOutside,
   // No genuine De Eik photographs are present in this project snapshot.
   "/locaties/de-eik": arnhem,
-  "/werken-bij": conversation,
+  "/werken-bij": newVacancies,
   "/contact": conversation,
   "/privacy": lindeRoom,
-  "/klachten": conversation,
+  "/klachten": newComplaints,
   "/toegankelijkheid": lindeRoom,
-  "/kennisplein": bedroom,
+  "/kennisplein": newKnowledge,
   "/informatie-documenten": lindeRoom,
   "/zoeken": bedroom,
   "/een-dag-bij-zorgkompas": dayAtCare,
-  "/ons-team": conversation,
+  "/ons-team": team,
   "/404": lindeOutside,
 };
 for (let index = 1; index <= 8; index += 1) {
