@@ -59,36 +59,36 @@ const newAboutUs: HeroImage = {
   src: "/images/heroes/over-zorgkompas-20261213.png",
   width: 1672, height: 941,
   alt: "Zorgkompas-logo op een houten blok in een warme binnenruimte",
-  focus: "76% 52%",
-  mobileFocus: "80% 52%",
+  focus: "100% 52%",
+  mobileFocus: "100% 52%",
 };
 const team: HeroImage = {
   src: "/images/heroes/ons-team-20261213.jpeg",
   width: 1600, height: 900,
   alt: "Houten blokken met een persoonssymbool in een warme binnenruimte",
-  focus: "76% 52%",
-  mobileFocus: "80% 52%",
+  focus: "100% 52%",
+  mobileFocus: "100% 52%",
 };
 const newVacancies: HeroImage = {
   src: "/images/heroes/vacatures-20261213.jpeg",
   width: 1600, height: 900,
   alt: "Houten blok met afstudeerhoed bovenop boeken",
-  focus: "76% 52%",
-  mobileFocus: "80% 52%",
+  focus: "100% 52%",
+  mobileFocus: "100% 52%",
 };
 const newComplaints: HeroImage = {
   src: "/images/heroes/klachten-20261213.jpeg",
   width: 1600, height: 900,
   alt: "Houten blokken met communicatie- en handdruksymbolen",
-  focus: "76% 52%",
-  mobileFocus: "80% 52%",
+  focus: "100% 52%",
+  mobileFocus: "100% 52%",
 };
 const newKnowledge: HeroImage = {
   src: "/images/heroes/kennisplein-20261213.jpeg",
   width: 1600, height: 900,
   alt: "Houten blokken met een communicatiesymbool in een warme binnenruimte",
-  focus: "76% 52%",
-  mobileFocus: "80% 52%",
+  focus: "100% 52%",
+  mobileFocus: "100% 52%",
 };
 const careGuidance: HeroImage = {
   src: "/images/heroes/zorg-en-begeleiding-hero.png",
