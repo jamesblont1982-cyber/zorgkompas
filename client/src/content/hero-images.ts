@@ -15,6 +15,27 @@ const lindeRoom: HeroImage = {
   width: 1672, height: 941,
   alt: "Zitruimte van De Linde met bank, televisie en salontafel",
 };
+const guidance24Hour: HeroImage = {
+  src: "/images/heroes/24-uursbegeleiding-hero.png",
+  width: 1717, height: 916,
+  alt: "Warme woonkamer met bank, televisie, salontafel en grote ramen",
+  focus: "58% 52%",
+  mobileFocus: "55% 48%",
+};
+const ambulantGuidance: HeroImage = {
+  src: "/images/heroes/ambulante-begeleiding-hero.png",
+  width: 1672, height: 941,
+  alt: "Jongere en begeleider in gesprek buiten bij een woonwijk",
+  focus: "42% 42%",
+  mobileFocus: "40% 40%",
+};
+const roomsAndStudios: HeroImage = {
+  src: "/images/heroes/kamers-studios-hero.png",
+  width: 1672, height: 941,
+  alt: "Slaapkamer met bed, kledingkast, dakraam en warme verlichting",
+  focus: "55% 52%",
+  mobileFocus: "58% 50%",
+};
 const bedroom: HeroImage = {
   src: "/images/locations/de-linde/04-slaapkamer-20261211.webp",
   mobileSrc: "/images/locations/de-linde/04-slaapkamer-20261211-mobile.webp",
@@ -78,9 +99,9 @@ const arnhem: HeroImage = {
 /** Only route content varies; all layout settings belong to SubpageHero. */
 export const heroImages: Record<string, HeroImage> = {
   "/zorg-en-begeleiding": kitchen,
-  "/24-uursbegeleiding": kitchen,
-  "/ambulante-begeleiding": conversation,
-  "/wonen-en-studios": lindeRoom,
+  "/24-uursbegeleiding": guidance24Hour,
+  "/ambulante-begeleiding": ambulantGuidance,
+  "/wonen-en-studios": roomsAndStudios,
   "/over-ons": lindeOutside,
   // No approved walking-path image is present: retain the existing source.
   "/werkwijze": conversation,

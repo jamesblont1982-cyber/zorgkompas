@@ -27,7 +27,7 @@ export const navigation: NavigationItem[] = [
     label: "Zorgaanbod",
     href: "/zorg-en-begeleiding",
     children: [
-      { label: "Alle begeleiding", href: "/zorg-en-begeleiding" },
+      { label: "Wonen & begeleiding", href: "/zorg-en-begeleiding" },
       { label: "24-uursbegeleiding", href: "/24-uursbegeleiding" },
       { label: "Ambulante begeleiding", href: "/ambulante-begeleiding" },
       { label: "Kamers & studio", href: "/wonen-en-studios" },
