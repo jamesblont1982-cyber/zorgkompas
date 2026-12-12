@@ -48,6 +48,13 @@ const kitchen: HeroImage = {
   width: 1448, height: 1086,
   alt: "Gemeenschappelijke keuken en eethoek van De Linde",
 };
+const careGuidance: HeroImage = {
+  src: "/images/heroes/zorg-en-begeleiding-hero.png",
+  width: 1671, height: 941,
+  alt: "Vrouwelijke begeleider in gesprek met een jongen in een lichte woonkamer",
+  focus: "56% 46%",
+  mobileFocus: "58% 42%",
+};
 const lindeOutside: HeroImage = {
   src: "/images/locations/de-linde/01-buitenaanzicht.webp",
   mobileSrc: "/images/locations/de-linde/01-buitenaanzicht-mobile.webp",
@@ -61,6 +68,13 @@ const conversation: HeroImage = {
   alt: "Een jongere en begeleider in gesprek in een warme woonkamer",
   focus: "64% 32%",
   mobileFocus: "55% 32%",
+};
+const dayAtCare: HeroImage = {
+  src: "/images/heroes/een-dag-bij-zorgkompas-hero-no-table.png",
+  width: 1312, height: 738,
+  alt: "Drie jongeren voetballen voor een woonlocatie van Zorgkompas",
+  focus: "72% 58%",
+  mobileFocus: "78% 58%",
 };
 const parents: HeroImage = {
   src: "/images/parents/ouders-naasten-20261211-desktop.webp",
@@ -98,7 +112,7 @@ const arnhem: HeroImage = {
 
 /** Only route content varies; all layout settings belong to SubpageHero. */
 export const heroImages: Record<string, HeroImage> = {
-  "/zorg-en-begeleiding": kitchen,
+  "/zorg-en-begeleiding": careGuidance,
   "/24-uursbegeleiding": guidance24Hour,
   "/ambulante-begeleiding": ambulantGuidance,
   "/wonen-en-studios": roomsAndStudios,
@@ -121,7 +135,7 @@ export const heroImages: Record<string, HeroImage> = {
   "/kennisplein": bedroom,
   "/informatie-documenten": lindeRoom,
   "/zoeken": bedroom,
-  "/een-dag-bij-zorgkompas": kitchen,
+  "/een-dag-bij-zorgkompas": dayAtCare,
   "/ons-team": conversation,
   "/404": lindeOutside,
 };
