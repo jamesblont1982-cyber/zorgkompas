@@ -52,6 +52,23 @@
   object-position: center center;
 }
 
+/* Contact and Aanmelden use the same calm slide-style entrance as the
+   reference hero, without introducing a second, unrelated photograph. */
+.subpage .uniform-hero[data-hero-page="contact-flow"] .uniform-hero-media {
+  animation: contact-flow-hero-in 480ms ease both;
+}
+
+@keyframes contact-flow-hero-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 /* Hover feedback only: text and imagery are visible immediately. The overlay
    sits behind content inside the existing panel stacking context. */
 .uniform-hero .eighteen-hero-panel::before {
@@ -78,6 +95,10 @@
 @media (prefers-reduced-motion: reduce) {
   .uniform-hero .eighteen-hero-panel::before {
     transition: none;
+  }
+
+  .subpage .uniform-hero[data-hero-page="contact-flow"] .uniform-hero-media {
+    animation: none;
   }
 }
 

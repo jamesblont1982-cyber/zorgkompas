@@ -31,6 +31,7 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
   const image = heroImages[path] || heroImages["/over-ons"];
   const copy = heroCopy[path] || heroCopy["/over-ons"];
   const blockHero = ["/over-ons", "/ons-team", "/kennisplein", "/werken-bij", "/klachten"].includes(path);
+  const contactFlowHero = path === "/contact" || path === "/aanmelden";
   const titleLength = (reference ? "18 jaar, en dan?" : copy.title).length;
   const titleSize = titleLength > 24 ? "long" : titleLength > 18 ? "medium" : "short";
   return (
@@ -38,7 +39,7 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
       <section
         className={`sub-hero eighteen-hero${reference ? "" : " uniform-hero"}`}
         aria-labelledby={reference ? "eighteen-hero-title" : "subpage-hero-title"}
-        data-hero-page={blockHero ? "blocks" : path === "/voor-verwijzers" ? "referrers" : path === "/voor-jongeren" ? "youth" : undefined}
+        data-hero-page={blockHero ? "blocks" : contactFlowHero ? "contact-flow" : path === "/voor-verwijzers" ? "referrers" : path === "/voor-jongeren" ? "youth" : undefined}
         data-hero-title-length={titleSize}
         data-hero-copy-length={!reference && copy.subtitle.length > 95 ? "long" : undefined}
       >
@@ -65,7 +66,7 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
             </>
           ) : (
             <>
-              <picture className="uniform-hero-media" style={{
+              <picture key={contactFlowHero ? path : undefined} className="uniform-hero-media" style={{
                 "--hero-image-focus": image.focus || "64% 36%",
                 "--hero-image-focus-mobile": image.mobileFocus || "45% 36%",
               } as React.CSSProperties}>

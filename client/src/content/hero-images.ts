@@ -103,6 +103,20 @@ const lindeOutside: HeroImage = {
   width: 1672, height: 941,
   alt: "Buitenaanzicht van woonlocatie De Linde in Babberich",
 };
+const contactHero: HeroImage = {
+  src: "/images/heroes/contact-20261213.jpeg",
+  width: 1600, height: 900,
+  alt: "Houten blokken met communicatie-, telefoon- en e-mailsymbolen in een warme ruimte",
+  focus: "74% 50%",
+  mobileFocus: "78% 50%",
+};
+const applicationHero: HeroImage = {
+  src: "/images/heroes/aanmelden-20261213.jpeg",
+  width: 1600, height: 900,
+  alt: "Houten blokken met checklist-, persoons- en documentsymbolen in een warme ruimte",
+  focus: "74% 50%",
+  mobileFocus: "78% 50%",
+};
 const conversation: HeroImage = {
   src: "/images/zorgkompas-home-hero-1600.webp",
   mobileSrc: "/images/zorgkompas-home-hero-768.webp",
@@ -163,13 +177,13 @@ export const heroImages: Record<string, HeroImage> = {
   "/voor-jongeren": youth,
   "/voor-ouders": parents,
   "/voor-verwijzers": referrers,
-  "/aanmelden": conversation,
+  "/aanmelden": applicationHero,
   "/locaties": lindeOutside,
   "/locaties/de-linde": lindeOutside,
   // No genuine De Eik photographs are present in this project snapshot.
   "/locaties/de-eik": arnhem,
   "/werken-bij": newVacancies,
-  "/contact": conversation,
+  "/contact": contactHero,
   "/privacy": lindeRoom,
   "/klachten": newComplaints,
   "/toegankelijkheid": lindeRoom,
