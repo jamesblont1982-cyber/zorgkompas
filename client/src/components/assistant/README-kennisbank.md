@@ -1,21 +1,31 @@
-# Gecontroleerde kennisbank – Zorgkompas AI-assistent
+# Zorgkompas Assistent: lokale wegwijzer en vrijwillige AI
 
-Deze map bevat de **100% gratis, gecontroleerde kennisbank** van de digitale assistent van Zorgkompas Groep.
+De assistent heeft twee onderscheiden varianten. De lokale wegwijzer gebruikt de bestaande gecontroleerde kennisbank zonder externe AI-aanroepen. De vrijwillige AI-variant begrijpt vragen en vervolgvragen met geselecteerde publieke websitebronnen. De bezoeker kiest bewust voor AI-verwerking; lokaal blijven is een volwaardig alternatief.
 
-## Bestanden (Fase 2)
-- `knowledgeTypes.ts`: datastructuur voor kennisbank-items, veiligheidsgrenzen en bronregistratie.
-- `knowledgeBase.ts`: de Zorgkompas-specifieke gecontroleerde onderwerpen in 4 talen (`nl`, `en`, `ar`, `tr`) plus het volledige bronregister (`verifiedSourceInventory`) over alle officiële websitepagina's en de officiële `Aanmeldfactsheet` (PDF, versie 1.0, 5 december 2026). De Zorgkompas-items blijven vóór de algemene laag staan, zodat directe vragen over Zorgkompas voorrang houden.
-- `generalYouthCareKnowledge.ts`: **7 aparte algemene onderwerpen** over jeugdhulp en zorg (basisvormen, toegang/verwijzing, 18 jaar, privacy/dossier, crisis/veiligheid, zorgbegrippen en klachten/inspraak). Elk item bevat vier talen, een controledatum, officiële externe bronlinks en expliciete grenzen. Antwoorden krijgen zichtbaar het label **Algemene informatie (niet Zorgkompas-specifiek)**.
-- `../../../../docs/assistant-general-youth-care-sources.md`: onderhouds- en onderzoeksregister met de zeven domeinen, onderzoeksdatum, officiële URL's en herhaalregels voor broncontrole.
-- `knowledgeGuardrails.ts`: **6 verplichte veiligheids- en privacygrenzen** (geen BSN/dossiers, geen diagnoses/indicaties, geen beschikbaarheids- of plaatsingsbeloftes, geen verzonnen tarieven, crisisverwijzing 112/113/Veilig Thuis, en bescherming tegen onbevestigde claims zoals `orthopedagoog` of `wakende nachtdienst`).
+## Lokale kennisbank
 
-## Eenvoudig bijwerken
-1. Pas bij wijzigingen op de website eerst het bijbehorende bronbestand in `client/src/content/` aan.
-2. Werk voor Zorgkompas-feiten het betreffende item in `client/src/components/assistant/knowledgeBase.ts` bij en pas `verifiedAt` aan. Werk voor algemene jeugdzorginformatie `generalYouthCareKnowledge.ts` én het bronregister in `docs/assistant-general-youth-care-sources.md` bij.
-3. Draai `pnpm vitest run server/assistant-knowledge.test.ts server/assistant-engine.test.ts` om automatisch te controleren dat de interne links en goedgekeurde officiële bronlinks geldig zijn, alle 4 talen gevuld zijn, de scheiding zichtbaar blijft en de veiligheidsgrenzen intact zijn.
+`knowledgeTypes.ts`, `knowledgeBase.ts`, `generalYouthCareKnowledge.ts` en `knowledgeGuardrails.ts` bevatten de bestaande kennis, bronregistratie, vier talen en veiligheidsreacties. `assistantEngine.ts` is de lokale deterministische intentie- en zoekmotor. Deze lokale motor verstuurt geen vragen naar een externe dienst en veroorzaakt geen AI-verbruik. Alleen deze lokale chat kan tijdelijk in browser-sessieopslag staan.
 
-## Fase 3: vraagbeantwoording en privacy
+De zeven algemene jeugdhulponderwerpen blijven apart gemarkeerd als algemene informatie, niet als Zorgkompas-specifieke feiten. Hun bestaande onderhoudsregister en controledatums blijven van toepassing. De AI-service gebruikt uitsluitend de publieke Zorgkompas-website-inhoud, niet willekeurige externe websites of medewerkersdocumenten.
 
-`assistantEngine.ts` is een deterministische client-side zoek- en intentiemotor. Er wordt geen externe LLM, API-key, cloud-AI-dienst, betaald abonnement of externe vraag naar bezoekersinhoud gebruikt. De antwoorden komen uitsluitend uit de Zorgkompas-items en de apart gemarkeerde `generalYouthCareKnowledge.ts`; bij onvoldoende zekerheid volgt een eerlijke doorverwijzing naar een medewerker.
+## Echte AI
 
-De assistent bewaart alleen de lokale chatsessie in `sessionStorage` om routewisselingen binnen dezelfde browsersessie te ondersteunen. BSN-achtige invoer en gevoelige berichten worden vóór opslag vervangen door een privacyplaceholder. Een bezoeker kan de sessie wissen met de resetknop. Dit is geen volledige AVG-juridische beoordeling; Fase 4 werkt de zichtbare privacytransparantie van de website verder bij.
+`shared/assistant-ai.ts` bevat privacyversie, invoerschema, antwoordtypen en vaste grenzen. `shared/assistant-safety.ts` wordt vóór verzending in de browser en opnieuw op de server gebruikt. De servermodules onder `server/assistant/` selecteren broncontext, bewaken quota en valideren het modelantwoord. Het API-aansluitpunt is `system.assistant` in het bestaande systeemrouter.
+
+De server gebruikt het actuele ondersteunde laagkostenmodel `gpt-6-luna`, vastgesteld in de project- en sandboxcatalogus op 11 december 2026. Modelkeuze is server-side. Er zijn geen modeltools, vrije URL-fetches of bijlagen. Bronlinks ontstaan uit bekende bron-ID’s; onbevestigde feiten krijgen een terugval naar de lokale informatie of contactpagina.
+
+AI-gesprekken staan alleen in werkgeheugen van de actuele chat. Ze worden niet door onze applicatie als gesprek in een database, serverlog of browseropslag bewaard. Terugschakelen, wissen of herladen verwijdert AI-context. De bezoeker wordt vóór de AI-keuze geïnformeerd dat vraag en maximaal acht recente berichten via de server naar Manus AI en de gebruikte AI-dienst worden gestuurd. Dit is geen garantie over het eigen log- en bewaarbeleid van hosting- of modeldiensten.
+
+## Grenzen en verbruik
+
+De assistent is geen hulpverlener. Geen diagnoses, individuele zorgbeoordelingen, indicaties, plaatsingsbeloften, verzonnen tarieven, beschikbaarheid of reactietermijnen. Persoonlijke en medische gegevens worden niet gevraagd. Detectie van gevoelige invoer is een voorzorgsmaatregel, geen volledige garantie.
+
+Per gesprek maximaal 10 AI-aanroepen; per gehashte netwerkidentiteit maximaal 20 per uur; projectbreed maximaal 100 per UTC-dag. De projectteller is duurzaam in de afzonderlijke tabel `zorgkompas_ai_quota`. De tabel bevat uitsluitend pseudonieme quotatellers, geen gesprekken. Een ontbrekende database of quotatabel sluit AI-aanroepen af. Storingen tellen mee en er zijn geen automatische modelherhalingen. Maximaal twee gelijktijdige aanvragen per serverinstantie, een timeout van 20 seconden en maximaal 900 uitvoertokens per aanvraag.
+
+Het modelverbruik gaat van de project-AI-ruimte en eventueel betaald verbruik af. De aanvraaglimieten zijn geen belofte van een vast maandbedrag. Verhoog limieten alleen na een bewuste keuze van de eigenaar.
+
+## Onderhoud en verificatie
+
+Werk publieke websitefeiten eerst bij in `client/src/content/site.ts`. De server selecteert de actuele inhoud uit deze bron. Voor de lokale kennisbank moeten de relevante bestaande items, bronverwijzingen en controledatums afzonderlijk blijven worden bijgewerkt.
+
+Draai de bestaande kennisbank- en engine-regressies plus de nieuwe invoer-, service- en quotatests. Herhaalde tests gebruiken modeltestdubbels. Echte schrijftests gebruiken een geïsoleerde database of worden teruggedraaid. De afzonderlijke additieve quotamigratie bereidt uitsluitend de eigen quotatabel voor en voert geen andere Drizzle-migraties uit.

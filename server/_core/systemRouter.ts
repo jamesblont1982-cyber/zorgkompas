@@ -1,8 +1,10 @@
 import { z } from "zod";
 import { notifyOwner } from "./notification";
 import { adminProcedure, publicProcedure, router } from "./trpc";
+import { assistantRouter } from "../assistant/router";
 
 export const systemRouter = router({
+  assistant: assistantRouter,
   health: publicProcedure
     .input(
       z.object({

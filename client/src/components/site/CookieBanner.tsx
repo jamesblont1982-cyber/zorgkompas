@@ -51,7 +51,7 @@ export function CookieBanner() {
         <div className="zk-cookie-banner__copy">
           <strong>Privacy en cookies</strong>
           <p>
-            Deze website gebruikt geen eigen marketingcookies. De AI-assistent
+            Deze website gebruikt geen eigen marketingcookies. De lokale wegwijzer
             kan tijdelijk een chatsessie in uw browser bewaren. Het
             hostingplatform kan technische gegevens, foutmeldingen en
             bezoekersstatistieken verwerken.

@@ -136,7 +136,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
           { label: "Overzicht woonlocaties", href: "/locaties" },
           { label: "De Linde – Babberich", href: "/locaties/de-linde" },
           { label: "De Eik – Arnhem", href: "/locaties/de-eik" },
-          { label: "Kamers en studio's", href: "/kamers-en-studios" },
+          { label: "Kamers en studio's", href: "/wonen-en-studios" },
         ],
       },
       {
@@ -186,7 +186,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
         title: "Kamers en studio's",
         description:
           "Overzicht van eigen kamers, zelfstandige studio's en samen wonen bij De Linde en De Eik.",
-        href: "/kamers-en-studios",
+        href: "/wonen-en-studios",
         ctaLabel: "Naar kamers en studio's",
       },
       {
@@ -280,7 +280,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
           { label: "Locations overview", href: "/locaties" },
           { label: "De Linde – Babberich", href: "/locaties/de-linde" },
           { label: "De Eik – Arnhem", href: "/locaties/de-eik" },
-          { label: "Rooms & studios", href: "/kamers-en-studios" },
+          { label: "Rooms & studios", href: "/wonen-en-studios" },
         ],
       },
       {
@@ -330,7 +330,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
         title: "Rooms and studios",
         description:
           "Overview of private rooms and independent studios at De Linde and De Eik.",
-        href: "/kamers-en-studios",
+        href: "/wonen-en-studios",
         ctaLabel: "Go to rooms & studios",
       },
       {
@@ -424,7 +424,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
           { label: "نظرة عامة على المواقع", href: "/locaties" },
           { label: "De Linde – Babberich", href: "/locaties/de-linde" },
           { label: "De Eik – Arnhem", href: "/locaties/de-eik" },
-          { label: "الغرف والاستوديوهات", href: "/kamers-en-studios" },
+          { label: "الغرف والاستوديوهات", href: "/wonen-en-studios" },
         ],
       },
       {
@@ -473,7 +473,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
         title: "الغرف والاستوديوهات",
         description:
           "معلومات حول الغرف الخاصة والاستوديوهات المستقلة في De Linde وDe Eik.",
-        href: "/kamers-en-studios",
+        href: "/wonen-en-studios",
         ctaLabel: "الانتقال إلى الغرف والاستوديوهات",
       },
       {
@@ -566,7 +566,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
           { label: "Lokasyonlara genel bakış", href: "/locaties" },
           { label: "De Linde – Babberich", href: "/locaties/de-linde" },
           { label: "De Eik – Arnhem", href: "/locaties/de-eik" },
-          { label: "Odalar ve stüdyolar", href: "/kamers-en-studios" },
+          { label: "Odalar ve stüdyolar", href: "/wonen-en-studios" },
         ],
       },
       {
@@ -616,7 +616,7 @@ export const assistantUiCopy: Record<AssistantLanguage, AssistantUiBundle> = {
         title: "Odalar ve stüdyolar",
         description:
           "De Linde ve De Eik lokasyonlarındaki özel odalar ve bağımsız stüdyolar.",
-        href: "/kamers-en-studios",
+        href: "/wonen-en-studios",
         ctaLabel: "Odalar ve stüdyolara git",
       },
       {
