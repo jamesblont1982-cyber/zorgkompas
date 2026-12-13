@@ -165,6 +165,48 @@ const arnhem: HeroImage = {
   width: 1280, height: 720,
   alt: "Jansplaats in de Arnhemse binnenstad; een omgevingsbeeld, geen locatiefoto van De Eik",
 };
+const knowledgeCategoryHeroes: HeroImage[] = [
+  {
+    src: "/images/heroes/kennisplein/categorie-1-20261213.jpeg",
+    width: 379, height: 427,
+    alt: "Houten blokken met symbolen voor gezin, wonen en ontwikkeling",
+  },
+  {
+    src: "/images/heroes/kennisplein/categorie-2-20261213.jpeg",
+    width: 378, height: 427,
+    alt: "Houten blokken met symbolen voor bescherming, grenzen en veiligheid",
+  },
+  {
+    src: "/images/heroes/kennisplein/categorie-3-20261213.jpeg",
+    width: 377, height: 427,
+    alt: "Houten blokken met symbolen voor mentale gezondheid en zorg",
+  },
+  {
+    src: "/images/heroes/kennisplein/categorie-4-20261213.jpeg",
+    width: 379, height: 427,
+    alt: "Houten blokken met symbolen voor recht, gezin en privacy",
+  },
+  {
+    src: "/images/heroes/kennisplein/categorie-5-20261213.jpeg",
+    width: 379, height: 429,
+    alt: "Houten blokken met symbolen voor medicatie, gezondheid en zorg",
+  },
+  {
+    src: "/images/heroes/kennisplein/categorie-6-20261213.jpeg",
+    width: 378, height: 429,
+    alt: "Houten blokken met symbolen voor wetgeving, documenten en privacy",
+  },
+  {
+    src: "/images/heroes/kennisplein/categorie-7-20261213.jpeg",
+    width: 377, height: 429,
+    alt: "Houten blokken met symbolen voor relaties, seksualiteit en samenwerking",
+  },
+  {
+    src: "/images/heroes/kennisplein/categorie-8-20261213.jpeg",
+    width: 379, height: 429,
+    alt: "Houten blokken met symbolen voor scholing, kennis en ontwikkeling",
+  },
+];
 
 /** Only route content varies; all layout settings belong to SubpageHero. */
 export const heroImages: Record<string, HeroImage> = {
@@ -195,6 +237,5 @@ export const heroImages: Record<string, HeroImage> = {
   "/404": lindeOutside,
 };
 for (let index = 1; index <= 8; index += 1) {
-  heroImages[`/kennisplein/categorie-${index}`] =
-    [kitchen, lindeOutside, bedroom, conversation, kitchen, lindeRoom, conversation, bedroom][index - 1];
+  heroImages[`/kennisplein/categorie-${index}`] = knowledgeCategoryHeroes[index - 1];
 }
