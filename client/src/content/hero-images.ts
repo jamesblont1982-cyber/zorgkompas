@@ -56,37 +56,37 @@ const aboutUs: HeroImage = {
   mobileFocus: "78% 50%",
 };
 const newAboutUs: HeroImage = {
-  src: "/images/heroes/over-zorgkompas-20261213.png",
-  width: 1672, height: 941,
-  alt: "Zorgkompas-logo op een houten blok in een warme binnenruimte",
+  src: "/images/heroes/over-ons/over-zorgkompas-20261214.jpeg",
+  width: 507, height: 504,
+  alt: "Houten blokken met symbolen voor richting, wonen en samen leven",
   focus: "100% 52%",
   mobileFocus: "100% 52%",
 };
 const team: HeroImage = {
-  src: "/images/heroes/ons-team-20261213.jpeg",
-  width: 1600, height: 900,
-  alt: "Houten blokken met een persoonssymbool in een warme binnenruimte",
+  src: "/images/heroes/over-ons/ons-team-20261214.jpeg",
+  width: 506, height: 504,
+  alt: "Houten blokken met symbolen voor team, opleiding en deskundigheid",
   focus: "100% 52%",
   mobileFocus: "100% 52%",
 };
 const newVacancies: HeroImage = {
-  src: "/images/heroes/vacatures-20261213.jpeg",
-  width: 1600, height: 900,
-  alt: "Houten blok met afstudeerhoed bovenop boeken",
+  src: "/images/heroes/over-ons/vacatures-20261214.jpeg",
+  width: 506, height: 512,
+  alt: "Houten blokken met symbolen voor werk, samenwerking en stages",
   focus: "100% 52%",
   mobileFocus: "100% 52%",
 };
 const newComplaints: HeroImage = {
-  src: "/images/heroes/klachten-20261213.jpeg",
-  width: 1600, height: 900,
-  alt: "Houten blokken met communicatie- en handdruksymbolen",
+  src: "/images/heroes/over-ons/klachten-20261214.jpeg",
+  width: 507, height: 512,
+  alt: "Houten blokken met symbolen voor gesprek, checklist en veiligheid",
   focus: "100% 52%",
   mobileFocus: "100% 52%",
 };
 const newKnowledge: HeroImage = {
-  src: "/images/heroes/kennisplein-20261213.jpeg",
-  width: 1600, height: 900,
-  alt: "Houten blokken met een communicatiesymbool in een warme binnenruimte",
+  src: "/images/heroes/over-ons/kennisplein-20261214.jpeg",
+  width: 512, height: 504,
+  alt: "Houten blokken met symbolen voor leren, kennis en ontwikkeling",
   focus: "100% 52%",
   mobileFocus: "100% 52%",
 };

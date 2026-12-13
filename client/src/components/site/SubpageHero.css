@@ -71,6 +71,10 @@
   animation: contact-flow-hero-in 480ms ease both;
 }
 
+.subpage .uniform-hero[data-hero-page="blocks"] .uniform-hero-media {
+  animation: contact-flow-hero-in 480ms ease both;
+}
+
 .subpage .uniform-hero[data-hero-page="knowledge-category"] .uniform-hero-media {
   animation: contact-flow-hero-in 480ms ease both;
 }
@@ -119,6 +123,10 @@
   }
 
   .subpage .uniform-hero[data-hero-page="knowledge-category"] .uniform-hero-media {
+    animation: none;
+  }
+
+  .subpage .uniform-hero[data-hero-page="blocks"] .uniform-hero-media {
     animation: none;
   }
 }

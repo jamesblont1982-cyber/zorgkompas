@@ -33,7 +33,7 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
   const blockHero = ["/over-ons", "/ons-team", "/kennisplein", "/werken-bij", "/klachten"].includes(path);
   const contactFlowHero = path === "/contact" || path === "/aanmelden";
   const knowledgeCategoryHero = path.startsWith("/kennisplein/categorie-");
-  const routeTransitionHero = contactFlowHero || knowledgeCategoryHero;
+  const routeTransitionHero = blockHero || contactFlowHero || knowledgeCategoryHero;
   const titleLength = (reference ? "18 jaar, en dan?" : copy.title).length;
   const titleSize = titleLength > 24 ? "long" : titleLength > 18 ? "medium" : "short";
   return (
