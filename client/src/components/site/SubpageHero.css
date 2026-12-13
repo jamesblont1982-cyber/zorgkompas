@@ -58,11 +58,10 @@
   object-position: center center;
 }
 
-/* The five refreshed Over ons-family photos are intentionally presented as a
-   wide hero like Contact/Aanmelden. Their near-square source frames therefore
-   use controlled vertical cropping while keeping the central block composition. */
+/* Match Contact/Aanmelden: show the supplied block photos calmly and without
+   additional zoom, so the complete wooden-block composition remains visible. */
 .subpage .uniform-hero[data-hero-page="blocks"] .eighteen-hero-image {
-  object-fit: cover;
+  object-fit: contain;
   object-position: center center;
 }
 
