@@ -61,8 +61,8 @@
 /* Match Contact/Aanmelden: show the supplied block photos calmly and without
    additional zoom, so the complete wooden-block composition remains visible. */
 .subpage .uniform-hero[data-hero-page="blocks"] .eighteen-hero-image {
-  object-fit: contain;
-  object-position: center center;
+  object-fit: contain !important;
+  object-position: center center !important;
 }
 
 /* Contact and Aanmelden use the same calm slide-style entrance as the
