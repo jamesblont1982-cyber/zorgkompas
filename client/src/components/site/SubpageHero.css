@@ -58,11 +58,12 @@
   object-position: center center;
 }
 
-/* The Over ons family uses the same right edge as Contact/Aanmelden. Keeping
-   the complete image and aligning its frame to the right preserves the window
-   detail at the source photo's right edge instead of centering the blocks. */
+/* The five refreshed Over ons-family photos are intentionally presented as a
+   wide hero like Contact/Aanmelden. Their near-square source frames therefore
+   use controlled vertical cropping while keeping the central block composition. */
 .subpage .uniform-hero[data-hero-page="blocks"] .eighteen-hero-image {
-  object-position: right center;
+  object-fit: cover;
+  object-position: center center;
 }
 
 /* Contact and Aanmelden use the same calm slide-style entrance as the
@@ -178,7 +179,7 @@
   }
 
   .subpage .uniform-hero[data-hero-page="blocks"] .eighteen-hero-image {
-    object-position: right center;
+    object-position: center center;
   }
 
   .subpage .uniform-hero[data-hero-page="blocks"] .uniform-hero-media,
