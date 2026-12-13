@@ -36,22 +36,19 @@
   object-position: var(--hero-image-focus, 64% 36%);
 }
 
-/* The supplied block photographs and the Contact/Aanmelden photographs must
-   remain fully visible in a calm right-hand image zone. Contain preserves the
-   complete 16:9 composition instead of cropping or enlarging the blocks. */
-.subpage .uniform-hero[data-hero-page="blocks"] .uniform-hero-media,
-.subpage .uniform-hero[data-hero-page="contact-flow"] .uniform-hero-media {
+/* Every non-reference subpage uses the same right-hand image zone as Over ons.
+   The image stays at its natural composition: contain prevents cropping and
+   the warm background fills only the unused frame space. */
+.subpage .uniform-hero .uniform-hero-media {
   left: 50%;
   background: #eadfd2;
 }
 
-.subpage .uniform-hero[data-hero-page="blocks"] .eighteen-hero-panel,
-.subpage .uniform-hero[data-hero-page="contact-flow"] .eighteen-hero-panel {
+.subpage .uniform-hero .eighteen-hero-panel {
   width: min(50%, 680px);
 }
 
-.subpage .uniform-hero[data-hero-page="blocks"] .eighteen-hero-image,
-.subpage .uniform-hero[data-hero-page="contact-flow"] .eighteen-hero-image {
+.subpage .uniform-hero .eighteen-hero-image {
   object-fit: contain;
   object-position: center center;
 }
@@ -152,13 +149,11 @@
     object-position: var(--hero-image-focus-mobile, 45% 36%);
   }
 
-  .subpage .uniform-hero[data-hero-page="blocks"] .uniform-hero-media,
-  .subpage .uniform-hero[data-hero-page="contact-flow"] .uniform-hero-media {
+  .subpage .uniform-hero .uniform-hero-media {
     left: 0;
   }
 
-  .subpage .uniform-hero[data-hero-page="blocks"] .eighteen-hero-panel,
-  .subpage .uniform-hero[data-hero-page="contact-flow"] .eighteen-hero-panel {
+  .subpage .uniform-hero .eighteen-hero-panel {
     width: 50%;
     padding-inline: 16px;
   }
