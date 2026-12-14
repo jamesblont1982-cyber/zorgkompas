@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Maximize2, Pause, Play, X } from "lucide-react";
 import { locationGalleries } from "../../content/location-gallery";
+import type { Woonlocatie } from "../../content/locations";
 import "./LindeGallery.css";
 
-const gallery = locationGalleries["de-linde"];
-
-export function LindeGallery() {
+export function LindeGallery({ location }: { location: Woonlocatie }) {
+  const gallery = locationGalleries[location.id];
   const [activeIndex, setActiveIndex] = useState(0);
   const [fullscreenIndex, setFullscreenIndex] = useState<number | null>(null);
   const [isManuallyPaused, setIsManuallyPaused] = useState(false);
@@ -121,17 +121,17 @@ export function LindeGallery() {
     <section className="linde-gallery" aria-labelledby="de-linde-gallery-title">
       <div className="linde-gallery-heading">
         <div>
-          <span className="eyebrow">De Linde · Babberich</span>
-          <h2 id="de-linde-gallery-title">Ontdek De Linde in Babberich</h2>
+          <span className="eyebrow">{location.name} · {location.city}</span>
+          <h2 id={`${location.id}-gallery-title`}>Ontdek {location.name} in {location.city}</h2>
         </div>
       </div>
       <p className="linde-gallery-intro">
-        Neem een kijkje in onze woonlocatie De Linde. Een huiselijke woonomgeving waar jongeren begeleiding, structuur en persoonlijke aandacht krijgen en kunnen werken aan hun ontwikkeling.
+        Neem een kijkje in onze woonlocatie {location.name}. Een huiselijke woonomgeving waar jongeren begeleiding, structuur en persoonlijke aandacht krijgen en kunnen werken aan hun ontwikkeling.
       </p>
       <div
         className="linde-gallery-carousel"
         aria-live={isPaused ? "polite" : "off"}
-        aria-label="Fotocarrousel van De Linde"
+        aria-label={`Fotocarrousel van ${location.name}`}
         onFocusCapture={event => {
           if (!(event.target as HTMLElement).closest(".linde-gallery-control-toggle")) setIsInteractionPaused(true);
         }}
@@ -183,13 +183,13 @@ export function LindeGallery() {
           </div>
         </div>
         <div className="linde-gallery-controls" role="group" aria-label="Fotocarrousel bedienen">
-          <button className="linde-gallery-control linde-gallery-control-prev" type="button" onClick={() => goTo(activeIndex - 1)} aria-label="Vorige foto van De Linde"><ChevronLeft size={23} aria-hidden="true" /></button>
+          <button className="linde-gallery-control linde-gallery-control-prev" type="button" onClick={() => goTo(activeIndex - 1)} aria-label={`Vorige foto van ${location.name}`}><ChevronLeft size={23} aria-hidden="true" /></button>
           <button
             className="linde-gallery-control linde-gallery-control-toggle"
             type="button"
             aria-pressed={!isPaused}
             disabled={isReducedMotion}
-            aria-label={isReducedMotion ? "Automatisch afspelen uit: minder beweging ingesteld" : isPaused ? "Foto’s automatisch afspelen" : "Fotocarrousel pauzeren"}
+            aria-label={isReducedMotion ? "Automatisch afspelen uit: minder beweging ingesteld" : isPaused ? `Foto’s van ${location.name} automatisch afspelen` : "Fotocarrousel pauzeren"}
             onClick={() => {
               setIsManuallyPaused(!isPaused);
               setIsInteractionPaused(false);
@@ -197,12 +197,12 @@ export function LindeGallery() {
           >
             {isPaused ? <Play size={19} aria-hidden="true" /> : <Pause size={19} aria-hidden="true" />}
           </button>
-          <button className="linde-gallery-control linde-gallery-control-next" type="button" onClick={() => goTo(activeIndex + 1)} aria-label="Volgende foto van De Linde"><ChevronRight size={23} aria-hidden="true" /></button>
+          <button className="linde-gallery-control linde-gallery-control-next" type="button" onClick={() => goTo(activeIndex + 1)} aria-label={`Volgende foto van ${location.name}`}><ChevronRight size={23} aria-hidden="true" /></button>
         </div>
       </div>
-      <div className="linde-gallery-dots" aria-label="Foto’s van De Linde">
+      <div className="linde-gallery-dots" aria-label={`Foto’s van ${location.name}`}>
         {gallery.images.map((image, index) => (
-          <button key={image.id} className={`linde-gallery-dot${index === activeIndex ? " is-active" : ""}`} type="button" aria-current={index === activeIndex ? "true" : undefined} aria-label={`Foto ${index + 1} van ${gallery.images.length}: ${image.caption}`} onClick={() => goTo(index)} />
+          <button key={image.id} className={`linde-gallery-dot${index === activeIndex ? " is-active" : ""}`} type="button" aria-current={index === activeIndex ? "true" : undefined} aria-label={`Foto ${index + 1} van ${gallery.images.length} van ${location.name}: ${image.caption}`} onClick={() => goTo(index)} />
         ))}
       </div>
       {fullscreenIndex !== null && (

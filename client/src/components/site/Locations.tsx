@@ -6,7 +6,6 @@ import { woonlocaties } from "../../content/locations";
 import { locationPresentation } from "../../content/location-gallery";
 import { BabberichEnvironment } from "./BabberichEnvironment";
 import { ArnhemEnvironment } from "./ArnhemEnvironment";
-import { LocationGallery } from "./LocationGallery";
 import { LindeGallery } from "./LindeGallery";
 import { ResponsiveRail } from "./ResponsiveRail";
 import "./LocationGallery.css";
@@ -136,11 +135,7 @@ export function LocationDetail({ location }: { location: Location }) {
 
   return (
     <>
-      {location.id === "de-linde" ? (
-        <LindeGallery />
-      ) : (
-        <LocationGallery location={location} />
-      )}
+      <LindeGallery location={location} />
       <section className="location-guidance" aria-labelledby={guidanceId}>
         <div className="location-guidance-heading">
           <div>

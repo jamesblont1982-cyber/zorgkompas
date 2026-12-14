@@ -239,6 +239,7 @@ export function ZorgkompasAssistant() {
     null
   );
   const [launcherCollapsed, setLauncherCollapsed] = useState(false);
+  const [launcherSwipeX, setLauncherSwipeX] = useState(0);
 
   const panelId = useId();
   const titleId = useId();
@@ -461,14 +462,23 @@ export function ZorgkompasAssistant() {
       event.currentTarget.setPointerCapture?.(event.pointerId);
     }
   };
+  const handleLauncherPointerMove = (
+    event: React.PointerEvent<HTMLButtonElement>
+  ) => {
+    const start = launcherPointerStartRef.current;
+    if (start === null) return;
+    setLauncherSwipeX(Math.max(-40, Math.min(72, event.clientX - start)));
+  };
   const handleLauncherPointerUp = (
     event: React.PointerEvent<HTMLButtonElement>
   ) => {
     const startX = launcherPointerStartRef.current;
     launcherPointerStartRef.current = null;
-    if (startX === null || Math.abs(event.clientX - startX) < 48) return;
+    const distance = startX === null ? 0 : event.clientX - startX;
+    setLauncherSwipeX(0);
+    if (Math.abs(distance) < 48) return;
     suppressLauncherClickRef.current = true;
-    setLauncherCollapsed(previous => !previous);
+    setLauncherCollapsed(distance > 0);
   };
 
   const isExternalOrFileLink = (href: string) =>
@@ -1291,14 +1301,17 @@ export function ZorgkompasAssistant() {
       <button
         ref={launcherRef}
         type="button"
-        className={`zk-assistant-launcher${launcherCollapsed ? " is-collapsed" : ""}`}
+        className={`zk-assistant-launcher${launcherCollapsed ? " is-collapsed" : ""}${launcherSwipeX > 0 ? " is-swiping" : ""}`}
+        style={{ "--launcher-swipe-x": `${launcherSwipeX}px` } as React.CSSProperties}
         aria-expanded={isOpen}
         aria-controls={panelId}
         aria-label={isOpen ? copy.launcherAriaClose : copy.launcherAriaOpen}
         onPointerDown={handleLauncherPointerDown}
+        onPointerMove={handleLauncherPointerMove}
         onPointerUp={handleLauncherPointerUp}
         onPointerCancel={() => {
           launcherPointerStartRef.current = null;
+          setLauncherSwipeX(0);
         }}
         onClick={() => {
           if (suppressLauncherClickRef.current) {

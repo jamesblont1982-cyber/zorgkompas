@@ -29,17 +29,18 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
-    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 180ms ease,
     border-color 180ms ease,
     width 220ms cubic-bezier(0.22, 1, 0.36, 1),
     padding 220ms cubic-bezier(0.22, 1, 0.36, 1),
     gap 220ms cubic-bezier(0.22, 1, 0.36, 1);
   touch-action: pan-y;
+  transform: translate3d(var(--launcher-swipe-x, 0px), 0, 0);
 }
 
 .zk-assistant-launcher:hover {
-  transform: translateY(-2px);
+  transform: translate3d(var(--launcher-swipe-x, 0px), -2px, 0);
   border-color: var(--teal);
   box-shadow:
     0 16px 34px rgba(18, 59, 99, 0.28),
@@ -62,6 +63,12 @@
   background: rgba(38, 182, 174, 0.18);
   color: #5ee2d9;
   flex-shrink: 0;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zk-assistant-launcher.is-swiping .zk-assistant-launcher-icon,
+.zk-assistant-launcher:active .zk-assistant-launcher-icon {
+  transform: scale(1.02);
 }
 
 .zk-assistant-compass-icon {
