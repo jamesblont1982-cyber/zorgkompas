@@ -369,7 +369,7 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
             rel="noopener noreferrer"
           >
             <span className="employee-portal-tile-icon employee-portal-tile-icon-logo">
-              <img src="/images/portal/zilliz-logo.webp" alt="ZilliZ-logo" />
+              <img src="/images/portal/zilliz-logo.png" alt="ZilliZ-logo" />
             </span>
             <span className="employee-portal-tile-content">
               <strong>ZilliZ</strong>
