@@ -65,6 +65,17 @@
   object-position: center center !important;
 }
 
+/* The refreshed sources are nearly square. A narrower desktop media zone
+   keeps the complete photo visible while giving it a more intentional place
+   beside the text panel, instead of leaving it floating in a wide empty half. */
+.subpage .uniform-hero[data-hero-page="blocks"] .uniform-hero-media {
+  left: 58%;
+}
+
+.subpage .uniform-hero[data-hero-page="blocks"] .eighteen-hero-panel {
+  width: min(56%, 680px);
+}
+
 /* Contact and Aanmelden use the same calm slide-style entrance as the
    reference hero, without introducing a second, unrelated photograph. */
 .subpage .uniform-hero[data-hero-page="contact-flow"] .uniform-hero-media {
