@@ -199,6 +199,143 @@
   margin: 0 0 8px;
 }
 
+.employee-portal-heading-side {
+  width: min(100%, 500px);
+  display: grid;
+  justify-items: end;
+  gap: 14px;
+}
+
+.employee-portal-agenda {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid rgba(18, 59, 99, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 14px 30px rgba(18, 59, 99, 0.07);
+}
+
+.employee-portal-agenda-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--teal-dark);
+}
+
+.employee-portal-agenda-heading .employee-portal-eyebrow {
+  margin-bottom: 3px;
+  font-size: 9px;
+}
+
+.employee-portal-agenda-heading h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 17px;
+}
+
+.employee-portal-agenda-note {
+  margin: 7px 0 11px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.employee-portal-agenda-dates {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding: 2px 1px 8px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.employee-portal-agenda-date {
+  position: relative;
+  flex: 0 0 48px;
+  min-height: 66px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  padding: 7px 3px 10px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.employee-portal-agenda-date:hover,
+.employee-portal-agenda-date:focus-visible {
+  border-color: rgba(38, 182, 174, 0.35);
+  background: var(--mint-light);
+  color: var(--navy);
+}
+
+.employee-portal-agenda-date.is-selected {
+  border-color: rgba(38, 182, 174, 0.6);
+  background: rgba(38, 182, 174, 0.13);
+  color: var(--navy);
+}
+
+.employee-portal-agenda-date.is-today strong {
+  color: var(--teal-dark);
+}
+
+.employee-portal-agenda-date span,
+.employee-portal-agenda-date small {
+  font-size: 10px;
+  line-height: 1;
+  text-transform: capitalize;
+}
+
+.employee-portal-agenda-date strong {
+  color: var(--navy);
+  font-size: 18px;
+  line-height: 1.1;
+}
+
+.employee-portal-agenda-date i {
+  position: absolute;
+  bottom: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--teal-dark);
+}
+
+.employee-portal-agenda-details {
+  min-height: 40px;
+  display: grid;
+  gap: 7px;
+  margin-top: 7px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(18, 59, 99, 0.09);
+}
+
+.employee-portal-agenda-details > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.employee-portal-agenda-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--navy);
+  font-size: 12px;
+}
+
+.employee-portal-agenda-item time {
+  color: var(--teal-dark);
+  font-variant-numeric: tabular-nums;
+}
+
 .employee-portal-nav {
   display: flex;
   align-items: center;
@@ -1212,6 +1349,11 @@
   .employee-portal-shell-heading .employee-portal-status {
     justify-self: start;
     margin: 0;
+  }
+
+  .employee-portal-heading-side {
+    width: 100%;
+    justify-items: stretch;
   }
 
   .employee-portal-nav {

@@ -140,6 +140,77 @@ const portalLinks = {
   telexmelden: "https://www.politie.nl/aangifte-of-melding-doen/vermissingenportaal",
 } as const;
 
+type MockAgendaItem = { dateKey: string; time: string; title: string };
+
+const agendaDateKey = (date: Date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
+function MockAgenda() {
+  const today = new Date();
+  const todayKey = agendaDateKey(today);
+  const [selectedDate, setSelectedDate] = useState(todayKey);
+  const [dates] = useState(() => Array.from({ length: 21 }, (_, index) => {
+    const date = new Date();
+    date.setHours(12, 0, 0, 0);
+    date.setDate(date.getDate() - 3 + index);
+    return date;
+  }));
+  const mockItems: MockAgendaItem[] = [
+    { dateKey: agendaDateKey(new Date(today.getFullYear(), today.getMonth(), today.getDate())), time: "09:00", title: "Teamoverleg" },
+    { dateKey: agendaDateKey(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1)), time: "13:30", title: "Werkbegeleiding" },
+    { dateKey: agendaDateKey(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3)), time: "10:00", title: "Evaluatiemoment" },
+  ];
+  const selectedItems = mockItems.filter(item => item.dateKey === selectedDate);
+
+  return (
+    <section className="employee-portal-agenda" aria-labelledby="agenda-title">
+      <div className="employee-portal-agenda-heading">
+        <div>
+          <p className="employee-portal-eyebrow">Tijdelijke demo</p>
+          <h2 id="agenda-title">Mijn afspraken</h2>
+        </div>
+        <CalendarDays size={19} aria-hidden="true" />
+      </div>
+      <p className="employee-portal-agenda-note">Outlook Calendar wordt later veilig gekoppeld.</p>
+      <div className="employee-portal-agenda-dates" role="list" aria-label="Demo-datums">
+        {dates.map(date => {
+          const dateKey = agendaDateKey(date);
+          const isToday = dateKey === todayKey;
+          const isSelected = dateKey === selectedDate;
+          const hasItems = mockItems.some(item => item.dateKey === dateKey);
+          return (
+            <button
+              className={`employee-portal-agenda-date${isSelected ? " is-selected" : ""}${isToday ? " is-today" : ""}`}
+              type="button"
+              role="listitem"
+              key={dateKey}
+              aria-pressed={isSelected}
+              onClick={() => setSelectedDate(dateKey)}
+            >
+              <span>{date.toLocaleDateString("nl-NL", { weekday: "short" })}</span>
+              <strong>{date.getDate()}</strong>
+              <small>{date.toLocaleDateString("nl-NL", { month: "short" })}</small>
+              {hasItems && <i aria-label="Heeft demo-afspraak" />}
+            </button>
+          );
+        })}
+      </div>
+      <div className="employee-portal-agenda-details" aria-live="polite">
+        {selectedItems.length ? selectedItems.map(item => (
+          <div className="employee-portal-agenda-item" key={`${item.dateKey}-${item.time}`}>
+            <time>{item.time}</time>
+            <strong>{item.title}</strong>
+          </div>
+        )) : <p>Geen afspraken gepland</p>}
+      </div>
+    </section>
+  );
+}
+
 function trainingExpiryStatus(validUntil: Date | string | null | undefined) {
   if (!validUntil) return "valid" as const;
   const days = (new Date(validUntil).getTime() - Date.now()) / 86_400_000;
@@ -272,9 +343,12 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
             voor uw werk nodig heeft.
           </p>
         </div>
-        <div className="employee-portal-status" role="status">
-          <span className="employee-portal-status-dot" aria-hidden="true" />
-          Toegang bevestigd
+        <div className="employee-portal-heading-side">
+          <div className="employee-portal-status" role="status">
+            <span className="employee-portal-status-dot" aria-hidden="true" />
+            Toegang bevestigd
+          </div>
+          <MockAgenda />
         </div>
       </div>
 
