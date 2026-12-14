@@ -10,7 +10,10 @@
   "scripts": {
     "dev": "NODE_ENV=development tsx watch server/_core/index.ts",
     "build": "vite build && esbuild client/src/entry-server.tsx --platform=node --packages=external --bundle --format=esm --jsx=automatic --external:react --external:react/* --external:react-dom --external:react-dom/* --outfile=dist/ssr.js && esbuild server/_core/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
-    "start": "NODE_ENV=production node dist/index.js",
+    "start": "NODE_ENV=production node scripts/validate-resend-key.mjs && NODE_ENV=production node dist/index.js",
+    "validate:resend": "node scripts/validate-resend-key.mjs",
+    "mock:resend": "node scripts/mock-resend-server.mjs",
+    "dev:mock": "node scripts/dev-with-mock.mjs",
     "check": "tsc --noEmit",
     "format": "prettier --write .",
     "test": "vitest run",

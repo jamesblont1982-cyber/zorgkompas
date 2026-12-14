@@ -316,14 +316,17 @@ describe("employee portal route and authorization", () => {
     await expect(caller.portal.admin.deleteTrainingRecord({ id: 1 })).rejects.toMatchObject({ code: "FORBIDDEN" });
   });
 
-  it("uses an existing OAuth account and does not introduce local password handling", () => {
+  it("uses a separate local employee account with server-side password hashing", () => {
     const schemaSource = readFileSync("drizzle/schema.ts", "utf8");
     const routerSource = readFileSync("server/routers.ts", "utf8");
     expect(schemaSource).toContain("portalStaff");
     expect(schemaSource).toContain("userId: int(\"userId\")");
     expect(routerSource).toContain("upsertPortalStaffAdmin");
-    expect(portalSource).toContain("Het portaal verwerkt geen wachtwoorden of uitnodigingen.");
-    expect(schemaSource).not.toContain("passwordHash");
+    expect(portalSource).toContain("eigen uitnodigingen");
+    expect(schemaSource).toContain("employeeAccounts");
+    expect(schemaSource).toContain("passwordHash");
+    expect(routerSource).toContain("employeeLogin");
+    expect(routerSource).toContain("createEmployeeInvitation");
   });
 
   it("allows only the existing application admin to grant portal admin rights", () => {
@@ -341,5 +344,21 @@ describe("employee portal route and authorization", () => {
     expect(getPortalDocumentSection("Personeelsinformatie", "Personeelshandboek")).toBe("documenten");
     expect(getPortalDocumentSection("Formulieren", "Aanvraagformulier")).toBe("documenten");
     expect(portalSource).toContain("Na publicatie verschijnt dit document automatisch in de tegel");
+  });
+
+  it("provides a one-time server-side password reset flow without account enumeration", () => {
+    const schemaSource = readFileSync("drizzle/schema.ts", "utf8");
+    const routerSource = readFileSync("server/routers.ts", "utf8");
+    const authSource = readFileSync("server/employeeAuth.ts", "utf8");
+    expect(schemaSource).toContain("employeePasswordResets");
+    expect(schemaSource).toContain("employee_password_resets");
+    expect(authSource).toContain("resetEmployeePassword");
+    expect(authSource).toContain("employeePasswordResets");
+    expect(authSource).toContain("revokedAt: new Date()");
+    expect(routerSource).toContain("requestEmployeePasswordReset");
+    expect(routerSource).toContain("resetEmployeePassword");
+    expect(portalSource).toContain("Wachtwoord vergeten?");
+    expect(portalSource).toContain("Als het account bestaat, is een resetlink verzonden.");
+    expect(portalSource).toContain("De resetlink is eenmalig en één uur geldig.");
   });
 });

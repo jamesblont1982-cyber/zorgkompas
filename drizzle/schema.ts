@@ -189,3 +189,52 @@ export const portalAuditLog = mysqlTable("portal_audit_log", {
 
 export type PortalAuditLog = typeof portalAuditLog.$inferSelect;
 export type InsertPortalAuditLog = typeof portalAuditLog.$inferInsert;
+
+/** Local employee credentials; passwords are stored only as scrypt hashes. */
+export const employeeAccounts = mysqlTable("employee_accounts", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().unique().references(() => users.id, { onDelete: "cascade" }),
+  email: varchar("email", { length: 320 }).notNull().unique(),
+  passwordHash: varchar("passwordHash", { length: 255 }),
+  status: mysqlEnum("status", ["invited", "active", "suspended", "revoked"]).default("invited").notNull(),
+  failedLoginCount: int("failedLoginCount").default(0).notNull(),
+  lockedUntil: timestamp("lockedUntil"),
+  lastLoginAt: timestamp("lastLoginAt"),
+  createdByUserId: int("createdByUserId").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export const employeeInvitations = mysqlTable("employee_invitations", {
+  id: int("id").autoincrement().primaryKey(),
+  accountId: int("accountId").notNull().references(() => employeeAccounts.id, { onDelete: "cascade" }),
+  tokenHash: varchar("tokenHash", { length: 128 }).notNull().unique(),
+  expiresAt: timestamp("expiresAt").notNull(),
+  usedAt: timestamp("usedAt"),
+  createdByUserId: int("createdByUserId").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+/** One-time password-reset tokens; only their SHA-256 digest is persisted. */
+export const employeePasswordResets = mysqlTable("employee_password_resets", {
+  id: int("id").autoincrement().primaryKey(),
+  accountId: int("accountId").notNull().references(() => employeeAccounts.id, { onDelete: "cascade" }),
+  tokenHash: varchar("tokenHash", { length: 128 }).notNull().unique(),
+  expiresAt: timestamp("expiresAt").notNull(),
+  usedAt: timestamp("usedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export const employeeSessions = mysqlTable("employee_sessions", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  tokenHash: varchar("tokenHash", { length: 128 }).notNull().unique(),
+  expiresAt: timestamp("expiresAt").notNull(),
+  revokedAt: timestamp("revokedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type EmployeeAccount = typeof employeeAccounts.$inferSelect;
+export type EmployeeInvitation = typeof employeeInvitations.$inferSelect;
+export type EmployeePasswordReset = typeof employeePasswordResets.$inferSelect;
+export type EmployeeSession = typeof employeeSessions.$inferSelect;

@@ -12,4 +12,4 @@ RUN pnpm build
 ENV NODE_ENV=production
 ENV PORT=3000
 EXPOSE 3000
-CMD ["node", "dist/index.js"]
+CMD ["sh", "-c", "node scripts/validate-resend-key.mjs && node dist/index.js"]

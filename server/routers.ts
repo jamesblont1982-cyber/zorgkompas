@@ -38,8 +38,10 @@ import {
   getPortalAuditLogs,
 } from "./db";
 import { isPortalOwnerAdmin, resolvePortalAccess } from "./portalAccess";
+import { ENV } from "./_core/env";
 import { storageGetSignedUrl, storagePutPrivate } from "./storage";
 import { createPortalDocumentPreview } from "./documentPreview";
+import { acceptInvitation, createEmployeeInvitation, logoutEmployee, loginEmployee, requestPasswordReset, resetEmployeePassword } from "./employeeAuth";
 import {
   portalAdminProcedure,
   portalProcedure,
@@ -48,14 +50,70 @@ import {
   router,
 } from "./_core/trpc";
 
+function isLocalHostname(hostname: string) {
+  return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "0.0.0.0" || hostname === "::1";
+}
+
+function isPublicOrigin(value: string) {
+  try {
+    const url = new URL(value);
+    return (url.protocol === "http:" || url.protocol === "https:") && !isLocalHostname(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
+function getInvitationOrigin(req: { protocol: string; get(name: string): string | undefined }) {
+  const forwardedHost = req.get("x-forwarded-host")?.split(",")[0]?.trim();
+  const forwardedProto = req.get("x-forwarded-proto")?.split(",")[0]?.trim() || req.protocol;
+  const forwardedOrigin = forwardedHost && /^[a-z0-9.\-]+(?::\d+)?$/i.test(forwardedHost) && /^(https?|wss?)$/.test(forwardedProto)
+    ? `${forwardedProto === "ws" ? "http" : forwardedProto === "wss" ? "https" : forwardedProto}://${forwardedHost}`
+    : "";
+  const requestOrigin = req.get("origin");
+
+  // In the local mock flow the browser-facing Preview origin must win over a
+  // stale/local APP_PUBLIC_URL value, otherwise invitation links point at the
+  // sandbox loopback address. Production keeps the configured canonical URL.
+  if (ENV.resendMock) {
+    if (forwardedOrigin && isPublicOrigin(forwardedOrigin)) return forwardedOrigin;
+    if (requestOrigin && isPublicOrigin(requestOrigin)) return requestOrigin;
+  }
+  if (ENV.publicUrl && (!ENV.resendMock || isPublicOrigin(ENV.publicUrl))) return ENV.publicUrl;
+  if (forwardedOrigin) return forwardedOrigin;
+  if (requestOrigin && /^https?:\/\/[^\s/]+$/i.test(requestOrigin)) return requestOrigin;
+  if (forwardedHost && /^[a-z0-9.\-]+(?::\d+)?$/i.test(forwardedHost) && /^(https?|wss?)$/.test(forwardedProto)) {
+    return `${forwardedProto === "ws" ? "http" : forwardedProto === "wss" ? "https" : forwardedProto}://${forwardedHost}`;
+  }
+  return `${req.protocol}://${req.get("host")}`;
+}
+
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
   system: systemRouter,
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),
+    employeeLogin: publicProcedure.input(z.object({ email: z.string().email(), password: z.string().min(1).max(200) })).mutation(async ({ input, ctx }) => {
+      await loginEmployee(input.email, input.password, ctx.req, ctx.res);
+      return { success: true } as const;
+    }),
+    requestEmployeePasswordReset: publicProcedure.input(z.object({ email: z.string().email() })).mutation(async ({ input, ctx }) => {
+      await requestPasswordReset(input.email, getInvitationOrigin(ctx.req));
+      return { success: true } as const;
+    }),
+    resetEmployeePassword: publicProcedure.input(z.object({ token: z.string().min(32).max(200), password: z.string().min(12).max(200) })).mutation(async ({ input, ctx }) => {
+      const user = await resetEmployeePassword(input.token, input.password);
+      await loginEmployee(user.email ?? "", input.password, ctx.req, ctx.res);
+      return { success: true } as const;
+    }),
+    acceptEmployeeInvitation: publicProcedure.input(z.object({ token: z.string().min(32).max(200), password: z.string().min(12).max(200) })).mutation(async ({ input, ctx }) => {
+      const user = await acceptInvitation(input.token, input.password);
+      await loginEmployee(user.email ?? "", input.password, ctx.req, ctx.res);
+      return { success: true } as const;
+    }),
     logout: publicProcedure.mutation(({ ctx }) => {
       const cookieOptions = getSessionCookieOptions(ctx.req);
       ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
+      void logoutEmployee(ctx.req, ctx.res);
       return {
         success: true,
       } as const;
@@ -154,6 +212,12 @@ export const appRouter = router({
       /** All admin reads include drafts but never expose private storage keys. */
       overview: portalAdminProcedure.query(() => getPortalAdminContent()),
       access: portalAdminProcedure.query(() => getPortalAdminAccess()),
+      createEmployeeInvitation: portalAdminProcedure.input(z.object({
+        email: z.string().email(), firstName: z.string().trim().min(1).max(160), lastName: z.string().trim().min(1).max(160), jobTitle: z.string().trim().min(1).max(160), workLocation: z.string().trim().min(1).max(160),
+      })).mutation(async ({ input, ctx }) => {
+        const origin = getInvitationOrigin(ctx.req);
+        return createEmployeeInvitation({ ...input, createdByUserId: ctx.user.id, origin });
+      }),
       staff: portalAdminProcedure.query(() => getPortalAdminStaff()),
       securityStatus: portalAdminProcedure.query(() => ({
         checkedAt: new Date().toISOString(),

@@ -87,10 +87,28 @@ function SignedOut() {
         <button className="employee-portal-primary" type="submit" disabled={loginMutation.isPending}>{loginMutation.isPending ? "Inloggen…" : "Inloggen"}<ArrowRight size={18} aria-hidden="true" /></button>
       </form>
       <p className="employee-portal-note">
+        <Link href="/medewerkers/wachtwoord-vergeten">Wachtwoord vergeten?</Link><br />
         Heeft u nog geen uitnodiging? Neem contact op met de interne beheerder.
       </p>
     </section>
   );
+}
+
+function PasswordResetRequest() {
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
+  const mutation = trpc.auth.requestEmployeePasswordReset.useMutation({ onSuccess: () => setSent(true) });
+  return <section className="employee-portal-card"><div className="employee-portal-icon" aria-hidden="true"><Mail size={24} /></div><p className="employee-portal-eyebrow">Account herstellen</p><h1>Wachtwoord vergeten?</h1><p>Vul uw werkmail in. Als het adres bij een actief medewerkersaccount hoort, ontvangt u een beveiligde resetlink.</p>{sent ? <p className="employee-portal-admin-notice" role="status">Als het account bestaat, is een resetlink verzonden. Controleer ook uw ongewenste e-mail.</p> : <form className="employee-portal-admin-form" onSubmit={event => { event.preventDefault(); mutation.mutate({ email }); }}><label>Werkmail<input required type="email" autoComplete="username" value={email} onChange={event => setEmail(event.target.value)} /></label><button className="employee-portal-primary" type="submit" disabled={mutation.isPending}>{mutation.isPending ? "Verwerken…" : "Resetlink aanvragen"}</button></form>}<p className="employee-portal-note"><Link href="/medewerkers">Terug naar inloggen</Link></p></section>;
+}
+
+function PasswordResetAccept() {
+  const token = typeof window === "undefined" ? "" : window.location.pathname.split("/").pop() ?? "";
+  const [password, setPassword] = useState("");
+  const [confirmation, setConfirmation] = useState("");
+  const [notice, setNotice] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+  const mutation = trpc.auth.resetEmployeePassword.useMutation({ onSuccess: () => setDone(true), onError: error => setNotice(error.message) });
+  return <section className="employee-portal-card"><div className="employee-portal-icon" aria-hidden="true"><LockKeyhole size={24} /></div><p className="employee-portal-eyebrow">Account herstellen</p><h1>Nieuw wachtwoord instellen</h1>{done ? <><p className="employee-portal-admin-notice" role="status">Uw wachtwoord is gewijzigd. U bent opnieuw ingelogd.</p><Link className="employee-portal-primary" href="/medewerkers">Naar het medewerkersportaal</Link></> : <><p>Kies een nieuw wachtwoord van minimaal 12 tekens. De resetlink is eenmalig en één uur geldig.</p>{notice && <p className="employee-portal-admin-notice" role="alert">{notice}</p>}<form className="employee-portal-admin-form" onSubmit={event => { event.preventDefault(); if (password !== confirmation) { setNotice("De wachtwoorden komen niet overeen."); return; } mutation.mutate({ token, password }); }}><label>Nieuw wachtwoord<input required minLength={12} type="password" autoComplete="new-password" value={password} onChange={event => setPassword(event.target.value)} /></label><label>Wachtwoord herhalen<input required minLength={12} type="password" autoComplete="new-password" value={confirmation} onChange={event => setConfirmation(event.target.value)} /></label><button className="employee-portal-primary" type="submit" disabled={mutation.isPending}>{mutation.isPending ? "Opslaan…" : "Wachtwoord wijzigen"}</button></form></>}</section>;
 }
 
 function AccessDenied({
@@ -133,7 +151,7 @@ function AccessDenied({
 
 const portalLinks = {
   outlook: "https://outlook.office.com/mail/",
-  shiftbase: "https://shiftbase.com/",
+  shiftbase: "https://app.shiftbase.com/",
   zilliz: "https://zilliz.app/zilliz/",
   word: "https://www.microsoft365.com/launch/word",
   teams: "https://teams.microsoft.com/",
@@ -634,6 +652,8 @@ function InvitationAccept() {
 }
 
 function EmployeePortalClient() {
+  if (typeof window !== "undefined" && window.location.pathname === "/medewerkers/wachtwoord-vergeten") return <PasswordResetRequest />;
+  if (typeof window !== "undefined" && window.location.pathname.startsWith("/medewerkers/wachtwoord-reset/")) return <PasswordResetAccept />;
   if (typeof window !== "undefined" && window.location.pathname.startsWith("/medewerkers/uitnodiging/")) return <InvitationAccept />;
   const { loading, user, logout } = useAuth();
   const accessQuery = trpc.portal.access.useQuery(undefined, {
