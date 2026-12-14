@@ -311,6 +311,14 @@
   background: linear-gradient(135deg, rgba(238, 245, 255, 0.96), rgba(255, 255, 255, 0.92));
 }
 
+.employee-portal-tile-teams {
+  background: linear-gradient(135deg, rgba(235, 239, 255, 0.96), rgba(255, 255, 255, 0.92));
+}
+
+.employee-portal-tile-telexmelden {
+  background: linear-gradient(135deg, rgba(255, 245, 218, 0.96), rgba(255, 255, 255, 0.92));
+}
+
 .employee-portal-tile-icon,
 .employee-portal-coming-soon-icon {
   flex: 0 0 auto;
