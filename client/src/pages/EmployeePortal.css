@@ -303,6 +303,14 @@
   background: linear-gradient(135deg, rgba(221, 247, 242, 0.95), rgba(255, 255, 255, 0.92));
 }
 
+.employee-portal-tile-outlook {
+  background: linear-gradient(135deg, rgba(226, 239, 255, 0.96), rgba(255, 255, 255, 0.92));
+}
+
+.employee-portal-tile-outlook .employee-portal-tile-icon {
+  background: #0f6cbd;
+}
+
 .employee-portal-tile-zilliz {
   background: linear-gradient(135deg, rgba(225, 237, 250, 0.96), rgba(255, 255, 255, 0.92));
 }

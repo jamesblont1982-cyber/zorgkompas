@@ -132,7 +132,8 @@ function AccessDenied({
 }
 
 const portalLinks = {
-  shiftbase: "https://app.shiftbase.com/",
+  outlook: "https://outlook.office.com/mail/",
+  shiftbase: "https://shiftbase.com/",
   zilliz: "https://zilliz.app/zilliz/",
   word: "https://www.microsoft365.com/launch/word",
   teams: "https://teams.microsoft.com/",
@@ -343,23 +344,27 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
             <p className="employee-portal-eyebrow">Uw werkmap</p>
             <h2 id="overview-title">Werkapps</h2>
           </div>
-          <span className="employee-portal-section-count">5 directe koppelingen</span>
+          <span className="employee-portal-section-count">6 directe koppelingen</span>
         </div>
 
         <div className="employee-portal-tile-grid" id="externe-systemen">
-          <a
-            className="employee-portal-tile employee-portal-tile-shiftbase"
-            href={portalLinks.shiftbase}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a className="employee-portal-tile employee-portal-tile-outlook" href={portalLinks.outlook} target="_blank" rel="noopener noreferrer">
+            <span className="employee-portal-tile-icon" aria-hidden="true"><Mail size={26} /></span>
+            <span className="employee-portal-tile-content"><strong>Microsoft Outlook</strong><span>E-mail en agenda</span></span>
+            <ArrowUpRight className="employee-portal-tile-arrow" size={20} aria-hidden="true" />
+          </a>
+          <a className="employee-portal-tile employee-portal-tile-word" href={portalLinks.word} target="_blank" rel="noopener noreferrer">
             <span className="employee-portal-tile-icon employee-portal-tile-icon-logo">
-              <img src="/images/portal/shiftbase-logo.svg" alt="Shiftbase-logo" />
+              <img src="/images/portal/microsoft-word-logo.svg" alt="Microsoft Word-logo" />
             </span>
-            <span className="employee-portal-tile-content">
-              <strong>Shiftbase</strong>
-              <span>Rooster, uren en verlof</span>
+            <span className="employee-portal-tile-content"><strong>Microsoft Word</strong><span>Documenten maken en bewerken</span></span>
+            <ArrowUpRight className="employee-portal-tile-arrow" size={20} aria-hidden="true" />
+          </a>
+          <a className="employee-portal-tile employee-portal-tile-teams" href={portalLinks.teams} target="_blank" rel="noopener noreferrer">
+            <span className="employee-portal-tile-icon employee-portal-tile-icon-logo">
+              <img src="/images/portal/microsoft-teams-logo.png" alt="Microsoft Teams-logo" />
             </span>
+            <span className="employee-portal-tile-content"><strong>Microsoft Teams</strong><span>Overleggen en samenwerken</span></span>
             <ArrowUpRight className="employee-portal-tile-arrow" size={20} aria-hidden="true" />
           </a>
           <a
@@ -377,18 +382,19 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
             </span>
             <ArrowUpRight className="employee-portal-tile-arrow" size={20} aria-hidden="true" />
           </a>
-          <a className="employee-portal-tile employee-portal-tile-word" href={portalLinks.word} target="_blank" rel="noopener noreferrer">
+          <a
+            className="employee-portal-tile employee-portal-tile-shiftbase"
+            href={portalLinks.shiftbase}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <span className="employee-portal-tile-icon employee-portal-tile-icon-logo">
-              <img src="/images/portal/microsoft-word-logo.svg" alt="Microsoft Word-logo" />
+              <img src="/images/portal/shiftbase-logo.svg" alt="Shiftbase-logo" />
             </span>
-            <span className="employee-portal-tile-content"><strong>Microsoft Word</strong><span>Documenten maken en bewerken</span></span>
-            <ArrowUpRight className="employee-portal-tile-arrow" size={20} aria-hidden="true" />
-          </a>
-          <a className="employee-portal-tile employee-portal-tile-teams" href={portalLinks.teams} target="_blank" rel="noopener noreferrer">
-            <span className="employee-portal-tile-icon employee-portal-tile-icon-logo">
-              <img src="/images/portal/microsoft-teams-logo.png" alt="Microsoft Teams-logo" />
+            <span className="employee-portal-tile-content">
+              <strong>Shiftbase</strong>
+              <span>Rooster, uren en verlof</span>
             </span>
-            <span className="employee-portal-tile-content"><strong>Microsoft Teams</strong><span>Overleggen en samenwerken</span></span>
             <ArrowUpRight className="employee-portal-tile-arrow" size={20} aria-hidden="true" />
           </a>
           <a className="employee-portal-tile employee-portal-tile-telexmelden" href={portalLinks.telexmelden} target="_blank" rel="noopener noreferrer">
@@ -400,7 +406,7 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
           </a>
         </div>
         <div className="employee-portal-slider-dots" aria-label="Werkapps: swipe horizontaal voor meer apps">
-          <i className="is-active" /> <i /> <i /> <i /> <i />
+          <i className="is-active" /> <i /> <i /> <i /> <i /> <i />
         </div>
       </section>
 
