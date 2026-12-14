@@ -155,6 +155,12 @@ describe("employee portal route and authorization", () => {
     expect(portalCss).toContain(".employee-portal-tile-grid");
   });
 
+  it("keeps the agenda inside the centered portal header", () => {
+    expect(portalCss).toContain("grid-template-columns: minmax(0, 1fr) minmax(0, 500px);");
+    expect(portalCss).toContain(".employee-portal-shell-heading > div:first-child");
+    expect(portalCss).toContain("grid-template-columns: minmax(0, 1fr);\n    align-items: start;");
+  });
+
   it("shows five portal tiles on desktop and enables swipe scrolling below desktop", () => {
     expect(portalCss).toContain("grid-template-columns: repeat(5, minmax(0, 1fr));");
     expect(portalCss).toContain("@media (max-width: 900px)");

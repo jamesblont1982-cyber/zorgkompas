@@ -168,9 +168,9 @@
 }
 
 .employee-portal-shell-heading {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
   align-items: end;
-  justify-content: space-between;
   gap: 28px;
 }
 
@@ -200,10 +200,14 @@
 }
 
 .employee-portal-heading-side {
-  width: min(100%, 500px);
+  width: 100%;
   display: grid;
   justify-items: end;
   gap: 14px;
+}
+
+.employee-portal-shell-heading > div:first-child {
+  min-width: 0;
 }
 
 .employee-portal-agenda {
@@ -1486,7 +1490,10 @@
   .employee-portal-footer { width: calc(100% - 32px); }
 
   .employee-portal-main { padding-top: 32px; }
-  .employee-portal-shell-heading { align-items: start; }
+  .employee-portal-shell-heading {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
   .employee-portal-shell-heading > * { min-width: 0; }
   .employee-portal-nav,
   .employee-portal-admin-sidebar { touch-action: pan-x; }
