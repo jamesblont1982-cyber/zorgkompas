@@ -161,6 +161,21 @@ describe("employee portal route and authorization", () => {
     expect(portalCss).toContain("grid-template-columns: minmax(0, 1fr);\n    align-items: start;");
   });
 
+  it("shows one swipeable agenda day at a time", () => {
+    expect(portalSource).toContain("onScroll={handleDateScroll}");
+    expect(portalSource).toContain("track.scrollTo({ left: index * track.clientWidth");
+    expect(portalCss).toContain("scroll-snap-type: x mandatory;");
+    expect(portalCss).toContain("flex: 0 0 100%;");
+    expect(portalCss).toContain("scroll-snap-align: start;");
+  });
+
+  it("offers clear previous and next day navigation", () => {
+    expect(portalSource).toContain('aria-label="Vorige dag"');
+    expect(portalSource).toContain('aria-label="Volgende dag"');
+    expect(portalSource).toContain('Dag {selectedIndex + 1} van {dates.length}');
+    expect(portalCss).toContain(".employee-portal-agenda-navigation");
+  });
+
   it("shows five portal tiles on desktop and enables swipe scrolling below desktop", () => {
     expect(portalCss).toContain("grid-template-columns: repeat(5, minmax(0, 1fr));");
     expect(portalCss).toContain("@media (max-width: 900px)");

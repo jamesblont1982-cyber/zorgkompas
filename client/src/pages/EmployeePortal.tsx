@@ -1,9 +1,11 @@
-import React, { lazy, Suspense, useEffect, useState } from "react";
+import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "wouter";
 import {
   ArrowRight,
   ArrowUpRight,
   CalendarDays,
+  ChevronLeft,
+  ChevronRight,
   ClipboardList,
   FileText,
   FolderLock,
@@ -171,18 +173,42 @@ function MockAgenda() {
   const today = new Date();
   const todayKey = agendaDateKey(today);
   const [selectedDate, setSelectedDate] = useState(todayKey);
+  const datesRef = useRef<HTMLDivElement>(null);
   const [dates] = useState(() => Array.from({ length: 21 }, (_, index) => {
     const date = new Date();
     date.setHours(12, 0, 0, 0);
     date.setDate(date.getDate() - 3 + index);
     return date;
   }));
+  const todayIndex = dates.findIndex(date => agendaDateKey(date) === todayKey);
+  useEffect(() => {
+    const track = datesRef.current;
+    if (track && todayIndex >= 0) track.scrollLeft = todayIndex * track.clientWidth;
+  }, [todayIndex]);
   const mockItems: MockAgendaItem[] = [
     { dateKey: agendaDateKey(new Date(today.getFullYear(), today.getMonth(), today.getDate())), time: "09:00", title: "Teamoverleg" },
     { dateKey: agendaDateKey(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1)), time: "13:30", title: "Werkbegeleiding" },
     { dateKey: agendaDateKey(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3)), time: "10:00", title: "Evaluatiemoment" },
   ];
   const selectedItems = mockItems.filter(item => item.dateKey === selectedDate);
+  const selectedIndex = Math.max(0, dates.findIndex(date => agendaDateKey(date) === selectedDate));
+  const selectDate = (dateKey: string, index: number) => {
+    setSelectedDate(dateKey);
+    const track = datesRef.current;
+    if (track) track.scrollTo({ left: index * track.clientWidth, behavior: "smooth" });
+  };
+  const handleDateScroll = () => {
+    const track = datesRef.current;
+    if (!track || !track.clientWidth) return;
+    const index = Math.round(track.scrollLeft / track.clientWidth);
+    const date = dates[index];
+    if (date) setSelectedDate(agendaDateKey(date));
+  };
+  const moveDate = (offset: number) => {
+    const nextIndex = Math.min(dates.length - 1, Math.max(0, selectedIndex + offset));
+    const date = dates[nextIndex];
+    if (date) selectDate(agendaDateKey(date), nextIndex);
+  };
 
   return (
     <section className="employee-portal-agenda" aria-labelledby="agenda-title">
@@ -194,29 +220,38 @@ function MockAgenda() {
         <CalendarDays size={19} aria-hidden="true" />
       </div>
       <p className="employee-portal-agenda-note">Outlook Calendar wordt later veilig gekoppeld.</p>
-      <div className="employee-portal-agenda-dates" role="list" aria-label="Demo-datums">
-        {dates.map(date => {
+      <div className="employee-portal-agenda-navigation">
+        <button className="employee-portal-agenda-arrow" type="button" aria-label="Vorige dag" disabled={selectedIndex === 0} onClick={() => moveDate(-1)}>
+          <ChevronLeft size={17} aria-hidden="true" />
+        </button>
+        <div className="employee-portal-agenda-dates" ref={datesRef} role="list" aria-label="Demo-datums" onScroll={handleDateScroll}>
+          {dates.map((date, index) => {
           const dateKey = agendaDateKey(date);
           const isToday = dateKey === todayKey;
           const isSelected = dateKey === selectedDate;
           const hasItems = mockItems.some(item => item.dateKey === dateKey);
-          return (
-            <button
-              className={`employee-portal-agenda-date${isSelected ? " is-selected" : ""}${isToday ? " is-today" : ""}`}
-              type="button"
-              role="listitem"
-              key={dateKey}
-              aria-pressed={isSelected}
-              onClick={() => setSelectedDate(dateKey)}
-            >
-              <span>{date.toLocaleDateString("nl-NL", { weekday: "short" })}</span>
-              <strong>{date.getDate()}</strong>
-              <small>{date.toLocaleDateString("nl-NL", { month: "short" })}</small>
-              {hasItems && <i aria-label="Heeft demo-afspraak" />}
-            </button>
-          );
-        })}
+            return (
+              <button
+                className={`employee-portal-agenda-date${isSelected ? " is-selected" : ""}${isToday ? " is-today" : ""}`}
+                type="button"
+                role="listitem"
+                key={dateKey}
+                aria-pressed={isSelected}
+                onClick={() => selectDate(dateKey, index)}
+              >
+                <span>{date.toLocaleDateString("nl-NL", { weekday: "short" })}</span>
+                <strong>{date.getDate()}</strong>
+                <small>{date.toLocaleDateString("nl-NL", { month: "short" })}</small>
+                {hasItems && <i aria-label="Heeft demo-afspraak" />}
+              </button>
+            );
+          })}
+        </div>
+        <button className="employee-portal-agenda-arrow" type="button" aria-label="Volgende dag" disabled={selectedIndex === dates.length - 1} onClick={() => moveDate(1)}>
+          <ChevronRight size={17} aria-hidden="true" />
+        </button>
       </div>
+      <p className="employee-portal-agenda-position" aria-live="polite">Dag {selectedIndex + 1} van {dates.length}</p>
       <div className="employee-portal-agenda-details" aria-live="polite">
         {selectedItems.length ? selectedItems.map(item => (
           <div className="employee-portal-agenda-item" key={`${item.dateKey}-${item.time}`}>
