@@ -349,7 +349,9 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
 
         <div className="employee-portal-tile-grid" id="externe-systemen">
           <a className="employee-portal-tile employee-portal-tile-outlook" href={portalLinks.outlook} target="_blank" rel="noopener noreferrer">
-            <span className="employee-portal-tile-icon" aria-hidden="true"><Mail size={26} /></span>
+            <span className="employee-portal-tile-icon employee-portal-tile-icon-logo">
+              <img src="/images/portal/microsoft-outlook-logo.jpeg" alt="Microsoft Outlook-logo" />
+            </span>
             <span className="employee-portal-tile-content"><strong>Microsoft Outlook</strong><span>E-mail en agenda</span></span>
             <ArrowUpRight className="employee-portal-tile-arrow" size={20} aria-hidden="true" />
           </a>
