@@ -41,7 +41,7 @@ function PortalFrame({ children }: { children: React.ReactNode }) {
         <Link className="employee-portal-label" href="/medewerkers">Medewerkersportaal</Link>
         <div className="employee-portal-header-tools">
           <label className="employee-portal-header-search"><Search size={18} aria-hidden="true" /><span className="sr-only">Zoeken in het medewerkersportaal</span><input type="search" placeholder="Zoeken…" aria-label="Zoeken in het medewerkersportaal" /></label>
-          <a className="employee-portal-header-icon" href="#meldingen" aria-label="Naar meldingen"><Bell size={20} aria-hidden="true" /><span className="employee-portal-header-badge">!</span></a>
+          <a className="employee-portal-header-icon" href="/medewerkers#meldingen" aria-label="Naar meldingen"><Bell size={20} aria-hidden="true" /><span className="employee-portal-header-badge">!</span></a>
           <span className="employee-portal-user-pill"><UserRound size={18} aria-hidden="true" /><span>Medewerker</span><ChevronRight size={16} aria-hidden="true" /></span>
         </div>
       </header>
@@ -415,6 +415,7 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
     mededelingen: "Mededelingen",
     contacten: "Interne contacten",
   };
+  const isOverview = portalPart === "overview";
   const documentLibrary = portalPart === "documenten" ? <DocumentsLibrary
     section="documenten"
     allowedCategories={["Protocollen", "Werkinstructies", "Veiligheid en BHV", "Formulieren", "Personeelsinformatie", "Kwaliteit en HKZ"]}
@@ -439,18 +440,20 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
       <aside className="employee-portal-sidebar" aria-label="Hoofdnavigatie medewerkersportaal">
         <div className="employee-portal-sidebar-heading"><span className="employee-portal-sidebar-mark" aria-hidden="true">✦</span><span>Portaalmenu</span></div>
         <nav className="employee-portal-sidebar-links">
-          <a className="is-active" href="#overzicht"><Home size={18} aria-hidden="true" /><span>Home</span></a>
-          <a href="#agenda-title"><CalendarDays size={18} aria-hidden="true" /><span>Agenda</span></a>
-          <a href="#externe-systemen"><ClipboardList size={18} aria-hidden="true" /><span>Werkapps</span></a>
+          <a className={isOverview ? "is-active" : undefined} href="/medewerkers"><Home size={18} aria-hidden="true" /><span>Home</span></a>
+          <a href="/medewerkers#agenda-title"><CalendarDays size={18} aria-hidden="true" /><span>Agenda</span></a>
+          <a href="/medewerkers#externe-systemen"><ClipboardList size={18} aria-hidden="true" /><span>Werkapps</span></a>
           <a href="/medewerkers/onderdelen/documenten"><FileText size={18} aria-hidden="true" /><span>Documenten</span></a>
-          <a href="#onboarding-title"><ShieldCheck size={18} aria-hidden="true" /><span>Kwaliteit &amp; HKZ</span></a>
-          <a href="#meldingen"><Bell size={18} aria-hidden="true" /><span>Meldingen</span></a>
-          <a href="#contacten"><Phone size={18} aria-hidden="true" /><span>Praktische info</span></a>
-          <a href="/medewerkers/onderdelen/opleidingen"><GraduationCap size={18} aria-hidden="true" /><span>Kennisplein</span></a>
+          <a href="/medewerkers#meldingen"><Bell size={18} aria-hidden="true" /><span>Meldingen</span></a>
+          <a href="/medewerkers/onderdelen/mededelingen"><Megaphone size={18} aria-hidden="true" /><span>Mededelingen</span></a>
+          <a href="/medewerkers#onboarding-title"><ShieldCheck size={18} aria-hidden="true" /><span>Onboarding</span></a>
+          <a href="/medewerkers/onderdelen/opleidingen"><GraduationCap size={18} aria-hidden="true" /><span>Opleidingen</span></a>
+          <a href="/medewerkers/onderdelen/contacten"><Phone size={18} aria-hidden="true" /><span>Contacten</span></a>
         </nav>
         <button className="employee-portal-sidebar-logout" type="button" onClick={() => void logout()}><LogOut size={18} aria-hidden="true" /><span>Uitloggen</span></button>
       </aside>
       <div className="employee-portal-shell" data-portal-part={portalPart}>
+      {isOverview && <>
       <div className="employee-portal-shell-heading">
         <div>
           <p className="employee-portal-eyebrow">Beveiligde werkplek</p>
@@ -476,8 +479,9 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
         <a className="employee-portal-nav-link" href="#externe-systemen">
           Werkapps
         </a>
-          <span className="employee-portal-nav-note">Beveiligde interne informatie</span>
+        <span className="employee-portal-nav-note">Beveiligde interne informatie</span>
       </nav>
+      </>}
 
       {portalPart !== "overview" && (
         <div className="employee-portal-detail-heading">
@@ -487,6 +491,7 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
         </div>
       )}
 
+      {isOverview && <>
       <section className="employee-portal-quick-links" aria-labelledby="parts-title">
         <div className="employee-portal-section-heading">
           <div>
@@ -526,12 +531,16 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
           <i className="is-active" /> <i /> <i />
         </div>
       </section>
+      </>}
 
+      {isOverview && <>
       <section id="meldingen" className="employee-portal-module employee-portal-notifications" aria-labelledby="notifications-title">
         <div className="employee-portal-module-heading"><span className="employee-portal-module-icon" aria-hidden="true"><Bell size={20} /></span><div><p className="employee-portal-eyebrow">Persoonlijk overzicht</p><h2 id="notifications-title">Meldingen</h2></div></div>
         {notificationsQuery.isLoading ? <p className="employee-portal-empty">Meldingen worden geladen.</p> : notificationsQuery.error ? <p className="employee-portal-empty">Meldingen konden niet worden geladen.</p> : notificationsQuery.data?.length ? <div className="employee-portal-notification-list">{notificationsQuery.data.map(notification => <article className={`employee-portal-notification${notification.readAt ? " is-read" : " is-unread"}`} key={notification.id}><div><span className={`employee-portal-notification-kind is-${notification.kind}`}>{notification.kind === "warning" ? "Let op" : notification.kind === "action" ? "Actie" : "Info"}</span><h3>{notification.title}</h3><p>{notification.body}</p><time dateTime={notification.createdAt.toISOString()}>{notification.createdAt.toLocaleDateString("nl-NL")}</time></div>{!notification.readAt && <button type="button" className="employee-portal-admin-action" onClick={() => notificationReadMutation.mutate({ notificationId: notification.id })}>Markeer als gelezen</button>}</article>)}</div> : <p className="employee-portal-empty">Er zijn geen nieuwe meldingen.</p>}
       </section>
+      </>}
 
+      {isOverview && <>
       <section className="employee-portal-module employee-portal-onboarding" aria-labelledby="onboarding-title">
         <div className="employee-portal-module-heading">
           <span className="employee-portal-module-icon" aria-hidden="true"><CheckCircle2 size={20} /></span>
@@ -543,9 +552,11 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
           <p className="employee-portal-onboarding-progress">{onboardingQuery.data.filter(item => item.completed).length} van {onboardingQuery.data.length} onderdelen afgerond</p>
         </> : <p className="employee-portal-empty">Er zijn nog geen onboardingonderdelen voor uw account geplaatst.</p>}
       </section>
+      </>}
 
       {documentLibraryView}
 
+      {isOverview && <>
       <section className="employee-portal-overview" id="overzicht" aria-labelledby="overview-title">
         <div className="employee-portal-section-heading">
           <div>
@@ -619,6 +630,7 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
           <i className="is-active" /> <i /> <i /> <i /> <i /> <i />
         </div>
       </section>
+      </>}
 
       {(portalPart === "mededelingen" || portalPart === "contacten" || portalPart === "opleidingen") && <div className="employee-portal-content-grid">
         {portalPart === "mededelingen" && <section id="mededelingen" className="employee-portal-module" aria-labelledby="announcements-title">
