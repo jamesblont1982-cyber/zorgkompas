@@ -34,6 +34,20 @@ import {
   deletePortalDocument,
   upsertPortalStaffAdmin,
   upsertPortalAccessAdmin,
+  offboardPortalEmployee,
+  deletePortalEmployeeAdmin,
+  getPortalOnboardingForUser,
+  completePortalOnboardingItem,
+  getPortalOnboardingAdmin,
+  createPortalOnboardingItem,
+  updatePortalOnboardingItem,
+  getPortalNotificationsForUser,
+  markPortalNotificationRead,
+  createPortalNotification,
+  getPortalNotificationsAdmin,
+  evaluatePortalRemindersForUser,
+  evaluatePortalRemindersForActiveStaff,
+  getPortalReminderSummary,
   createPortalAuditLog,
   getPortalAuditLogs,
 } from "./db";
@@ -41,7 +55,7 @@ import { isPortalOwnerAdmin, resolvePortalAccess } from "./portalAccess";
 import { ENV } from "./_core/env";
 import { storageGetSignedUrl, storagePutPrivate } from "./storage";
 import { createPortalDocumentPreview } from "./documentPreview";
-import { acceptInvitation, createEmployeeInvitation, logoutEmployee, loginEmployee, requestPasswordReset, resetEmployeePassword } from "./employeeAuth";
+import { acceptInvitation, createEmployeeInvitation, logoutEmployee, loginEmployee, requestPasswordReset, resetEmployeePassword, resendEmployeeInvitation } from "./employeeAuth";
 import {
   portalAdminProcedure,
   portalProcedure,
@@ -139,6 +153,7 @@ export const appRouter = router({
      * and testable before documents or announcements are introduced.
      */
     session: portalProcedure.query(({ ctx }) => ({
+      userId: ctx.user.id,
       role: ctx.portalAccess.role,
     })),
 
@@ -150,6 +165,17 @@ export const appRouter = router({
     content: portalProcedure.query(() => getPortalContent()),
 
     trainingRecords: portalProcedure.query(async ({ ctx }) => (await getPortalTrainingRecordsForUser(ctx.user.id)).map(({ record, ...item }) => ({ ...item, record: { ...record, storageKey: undefined, hasCertificate: Boolean(record.storageKey) } }))),
+
+    onboarding: portalProcedure.query(({ ctx }) => getPortalOnboardingForUser(ctx.user.id)),
+    completeOnboardingItem: portalProcedure.input(z.object({ itemId: z.number().int().positive() })).mutation(async ({ input, ctx }) => {
+      await completePortalOnboardingItem(ctx.user.id, input.itemId);
+      return { success: true } as const;
+    }),
+    notifications: portalProcedure.query(async ({ ctx }) => { await evaluatePortalRemindersForUser(ctx.user.id); return getPortalNotificationsForUser(ctx.user.id); }),
+    markNotificationRead: portalProcedure.input(z.object({ notificationId: z.number().int().positive() })).mutation(async ({ input, ctx }) => {
+      await markPortalNotificationRead(ctx.user.id, input.notificationId);
+      return { success: true } as const;
+    }),
 
     trainingRecordDownload: portalProcedure
       .input(z.object({ recordId: z.number().int().positive() }))
@@ -232,6 +258,25 @@ export const appRouter = router({
         .input(z.object({ limit: z.number().int().min(1).max(200).optional() }).optional())
         .query(({ input }) => getPortalAuditLogs(input?.limit ?? 100)),
       trainingRecords: portalAdminProcedure.query(async () => (await getPortalTrainingRecordsAdmin()).map(({ record, ...item }) => ({ ...item, record: { ...record, storageKey: undefined, hasCertificate: Boolean(record.storageKey) } }))),
+      onboarding: portalAdminProcedure.query(() => getPortalOnboardingAdmin()),
+      createOnboardingItem: portalAdminProcedure.input(z.object({ title: z.string().trim().min(1).max(200), description: z.string().trim().max(20000).optional(), dueAt: z.coerce.date().optional(), sortOrder: z.number().int().min(0).max(10000).default(0) })).mutation(async ({ input, ctx }) => {
+        await createPortalOnboardingItem({ ...input, status: "active", createdByUserId: ctx.user.id });
+        await createPortalAuditLog({ actorUserId: ctx.user.id, action: "onboarding_item.created", targetType: "onboarding_item", detail: "Onboardingonderdeel aangemaakt" });
+        return { success: true } as const;
+      }),
+      updateOnboardingItem: portalAdminProcedure.input(z.object({ id: z.number().int().positive(), status: z.enum(["active", "archived"]) })).mutation(async ({ input, ctx }) => {
+        await updatePortalOnboardingItem(input.id, input.status);
+        await createPortalAuditLog({ actorUserId: ctx.user.id, action: "onboarding_item.status_changed", targetType: "onboarding_item", targetId: input.id, detail: `Status: ${input.status}` });
+        return { success: true } as const;
+      }),
+      notifications: portalAdminProcedure.query(async () => { await evaluatePortalRemindersForActiveStaff(); return getPortalNotificationsAdmin(); }),
+      reminderSummary: portalAdminProcedure.query(async () => { await evaluatePortalRemindersForActiveStaff(); return getPortalReminderSummary(); }),
+      recalculateReminders: portalAdminProcedure.mutation(async () => { await evaluatePortalRemindersForActiveStaff(); return { success: true } as const; }),
+      createNotification: portalAdminProcedure.input(z.object({ userId: z.number().int().positive(), title: z.string().trim().min(1).max(200), body: z.string().trim().min(1).max(20000), kind: z.enum(["info", "action", "warning"]).default("info") })).mutation(async ({ input, ctx }) => {
+        await createPortalNotification({ ...input, createdByUserId: ctx.user.id });
+        await createPortalAuditLog({ actorUserId: ctx.user.id, action: "notification.created", targetType: "notification", targetId: input.userId, detail: `Interne melding aangemaakt (${input.kind})` });
+        return { success: true } as const;
+      }),
       documentPreview: portalAdminProcedure
         .input(z.object({ documentId: z.number().int().positive() }))
         .query(async ({ input, ctx }) => {
@@ -300,6 +345,36 @@ export const appRouter = router({
           }
           await upsertPortalAccessAdmin(input.userId, input.status, input.role, ctx.user.id);
           await createPortalAuditLog({ actorUserId: ctx.user.id, action: input.status === "suspended" ? "access.revoked" : input.role === "portal_admin" ? "role.changed" : "access.changed", targetType: "user", targetId: input.userId, detail: `Status: ${input.status}; rol: ${input.role}` });
+          return { success: true } as const;
+        }),
+
+      resendEmployeeInvitation: portalAdminProcedure
+        .input(z.object({ userId: z.number().int().positive() }))
+        .mutation(async ({ input, ctx }) => {
+          try {
+            await resendEmployeeInvitation({ userId: input.userId, createdByUserId: ctx.user.id, origin: getInvitationOrigin(ctx.req) });
+          } catch (error) {
+            throw new TRPCError({ code: "BAD_REQUEST", message: error instanceof Error ? error.message : "De uitnodiging kon niet opnieuw worden verstuurd." });
+          }
+          await createPortalAuditLog({ actorUserId: ctx.user.id, action: "staff.invitation_resent", targetType: "staff", targetId: input.userId, detail: "Activatielink opnieuw verstuurd" });
+          return { success: true } as const;
+        }),
+
+      offboardEmployee: portalAdminProcedure
+        .input(z.object({ userId: z.number().int().positive() }))
+        .mutation(async ({ input, ctx }) => {
+          if (input.userId === ctx.user.id) throw new TRPCError({ code: "BAD_REQUEST", message: "U kunt uw eigen beheerdersaccount niet uit dienst zetten." });
+          await offboardPortalEmployee(input.userId);
+          await createPortalAuditLog({ actorUserId: ctx.user.id, action: "staff.offboarded", targetType: "staff", targetId: input.userId, detail: "Medewerker uit dienst: toegang geblokkeerd" });
+          return { success: true } as const;
+        }),
+
+      deleteEmployee: portalAdminProcedure
+        .input(z.object({ userId: z.number().int().positive() }))
+        .mutation(async ({ input, ctx }) => {
+          if (input.userId === ctx.user.id) throw new TRPCError({ code: "BAD_REQUEST", message: "U kunt uw eigen beheerdersaccount niet verwijderen." });
+          await deletePortalEmployeeAdmin(input.userId);
+          await createPortalAuditLog({ actorUserId: ctx.user.id, action: "staff.deleted", targetType: "staff", targetId: input.userId, detail: "Medewerkersaccount definitief verwijderd" });
           return { success: true } as const;
         }),
 

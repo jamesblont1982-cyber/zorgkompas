@@ -191,6 +191,26 @@ export async function createEmployeeInvitation(input: { email: string; firstName
   return { userId: user.id };
 }
 
+export async function resendEmployeeInvitation(input: { userId: number; createdByUserId: number; origin: string }) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is niet beschikbaar.");
+  const rows = await db.select({ account: employeeAccounts, user: users, staff: portalStaff })
+    .from(employeeAccounts)
+    .innerJoin(users, eq(employeeAccounts.userId, users.id))
+    .innerJoin(portalStaff, eq(portalStaff.userId, users.id))
+    .where(eq(employeeAccounts.userId, input.userId))
+    .limit(1);
+  const row = rows[0];
+  if (!row || row.account.status !== "invited") throw new Error("Alleen een nog niet geactiveerde uitnodiging kan opnieuw worden verstuurd.");
+  const rawToken = randomBytes(32).toString("base64url");
+  await db.transaction(async tx => {
+    await tx.update(employeeInvitations).set({ usedAt: new Date() }).where(and(eq(employeeInvitations.accountId, row.account.id), isNull(employeeInvitations.usedAt)));
+    await tx.insert(employeeInvitations).values({ accountId: row.account.id, tokenHash: digest(rawToken), expiresAt: new Date(Date.now() + INVITATION_TTL_MS), createdByUserId: input.createdByUserId });
+  });
+  const link = `${input.origin}/medewerkers/uitnodiging/${rawToken}`;
+  await sendEmail(row.account.email, "Nieuwe uitnodiging voor het Zorgkompas-medewerkersportaal", `<p>Beste ${row.staff.firstName},</p><p>Hieronder staat uw nieuwe eenmalige activatielink:</p><p><a href="${link}">Wachtwoord instellen</a></p><p>De link is 48 uur geldig.</p>`);
+}
+
 async function sendEmail(to: string, subject: string, html: string) {
   const graphSender = process.env.M365_GRAPH_SENDER?.trim();
   const graphToken = process.env.M365_GRAPH_ACCESS_TOKEN;

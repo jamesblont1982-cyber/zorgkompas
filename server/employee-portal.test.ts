@@ -5,6 +5,7 @@ import { appRouter } from "./routers";
 import { render, renderSitemap } from "../client/src/entry-server";
 import { isPortalAdmin, isPortalOwnerAdmin, resolvePortalAccess } from "./portalAccess";
 import { getPortalDocumentSection } from "../shared/portal";
+import { getPortalCertificateReminderType, shouldSendPortalReminder } from "./db";
 
 type TestUser = NonNullable<TrpcContext["user"]>;
 
@@ -123,6 +124,7 @@ describe("employee portal route and authorization", () => {
   it("allows the real portal session procedure for an existing admin", async () => {
     const caller = appRouter.createCaller(createContext(user("admin", 999998)));
     await expect(caller.portal.session()).resolves.toEqual({
+      userId: 999998,
       role: "portal_admin",
     });
   });
@@ -324,6 +326,88 @@ describe("employee portal route and authorization", () => {
       workLocation: "Babberich",
       status: "active",
     })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+  });
+
+  it("protects phase 1 employee lifecycle actions and the own admin account", async () => {
+    const anonymous = appRouter.createCaller(createContext(null));
+    await expect(anonymous.portal.admin.resendEmployeeInvitation({ userId: 1 })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(anonymous.portal.admin.offboardEmployee({ userId: 1 })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(anonymous.portal.admin.deleteEmployee({ userId: 1 })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+
+    const employee = appRouter.createCaller(createContext(user("user")));
+    await expect(employee.portal.admin.offboardEmployee({ userId: 1 })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    await expect(employee.portal.admin.deleteEmployee({ userId: 1 })).rejects.toMatchObject({ code: "FORBIDDEN" });
+
+    const owner = appRouter.createCaller(createContext(user("admin", 999998)));
+    await expect(owner.portal.admin.offboardEmployee({ userId: 999998 })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+    await expect(owner.portal.admin.deleteEmployee({ userId: 999998 })).rejects.toMatchObject({ code: "BAD_REQUEST" });
+  });
+
+  it("protects phase 2 onboarding actions and keeps onboarding employee-scoped", async () => {
+    const anonymous = appRouter.createCaller(createContext(null));
+    await expect(anonymous.portal.onboarding()).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(anonymous.portal.completeOnboardingItem({ itemId: 1 })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(anonymous.portal.admin.onboarding()).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(anonymous.portal.admin.createOnboardingItem({ title: "Testonderdeel" })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+
+    const employee = appRouter.createCaller(createContext(user("user")));
+    await expect(employee.portal.admin.onboarding()).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(portalSource).toContain("trpc.portal.onboarding.useQuery");
+    expect(portalSource).toContain("Uw voortgang wordt automatisch opgeslagen.");
+    expect(readFileSync("drizzle/schema.ts", "utf8")).toContain("portalOnboardingProgress");
+  });
+
+  it("protects phase 3 personal notifications and admin notification management", async () => {
+    const anonymous = appRouter.createCaller(createContext(null));
+    await expect(anonymous.portal.notifications()).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(anonymous.portal.markNotificationRead({ notificationId: 1 })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(anonymous.portal.admin.notifications()).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(anonymous.portal.admin.createNotification({ userId: 1, title: "Test", body: "Testmelding" })).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+
+    const employee = appRouter.createCaller(createContext(user("user")));
+    await expect(employee.portal.admin.createNotification({ userId: 1, title: "Test", body: "Testmelding" })).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(portalSource).toContain("trpc.portal.notifications.useQuery");
+    expect(portalSource).toContain("Markeer als gelezen");
+    expect(readFileSync("drizzle/schema.ts", "utf8")).toContain("portalNotifications");
+  });
+
+  it("protects reminder evaluation and keeps it scoped to the active employee", async () => {
+    const anonymous = appRouter.createCaller(createContext(null));
+    await expect(anonymous.portal.notifications()).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+    await expect(anonymous.portal.admin.recalculateReminders()).rejects.toMatchObject({ code: "UNAUTHORIZED" });
+
+    const employee = appRouter.createCaller(createContext(user("user")));
+    await expect(employee.portal.admin.recalculateReminders()).rejects.toMatchObject({ code: "FORBIDDEN" });
+
+    const source = readFileSync("server/db.ts", "utf8");
+    const schema = readFileSync("drizzle/schema.ts", "utf8");
+    expect(source).toContain('staff.status !== "active"');
+    expect(source).toContain("portalStaff.userId, userId");
+    expect(source).toContain("portalNotifications");
+    expect(schema).toContain("portalReminderState");
+    expect(schema).toContain("portal_reminder_state_unique");
+    expect(schema).toContain('"snoozed"');
+    expect(readFileSync("server/routers.ts", "utf8")).toContain("reminderSummary");
+    expect(schema).toContain("dueAt");
+    expect(source).toContain("onboarding_overdue");
+  });
+
+  it("applies reminder cooldown and resolves onboarding/certificate states without sending email", () => {
+    const now = new Date("2026-12-16T00:00:00.000Z");
+    expect(shouldSendPortalReminder(null, now)).toBe(true);
+    expect(shouldSendPortalReminder(new Date("2026-12-15T23:59:00.000Z"), now)).toBe(false);
+    expect(shouldSendPortalReminder(new Date("2026-12-08T00:00:00.000Z"), now)).toBe(true);
+    expect(getPortalCertificateReminderType(new Date("2026-12-15T00:00:00.000Z"), now)).toBe("certificate_expired");
+    expect(getPortalCertificateReminderType(new Date("2027-02-01T00:00:00.000Z"), now)).toBe("certificate_expiring");
+    expect(getPortalCertificateReminderType(new Date("2027-06-01T00:00:00.000Z"), now)).toBeNull();
+    const source = readFileSync("server/db.ts", "utf8");
+    expect(source).toContain("overdueOnboarding");
+    expect(source).toContain('resolvedAt: new Date()');
+    expect(source).toContain('"certificate_expired"');
+    expect(source).toContain('"certificate_expiring"');
+    expect(source).not.toContain("sendEmail");
+    expect(readFileSync("server/routers.ts", "utf8")).toContain("recalculateReminders");
+    expect(readFileSync("drizzle/0011_flat_enchantress.sql", "utf8")).toContain("portal_reminder_state");
   });
 
   it("does not allow a regular employee to change training records", async () => {

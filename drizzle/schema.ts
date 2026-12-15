@@ -1,4 +1,4 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, uniqueIndex } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -238,3 +238,64 @@ export type EmployeeAccount = typeof employeeAccounts.$inferSelect;
 export type EmployeeInvitation = typeof employeeInvitations.$inferSelect;
 export type EmployeePasswordReset = typeof employeePasswordResets.$inferSelect;
 export type EmployeeSession = typeof employeeSessions.$inferSelect;
+
+/** Reusable onboarding checklist items managed by portal administrators. */
+export const portalOnboardingItems = mysqlTable("portal_onboarding_items", {
+  id: int("id").autoincrement().primaryKey(),
+  title: varchar("title", { length: 200 }).notNull(),
+  description: text("description"),
+  dueAt: timestamp("dueAt"),
+  status: mysqlEnum("status", ["active", "archived"]).default("active").notNull(),
+  sortOrder: int("sortOrder").default(0).notNull(),
+  createdByUserId: int("createdByUserId").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+/** Per-user completion state; no onboarding content is copied into this table. */
+export const portalOnboardingProgress = mysqlTable("portal_onboarding_progress", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  itemId: int("itemId").notNull().references(() => portalOnboardingItems.id, { onDelete: "cascade" }),
+  completedAt: timestamp("completedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, table => ({ userItemUnique: uniqueIndex("portal_onboarding_progress_user_item_unique").on(table.userId, table.itemId) }));
+
+export type PortalOnboardingItem = typeof portalOnboardingItems.$inferSelect;
+export type InsertPortalOnboardingItem = typeof portalOnboardingItems.$inferInsert;
+export type PortalOnboardingProgress = typeof portalOnboardingProgress.$inferSelect;
+export type InsertPortalOnboardingProgress = typeof portalOnboardingProgress.$inferInsert;
+
+/** Internal personal notifications; read state is private to the recipient. */
+export const portalNotifications = mysqlTable("portal_notifications", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  title: varchar("title", { length: 200 }).notNull(),
+  body: text("body").notNull(),
+  kind: mysqlEnum("kind", ["info", "action", "warning"]).default("info").notNull(),
+  readAt: timestamp("readAt"),
+  createdByUserId: int("createdByUserId").references(() => users.id, { onDelete: "set null" }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type PortalNotification = typeof portalNotifications.$inferSelect;
+export type InsertPortalNotification = typeof portalNotifications.$inferInsert;
+
+/** Idempotency and cooldown state for system-generated reminders. */
+export const portalReminderState = mysqlTable("portal_reminder_state", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  sourceType: varchar("sourceType", { length: 80 }).notNull(),
+  sourceId: int("sourceId").notNull(),
+  reminderType: varchar("reminderType", { length: 80 }).notNull(),
+  status: mysqlEnum("status", ["open", "sent", "read", "snoozed", "resolved", "dismissed"]).default("open").notNull(),
+  notificationId: int("notificationId").references(() => portalNotifications.id, { onDelete: "set null" }),
+  lastNotifiedAt: timestamp("lastNotifiedAt"),
+  resolvedAt: timestamp("resolvedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, table => ({ reminderUnique: uniqueIndex("portal_reminder_state_unique").on(table.userId, table.sourceType, table.sourceId, table.reminderType) }));
+
+export type PortalReminderState = typeof portalReminderState.$inferSelect;
+export type InsertPortalReminderState = typeof portalReminderState.$inferInsert;

@@ -1,4 +1,4 @@
-import { asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
 import {
@@ -28,6 +28,14 @@ import {
   portalTrainingRecords,
   portalAuditLog,
   users,
+  employeeAccounts,
+  employeeSessions,
+  portalOnboardingItems,
+  portalOnboardingProgress,
+  InsertPortalOnboardingItem,
+  portalNotifications,
+  InsertPortalNotification,
+  portalReminderState,
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -564,4 +572,182 @@ export async function upsertPortalAccessAdmin(
   }).onDuplicateKeyUpdate({
     set: { status, role, approvedByUserId: status === "active" ? approvedByUserId : null, approvedAt },
   });
+}
+
+/** Blocks a staff member immediately while retaining the account and audit history. */
+export async function offboardPortalEmployee(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.transaction(async tx => {
+    await tx.update(employeeAccounts).set({ status: "revoked" }).where(eq(employeeAccounts.userId, userId));
+    await tx.update(employeeSessions).set({ revokedAt: new Date() }).where(eq(employeeSessions.userId, userId));
+    await tx.update(portalAccess).set({ status: "suspended" }).where(eq(portalAccess.userId, userId));
+    await tx.update(portalStaff).set({ status: "inactive" }).where(eq(portalStaff.userId, userId));
+  });
+}
+
+/** Deletes only the employee-owned account tree; audit rows remain because their actor FK is nullable. */
+export async function deletePortalEmployeeAdmin(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.delete(users).where(eq(users.id, userId));
+}
+
+export async function getPortalOnboardingForUser(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  const [items, progress] = await Promise.all([
+    db.select().from(portalOnboardingItems).where(eq(portalOnboardingItems.status, "active")).orderBy(asc(portalOnboardingItems.sortOrder), asc(portalOnboardingItems.id)),
+    db.select().from(portalOnboardingProgress).where(eq(portalOnboardingProgress.userId, userId)),
+  ]);
+  const progressByItem = new Map(progress.map(item => [item.itemId, item]));
+  return items.map(item => ({ ...item, completedAt: progressByItem.get(item.id)?.completedAt ?? null, completed: Boolean(progressByItem.get(item.id)?.completedAt) }));
+}
+
+export async function completePortalOnboardingItem(userId: number, itemId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  const item = (await db.select({ id: portalOnboardingItems.id }).from(portalOnboardingItems).where(and(eq(portalOnboardingItems.id, itemId), eq(portalOnboardingItems.status, "active"))).limit(1))[0];
+  if (!item) throw new Error("Onboardingonderdeel niet gevonden");
+  const existing = (await db.select({ id: portalOnboardingProgress.id }).from(portalOnboardingProgress).where(and(eq(portalOnboardingProgress.userId, userId), eq(portalOnboardingProgress.itemId, itemId))).limit(1))[0];
+  if (existing) await db.update(portalOnboardingProgress).set({ completedAt: new Date() }).where(eq(portalOnboardingProgress.id, existing.id));
+  else await db.insert(portalOnboardingProgress).values({ userId, itemId, completedAt: new Date() });
+}
+
+export async function getPortalOnboardingAdmin() {
+  const db = await getDb();
+  if (!db) return { items: [], progress: [] };
+  const [items, progress] = await Promise.all([
+    db.select().from(portalOnboardingItems).orderBy(asc(portalOnboardingItems.sortOrder), asc(portalOnboardingItems.id)),
+    db.select({ progress: portalOnboardingProgress, firstName: portalStaff.firstName, lastName: portalStaff.lastName, businessEmail: portalStaff.businessEmail }).from(portalOnboardingProgress).innerJoin(portalStaff, eq(portalOnboardingProgress.userId, portalStaff.userId)).orderBy(desc(portalOnboardingProgress.updatedAt)),
+  ]);
+  return { items, progress };
+}
+
+export async function createPortalOnboardingItem(record: InsertPortalOnboardingItem) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.insert(portalOnboardingItems).values(record);
+}
+
+export async function updatePortalOnboardingItem(id: number, status: "active" | "archived") {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.update(portalOnboardingItems).set({ status }).where(eq(portalOnboardingItems.id, id));
+}
+
+export async function getPortalNotificationsForUser(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(portalNotifications).where(eq(portalNotifications.userId, userId)).orderBy(desc(portalNotifications.createdAt), desc(portalNotifications.id)).limit(100);
+}
+
+export async function markPortalNotificationRead(userId: number, notificationId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.update(portalNotifications).set({ readAt: new Date() }).where(and(eq(portalNotifications.id, notificationId), eq(portalNotifications.userId, userId)));
+}
+
+export async function createPortalNotification(record: InsertPortalNotification) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.insert(portalNotifications).values(record);
+}
+
+export async function getPortalNotificationsAdmin() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select({ notification: portalNotifications, firstName: portalStaff.firstName, lastName: portalStaff.lastName, businessEmail: portalStaff.businessEmail }).from(portalNotifications).innerJoin(portalStaff, eq(portalNotifications.userId, portalStaff.userId)).orderBy(desc(portalNotifications.createdAt), desc(portalNotifications.id)).limit(200);
+}
+
+const REMINDER_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
+const CERTIFICATE_WARNING_MS = 90 * 24 * 60 * 60 * 1000;
+
+export function shouldSendPortalReminder(lastNotifiedAt: Date | null | undefined, now = new Date()) {
+  return !lastNotifiedAt || now.getTime() - lastNotifiedAt.getTime() >= REMINDER_COOLDOWN_MS;
+}
+
+export function getPortalCertificateReminderType(validUntil: Date | null | undefined, now = new Date()) {
+  if (!validUntil) return null;
+  const remaining = validUntil.getTime() - now.getTime();
+  return remaining <= 0 ? "certificate_expired" as const : remaining <= CERTIFICATE_WARNING_MS ? "certificate_expiring" as const : null;
+}
+
+async function upsertGeneratedReminder(userId: number, sourceType: string, sourceId: number, reminderType: string, title: string, body: string, kind: "action" | "warning") {
+  const db = await getDb();
+  if (!db) return;
+  const now = new Date();
+  await db.transaction(async tx => {
+    const existing = (await tx.select().from(portalReminderState).where(and(eq(portalReminderState.userId, userId), eq(portalReminderState.sourceType, sourceType), eq(portalReminderState.sourceId, sourceId), eq(portalReminderState.reminderType, reminderType))).limit(1))[0];
+    if (!shouldSendPortalReminder(existing?.lastNotifiedAt, now)) return;
+    const inserted = await tx.insert(portalNotifications).values({ userId, title, body, kind });
+    const notificationId = Number((inserted as unknown as [{ insertId: number }])[0]?.insertId || 0) || null;
+    if (existing) await tx.update(portalReminderState).set({ status: "sent", notificationId, lastNotifiedAt: now, resolvedAt: null }).where(eq(portalReminderState.id, existing.id));
+    else await tx.insert(portalReminderState).values({ userId, sourceType, sourceId, reminderType, status: "sent", notificationId, lastNotifiedAt: now });
+  });
+}
+
+async function resolveReminder(userId: number, sourceType: string, sourceId: number, reminderType: string) {
+  const db = await getDb();
+  if (!db) return;
+  await db.update(portalReminderState).set({ status: "resolved", resolvedAt: new Date() }).where(and(eq(portalReminderState.userId, userId), eq(portalReminderState.sourceType, sourceType), eq(portalReminderState.sourceId, sourceId), eq(portalReminderState.reminderType, reminderType)));
+}
+
+export async function evaluatePortalRemindersForUser(userId: number) {
+  const db = await getDb();
+  if (!db) return;
+  const staff = (await db.select({ status: portalStaff.status }).from(portalStaff).where(eq(portalStaff.userId, userId)).limit(1))[0];
+  if (!staff || staff.status !== "active") return;
+  const [onboardingItems, onboardingProgress, trainingRecords] = await Promise.all([
+    db.select().from(portalOnboardingItems),
+    db.select().from(portalOnboardingProgress).where(eq(portalOnboardingProgress.userId, userId)),
+    db.select().from(portalTrainingRecords).innerJoin(portalStaff, eq(portalTrainingRecords.staffId, portalStaff.id)).where(eq(portalStaff.userId, userId)),
+  ]);
+  const completedItems = new Set(onboardingProgress.filter(item => item.completedAt).map(item => item.itemId));
+  for (const item of onboardingItems) {
+    const onboardingReminderType = item.dueAt && item.dueAt.getTime() < Date.now() ? "onboarding_overdue" as const : "onboarding_open" as const;
+    if (item.status !== "active" || completedItems.has(item.id)) {
+      await resolveReminder(userId, "onboarding", item.id, "onboarding_open");
+      await resolveReminder(userId, "onboarding", item.id, "onboarding_overdue");
+    } else {
+      await resolveReminder(userId, "onboarding", item.id, onboardingReminderType === "onboarding_open" ? "onboarding_overdue" : "onboarding_open");
+      const deadline = item.dueAt ? ` Uiterste datum: ${item.dueAt.toLocaleDateString("nl-NL")}.` : "";
+      await upsertGeneratedReminder(userId, "onboarding", item.id, onboardingReminderType, `Onboarding: ${item.title}`, onboardingReminderType === "onboarding_overdue" ? `Dit onboardingonderdeel is achterstallig.${deadline}` : `Dit onboardingonderdeel staat nog open.${deadline}`, "action");
+    }
+  }
+  const now = Date.now();
+  for (const row of trainingRecords) {
+    const record = row.portal_training_records;
+    const reminderType = getPortalCertificateReminderType(record.validUntil, new Date(now));
+    if (reminderType === "certificate_expired") {
+      await resolveReminder(userId, "training_record", record.id, "certificate_expiring");
+      await upsertGeneratedReminder(userId, "training_record", record.id, reminderType, `Certificaat verlopen: ${record.title}`, "Dit certificaat is verlopen. Neem contact op met de interne beheerder over de vervolgstap.", "warning");
+    } else if (reminderType === "certificate_expiring") {
+      await resolveReminder(userId, "training_record", record.id, "certificate_expired");
+      await upsertGeneratedReminder(userId, "training_record", record.id, reminderType, `Certificaat verloopt binnenkort: ${record.title}`, `Dit certificaat verloopt op ${record.validUntil!.toLocaleDateString("nl-NL")}.`, "warning");
+    } else {
+      await resolveReminder(userId, "training_record", record.id, "certificate_expiring");
+      await resolveReminder(userId, "training_record", record.id, "certificate_expired");
+    }
+  }
+}
+
+export async function evaluatePortalRemindersForActiveStaff() {
+  const db = await getDb();
+  if (!db) return;
+  const staff = await db.select({ userId: portalStaff.userId }).from(portalStaff).where(eq(portalStaff.status, "active"));
+  for (const row of staff) await evaluatePortalRemindersForUser(row.userId);
+}
+
+export async function getPortalReminderSummary() {
+  const db = await getDb();
+  if (!db) return { openTotal: 0, openOnboarding: 0, overdueOnboarding: 0, expiringCertificates: 0, expiredCertificates: 0 };
+  const rows = await db.select({ sourceType: portalReminderState.sourceType, reminderType: portalReminderState.reminderType }).from(portalReminderState).innerJoin(portalStaff, eq(portalReminderState.userId, portalStaff.userId)).where(and(eq(portalStaff.status, "active"), eq(portalReminderState.status, "sent")));
+  return {
+    openTotal: rows.length,
+    openOnboarding: rows.filter(row => row.reminderType === "onboarding_open").length,
+    overdueOnboarding: rows.filter(row => row.reminderType === "onboarding_overdue").length,
+    expiringCertificates: rows.filter(row => row.reminderType === "certificate_expiring").length,
+    expiredCertificates: rows.filter(row => row.reminderType === "certificate_expired").length,
+  };
 }

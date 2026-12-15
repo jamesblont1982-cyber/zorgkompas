@@ -1,0 +1,1 @@
+ALTER TABLE `portal_onboarding_items` ADD `dueAt` timestamp;

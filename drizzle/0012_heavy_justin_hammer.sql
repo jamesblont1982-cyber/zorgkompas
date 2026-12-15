@@ -1,0 +1,1 @@
+ALTER TABLE `portal_reminder_state` ADD `status` enum('open','sent','read','snoozed','resolved','dismissed') DEFAULT 'open' NOT NULL;

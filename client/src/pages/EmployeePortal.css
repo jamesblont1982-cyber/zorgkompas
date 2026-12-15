@@ -1891,3 +1891,66 @@
   .employee-portal-audit-item { grid-template-columns: 1fr; }
   .employee-portal-audit-item time { text-align: left; white-space: normal; }
 }
+
+
+/* Fase 1: mobiele navigatie toont alle keuzes zonder verborgen horizontale stroken. */
+.employee-portal-admin-sidebar-links { display: grid; gap: 8px; }
+.employee-portal-admin-mobile-select { display: none; }
+.employee-portal-staff-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .55fr); gap: 10px; margin: 12px 0 16px; }
+.employee-portal-filter-field { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
+.employee-portal-filter-field input, .employee-portal-filter-field select { min-height: 44px; }
+.employee-portal-staff-row { align-items: flex-start; gap: 12px; }
+.employee-portal-staff-row > span:first-child { min-width: 0; }
+@media (max-width: 900px) {
+  .employee-portal-nav { overflow: visible; flex-wrap: wrap; }
+  .employee-portal-nav-note { min-width: 0; margin-left: 0; flex-basis: 100%; }
+  .employee-portal-quick-links-grid, .employee-portal-tile-grid { display: grid; overflow: visible; scroll-snap-type: none; }
+  .employee-portal-quick-link, .employee-portal-tile { flex: initial; min-width: 0; }
+  .employee-portal-admin-sidebar { display: block; overflow: visible; padding: 12px; }
+  .employee-portal-admin-sidebar-title { display: block; }
+  .employee-portal-admin-mobile-select { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
+  .employee-portal-admin-mobile-select select { min-height: 46px; }
+  .employee-portal-admin-sidebar-links { display: none; }
+  .employee-portal-staff-filters { grid-template-columns: 1fr; }
+  .employee-portal-staff-row { display: grid; }
+  .employee-portal-staff-row .employee-portal-admin-row-actions { justify-content: flex-start; }
+}
+
+
+/* Fase 2: onboarding checklist en voortgang */
+.employee-portal-onboarding { grid-column: 1 / -1; }
+.employee-portal-onboarding-list { display: grid; gap: 10px; margin-top: 16px; }
+.employee-portal-onboarding-item { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px; padding: 14px 16px; border: 1px solid rgba(20, 54, 72, .12); border-radius: 14px; background: rgba(255, 255, 255, .72); cursor: pointer; }
+.employee-portal-onboarding-item input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--employee-portal-accent, #0c9b9b); }
+.employee-portal-onboarding-item span { display: grid; gap: 4px; min-width: 0; }
+.employee-portal-onboarding-item small { color: var(--employee-portal-muted, #627482); line-height: 1.45; }
+.employee-portal-onboarding-item.is-completed { background: rgba(12, 155, 155, .08); }
+.employee-portal-onboarding-progress { margin: 14px 0 0; font-weight: 700; color: var(--employee-portal-ink, #143648); }
+.employee-portal-onboarding-admin-progress { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(20, 54, 72, .12); }
+.employee-portal-onboarding-admin-progress h3 { margin-bottom: 10px; }
+.employee-portal-onboarding-admin-progress p { display: flex; justify-content: space-between; gap: 12px; margin: 8px 0; }
+.employee-portal-onboarding-admin-progress span { color: var(--employee-portal-muted, #627482); white-space: nowrap; }
+@media (max-width: 600px) {
+  .employee-portal-onboarding-item { padding: 13px; }
+  .employee-portal-onboarding-admin-progress p { align-items: flex-start; flex-direction: column; gap: 2px; }
+}
+
+
+/* Fase 3: interne meldingen */
+.employee-portal-notifications { grid-column: 1 / -1; }
+.employee-portal-notification-list { display: grid; gap: 10px; }
+.employee-portal-notification { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; padding: 16px; border: 1px solid rgba(20, 54, 72, .12); border-radius: 14px; background: rgba(255, 255, 255, .76); }
+.employee-portal-notification.is-unread { border-left: 4px solid var(--employee-portal-accent, #0c9b9b); }
+.employee-portal-notification.is-read { opacity: .78; }
+.employee-portal-notification > div { min-width: 0; }
+.employee-portal-notification h3 { margin: 7px 0 5px; }
+.employee-portal-notification p { margin: 0 0 7px; }
+.employee-portal-notification time { color: var(--employee-portal-muted, #627482); font-size: 13px; }
+.employee-portal-notification-kind { display: inline-block; border-radius: 999px; padding: 3px 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.employee-portal-notification-kind.is-info { background: rgba(20, 54, 72, .08); color: #143648; }
+.employee-portal-notification-kind.is-action { background: rgba(12, 155, 155, .12); color: #087777; }
+.employee-portal-notification-kind.is-warning { background: rgba(176, 106, 31, .14); color: #8a4f12; }
+@media (max-width: 600px) {
+  .employee-portal-notification { display: grid; gap: 12px; }
+  .employee-portal-notification .employee-portal-admin-action { justify-self: start; }
+}
