@@ -12,14 +12,17 @@ import {
   FileText,
   FolderLock,
   GraduationCap,
+  Home,
   LockKeyhole,
   LogOut,
   Mail,
   Megaphone,
   Phone,
+  Search,
   ShieldCheck,
   Settings,
   Upload,
+  UserRound,
   UsersRound,
 } from "lucide-react";
 import { getPortalDocumentSection, PORTAL_DOCUMENT_CATEGORIES, PORTAL_TRAINING_CATEGORIES } from "@shared/portal";
@@ -36,6 +39,11 @@ function PortalFrame({ children }: { children: React.ReactNode }) {
       <header className="employee-portal-header">
         <div className="employee-portal-brand"><Logo /></div>
         <Link className="employee-portal-label" href="/medewerkers">Medewerkersportaal</Link>
+        <div className="employee-portal-header-tools">
+          <label className="employee-portal-header-search"><Search size={18} aria-hidden="true" /><span className="sr-only">Zoeken in het medewerkersportaal</span><input type="search" placeholder="Zoeken…" aria-label="Zoeken in het medewerkersportaal" /></label>
+          <a className="employee-portal-header-icon" href="#meldingen" aria-label="Naar meldingen"><Bell size={20} aria-hidden="true" /><span className="employee-portal-header-badge">!</span></a>
+          <span className="employee-portal-user-pill"><UserRound size={18} aria-hidden="true" /><span>Medewerker</span><ChevronRight size={16} aria-hidden="true" /></span>
+        </div>
       </header>
       <main className="employee-portal-main" id="main-content" tabIndex={-1}>
         {children}
@@ -427,7 +435,22 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
   /> : null;
   const documentLibraryView = documentLibrary ? <Suspense fallback={<p className="employee-portal-empty" role="status">Documenten worden geladen…</p>}>{documentLibrary}</Suspense> : null;
   return (
-    <div className="employee-portal-shell" data-portal-part={portalPart}>
+    <div className="employee-portal-app-layout">
+      <aside className="employee-portal-sidebar" aria-label="Hoofdnavigatie medewerkersportaal">
+        <div className="employee-portal-sidebar-heading"><span className="employee-portal-sidebar-mark" aria-hidden="true">✦</span><span>Portaalmenu</span></div>
+        <nav className="employee-portal-sidebar-links">
+          <a className="is-active" href="#overzicht"><Home size={18} aria-hidden="true" /><span>Home</span></a>
+          <a href="#agenda-title"><CalendarDays size={18} aria-hidden="true" /><span>Agenda</span></a>
+          <a href="#externe-systemen"><ClipboardList size={18} aria-hidden="true" /><span>Werkapps</span></a>
+          <a href="/medewerkers/onderdelen/documenten"><FileText size={18} aria-hidden="true" /><span>Documenten</span></a>
+          <a href="#onboarding-title"><ShieldCheck size={18} aria-hidden="true" /><span>Kwaliteit &amp; HKZ</span></a>
+          <a href="#meldingen"><Bell size={18} aria-hidden="true" /><span>Meldingen</span></a>
+          <a href="#contacten"><Phone size={18} aria-hidden="true" /><span>Praktische info</span></a>
+          <a href="/medewerkers/onderdelen/opleidingen"><GraduationCap size={18} aria-hidden="true" /><span>Kennisplein</span></a>
+        </nav>
+        <button className="employee-portal-sidebar-logout" type="button" onClick={() => void logout()}><LogOut size={18} aria-hidden="true" /><span>Uitloggen</span></button>
+      </aside>
+      <div className="employee-portal-shell" data-portal-part={portalPart}>
       <div className="employee-portal-shell-heading">
         <div>
           <p className="employee-portal-eyebrow">Beveiligde werkplek</p>
@@ -504,7 +527,7 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
         </div>
       </section>
 
-      <section className="employee-portal-module employee-portal-notifications" aria-labelledby="notifications-title">
+      <section id="meldingen" className="employee-portal-module employee-portal-notifications" aria-labelledby="notifications-title">
         <div className="employee-portal-module-heading"><span className="employee-portal-module-icon" aria-hidden="true"><Bell size={20} /></span><div><p className="employee-portal-eyebrow">Persoonlijk overzicht</p><h2 id="notifications-title">Meldingen</h2></div></div>
         {notificationsQuery.isLoading ? <p className="employee-portal-empty">Meldingen worden geladen.</p> : notificationsQuery.error ? <p className="employee-portal-empty">Meldingen konden niet worden geladen.</p> : notificationsQuery.data?.length ? <div className="employee-portal-notification-list">{notificationsQuery.data.map(notification => <article className={`employee-portal-notification${notification.readAt ? " is-read" : " is-unread"}`} key={notification.id}><div><span className={`employee-portal-notification-kind is-${notification.kind}`}>{notification.kind === "warning" ? "Let op" : notification.kind === "action" ? "Actie" : "Info"}</span><h3>{notification.title}</h3><p>{notification.body}</p><time dateTime={notification.createdAt.toISOString()}>{notification.createdAt.toLocaleDateString("nl-NL")}</time></div>{!notification.readAt && <button type="button" className="employee-portal-admin-action" onClick={() => notificationReadMutation.mutate({ notificationId: notification.id })}>Markeer als gelezen</button>}</article>)}</div> : <p className="employee-portal-empty">Er zijn geen nieuwe meldingen.</p>}
       </section>
@@ -702,6 +725,7 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
         <LogOut size={17} aria-hidden="true" />
         Uitloggen
       </button>
+    </div>
     </div>
   );
 }
