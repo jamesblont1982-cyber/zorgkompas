@@ -455,20 +455,15 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
       <div className="employee-portal-shell" data-portal-part={portalPart} data-portal-role={isAdmin ? "admin" : "employee"}>
       {isOverview && <>
       <div className="employee-portal-shell-heading">
+        <img className="employee-portal-hero-image" src="/images/zorgkompas-home-hero-1600.webp" alt="Rustige route door het landschap" />
         <div>
-          <p className="employee-portal-eyebrow">Beveiligde werkplek</p>
-          <h1>Welkom in het medewerkersportaal</h1>
+          <p className="employee-portal-eyebrow">Welkom bij Zorgkompas Groep</p>
+          <h1>{isAdmin ? "Welkom in het beheerdersportaal" : "Welkom terug!"}</h1>
           <p className="employee-portal-intro">
-            Vanuit één rustige plek naar de systemen en interne informatie die u
-            voor uw werk nodig heeft.
+            {isAdmin
+              ? "Beheer medewerkers, accounts, opleidingen, documenten en belangrijke organisatie-informatie."
+              : "Jouw centrale plek voor roosters, afspraken, documenten, werkapps en belangrijke informatie."}
           </p>
-        </div>
-        <div className="employee-portal-heading-side">
-          <div className="employee-portal-status" role="status">
-            <span className="employee-portal-status-dot" aria-hidden="true" />
-            Toegang bevestigd
-          </div>
-          <MockAgenda />
         </div>
       </div>
 
@@ -491,7 +486,7 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
         </div>
       )}
 
-      {isOverview && <>
+      {isOverview && <div className="employee-portal-dashboard-primary-grid">
       <section className="employee-portal-quick-links" aria-labelledby="parts-title">
         <div className="employee-portal-section-heading">
           <div>
@@ -531,7 +526,8 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
           <i className="is-active" /> <i /> <i />
         </div>
       </section>
-      </>}
+      <MockAgenda />
+      </div>}
 
       {isOverview && <>
       <section id="meldingen" className="employee-portal-module employee-portal-notifications" aria-labelledby="notifications-title">
