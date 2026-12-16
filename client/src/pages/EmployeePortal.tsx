@@ -588,12 +588,12 @@ function PortalShell({ logout, isAdmin, displayName }: { logout: () => Promise<v
           <a href="/medewerkers#overzicht"><FolderLock size={18} aria-hidden="true" /><span>Portaalonderdelen</span></a>
           <a href="/medewerkers#agenda-title"><CalendarDays size={18} aria-hidden="true" /><span>Agenda</span></a>
           <a href="/medewerkers#externe-systemen"><ClipboardList size={18} aria-hidden="true" /><span>Werkapps</span></a>
-          <a href="/medewerkers/onderdelen/documenten"><FileText size={18} aria-hidden="true" /><span>Documenten</span></a>
+          <Link href="/medewerkers/onderdelen/documenten"><FileText size={18} aria-hidden="true" /><span>Documenten</span></Link>
           <a href="/medewerkers#meldingen"><Bell size={18} aria-hidden="true" /><span>Meldingen</span></a>
-          <a href="/medewerkers/onderdelen/mededelingen"><Megaphone size={18} aria-hidden="true" /><span>Mededelingen</span></a>
+          <Link href="/medewerkers/onderdelen/mededelingen"><Megaphone size={18} aria-hidden="true" /><span>Mededelingen</span></Link>
           <a href="/medewerkers#onboarding-title"><ShieldCheck size={18} aria-hidden="true" /><span>Onboarding</span></a>
-          <a href="/medewerkers/onderdelen/opleidingen"><GraduationCap size={18} aria-hidden="true" /><span>Opleidingen</span></a>
-          <a href="/medewerkers/onderdelen/contacten"><Phone size={18} aria-hidden="true" /><span>Contacten</span></a>
+          <Link href="/medewerkers/onderdelen/opleidingen"><GraduationCap size={18} aria-hidden="true" /><span>Opleidingen</span></Link>
+          <Link href="/medewerkers/onderdelen/contacten"><Phone size={18} aria-hidden="true" /><span>Contacten</span></Link>
         </nav>
         <button className="employee-portal-sidebar-logout" type="button" onClick={() => void logout()}><LogOut size={18} aria-hidden="true" /><span>Uitloggen</span></button>
       </aside>
@@ -601,15 +601,15 @@ function PortalShell({ logout, isAdmin, displayName }: { logout: () => Promise<v
         <a className="employee-portal-mobile-nav-link" href="/medewerkers"><Home size={16} aria-hidden="true" /><span>Home</span></a>
         <a className="employee-portal-mobile-nav-link" href="/medewerkers#agenda-title"><CalendarDays size={16} aria-hidden="true" /><span>Agenda</span></a>
         <a className="employee-portal-mobile-nav-link" href="/medewerkers#externe-systemen"><ClipboardList size={16} aria-hidden="true" /><span>Werkapps</span></a>
-        <a className="employee-portal-mobile-nav-link" href="/medewerkers/onderdelen/documenten"><FileText size={16} aria-hidden="true" /><span>Documenten</span></a>
+        <Link className="employee-portal-mobile-nav-link" href="/medewerkers/onderdelen/documenten"><FileText size={16} aria-hidden="true" /><span>Documenten</span></Link>
         <button className="employee-portal-mobile-nav-link" type="button" aria-expanded={mobileNavOpen} aria-controls="employee-portal-mobile-nav-more" onClick={() => setMobileNavOpen(open => !open)}><MoreHorizontal size={16} aria-hidden="true" /><span>Meer</span></button>
         {mobileNavOpen && <div className="employee-portal-mobile-nav-more" id="employee-portal-mobile-nav-more">
           <a href="/medewerkers#overzicht" onClick={() => setMobileNavOpen(false)}><FolderLock size={16} aria-hidden="true" /><span>Portaalonderdelen</span></a>
           <a href="/medewerkers#meldingen" onClick={() => setMobileNavOpen(false)}><Bell size={16} aria-hidden="true" /><span>Meldingen</span></a>
-          <a href="/medewerkers/onderdelen/mededelingen" onClick={() => setMobileNavOpen(false)}><Megaphone size={16} aria-hidden="true" /><span>Mededelingen</span></a>
+          <Link href="/medewerkers/onderdelen/mededelingen" onClick={() => setMobileNavOpen(false)}><Megaphone size={16} aria-hidden="true" /><span>Mededelingen</span></Link>
           <a href="/medewerkers#onboarding-title" onClick={() => setMobileNavOpen(false)}><ShieldCheck size={16} aria-hidden="true" /><span>Onboarding</span></a>
-          <a href="/medewerkers/onderdelen/opleidingen" onClick={() => setMobileNavOpen(false)}><GraduationCap size={16} aria-hidden="true" /><span>Opleidingen</span></a>
-          <a href="/medewerkers/onderdelen/contacten" onClick={() => setMobileNavOpen(false)}><Phone size={16} aria-hidden="true" /><span>Contacten</span></a>
+          <Link href="/medewerkers/onderdelen/opleidingen" onClick={() => setMobileNavOpen(false)}><GraduationCap size={16} aria-hidden="true" /><span>Opleidingen</span></Link>
+          <Link href="/medewerkers/onderdelen/contacten" onClick={() => setMobileNavOpen(false)}><Phone size={16} aria-hidden="true" /><span>Contacten</span></Link>
           <button type="button" onClick={() => void logout()}><LogOut size={16} aria-hidden="true" /><span>Uitloggen</span></button>
         </div>}
       </nav>}
