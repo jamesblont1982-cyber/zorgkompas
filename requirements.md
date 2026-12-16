@@ -4,6 +4,8 @@
 
 De publieke website informeert jongeren, ouders/naasten, verwijzers/gemeenten en professionals over het bestaande aanbod. De bestaande inhoud, kleuren, typografie, foto’s, hero’s, navigatie, downloads, woonlocaties, zoekfunctie en mobiele slideshows blijven behouden. Nieuwe diensten, prijzen, beschikbaarheid, wachttijden, reactietermijnen of organisatorische toezeggingen mogen niet worden verzonnen. Persoonlijke zorggegevens, BSN, dossiers en wachtwoorden horen niet in gewone formulieren, e-mail of WhatsApp. Het medewerkersportaal en de 26 oudere ongerelateerde lokale wijzigingen vallen buiten deze opdracht.
 
+De Manus-host `https://zorgkompas-mxufjvte.manus.space` is tijdelijk de canonical origin voor robots, sitemap en metadata totdat `www.zorgkompasgroep.nl` aan dit project is gekoppeld. Zodra het officiële domein actief is gekoppeld, moet deze tijdelijke origin worden vervangen en opnieuw live worden gevalideerd.
+
 ## Digitale assistent
 
 De eigenaar heeft gekozen voor echte AI met een duidelijke privacykeuze en begrensd AI-verbruik. De assistent is een informatiewegwijzer, geen digitale hulpverlener. Hij geeft begrijpelijke antwoorden uit de bestaande publieke website, toont aanklikbare bronlinks, begrijpt vervolgvragen binnen het huidige gesprek en verwijst bij ontbrekende informatie naar de contactpagina. Hij stelt geen diagnoses, bepaalt geen indicaties, beoordeelt geen individuele zorgsituatie en doet geen beloften over plaatsing, tarieven, vergoeding, beschikbaarheid of reactietijd.
