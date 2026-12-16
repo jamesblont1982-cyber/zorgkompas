@@ -259,6 +259,23 @@ describe("SSR HTTP routing", () => {
     expect(await missing.text()).toContain('name="robots" content="noindex, follow"');
   });
 
+  it("keeps the configured public production URL indexable behind an internal gateway host", async () => {
+    const previous = process.env.APP_PUBLIC_URL;
+    process.env.APP_PUBLIC_URL = canonical;
+    try {
+      const headers = { Host: "internal-web:3000" };
+      const response = await getWithHost(`${productionOrigin}/contact`, headers);
+      expect(response.status).toBe(200);
+      expect(response.headers.get("x-robots-tag")).toBeNull();
+      expect(await response.text()).toContain('name="robots" content="index, follow"');
+      const robots = await getWithHost(`${productionOrigin}/robots.txt`, headers);
+      expect(await robots.text()).toContain(`Allow: /\nDisallow: /api/\nSitemap: ${canonical}/sitemap.xml`);
+    } finally {
+      if (previous === undefined) delete process.env.APP_PUBLIC_URL;
+      else process.env.APP_PUBLIC_URL = previous;
+    }
+  });
+
   it.each(["/vacature", "/begeleiding", "/onze-begeleiding-extra"])("does not invent redirects for %s", async path => {
     const response = await fetch(`${origin}${path}`, { redirect: "manual" });
     expect(response.status).toBe(404);

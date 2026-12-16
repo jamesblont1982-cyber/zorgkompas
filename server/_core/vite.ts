@@ -21,14 +21,42 @@ interface SsrOptions {
   isProduction?: boolean;
 }
 
-/** The public gateway terminates TLS. Match the direct Host authority exactly;
- * never let forwarded host/protocol headers opt an alternate host into indexing.
- * Host is used only for eligibility, never for canonical or sharing URLs. */
-function requestIndexingContext(host: string | undefined, isProduction = false): IndexingContext {
+/**
+ * The public gateway can proxy the request with an internal Host authority.
+ * In production, APP_PUBLIC_URL is an explicit deployment-level opt-in for the
+ * configured canonical origin; without it, the direct Host must still match.
+ * Forwarded host values are deliberately ignored because they can be client-
+ * supplied. Canonical URLs are never built from request data.
+ */
+function requestIndexingContext(
+  host: string | undefined,
+  isProduction = false,
+): IndexingContext {
   const canonical = new URL(site.origin);
+  const configuredPublicUrl = process.env.APP_PUBLIC_URL?.trim().replace(/^['"]|['"]$/g, "");
+  let configuredCanonical = false;
+  if (configuredPublicUrl) {
+    try {
+      const configured = new URL(
+        /^https?:\/\//i.test(configuredPublicUrl)
+          ? configuredPublicUrl
+          : `https://${configuredPublicUrl}`,
+      );
+      configuredCanonical = configured.origin === canonical.origin
+        && configured.pathname === "/"
+        && !configured.search
+        && !configured.hash
+        && !configured.username
+        && !configured.password;
+    } catch {
+      configuredCanonical = false;
+    }
+  }
+  const canonicalHost = canonical.host.toLowerCase();
+  const directHostMatches = host?.toLowerCase() === canonicalHost;
   return {
     isProduction,
-    requestOrigin: host?.toLowerCase() === canonical.host
+    requestOrigin: directHostMatches || (isProduction && configuredCanonical)
       ? canonical.origin
       : undefined,
   };
