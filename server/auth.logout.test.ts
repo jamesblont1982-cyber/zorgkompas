@@ -2,11 +2,14 @@ import { describe, expect, it } from "vitest";
 import { appRouter } from "./routers";
 import { COOKIE_NAME } from "../shared/const";
 import type { TrpcContext } from "./_core/context";
+import { EMPLOYEE_SESSION_COOKIE } from "./employeeAuth";
 
 type CookieCall = {
   name: string;
   options: Record<string, unknown>;
 };
+
+type RequestWithCookie = TrpcContext["req"] & { headers: { cookie?: string } };
 
 type AuthenticatedUser = NonNullable<TrpcContext["user"]>;
 
@@ -49,7 +52,7 @@ describe("auth.logout", () => {
     const result = await caller.auth.logout();
 
     expect(result).toEqual({ success: true });
-    expect(clearedCookies).toHaveLength(1);
+    expect(clearedCookies).toHaveLength(2);
     expect(clearedCookies[0]?.name).toBe(COOKIE_NAME);
     expect(clearedCookies[0]?.options).toMatchObject({
       maxAge: -1,
@@ -58,5 +61,19 @@ describe("auth.logout", () => {
       httpOnly: true,
       path: "/",
     });
+    expect(clearedCookies[1]?.name).toBe(EMPLOYEE_SESSION_COOKIE);
+  });
+
+  it("clears both the application and employee session cookies", async () => {
+    const { ctx, clearedCookies } = createAuthContext();
+    (ctx.req as RequestWithCookie).headers.cookie = `${EMPLOYEE_SESSION_COOKIE}=stale-token`;
+
+    await appRouter.createCaller(ctx).auth.logout();
+
+    expect(clearedCookies.map(cookie => cookie.name)).toEqual([
+      COOKIE_NAME,
+      EMPLOYEE_SESSION_COOKIE,
+    ]);
+    expect(clearedCookies[1]?.options).toMatchObject({ maxAge: -1, path: "/" });
   });
 });

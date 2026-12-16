@@ -128,10 +128,10 @@ export const appRouter = router({
       await loginEmployee(user.email ?? "", input.password, ctx.req, ctx.res);
       return { success: true } as const;
     }),
-    logout: publicProcedure.mutation(({ ctx }) => {
+    logout: publicProcedure.mutation(async ({ ctx }) => {
       const cookieOptions = getSessionCookieOptions(ctx.req);
       ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
-      void logoutEmployee(ctx.req, ctx.res);
+      await logoutEmployee(ctx.req, ctx.res);
       return {
         success: true,
       } as const;

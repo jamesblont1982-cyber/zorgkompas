@@ -88,10 +88,14 @@ export async function createEmployeeSession(userId: number, res: Response) {
 
 export async function logoutEmployee(req: Request, res: Response) {
   const token = parseCookie(req.headers.cookie ?? "")[EMPLOYEE_SESSION_COOKIE];
-  if (!token) return;
-  const db = await getDb();
-  if (db) await db.update(employeeSessions).set({ revokedAt: new Date() }).where(eq(employeeSessions.tokenHash, digest(token)));
-  clearEmployeeCookie(res);
+  try {
+    if (token) {
+      const db = await getDb();
+      if (db) await db.update(employeeSessions).set({ revokedAt: new Date() }).where(eq(employeeSessions.tokenHash, digest(token)));
+    }
+  } finally {
+    clearEmployeeCookie(res);
+  }
 }
 
 export async function acceptInvitation(token: string, password: string) {
