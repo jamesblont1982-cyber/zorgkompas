@@ -401,6 +401,7 @@ function AdminPanel() {
 }
 function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin: boolean }) {
   const [location] = useLocation();
+  const [portalView, setPortalView] = useState<"employee" | "admin">("employee");
   const portalPart = location.match(/^\/medewerkers\/onderdelen\/(documenten|medicatie|opleidingen|mededelingen|contacten)$/)?.[1] ?? "overview";
   const loadsContent = portalPart === "mededelingen" || portalPart === "contacten" || portalPart === "opleidingen";
   const contentQuery = trpc.portal.content.useQuery(undefined, {
@@ -457,7 +458,17 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
         </nav>
         <button className="employee-portal-sidebar-logout" type="button" onClick={() => void logout()}><LogOut size={18} aria-hidden="true" /><span>Uitloggen</span></button>
       </aside>
-      <div className="employee-portal-shell" data-portal-part={portalPart} data-portal-role={isAdmin ? "admin" : "employee"}>
+      <div className="employee-portal-shell" data-portal-part={portalPart} data-portal-role={isAdmin ? "admin" : "employee"} data-portal-view={portalView}>
+      {isAdmin && <div className="employee-portal-view-switcher" role="group" aria-label="Portaalweergave">
+        <span className="employee-portal-view-switcher-label">Uw omgeving</span>
+        <button type="button" className={portalView === "employee" ? "is-active" : undefined} aria-pressed={portalView === "employee"} onClick={() => setPortalView("employee")}>
+          <UserRound size={16} aria-hidden="true" /> Medewerkersportaal
+        </button>
+        <button type="button" className={portalView === "admin" ? "is-active" : undefined} aria-pressed={portalView === "admin"} onClick={() => setPortalView("admin")}>
+          <Settings size={16} aria-hidden="true" /> Beheerdersportaal
+        </button>
+      </div>}
+      <div className="employee-portal-user-view" aria-hidden={isAdmin && portalView === "admin" ? "true" : undefined}>
       {isOverview && <>
       <div className="employee-portal-shell-heading">
         <img className="employee-portal-hero-image" src="/images/zorgkompas-home-hero-1600.webp" alt="Rustige route door het landschap" />
@@ -732,7 +743,9 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
         </section>}
       </div>}
 
-      {isAdmin && portalPart === "overview" && <AdminPanel />}
+      </div>
+
+      {isAdmin && portalView === "admin" && <AdminPanel />}
 
       <button className="employee-portal-secondary employee-portal-logout" type="button" onClick={() => void logout()}>
         <LogOut size={17} aria-hidden="true" />
