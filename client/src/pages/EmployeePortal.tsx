@@ -36,6 +36,7 @@ import { getPortalDocumentSection, PORTAL_DOCUMENT_CATEGORIES, PORTAL_TRAINING_C
 import { useAuth } from "../_core/hooks/useAuth";
 import { trpc } from "../lib/trpc";
 import { Logo } from "../components/site/Shell";
+import Microsoft365Mail from "./Microsoft365Mail";
 import "./EmployeePortal.css";
 
 const DocumentsLibrary = lazy(() => import("./DocumentsLibrary"));
@@ -189,20 +190,21 @@ const agendaDateKey = (date: Date) => {
 function MockAgenda() {
   const today = new Date();
   const todayKey = agendaDateKey(today);
-  const calendarStatusQuery = trpc.portal.calendarStatus.useQuery(undefined, {
-    staleTime: 5 * 60 * 1000,
+  const m365StatusQuery = trpc.portal.m365.status.useQuery(undefined, {
+    staleTime: 60 * 1000,
     refetchOnWindowFocus: false,
   });
   const calendarStart = new Date(today);
   calendarStart.setHours(0, 0, 0, 0);
   const calendarEnd = new Date(calendarStart);
   calendarEnd.setDate(calendarEnd.getDate() + 21);
-  const calendarQuery = trpc.portal.calendarView.useQuery({
+  const calendarQuery = trpc.portal.m365.calendar.useQuery({
     startDateTime: calendarStart.toISOString(),
     endDateTime: calendarEnd.toISOString(),
   }, {
-    enabled: calendarStatusQuery.data?.status === "ready",
-    staleTime: 5 * 60 * 1000,
+    enabled: m365StatusQuery.data?.connected === true,
+    staleTime: 60 * 1000,
+    refetchInterval: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
   });
   const [selectedDate, setSelectedDate] = useState(todayKey);
@@ -218,27 +220,17 @@ function MockAgenda() {
     const track = datesRef.current;
     if (track && todayIndex >= 0) track.scrollLeft = todayIndex * track.clientWidth;
   }, [todayIndex]);
-  const mockItems: MockAgendaItem[] = [
-    { dateKey: agendaDateKey(new Date(today.getFullYear(), today.getMonth(), today.getDate())), time: "09:00", title: "Teamoverleg" },
-    { dateKey: agendaDateKey(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1)), time: "13:30", title: "Werkbegeleiding" },
-    { dateKey: agendaDateKey(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3)), time: "10:00", title: "Evaluatiemoment" },
-  ];
-  const liveItems: MockAgendaItem[] = (calendarQuery.data?.mode === "live" ? calendarQuery.data.events : []).map(event => ({
-    dateKey: event.dateKey,
-    time: event.isAllDay ? "Hele dag" : event.start.slice(11, 16),
-    title: event.title,
+  const liveItems: MockAgendaItem[] = (calendarQuery.data?.value ?? []).map(event => ({
+    dateKey: event.start?.dateTime ? agendaDateKey(new Date(event.start.dateTime)) : "",
+    time: event.isAllDay ? "Hele dag" : event.start?.dateTime?.slice(11, 16) ?? "",
+    title: event.subject || "Afspraak",
   }));
-  const isGraphConfigured = calendarStatusQuery.data?.status === "ready";
-  const isLiveCalendar = calendarQuery.data?.mode === "live";
-  const agendaItems = isGraphConfigured && calendarQuery.isLoading
-    ? []
-    : isGraphConfigured && isLiveCalendar
-      ? liveItems
-      : mockItems;
-  const agendaLabel = isGraphConfigured ? "Outlook Calendar" : "Tijdelijke demo";
-  const agendaMessage = calendarQuery.isLoading && isGraphConfigured
+  const isConnected = m365StatusQuery.data?.connected === true;
+  const agendaItems = isConnected ? liveItems : [];
+  const agendaLabel = isConnected ? "Microsoft 365 Agenda" : "Mijn agenda";
+  const agendaMessage = calendarQuery.isLoading && isConnected
     ? "Outlook Calendar wordt veilig geladen…"
-    : calendarQuery.data?.message ?? calendarStatusQuery.data?.message ?? "Tijdelijke demo-agenda; Outlook Calendar is nog niet gekoppeld.";
+    : !isConnected ? "Koppel Microsoft 365 om uw persoonlijke afspraken te bekijken." : "Uw persoonlijke agenda is bijgewerkt.";
   const selectedItems = agendaItems.filter(item => item.dateKey === selectedDate);
   const selectedIndex = Math.max(0, dates.findIndex(date => agendaDateKey(date) === selectedDate));
   const selectDate = (dateKey: string, index: number) => {
@@ -268,9 +260,8 @@ function MockAgenda() {
         </div>
         <CalendarDays size={19} aria-hidden="true" />
       </div>
-      <p className="employee-portal-agenda-note" role="status">
-        {calendarStatusQuery.isLoading ? "Agendastatus controleren…" : agendaMessage}
-      </p>
+      <p className="employee-portal-agenda-note" role="status">{m365StatusQuery.isLoading ? "Koppelstatus controleren…" : agendaMessage}</p>
+      {!isConnected && !m365StatusQuery.isLoading && <a className="employee-portal-primary employee-portal-m365-connect" href="/api/m365/start">Koppel Microsoft 365</a>}
       <div className="employee-portal-agenda-navigation">
         <button className="employee-portal-agenda-arrow" type="button" aria-label="Vorige dag" disabled={selectedIndex === 0} onClick={() => moveDate(-1)}>
           <ChevronLeft size={17} aria-hidden="true" />
@@ -293,7 +284,7 @@ function MockAgenda() {
                 <span>{date.toLocaleDateString("nl-NL", { weekday: "short" })}</span>
                 <strong>{date.getDate()}</strong>
                 <small>{date.toLocaleDateString("nl-NL", { month: "short" })}</small>
-                {hasItems && <i aria-label="Heeft demo-afspraak" />}
+                {hasItems && <i aria-label="Heeft afspraak" />}
               </button>
             );
           })}
@@ -421,6 +412,7 @@ function SecuritySettingsPanel() {
   const securityQuery = trpc.portal.admin.securityStatus.useQuery();
   const accessQuery = trpc.portal.admin.access.useQuery();
   const auditQuery = trpc.portal.admin.auditLog.useQuery({ limit: 100 });
+  const m365StatusQuery = trpc.portal.admin.m365Statuses.useQuery(undefined, { retry: false, refetchOnWindowFocus: false });
   const accessMutation = trpc.portal.admin.setAccess.useMutation({
     onSuccess: () => { void accessQuery.refetch(); void auditQuery.refetch(); },
   });
@@ -435,6 +427,7 @@ function SecuritySettingsPanel() {
     <section className="employee-portal-settings-card"><div className="employee-portal-settings-card-heading"><div><p className="employee-portal-eyebrow">Toegang beheren</p><h4>Accounttoegang intrekken</h4></div><LockKeyhole size={22} /></div><p className="employee-portal-settings-intro">Intrekken zet de account server-side op geblokkeerd. De hoofdbeheerder kan de eigen actieve toegang niet intrekken.</p>{error && <p className="employee-portal-admin-notice">{error}</p>}{activeAccounts.length ? <><label className="employee-portal-access-select-label">Medewerker<select className="employee-portal-access-select" value={selectedAccess?.userId ?? ""} onChange={event => setSelectedAccessUserId(Number(event.target.value))}><option value="" disabled>Kies een medewerker</option>{activeAccounts.map(account => <option key={account.userId} value={account.userId}>{account.name || `Account ${account.userId}`}</option>)}</select></label>{selectedAccess && <div className="employee-portal-access-item"><div><strong>{selectedAccess.name || `Account ${selectedAccess.userId}`}</strong><small>{selectedAccess.role || "geen rol"}</small></div><div className="employee-portal-admin-row-actions"><span className={`employee-portal-access-status is-${selectedAccess.status || "none"}`}>{selectedAccess.status || "geen toegang"}</span>{selectedAccess.status === "active" && <button className="employee-portal-admin-action employee-portal-admin-action-danger" type="button" onClick={() => { setError(null); accessMutation.mutate({ userId: selectedAccess.userId, status: "suspended", role: selectedAccess.role || "employee" }, { onError: e => setError(e.message) }); }}>Toegang intrekken</button>}</div></div>}</> : <p className="employee-portal-empty">Er zijn geen actieve medewerkersaccounts om te beheren.</p>}</section>
     </div>
       <section className="employee-portal-settings-card employee-portal-settings-card-wide"><div className="employee-portal-settings-card-heading"><div><p className="employee-portal-eyebrow">Controle</p><h4>Beveiligingsstatus</h4></div><ShieldCheck size={22} /></div><div className="employee-portal-security-list">{securityQuery.data?.checks.map(check => <div className="employee-portal-security-item" key={check.key}><span className="employee-portal-status-dot" aria-hidden="true" /><div><strong>{check.label}</strong><small>{check.detail}</small></div><em>Actief</em></div>)}</div>{securityQuery.data && <p className="employee-portal-settings-meta">Laatst gecontroleerd: {new Date(securityQuery.data.checkedAt).toLocaleString("nl-NL")}</p>}</section>
+    <section className="employee-portal-settings-card employee-portal-settings-card-wide"><div className="employee-portal-settings-card-heading"><div><p className="employee-portal-eyebrow">Microsoft 365</p><h4>Persoonlijke koppelingen</h4></div><Mail size={22} /></div><p className="employee-portal-settings-intro">Dit overzicht toont uitsluitend de verbindingsstatus per lokaal medewerkeraccount. Mailboxinhoud, agenda-inhoud, e-mailadressen en tokens zijn hier niet zichtbaar.</p>{m365StatusQuery.data?.length ? <div className="employee-portal-security-list">{m365StatusQuery.data.map(row => { const label = row.status === "active" ? "Gekoppeld" : row.status === "error" ? "Verbindingsprobleem" : "Niet gekoppeld"; const detail = row.lastSuccessfulAt ? `Laatste succesvolle synchronisatie: ${new Date(row.lastSuccessfulAt).toLocaleString("nl-NL")}` : row.lastErrorCode ? "Er is een generieke verbindingsfout geregistreerd." : "Nog geen persoonlijke Microsoft 365-koppeling."; return <div className="employee-portal-security-item" key={row.userId}><span className="employee-portal-status-dot" aria-hidden="true" /><div><strong>Medewerkeraccount {row.userId}</strong><small>{detail}</small></div><em>{label}</em></div>; })}</div> : <p className="employee-portal-empty">Er zijn nog geen medewerkeraccounts met een persoonlijke Microsoft 365-status.</p>}</section>
     <section className="employee-portal-settings-card"><div className="employee-portal-settings-card-heading"><div><p className="employee-portal-eyebrow">Controleerbaar beheer</p><h4>Recent beheerlogboek</h4></div><ClipboardList size={22} /></div>{auditQuery.data?.length ? <div className="employee-portal-audit-list">{auditQuery.data.map(entry => <div className="employee-portal-audit-item" key={entry.id}><div><strong>{entry.action}</strong><small>{entry.detail || "Beheeractie"} · {entry.actorName || entry.actorEmail || "Beheerder"}</small></div><time dateTime={new Date(entry.createdAt).toISOString()}>{new Date(entry.createdAt).toLocaleString("nl-NL")}</time></div>)}</div> : <p className="employee-portal-empty">Er zijn nog geen beheeracties vastgelegd.</p>}</section>
   </div>;
 }
@@ -712,6 +705,8 @@ function PortalShell({ logout, isAdmin, displayName }: { logout: () => Promise<v
         <WeatherWidget />
       </div>
       </div>}
+
+      {isOverview && <Microsoft365Mail />}
 
       {isOverview && <>
       <section id="meldingen" className="employee-portal-module employee-portal-notifications" aria-labelledby="notifications-title">

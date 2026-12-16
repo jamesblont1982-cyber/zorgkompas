@@ -27,4 +27,9 @@ export const ENV = {
       return "";
     }
   },
+  get m365TenantId() { return process.env.M365_TENANT_ID?.trim() || ""; },
+  get m365ClientId() { return process.env.M365_CLIENT_ID?.trim() || ""; },
+  get m365ClientSecret() { return process.env.M365_CLIENT_SECRET?.trim() || ""; },
+  get m365RedirectUri() { return process.env.M365_REDIRECT_URI?.trim() || ""; },
+  get m365TokenEncryptionKey() { return process.env.M365_TOKEN_ENCRYPTION_KEY?.trim() || ""; },
 };

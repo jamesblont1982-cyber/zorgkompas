@@ -3965,3 +3965,164 @@
     max-width: 11ch;
   }
 }
+
+
+/* Beheerdersonderdelen: echte compacte tegels op elk schermformaat. */
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: start;
+  min-width: 0;
+  min-height: 126px;
+  padding: 14px;
+  text-align: left;
+  border: 1px solid rgba(125, 190, 181, .32);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #effaf7 0%, #ffffff 100%);
+}
+
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile > .employee-portal-admin-management-icon {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile > span:nth-of-type(2) {
+  display: block;
+  min-width: 0;
+}
+
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile strong {
+  display: block;
+  color: var(--navy);
+  font-size: 14px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile small {
+  display: -webkit-box;
+  margin-top: 6px;
+  color: #315d67;
+  font-size: 11px;
+  line-height: 1.35;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile > svg {
+  align-self: end;
+  color: #16857e;
+}
+
+@media (max-width: 900px) {
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile {
+    grid-template-columns: 30px minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 8px;
+    min-height: 132px;
+    padding: 12px 10px;
+    border-radius: 13px;
+  }
+
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile > .employee-portal-admin-management-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+  }
+
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile > .employee-portal-admin-management-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile strong {
+    font-size: 12px;
+  }
+
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile small {
+    margin-top: 5px;
+    font-size: 10px;
+    line-height: 1.3;
+    -webkit-line-clamp: 3;
+  }
+
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile > svg {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: end;
+    margin-top: 8px;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+
+/* Personal Microsoft 365 workspace */
+.employee-portal-m365 { position: relative; grid-column: 1 / -1; }
+.employee-portal-m365-status { margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 700; overflow-wrap: anywhere; text-align: right; }
+.employee-portal-m365-empty { display: grid; gap: 14px; justify-items: start; }
+.employee-portal-m365-empty p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.employee-portal-m365-connect { display: inline-flex; width: fit-content; align-items: center; gap: 8px; text-decoration: none; }
+.employee-portal-m365-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.employee-portal-danger-soft { color: #8c3641; border-color: rgba(140, 54, 65, .25); }
+.employee-portal-mail-list { display: grid; gap: 7px; }
+.employee-portal-mail-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; width: 100%; padding: 12px 14px; border: 1px solid rgba(18, 59, 99, .08); border-radius: 12px; background: rgba(241, 249, 247, .64); color: var(--navy); text-align: left; cursor: pointer; }
+.employee-portal-mail-row:hover, .employee-portal-mail-row:focus-visible { border-color: rgba(38, 182, 174, .55); background: var(--mint-light); }
+.employee-portal-mail-row > span { min-width: 0; display: grid; gap: 3px; }
+.employee-portal-mail-row strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.employee-portal-mail-row small { color: var(--muted); font-size: 11px; }
+.employee-portal-mail-row em { overflow: hidden; color: var(--muted); font-size: 12px; font-style: normal; text-overflow: ellipsis; white-space: nowrap; }
+.employee-portal-mail-row.is-unread strong { font-weight: 800; }
+.employee-portal-m365-compose { display: grid; gap: 9px; max-width: 720px; margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(18, 59, 99, .1); }
+.employee-portal-m365-compose h3 { margin: 0 0 2px; color: var(--navy); font-size: 16px; }
+.employee-portal-m365-compose label { display: grid; gap: 5px; color: var(--navy); font-size: 12px; font-weight: 700; }
+.employee-portal-m365-compose input, .employee-portal-m365-compose textarea { width: 100%; border: 1px solid rgba(18, 59, 99, .16); border-radius: 9px; padding: 9px 10px; background: rgba(255, 255, 255, .8); color: var(--navy); font: inherit; font-size: 13px; }
+.employee-portal-m365-compose textarea { resize: vertical; }
+.employee-portal-mail-detail { position: relative; margin-top: 16px; padding: 18px; border: 1px solid rgba(38, 182, 174, .28); border-radius: 14px; background: rgba(241, 249, 247, .72); }
+.employee-portal-mail-detail h3 { margin: 0 28px 8px 0; color: var(--navy); font-size: 18px; }
+.employee-portal-mail-detail p { margin: 5px 0; color: var(--muted); font-size: 12px; }
+.employee-portal-mail-body { margin-top: 14px; color: var(--navy); font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.employee-portal-m365-message-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(18, 59, 99, .1); }
+.employee-portal-m365-message-actions form { display: grid; gap: 8px; }
+.employee-portal-m365-message-actions label { display: grid; gap: 5px; color: var(--navy); font-size: 12px; font-weight: 700; }
+.employee-portal-m365-message-actions input, .employee-portal-m365-message-actions textarea { width: 100%; border: 1px solid rgba(18, 59, 99, .16); border-radius: 9px; padding: 9px 10px; background: rgba(255, 255, 255, .8); color: var(--navy); font: inherit; font-size: 13px; }
+.employee-portal-m365-message-actions textarea { resize: vertical; }
+.employee-portal-m365-message-actions button { justify-self: start; display: inline-flex; align-items: center; gap: 7px; }
+.employee-portal-m365-attachments { display: grid; gap: 7px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(18, 59, 99, .1); color: var(--muted); font-size: 12px; }
+.employee-portal-m365-attachments a { display: inline-flex; align-items: center; gap: 7px; width: fit-content; color: var(--teal-dark); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+.employee-portal-m365-attachments a:hover { text-decoration: underline; }
+.employee-portal-mail-close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 8px; background: rgba(18, 59, 99, .08); color: var(--navy); cursor: pointer; }
+@media (max-width: 680px) {
+  .employee-portal-m365 { padding: 17px; }
+  .employee-portal-m365-status { width: 100%; margin: 0; text-align: left; }
+  .employee-portal-m365 .employee-portal-module-heading { flex-wrap: wrap; }
+  .employee-portal-m365-toolbar > button { flex: 1 1 160px; }
+  .employee-portal-mail-row { padding: 11px; }
+  .employee-portal-m365-message-actions { grid-template-columns: 1fr; }
+  .employee-portal-m365-message-actions button { width: 100%; justify-content: center; }
+}

@@ -427,7 +427,7 @@ describe("employee portal route and authorization", () => {
     expect(schemaSource).toContain("portalStaff");
     expect(schemaSource).toContain("userId: int(\"userId\")");
     expect(routerSource).toContain("upsertPortalStaffAdmin");
-    expect(portalSource).toContain("eigen uitnodigingen");
+    expect(portalSource).toContain("Eigen toegestane portaalgegevens lezen.");
     expect(schemaSource).toContain("employeeAccounts");
     expect(schemaSource).toContain("passwordHash");
     expect(routerSource).toContain("employeeLogin");

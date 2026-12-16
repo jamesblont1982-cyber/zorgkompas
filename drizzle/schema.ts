@@ -301,3 +301,50 @@ export const portalReminderState = mysqlTable("portal_reminder_state", {
 
 export type PortalReminderState = typeof portalReminderState.$inferSelect;
 export type InsertPortalReminderState = typeof portalReminderState.$inferInsert;
+
+/** One delegated Microsoft account per local employee; never stores mailbox content. */
+export const m365Connections = mysqlTable("m365_connections", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().unique().references(() => users.id, { onDelete: "cascade" }),
+  tenantId: varchar("tenantId", { length: 128 }).notNull(),
+  homeAccountId: varchar("homeAccountId", { length: 255 }).notNull(),
+  microsoftObjectId: varchar("microsoftObjectId", { length: 128 }).notNull(),
+  email: varchar("email", { length: 320 }).notNull(),
+  displayName: varchar("displayName", { length: 320 }),
+  status: mysqlEnum("status", ["active", "error", "disconnected"]).default("active").notNull(),
+  lastSuccessfulAt: timestamp("lastSuccessfulAt"),
+  lastTokenRefreshAt: timestamp("lastTokenRefreshAt"),
+  lastErrorCode: varchar("lastErrorCode", { length: 80 }),
+  lastErrorAt: timestamp("lastErrorAt"),
+  disconnectedAt: timestamp("disconnectedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export const m365TokenCaches = mysqlTable("m365_token_caches", {
+  id: int("id").autoincrement().primaryKey(),
+  connectionId: int("connectionId").notNull().unique().references(() => m365Connections.id, { onDelete: "cascade" }),
+  ciphertext: text("ciphertext").notNull(),
+  iv: varchar("iv", { length: 128 }).notNull(),
+  authTag: varchar("authTag", { length: 128 }).notNull(),
+  keyVersion: int("keyVersion").default(1).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export const m365OAuthStates = mysqlTable("m365_oauth_states", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().references(() => users.id, { onDelete: "cascade" }),
+  stateHash: varchar("stateHash", { length: 128 }).notNull().unique(),
+  nonceHash: varchar("nonceHash", { length: 128 }).notNull(),
+  pkceCiphertext: text("pkceCiphertext").notNull(),
+  pkceIv: varchar("pkceIv", { length: 128 }).notNull(),
+  pkceAuthTag: varchar("pkceAuthTag", { length: 128 }).notNull(),
+  expiresAt: timestamp("expiresAt").notNull(),
+  usedAt: timestamp("usedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type M365Connection = typeof m365Connections.$inferSelect;
+export type M365TokenCache = typeof m365TokenCaches.$inferSelect;
+export type M365OAuthState = typeof m365OAuthStates.$inferSelect;

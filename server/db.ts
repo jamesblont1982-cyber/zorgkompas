@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, isNull } from "drizzle-orm";
+import { and, asc, desc, eq, gt, isNull } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
 import {
@@ -37,6 +37,12 @@ import {
   portalNotifications,
   InsertPortalNotification,
   portalReminderState,
+  m365Connections,
+  m365TokenCaches,
+  m365OAuthStates,
+  type M365Connection,
+  type M365TokenCache,
+  type M365OAuthState,
 } from "../drizzle/schema";
 import { ENV } from './_core/env';
 
@@ -833,4 +839,89 @@ export async function getPortalReminderSummary() {
     expiringCertificates: rows.filter(row => row.reminderType === "certificate_expiring").length,
     expiredCertificates: rows.filter(row => row.reminderType === "certificate_expired").length,
   };
+}
+
+export async function getM365ConnectionForUser(userId: number): Promise<M365Connection | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const rows = await db.select().from(m365Connections).where(eq(m365Connections.userId, userId)).limit(1);
+  return rows[0];
+}
+
+export async function createM365OAuthState(record: typeof m365OAuthStates.$inferInsert) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.insert(m365OAuthStates).values(record);
+}
+
+export async function consumeM365OAuthState(stateHash: string, now = new Date()): Promise<M365OAuthState | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  return db.transaction(async tx => {
+    const result = await tx.update(m365OAuthStates).set({ usedAt: now }).where(and(eq(m365OAuthStates.stateHash, stateHash), isNull(m365OAuthStates.usedAt), gt(m365OAuthStates.expiresAt, now)));
+    const [header] = result as unknown as [{ affectedRows?: number }, unknown];
+    const affectedRows = Number(header?.affectedRows ?? 0);
+    if (affectedRows !== 1) return undefined;
+    const rows = await tx.select().from(m365OAuthStates).where(eq(m365OAuthStates.stateHash, stateHash)).limit(1);
+    return rows[0];
+  });
+}
+
+export async function upsertM365Connection(record: Omit<typeof m365Connections.$inferInsert, "id" | "createdAt" | "updatedAt">) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.insert(m365Connections).values(record).onDuplicateKeyUpdate({ set: { ...record } });
+  return getM365ConnectionForUser(record.userId);
+}
+
+export async function getM365TokenCache(connectionId: number): Promise<M365TokenCache | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+  const rows = await db.select().from(m365TokenCaches).where(eq(m365TokenCaches.connectionId, connectionId)).limit(1);
+  return rows[0];
+}
+
+export async function upsertM365TokenCache(connectionId: number, cache: Pick<M365TokenCache, "ciphertext" | "iv" | "authTag" | "keyVersion">) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.insert(m365TokenCaches).values({ connectionId, ...cache }).onDuplicateKeyUpdate({ set: cache });
+}
+
+export async function markM365ConnectionSuccess(userId: number, refreshed = false) {
+  const db = await getDb();
+  if (!db) return;
+  await db.update(m365Connections).set({ status: "active", lastSuccessfulAt: new Date(), lastErrorCode: null, lastErrorAt: null, ...(refreshed ? { lastTokenRefreshAt: new Date() } : {}) }).where(eq(m365Connections.userId, userId));
+}
+
+export async function markM365ConnectionError(userId: number, code: string) {
+  const db = await getDb();
+  if (!db) return;
+  await db.update(m365Connections).set({ status: "error", lastErrorCode: code.slice(0, 80), lastErrorAt: new Date() }).where(eq(m365Connections.userId, userId));
+}
+
+export async function disconnectM365ForUser(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is not available");
+  await db.delete(m365Connections).where(eq(m365Connections.userId, userId));
+}
+
+export async function getM365AdminStatuses() {
+  const db = await getDb();
+  if (!db) return [];
+  const rows = await db
+    .select({
+      userId: portalStaff.userId,
+      connectionStatus: m365Connections.status,
+      lastSuccessfulAt: m365Connections.lastSuccessfulAt,
+      lastErrorCode: m365Connections.lastErrorCode,
+      lastErrorAt: m365Connections.lastErrorAt,
+    })
+    .from(portalStaff)
+    .leftJoin(m365Connections, eq(m365Connections.userId, portalStaff.userId))
+    .orderBy(asc(portalStaff.userId));
+  return rows.map(({ userId, connectionStatus, ...metadata }) => ({
+    userId,
+    status: connectionStatus ?? "not_connected" as const,
+    ...metadata,
+  }));
 }

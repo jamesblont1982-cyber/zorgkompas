@@ -52,6 +52,7 @@ import {
   getPortalReminderSummary,
   createPortalAuditLog,
   getPortalAuditLogs,
+  getM365AdminStatuses,
 } from "./db";
 import { isPortalOwnerAdmin, resolvePortalAccess } from "./portalAccess";
 import { ENV } from "./_core/env";
@@ -59,7 +60,8 @@ import { storageGetSignedUrl, storagePutPrivate } from "./storage";
 import { createPortalDocumentPreview } from "./documentPreview";
 import { acceptInvitation, createEmployeeInvitation, DuplicateEmployeeEmailError, logoutEmployee, loginEmployee, requestPasswordReset, resetEmployeePassword, resendEmployeeInvitation, revokeEmployeeInvitation } from "./employeeAuth";
 import { getPortalWeather, PORTAL_WEATHER_LOCATION_KEYS } from "./portalWeather";
-import { getPortalCalendarStatus, getPortalCalendarView } from "./portalCalendar";
+import { getPortalCalendarStatus } from "./portalCalendar";
+import { M365ServiceError, createM365CalendarEvent, deleteM365CalendarEvent, deleteM365Message, disconnectM365Connection, forwardM365Mail, getM365ConnectionStatus, getM365Message, listM365Attachments, listM365Calendar, listM365MailFolders, listM365Messages, markM365MessageRead, moveM365Message, replyM365Mail, sendM365Mail, updateM365CalendarEvent } from "./m365Service";
 import {
   portalAdminProcedure,
   portalProcedure,
@@ -103,6 +105,19 @@ function getInvitationOrigin(req: { protocol: string; get(name: string): string 
     return `${forwardedProto === "ws" ? "http" : forwardedProto === "wss" ? "https" : forwardedProto}://${forwardedHost}`;
   }
   return `${req.protocol}://${req.get("host")}`;
+}
+
+async function safelyM365<T>(operation: () => Promise<T>): Promise<T> {
+  try {
+    return await operation();
+  } catch (error) {
+    if (error instanceof M365ServiceError) {
+      const code = error.status === 401 ? "UNAUTHORIZED" : error.status === 403 ? "FORBIDDEN" : error.status === 409 ? "CONFLICT" : error.status === 503 ? "PRECONDITION_FAILED" : error.status >= 500 ? "BAD_GATEWAY" : "BAD_REQUEST";
+      throw new TRPCError({ code, message: error.message });
+    }
+    console.error("[M365] operation failed", error instanceof Error ? error.name : "unknown");
+    throw new TRPCError({ code: "BAD_GATEWAY", message: "Microsoft 365 is tijdelijk niet beschikbaar." });
+  }
 }
 
 export const appRouter = router({
@@ -173,16 +188,57 @@ export const appRouter = router({
       .input(z.object({ location: z.enum(PORTAL_WEATHER_LOCATION_KEYS) }))
       .query(async ({ input }) => getPortalWeather(input.location)),
 
-    /** Reports the safe non-live state until personal Graph Calendar queries are enabled. */
+    /** Legacy status contract; personal Outlook Calendar runs through portal.m365. */
     calendarStatus: portalProcedure.query(() => getPortalCalendarStatus()),
-    /** Reads a bounded, sanitized personal calendar view when Graph is explicitly configured. */
+    /**
+     * Backwards-compatible calendar contract. It deliberately delegates to the
+     * personal /me Graph service; the old app-only /users/{mailbox} adapter is
+     * no longer reachable through a portal route.
+     */
     calendarView: portalProcedure
       .input(z.object({ startDateTime: z.string().datetime({ offset: true }), endDateTime: z.string().datetime({ offset: true }) }).refine(({ startDateTime, endDateTime }) => {
         const start = Date.parse(startDateTime);
         const end = Date.parse(endDateTime);
         return Number.isFinite(start) && Number.isFinite(end) && end > start && end - start <= 31 * 86_400_000;
       }, { message: "De agendaweergave mag maximaal 31 dagen beslaan." }))
-      .query(({ input, ctx }) => getPortalCalendarView(ctx.user.id, input.startDateTime, input.endDateTime)),
+      .query(async ({ input, ctx }) => {
+        const calendar = await safelyM365(() => listM365Calendar(ctx.user.id, input.startDateTime, input.endDateTime));
+        return {
+          status: "ready" as const,
+          mode: "live" as const,
+          graphConfigurationPresent: true,
+          missingConfiguration: [],
+          message: "Outlook Calendar-afspraken geladen.",
+          events: calendar.value.map((event, index) => ({
+            id: event.id?.trim() || `graph-event-${index}`,
+            dateKey: event.start?.dateTime?.slice(0, 10) || "",
+            title: event.subject?.trim() || "Afspraak",
+            start: event.start?.dateTime || "",
+            end: event.end?.dateTime || "",
+            isAllDay: Boolean(event.isAllDay),
+            location: event.location?.displayName?.trim() || null,
+          })).filter(event => event.start && event.end && event.dateKey),
+        };
+      }),
+
+    m365: router({
+      status: portalProcedure.query(({ ctx }) => safelyM365(() => getM365ConnectionStatus(ctx.user.id))),
+      disconnect: portalProcedure.mutation(async ({ ctx }) => { await safelyM365(() => disconnectM365Connection(ctx.user.id)); return { success: true } as const; }),
+      mailFolders: portalProcedure.query(({ ctx }) => safelyM365(() => listM365MailFolders(ctx.user.id))),
+      messages: portalProcedure.input(z.object({ folderId: z.string().trim().min(1).max(512).default("inbox"), top: z.number().int().min(1).max(50).default(25) })).query(({ input, ctx }) => safelyM365(() => listM365Messages(ctx.user.id, input.folderId, input.top))),
+      message: portalProcedure.input(z.object({ messageId: z.string().trim().min(1).max(512) })).query(({ input, ctx }) => safelyM365(() => getM365Message(ctx.user.id, input.messageId))),
+      attachments: portalProcedure.input(z.object({ messageId: z.string().trim().min(1).max(512) })).query(({ input, ctx }) => safelyM365(() => listM365Attachments(ctx.user.id, input.messageId))),
+      markRead: portalProcedure.input(z.object({ messageId: z.string().trim().min(1).max(512), isRead: z.boolean() })).mutation(async ({ input, ctx }) => { await safelyM365(() => markM365MessageRead(ctx.user.id, input.messageId, input.isRead)); return { success: true } as const; }),
+      deleteMessage: portalProcedure.input(z.object({ messageId: z.string().trim().min(1).max(512) })).mutation(async ({ input, ctx }) => { await safelyM365(() => deleteM365Message(ctx.user.id, input.messageId)); return { success: true } as const; }),
+      moveMessage: portalProcedure.input(z.object({ messageId: z.string().trim().min(1).max(512), destinationId: z.string().trim().min(1).max(512) })).mutation(({ input, ctx }) => safelyM365(() => moveM365Message(ctx.user.id, input.messageId, input.destinationId))),
+      reply: portalProcedure.input(z.object({ messageId: z.string().trim().min(1).max(512), comment: z.string().max(100000) })).mutation(async ({ input, ctx }) => { await safelyM365(() => replyM365Mail(ctx.user.id, input.messageId, input.comment)); return { success: true } as const; }),
+      forward: portalProcedure.input(z.object({ messageId: z.string().trim().min(1).max(512), comment: z.string().max(100000), to: z.array(z.string().email()).min(1).max(50) })).mutation(async ({ input, ctx }) => { await safelyM365(() => forwardM365Mail(ctx.user.id, input.messageId, input.comment, input.to.map(address => ({ emailAddress: { address } })))); return { success: true } as const; }),
+      send: portalProcedure.input(z.object({ subject: z.string().trim().min(1).max(500), body: z.string().max(100000), bodyType: z.enum(["Text", "HTML"]).default("Text"), to: z.array(z.string().email()).min(1).max(50), cc: z.array(z.string().email()).max(50).default([]) })).mutation(async ({ input, ctx }) => { await safelyM365(() => sendM365Mail(ctx.user.id, { subject: input.subject, body: { contentType: input.bodyType, content: input.body }, toRecipients: input.to.map(address => ({ emailAddress: { address } })), ccRecipients: input.cc.map(address => ({ emailAddress: { address } })) })); return { success: true } as const; }),
+      calendar: portalProcedure.input(z.object({ startDateTime: z.string().datetime({ offset: true }), endDateTime: z.string().datetime({ offset: true }) }).refine(({ startDateTime, endDateTime }) => Date.parse(endDateTime) > Date.parse(startDateTime) && Date.parse(endDateTime) - Date.parse(startDateTime) <= 31 * 86_400_000, "De agendaweergave mag maximaal 31 dagen beslaan.")).query(({ input, ctx }) => safelyM365(() => listM365Calendar(ctx.user.id, input.startDateTime, input.endDateTime))),
+      createEvent: portalProcedure.input(z.object({ subject: z.string().trim().min(1).max(500), body: z.object({ contentType: z.enum(["Text", "HTML"]), content: z.string().max(100000) }).optional(), start: z.object({ dateTime: z.string().min(1), timeZone: z.string().min(1).max(100) }), end: z.object({ dateTime: z.string().min(1), timeZone: z.string().min(1).max(100) }), location: z.object({ displayName: z.string().max(500) }).optional(), isAllDay: z.boolean().optional(), reminderMinutesBeforeStart: z.number().int().min(0).max(10080).optional() })).mutation(({ input, ctx }) => safelyM365(() => createM365CalendarEvent(ctx.user.id, input))),
+      updateEvent: portalProcedure.input(z.object({ eventId: z.string().trim().min(1).max(512), changes: z.record(z.string(), z.unknown()) })).mutation(({ input, ctx }) => safelyM365(() => updateM365CalendarEvent(ctx.user.id, input.eventId, input.changes))),
+      deleteEvent: portalProcedure.input(z.object({ eventId: z.string().trim().min(1).max(512) })).mutation(async ({ input, ctx }) => { await safelyM365(() => deleteM365CalendarEvent(ctx.user.id, input.eventId)); return { success: true } as const; }),
+    }),
 
     trainingRecords: portalProcedure.query(async ({ ctx }) => (await getPortalTrainingRecordsForUser(ctx.user.id)).map(({ record, ...item }) => ({ ...item, record: { ...record, storageKey: undefined, hasCertificate: Boolean(record.storageKey) } }))),
 
@@ -284,6 +340,7 @@ export const appRouter = router({
           { key: "auditLog", label: "Beheerlogboek", status: "active", detail: "Beveiligingsrelevante beheeracties worden vastgelegd." },
         ],
       })),
+      m365Statuses: portalAdminProcedure.query(() => getM365AdminStatuses()),
       auditLog: portalAdminProcedure
         .input(z.object({ limit: z.number().int().min(1).max(200).optional() }).optional())
         .query(({ input }) => getPortalAuditLogs(input?.limit ?? 100)),
