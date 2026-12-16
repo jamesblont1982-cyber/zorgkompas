@@ -598,7 +598,7 @@ export const pages: Record<string, Page> = {
   "/voor-verwijzers": {
     title: "Voor verwijzers & gemeenten | Zorgkompas Groep",
     description:
-      "Informatie voor verwijzers en gemeenten over wonen, ambulante begeleiding en crisisplaatsing voor jongeren van 12 tot 23 jaar.",
+      "Informatie voor verwijzers en gemeenten over wonen, ambulante begeleiding en het verkennen van passende ondersteuning voor jongeren van 12 tot 23 jaar.",
     eyebrow: "Voor verwijzers & gemeenten",
     heading: "Voor verwijzers & gemeenten",
     intro:
@@ -765,7 +765,7 @@ export const pages: Record<string, Page> = {
   "/contact": {
     title: "Contact over jeugdzorg | Zorgkompas",
     description:
-      "Bel, WhatsApp of mail Zorgkompas Groep voor een algemene vraag of overleg. Bekijk onze contactgegevens of maak een e-mailconcept dat u zelf verstuurt.",
+      "Neem contact op met Zorgkompas Groep voor een algemene vraag, overleg of aanmelding. Bel, WhatsApp of mail ons, of bereid zelf een e-mailconcept voor.",
     eyebrow: "Contact",
     heading: "Neem contact op met Zorgkompas Groep",
     intro:
