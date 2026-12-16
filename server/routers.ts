@@ -377,6 +377,14 @@ export const appRouter = router({
           if (input.role === "portal_admin" && !isPortalOwnerAdmin(ctx.user)) {
             throw new TRPCError({ code: "FORBIDDEN", message: "Alleen de hoofdbeheerder kan beheerdersrechten toekennen" });
           }
+          const targetAccess = await getPortalAccessByUserId(input.userId);
+          if (
+            targetAccess?.role === "portal_admin" &&
+            (input.role !== "portal_admin" || input.status !== "active") &&
+            !isPortalOwnerAdmin(ctx.user)
+          ) {
+            throw new TRPCError({ code: "FORBIDDEN", message: "Alleen de hoofdbeheerder kan een portalbeheerder degraderen of blokkeren" });
+          }
           if (await isProtectedPortalAdminUser(input.userId)) {
             throw new TRPCError({ code: "BAD_REQUEST", message: "De hoofdbeheerder kan niet worden geblokkeerd of gedegradeerd." });
           }
