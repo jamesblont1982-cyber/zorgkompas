@@ -436,7 +436,7 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
   /> : null;
   const documentLibraryView = documentLibrary ? <Suspense fallback={<p className="employee-portal-empty" role="status">Documenten worden geladen…</p>}>{documentLibrary}</Suspense> : null;
   return (
-    <div className="employee-portal-app-layout">
+      <div className="employee-portal-app-layout" data-portal-role={isAdmin ? "admin" : "employee"}>
       <aside className="employee-portal-sidebar" aria-label="Hoofdnavigatie medewerkersportaal">
         <div className="employee-portal-sidebar-heading"><span className="employee-portal-sidebar-mark" aria-hidden="true">✦</span><span>Portaalmenu</span></div>
         <nav className="employee-portal-sidebar-links">
@@ -452,7 +452,7 @@ function PortalShell({ logout, isAdmin }: { logout: () => Promise<void>; isAdmin
         </nav>
         <button className="employee-portal-sidebar-logout" type="button" onClick={() => void logout()}><LogOut size={18} aria-hidden="true" /><span>Uitloggen</span></button>
       </aside>
-      <div className="employee-portal-shell" data-portal-part={portalPart}>
+      <div className="employee-portal-shell" data-portal-part={portalPart} data-portal-role={isAdmin ? "admin" : "employee"}>
       {isOverview && <>
       <div className="employee-portal-shell-heading">
         <div>

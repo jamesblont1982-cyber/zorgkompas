@@ -2009,3 +2009,116 @@
 @media (max-width:1100px) { .employee-portal-app-layout { grid-template-columns: 190px minmax(0,1fr); gap: 22px; } .employee-portal-quick-links-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } .employee-portal-header-search { width: 190px; } }
 @media (max-width:820px) { .employee-portal-header { padding-inline: 20px; } .employee-portal-label { font-size: 18px; } .employee-portal-header-search { display: none; } .employee-portal-main { width: calc(100% - 32px); padding-top: 28px; } .employee-portal-app-layout { display: block; } .employee-portal-sidebar { position: static; min-height: 0; margin-bottom: 20px; padding: 10px; border-radius: 14px; } .employee-portal-sidebar-heading,.employee-portal-sidebar-logout { display: none; } .employee-portal-sidebar-links { display: flex; overflow-x: auto; gap: 5px; margin: 0; scrollbar-width: none; } .employee-portal-sidebar-links::-webkit-scrollbar { display: none; } .employee-portal-sidebar-links a { flex: 0 0 auto; min-height: 42px; padding: 0 13px; } .employee-portal-sidebar-links a span { white-space: nowrap; } .employee-portal-shell-heading { grid-template-columns: 1fr; min-height: 0; } .employee-portal-heading-side { width: min(100%,520px); } }
 @media (max-width:600px) { .employee-portal-header { min-height: 70px; padding-inline: 12px; } .employee-portal-brand .brand,.employee-portal-brand .brand img { width: 140px; } .employee-portal-label { display: none; } .employee-portal-user-pill { padding-inline: 9px; } .employee-portal-user-pill span { display: none; } .employee-portal-main { width: calc(100% - 24px); padding-block: 20px 36px; } .employee-portal-shell-heading { padding: 24px 20px; border-radius: 18px; } .employee-portal-shell-heading h1 { font-size: clamp(31px,10vw,42px); } .employee-portal-intro { font-size: 15px; } .employee-portal-quick-links { padding: 20px 16px; } .employee-portal-quick-links-grid { display: flex; overflow-x: auto; gap: 10px; margin-inline: -4px; padding: 3px 4px 9px; scroll-snap-type: x mandatory; scrollbar-width: none; } .employee-portal-quick-links-grid::-webkit-scrollbar { display: none; } .employee-portal-quick-link { flex: 0 0 78%; scroll-snap-align: start; } }
+
+/* Referentie-opmaak: medewerkers houden een rustig, onderwerpgericht menu;
+   beheerders krijgen een eigen dashboardlaag zonder dubbele portaalinhoud. */
+.employee-portal-app-layout[data-portal-role="admin"] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.employee-portal-app-layout[data-portal-role="admin"] > .employee-portal-sidebar { display: none; }
+.employee-portal-shell[data-portal-role="admin"] { width: 100%; max-width: 1280px; gap: 18px; }
+.employee-portal-shell[data-portal-role="admin"] > .employee-portal-shell-heading,
+.employee-portal-shell[data-portal-role="admin"] > .employee-portal-nav,
+.employee-portal-shell[data-portal-role="admin"] > .employee-portal-quick-links,
+.employee-portal-shell[data-portal-role="admin"] > .employee-portal-notifications,
+.employee-portal-shell[data-portal-role="admin"] > .employee-portal-onboarding,
+.employee-portal-shell[data-portal-role="admin"] > .employee-portal-overview {
+  display: none;
+}
+
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin {
+  display: grid;
+  gap: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin > .employee-portal-module-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 0 4px;
+}
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin > .employee-portal-module-heading .employee-portal-module-icon {
+  background: #d9f3ef;
+  color: var(--navy);
+}
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin > .employee-portal-module-heading h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(28px, 3vw, 38px);
+  letter-spacing: -.035em;
+}
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin > .employee-portal-module-intro,
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin > .employee-portal-admin-summary {
+  margin: -12px 4px 0;
+}
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-layout {
+  grid-template-columns: 238px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-sidebar {
+  position: sticky;
+  top: 20px;
+  padding: 14px 10px;
+  border: 0;
+  border-radius: 16px;
+  color: white;
+  background: linear-gradient(180deg, #123b63 0%, #0b2948 100%);
+  box-shadow: 0 16px 32px rgba(11, 41, 72, .14);
+}
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-sidebar-title { color: #b9eee6; }
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-sidebar button { color: rgba(255,255,255,.78); }
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-sidebar button:hover,
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-sidebar button:focus-visible,
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-sidebar button.is-active {
+  color: white;
+  background: rgba(139,216,206,.18);
+}
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-sidebar button.is-active { box-shadow: inset 3px 0 0 #8bd8ce; }
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-sidebar button svg { color: #8bd8ce; }
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-stats article {
+  min-height: 124px;
+  border: 1px solid #e1ebf0;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 8px 22px rgba(18,59,99,.06);
+}
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-stats article:nth-child(3n) { background: #fffaf0; }
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-stats article:nth-child(4n) { background: #f4f1ff; }
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-section-heading { margin-bottom: 18px; }
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-section-heading h3 { font-size: 26px; letter-spacing: -.025em; }
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-section-heading > svg { color: var(--teal-dark); }
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-form,
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-lists > div,
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-settings-card {
+  border-color: #e1ebf0;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 8px 22px rgba(18,59,99,.045);
+}
+
+@media (max-width: 1050px) {
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-layout { grid-template-columns: 1fr; }
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-sidebar { position: static; }
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-sidebar-links { display: flex; overflow-x: auto; gap: 6px; margin-top: 0; scrollbar-width: none; }
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-sidebar-links::-webkit-scrollbar { display: none; }
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-sidebar button { width: auto; flex: 0 0 auto; white-space: nowrap; }
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-mobile-select { display: none; }
+}
+@media (max-width: 600px) {
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-stats article { min-height: 112px; padding: 13px; }
+}
