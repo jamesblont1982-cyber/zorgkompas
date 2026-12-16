@@ -2779,10 +2779,6 @@
   padding: 14px clamp(16px, 2vw, 30px) 0;
 }
 
-.employee-portal-shell[data-portal-view="employee"] .employee-portal-view-switcher {
-  display: none;
-}
-
 .employee-portal-shell[data-portal-view="employee"] .employee-portal-user-view[data-portal-view="employee"] {
   display: block;
 }
