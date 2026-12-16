@@ -3,6 +3,7 @@ import { createServer, request, type Server } from "node:http";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { createIndexingMiddleware, createSsrHandler, injectSsrHtml } from "./_core/vite";
 import { isCanonicalProduction, robotsDirectives, type IndexingContext } from "../shared/indexing";
+import { site } from "../client/src/content/site";
 
 // Unlike fetch/undici, node:http actually sends the explicit Host under test.
 function getWithHost(url: string, headers: Record<string, string>): Promise<Response> {
@@ -25,7 +26,7 @@ function getWithHost(url: string, headers: Record<string, string>): Promise<Resp
   });
 }
 
-const canonical = "https://www.zorgkompasgroep.nl";
+const canonical = site.origin;
 const template = `<!doctype html><html lang="nl"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width">
 <title>Old title</title><meta name="description" content="Old description">
@@ -36,7 +37,7 @@ const template = `<!doctype html><html lang="nl"><head>
 </head><body><div id="root"></div><script src="/api/platform/config.js"></script><script type="module" src="/assets/main.js"></script></body></html>`;
 const page = {
   body: '<main><h1>Rendered content $&</h1><a href="/contact">Contact</a></main>',
-  head: '<title>Contact | Zorgkompas Groep</title><meta name="description" content="New description"><meta name="robots" content="index, follow"><link rel="canonical" href="https://www.zorgkompasgroep.nl/contact">',
+  head: `<title>Contact | Zorgkompas Groep</title><meta name="description" content="New description"><meta name="robots" content="index, follow"><link rel="canonical" href="${canonical}/contact">`,
   path: "/contact",
   status: 200 as 200 | 404,
 };
@@ -117,7 +118,7 @@ describe("SSR HTTP routing", () => {
     expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
     const html = await response.text();
     expect(html).toContain(page.body);
-    expect(html).toContain('href="https://www.zorgkompasgroep.nl/contact"');
+    expect(html).toContain(`href="${canonical}/contact"`);
     expect(html).toContain('name="robots" content="noindex, nofollow"');
   });
 
@@ -245,7 +246,7 @@ describe("SSR HTTP routing", () => {
   });
 
   it("keeps only actual canonical-host production indexable behind TLS termination", async () => {
-    const headers = { Host: "www.zorgkompasgroep.nl" };
+    const headers = { Host: new URL(canonical).host };
     const response = await getWithHost(`${productionOrigin}/contact`, headers);
     expect(response.status).toBe(200);
     expect(response.headers.get("x-robots-tag")).toBeNull();

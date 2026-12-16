@@ -4,7 +4,7 @@ import { render, renderSitemap } from "../client/src/entry-server";
 import { woonlocaties } from "../client/src/content/locations";
 import { babberichEnvironment } from "../client/src/content/babberich";
 import { arnhemEnvironment } from "../client/src/content/arnhem";
-import { pages, publicPaths } from "../client/src/content/site";
+import { pages, publicPaths, site } from "../client/src/content/site";
 
 function text(html: string) {
   return html.replace(/<[^>]*>/g, "").replace(/\s+/g, " ");
@@ -51,9 +51,7 @@ describe("two confirmed residential locations", () => {
       expect(result.head).toContain(
         `<title>${pages[location.href].title}</title>`
       );
-      expect(result.head).toContain(
-        `https://www.zorgkompasgroep.nl${location.href}`
-      );
+      expect(result.head).toContain(`${site.origin}${location.href}`);
       expect(result.head).toContain('property="og:title"');
       expect(result.head).toContain('name="twitter:title"');
       expect(result.body.match(/<h1[\s>]/g) || []).toHaveLength(1);
@@ -127,9 +125,7 @@ describe("two confirmed residential locations", () => {
       "/ons-team",
     ]) {
       expect(render(path).status).toBe(200);
-      expect(renderSitemap()).toContain(
-        `https://www.zorgkompasgroep.nl${path}`
-      );
+      expect(renderSitemap()).toContain(`${site.origin}${path}`);
       expect(
         manifest.routes.find((item: { path: string }) => item.path === path)
           .title
