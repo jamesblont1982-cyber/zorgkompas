@@ -412,9 +412,9 @@ describe("compact homepage", () => {
     const contact = main(markup("/contact"));
     expect(contact).toContain('aria-describedby="contact-safety"');
     expect(contact).toContain('id="contact-safety"');
-    expect(contact).toContain("U controleert en verstuurt het zelf.");
+    expect(contact).toContain("U controleert de tekst en verstuurt de e-mail zelf.");
     expect(contact).toContain(
-      "Druk daar nog op verzenden; de website verstuurt of registreert geen aanvraag."
+      "De website verstuurt of registreert geen aanvraag."
     );
     expect(contact).not.toContain("Bericht verzonden");
     expect(contact).not.toContain('class="contact-start-steps"');
@@ -466,7 +466,8 @@ describe("compact homepage", () => {
     expect(html).toContain("Ambulante begeleiding");
     expect(html).toContain("Eén crisiskamer");
     expect(html).toContain("precies één afzonderlijke crisiskamer op locatie De Linde");
-    expect(html).toContain("acute crisissituatie of voor tijdelijke opvang na een crisis");
+    expect(html).toContain("Informeer rechtstreeks naar de actuele mogelijkheden");
+    expect(html).not.toContain("acute crisissituatie of voor tijdelijke opvang na een crisis");
     expect(html).toContain("Gemeenten en verwijzers kunnen rechtstreeks contact opnemen");
     expect(html).toContain("Plaatsing is afhankelijk van de hulpvraag, passendheid en actuele beschikbaarheid");
     expect(html).toContain('href="/contact#contact-vraag"');

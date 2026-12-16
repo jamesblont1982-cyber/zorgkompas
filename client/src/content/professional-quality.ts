@@ -61,7 +61,7 @@ export const professionalsContent = {
       {
         label: "De Linde",
         title: "Eén crisiskamer",
-        text: "Zorgkompas Groep beschikt over precies één afzonderlijke crisiskamer op locatie De Linde. Deze kan worden ingezet bij een acute crisissituatie of voor tijdelijke opvang na een crisis.",
+        text: "Zorgkompas Groep beschikt over precies één afzonderlijke crisiskamer op locatie De Linde. Informeer rechtstreeks naar de actuele mogelijkheden.",
         note: "Gemeenten en verwijzers kunnen rechtstreeks contact opnemen. Plaatsing is afhankelijk van de hulpvraag, passendheid en actuele beschikbaarheid.",
         href: "/contact#contact-vraag",
         linkLabel: "Informeer naar crisisplaatsing",

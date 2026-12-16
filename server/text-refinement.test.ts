@@ -220,11 +220,11 @@ describe("concise, provider-specific care copy", () => {
   it("separates contact from enrolment and explains the mail draft only once", () => {
     expect(pages["/contact"].heading).not.toBe(pages["/aanmelden"].heading);
     const html = main("/contact");
-    expect((html.match(/eigen mailapp/g) || []).length).toBe(1);
+    expect((html.match(/eigen mailprogramma/g) || []).length).toBe(1);
     const headings = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)];
     expect(headings).toHaveLength(1);
     expect(headings[0][1].replace(/<[^>]+>/g, "")).toBe(
-      "Neem contact op met Zorgkompas Groep"
+      "Neem contact op"
     );
     expect(pages["/contact"].intro).toBe(
       "Heeft u een vraag, wilt u overleggen of wilt u een jongere aanmelden? We denken graag met u mee. U kunt ons bellen, WhatsAppen of mailen."
@@ -236,10 +236,9 @@ describe("concise, provider-specific care copy", () => {
     expect(html.match(/href="\/aanmelden"/g)).toHaveLength(1);
     expect(html).toContain("Een jongere aanmelden? Bekijk onze aanmeldroute.");
     const form = html.match(/<form\b[^>]*>([\s\S]*?)<\/form>/)![1];
-    expect(form).toContain("Open e-mailconcept");
-    expect(form).toContain("U controleert en verstuurt het zelf.");
-    const draftNote =
-      "Druk daar nog op verzenden; de website verstuurt of registreert geen aanvraag.";
+    expect(form).toContain("E-mail voorbereiden");
+    expect(form).toContain("U controleert de tekst en verstuurt de e-mail zelf.");
+    const draftNote = "De website verstuurt of registreert geen aanvraag.";
     expect(form).toContain(draftNote);
     expect(html.split(draftNote)).toHaveLength(2);
     expect(form).toContain(safeContactNote);
