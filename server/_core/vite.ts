@@ -23,13 +23,20 @@ interface SsrOptions {
 
 /**
  * The public gateway can proxy the request with an internal Host authority.
- * In production, APP_PUBLIC_URL is an explicit deployment-level opt-in for the
- * configured canonical origin; without it, the direct Host must still match.
- * Forwarded host values are deliberately ignored because they can be client-
- * supplied. Canonical URLs are never built from request data.
+ * On published sites, X-Original-Host is overwritten by the gateway with the
+ * requested public host. It is therefore the only forwarded host accepted
+ * here; X-Forwarded-Host remains reserved for Cloud Preview. Canonical URLs
+ * are never built from request data.
  */
+function normalizeRequestHost(value: string | undefined): string | undefined {
+  const normalized = value?.trim().toLowerCase();
+  if (!normalized || normalized.includes(",")) return undefined;
+  return normalized.endsWith(":443") ? normalized.slice(0, -4) : normalized;
+}
+
 function requestIndexingContext(
   host: string | undefined,
+  originalHost: string | undefined,
   isProduction = false,
 ): IndexingContext {
   const canonical = new URL(site.origin);
@@ -52,11 +59,13 @@ function requestIndexingContext(
       configuredCanonical = false;
     }
   }
-  const canonicalHost = canonical.host.toLowerCase();
-  const directHostMatches = host?.toLowerCase() === canonicalHost;
+  const canonicalHost = normalizeRequestHost(canonical.host);
+  const hasOriginalHost = originalHost !== undefined;
+  const publicHost = hasOriginalHost ? normalizeRequestHost(originalHost) : normalizeRequestHost(host);
+  const publicHostMatches = publicHost === canonicalHost;
   return {
     isProduction,
-    requestOrigin: directHostMatches || (isProduction && configuredCanonical)
+    requestOrigin: publicHostMatches || (isProduction && !hasOriginalHost && configuredCanonical)
       ? canonical.origin
       : undefined,
   };
@@ -65,7 +74,7 @@ function requestIndexingContext(
 /** Apply before APIs, Vite and static middleware so Preview assets cannot bypass it. */
 export function createIndexingMiddleware(isProduction = false): RequestHandler {
   return (req, res, next) => {
-    if (!isCanonicalProduction(site.origin, requestIndexingContext(req.get("host"), isProduction))) {
+    if (!isCanonicalProduction(site.origin, requestIndexingContext(req.get("host"), req.get("x-original-host"), isProduction))) {
       res.set("X-Robots-Tag", "noindex, nofollow");
     }
     next();
@@ -108,7 +117,7 @@ const legacyRedirects: Record<string, string> = {
 export function createSsrHandler(options: SsrOptions): RequestHandler {
   return async (req, res, next) => {
     if (req.method !== "GET" && req.method !== "HEAD") return next();
-    const context = requestIndexingContext(req.get("host"), options.isProduction);
+    const context = requestIndexingContext(req.get("host"), req.get("x-original-host"), options.isProduction);
     const indexable = isCanonicalProduction(site.origin, context);
     if (!indexable) res.set("X-Robots-Tag", "noindex, nofollow");
     const pathname = req.path;

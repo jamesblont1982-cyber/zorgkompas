@@ -122,6 +122,16 @@ describe("SSR HTTP routing", () => {
     expect(html).toContain('name="robots" content="noindex, nofollow"');
   });
 
+  it("keeps Preview non-indexable even when X-Original-Host is canonical", async () => {
+    const response = await getWithHost(`${origin}/contact`, {
+      Host: "internal-preview:3000",
+      "X-Original-Host": new URL(canonical).host,
+    });
+    expect(response.status).toBe(200);
+    expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    expect(await response.text()).toContain('name="robots" content="noindex, nofollow"');
+  });
+
   it.each(["/404", "/foo", "/another/missing-route"])("keeps real status 404 for %s", async pathname => {
     const response = await fetch(`${origin}${pathname}`);
     expect(response.status).toBe(404);
@@ -257,6 +267,42 @@ describe("SSR HTTP routing", () => {
     expect(missing.status).toBe(404);
     expect(missing.headers.get("x-robots-tag")).toBe("noindex");
     expect(await missing.text()).toContain('name="robots" content="noindex, follow"');
+  });
+
+  it("uses the gateway-trusted X-Original-Host when Host is internal", async () => {
+    const headers = { Host: "internal-web:3000", "X-Original-Host": new URL(canonical).host };
+    const response = await getWithHost(`${productionOrigin}/contact`, headers);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("x-robots-tag")).toBeNull();
+    expect(await response.text()).toContain('name="robots" content="index, follow"');
+    const robots = await getWithHost(`${productionOrigin}/robots.txt`, headers);
+    expect(await robots.text()).toContain("Allow: /\nDisallow: /api/");
+  });
+
+  it.each([
+    "",
+    `${new URL(canonical).host}, evil.example`,
+    `user@${new URL(canonical).host}`,
+    `https://${new URL(canonical).host}`,
+    `${new URL(canonical).host}/path`,
+    `${new URL(canonical).host}?query=1`,
+    `${new URL(canonical).host}#fragment`,
+    `${new URL(canonical).host}:8443`,
+    `${new URL(canonical).host}.`,
+    "not-the-canonical-host.example",
+  ])("fails closed for malformed or non-canonical X-Original-Host %s", async originalHost => {
+    const response = await getWithHost(`${productionOrigin}/contact`, {
+      Host: "internal-web:3000",
+      "X-Original-Host": originalHost,
+    });
+    expect(response.status).toBe(200);
+    expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    expect(await response.text()).toContain('name="robots" content="noindex, nofollow"');
+    const robots = await getWithHost(`${productionOrigin}/robots.txt`, {
+      Host: "internal-web:3000",
+      "X-Original-Host": originalHost,
+    });
+    expect(await robots.text()).toBe("User-agent: *\nDisallow: /\n");
   });
 
   it("keeps the configured public production URL indexable behind an internal gateway host", async () => {
