@@ -58,6 +58,8 @@ import { ENV } from "./_core/env";
 import { storageGetSignedUrl, storagePutPrivate } from "./storage";
 import { createPortalDocumentPreview } from "./documentPreview";
 import { acceptInvitation, createEmployeeInvitation, DuplicateEmployeeEmailError, logoutEmployee, loginEmployee, requestPasswordReset, resetEmployeePassword, resendEmployeeInvitation, revokeEmployeeInvitation } from "./employeeAuth";
+import { getPortalWeather, PORTAL_WEATHER_LOCATION_KEYS } from "./portalWeather";
+import { getPortalCalendarStatus, getPortalCalendarView } from "./portalCalendar";
 import {
   portalAdminProcedure,
   portalProcedure,
@@ -165,6 +167,22 @@ export const appRouter = router({
      * discover whether internal records exist.
      */
     content: portalProcedure.query(() => getPortalContent()),
+
+    /** Returns current server-fetched weather for one of the supported work locations. */
+    weather: portalProcedure
+      .input(z.object({ location: z.enum(PORTAL_WEATHER_LOCATION_KEYS) }))
+      .query(async ({ input }) => getPortalWeather(input.location)),
+
+    /** Reports the safe non-live state until personal Graph Calendar queries are enabled. */
+    calendarStatus: portalProcedure.query(() => getPortalCalendarStatus()),
+    /** Reads a bounded, sanitized personal calendar view when Graph is explicitly configured. */
+    calendarView: portalProcedure
+      .input(z.object({ startDateTime: z.string().datetime({ offset: true }), endDateTime: z.string().datetime({ offset: true }) }).refine(({ startDateTime, endDateTime }) => {
+        const start = Date.parse(startDateTime);
+        const end = Date.parse(endDateTime);
+        return Number.isFinite(start) && Number.isFinite(end) && end > start && end - start <= 31 * 86_400_000;
+      }, { message: "De agendaweergave mag maximaal 31 dagen beslaan." }))
+      .query(({ input, ctx }) => getPortalCalendarView(ctx.user.id, input.startDateTime, input.endDateTime)),
 
     trainingRecords: portalProcedure.query(async ({ ctx }) => (await getPortalTrainingRecordsForUser(ctx.user.id)).map(({ record, ...item }) => ({ ...item, record: { ...record, storageKey: undefined, hasCertificate: Boolean(record.storageKey) } }))),
 

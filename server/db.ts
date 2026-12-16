@@ -565,6 +565,21 @@ export async function getPortalAdminStaff() {
   });
 }
 
+export async function getPortalCalendarMailbox(userId: number) {
+  const db = await getDb();
+  if (!db) return null;
+  const [staff] = await db
+    .select({
+      businessEmail: portalStaff.businessEmail,
+      accountIdentifier: portalStaff.accountIdentifier,
+      status: portalStaff.status,
+    })
+    .from(portalStaff)
+    .where(eq(portalStaff.userId, userId))
+    .limit(1);
+  return staff ?? null;
+}
+
 export async function upsertPortalStaffAdmin(
   record: Omit<InsertPortalStaff, "createdByUserId">,
   createdByUserId: number,
