@@ -1,4 +1,4 @@
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq, isNull } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
 import {
@@ -29,6 +29,7 @@ import {
   portalAuditLog,
   users,
   employeeAccounts,
+  employeeInvitations,
   employeeSessions,
   portalOnboardingItems,
   portalOnboardingProgress,
@@ -440,6 +441,19 @@ export async function getPortalTrainingRecordById(id: number) {
   return result[0];
 }
 
+/** Reads only the owner identity needed for a training-record access check. */
+export async function getPortalTrainingRecordOwner(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db
+    .select({ userId: portalStaff.userId })
+    .from(portalTrainingRecords)
+    .innerJoin(portalStaff, eq(portalTrainingRecords.staffId, portalStaff.id))
+    .where(eq(portalTrainingRecords.id, id))
+    .limit(1);
+  return result[0];
+}
+
 export async function createPortalDocument(record: InsertPortalDocument) {
   const db = await getDb();
   if (!db) throw new Error("Database is not available");
@@ -480,17 +494,25 @@ export async function getPortalAdminAccess() {
     .orderBy(asc(users.name), asc(users.email));
 }
 
+export async function isProtectedPortalAdminUser(userId: number) {
+  const db = await getDb();
+  if (!db) return false;
+  const [user] = await db.select({ role: users.role }).from(users).where(eq(users.id, userId)).limit(1);
+  return user?.role === "admin";
+}
+
 export async function getPortalAdminStaff() {
   const db = await getDb();
   if (!db) return [];
 
-  return db
+  const staffRows = await db
     .select({
       id: portalStaff.id,
       userId: portalStaff.userId,
       firstName: portalStaff.firstName,
       lastName: portalStaff.lastName,
       businessEmail: portalStaff.businessEmail,
+      phone: portalStaff.phone,
       jobTitle: portalStaff.jobTitle,
       workLocation: portalStaff.workLocation,
       accountIdentifier: portalStaff.accountIdentifier,
@@ -499,12 +521,48 @@ export async function getPortalAdminStaff() {
       userEmail: users.email,
       portalStatus: portalAccess.status,
       portalRole: portalAccess.role,
+      accountStatus: employeeAccounts.status,
+      accountCreatedAt: employeeAccounts.createdAt,
+      lastLoginAt: employeeAccounts.lastLoginAt,
+      accountId: employeeAccounts.id,
+      createdAt: portalStaff.createdAt,
       updatedAt: portalStaff.updatedAt,
     })
     .from(portalStaff)
     .innerJoin(users, eq(portalStaff.userId, users.id))
     .leftJoin(portalAccess, eq(portalAccess.userId, users.id))
+    .leftJoin(employeeAccounts, eq(employeeAccounts.userId, users.id))
     .orderBy(asc(portalStaff.lastName), asc(portalStaff.firstName));
+
+  const accountIds = staffRows.map(row => row.accountId).filter((id): id is number => id !== null);
+  const [invitationRows, onboardingItems, onboardingProgress] = await Promise.all([
+    accountIds.length ? db.select().from(employeeInvitations).orderBy(desc(employeeInvitations.createdAt), desc(employeeInvitations.id)) : Promise.resolve([]),
+    db.select({ id: portalOnboardingItems.id }).from(portalOnboardingItems).where(eq(portalOnboardingItems.status, "active")),
+    db.select({ userId: portalOnboardingProgress.userId, itemId: portalOnboardingProgress.itemId, completedAt: portalOnboardingProgress.completedAt }).from(portalOnboardingProgress),
+  ]);
+  const latestInvitation = new Map<number, typeof invitationRows[number]>();
+  for (const invitation of invitationRows) if (!latestInvitation.has(invitation.accountId)) latestInvitation.set(invitation.accountId, invitation);
+  const onboardingTotal = onboardingItems.length;
+  const completedByUser = new Map<number, number>();
+  for (const progress of onboardingProgress) if (progress.completedAt) completedByUser.set(progress.userId, (completedByUser.get(progress.userId) ?? 0) + 1);
+
+  return staffRows.map(row => {
+    const invitation = row.accountId ? latestInvitation.get(row.accountId) : undefined;
+    const invitationStatus = invitation
+      ? invitation.revokedAt ? "revoked" as const
+        : invitation.usedAt ? "accepted" as const
+          : invitation.expiresAt <= new Date() ? "expired" as const
+            : "open" as const
+      : null;
+    return {
+      ...row,
+      invitationStatus,
+      invitationExpiresAt: invitation?.expiresAt ?? null,
+      invitationCreatedAt: invitation?.createdAt ?? null,
+      onboardingCompleted: completedByUser.get(row.userId) ?? 0,
+      onboardingTotal,
+    };
+  });
 }
 
 export async function upsertPortalStaffAdmin(
@@ -525,11 +583,19 @@ export async function upsertPortalStaffAdmin(
       throw new PortalStaffUserNotFoundError();
     }
 
-    await tx.insert(portalStaff).values({ ...record, createdByUserId }).onDuplicateKeyUpdate({
+    const normalizedEmail = record.businessEmail.trim().toLowerCase();
+    const [emailOwner] = await tx.select({ userId: employeeAccounts.userId }).from(employeeAccounts).where(eq(employeeAccounts.email, normalizedEmail)).limit(1);
+    if (emailOwner && emailOwner.userId !== record.userId) throw new Error("Dit zakelijke e-mailadres is al aan een ander account gekoppeld.");
+    const [existingAccount] = await tx.select({ id: employeeAccounts.id }).from(employeeAccounts).where(eq(employeeAccounts.userId, record.userId)).limit(1);
+    await tx.update(users).set({ name: `${record.firstName} ${record.lastName}`, email: normalizedEmail }).where(eq(users.id, record.userId));
+    if (existingAccount) await tx.update(employeeAccounts).set({ email: normalizedEmail }).where(eq(employeeAccounts.id, existingAccount.id));
+
+    await tx.insert(portalStaff).values({ ...record, businessEmail: normalizedEmail, phone: record.phone ?? null, createdByUserId }).onDuplicateKeyUpdate({
       set: {
         firstName: record.firstName,
         lastName: record.lastName,
-        businessEmail: record.businessEmail,
+        businessEmail: normalizedEmail,
+        phone: record.phone ?? null,
         jobTitle: record.jobTitle,
         workLocation: record.workLocation,
         accountIdentifier: record.accountIdentifier ?? null,
@@ -583,6 +649,8 @@ export async function offboardPortalEmployee(userId: number) {
     await tx.update(employeeSessions).set({ revokedAt: new Date() }).where(eq(employeeSessions.userId, userId));
     await tx.update(portalAccess).set({ status: "suspended" }).where(eq(portalAccess.userId, userId));
     await tx.update(portalStaff).set({ status: "inactive" }).where(eq(portalStaff.userId, userId));
+    const account = (await tx.select({ id: employeeAccounts.id }).from(employeeAccounts).where(eq(employeeAccounts.userId, userId)).limit(1))[0];
+    if (account) await tx.update(employeeInvitations).set({ revokedAt: new Date() }).where(and(eq(employeeInvitations.accountId, account.id), isNull(employeeInvitations.usedAt), isNull(employeeInvitations.revokedAt)));
   });
 }
 

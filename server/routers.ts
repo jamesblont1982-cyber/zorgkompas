@@ -27,6 +27,7 @@ import {
   createPortalTrainingRecord,
   deletePortalTrainingRecord,
   getPortalTrainingRecordById,
+  getPortalTrainingRecordOwner,
   getPortalTrainingRecordsAdmin,
   getPortalTrainingRecordsForUser,
   PortalStaffUserNotFoundError,
@@ -36,6 +37,7 @@ import {
   upsertPortalAccessAdmin,
   offboardPortalEmployee,
   deletePortalEmployeeAdmin,
+  isProtectedPortalAdminUser,
   getPortalOnboardingForUser,
   completePortalOnboardingItem,
   getPortalOnboardingAdmin,
@@ -55,7 +57,7 @@ import { isPortalOwnerAdmin, resolvePortalAccess } from "./portalAccess";
 import { ENV } from "./_core/env";
 import { storageGetSignedUrl, storagePutPrivate } from "./storage";
 import { createPortalDocumentPreview } from "./documentPreview";
-import { acceptInvitation, createEmployeeInvitation, logoutEmployee, loginEmployee, requestPasswordReset, resetEmployeePassword, resendEmployeeInvitation } from "./employeeAuth";
+import { acceptInvitation, createEmployeeInvitation, DuplicateEmployeeEmailError, logoutEmployee, loginEmployee, requestPasswordReset, resetEmployeePassword, resendEmployeeInvitation, revokeEmployeeInvitation } from "./employeeAuth";
 import {
   portalAdminProcedure,
   portalProcedure,
@@ -184,8 +186,7 @@ export const appRouter = router({
         if (!record?.storageKey || !record.storageKey.startsWith("private/")) {
           throw new TRPCError({ code: "NOT_FOUND", message: "Bewijsstuk niet gevonden" });
         }
-        const records = await getPortalTrainingRecordsAdmin();
-        const owner = records.find(item => item.record.id === record.id);
+        const owner = await getPortalTrainingRecordOwner(record.id);
         if (!owner || (ctx.portalAccess.role !== "portal_admin" && owner.userId !== ctx.user.id)) {
           throw new TRPCError({ code: "FORBIDDEN", message: "Geen toegang tot dit bewijsstuk" });
         }
@@ -239,12 +240,23 @@ export const appRouter = router({
       overview: portalAdminProcedure.query(() => getPortalAdminContent()),
       access: portalAdminProcedure.query(() => getPortalAdminAccess()),
       createEmployeeInvitation: portalAdminProcedure.input(z.object({
-        email: z.string().email(), firstName: z.string().trim().min(1).max(160), lastName: z.string().trim().min(1).max(160), jobTitle: z.string().trim().min(1).max(160), workLocation: z.string().trim().min(1).max(160),
+        email: z.string().trim().email().max(320), firstName: z.string().trim().min(1).max(160), lastName: z.string().trim().min(1).max(160), jobTitle: z.string().trim().min(1).max(160), workLocation: z.string().trim().min(1).max(160), phone: z.string().trim().max(40).optional(), role: z.enum(["employee", "portal_admin"]).default("employee"),
       })).mutation(async ({ input, ctx }) => {
+        if (input.role === "portal_admin" && !isPortalOwnerAdmin(ctx.user)) throw new TRPCError({ code: "FORBIDDEN", message: "Alleen de hoofdbeheerder kan beheerdersrechten toekennen" });
         const origin = getInvitationOrigin(ctx.req);
-        return createEmployeeInvitation({ ...input, createdByUserId: ctx.user.id, origin });
+        try { return await createEmployeeInvitation({ ...input, createdByUserId: ctx.user.id, origin }); }
+        catch (error) { if (error instanceof DuplicateEmployeeEmailError) throw new TRPCError({ code: "CONFLICT", message: error.message }); throw error; }
       }),
       staff: portalAdminProcedure.query(() => getPortalAdminStaff()),
+      startEmployeePasswordReset: portalAdminProcedure
+        .input(z.object({ userId: z.number().int().positive() }))
+        .mutation(async ({ input, ctx }) => {
+          const staff = (await getPortalAdminStaff()).find(item => item.userId === input.userId);
+          if (!staff?.businessEmail || staff.accountStatus !== "active") throw new TRPCError({ code: "BAD_REQUEST", message: "Alleen actieve accounts kunnen een resetlink ontvangen." });
+          await requestPasswordReset(staff.businessEmail, getInvitationOrigin(ctx.req));
+          await createPortalAuditLog({ actorUserId: ctx.user.id, action: "staff.password_reset_requested", targetType: "staff", targetId: input.userId, detail: "Wachtwoordreset gestart via beheerportaal" });
+          return { success: true } as const;
+        }),
       securityStatus: portalAdminProcedure.query(() => ({
         checkedAt: new Date().toISOString(),
         checks: [
@@ -307,6 +319,7 @@ export const appRouter = router({
           firstName: z.string().trim().min(1).max(160),
           lastName: z.string().trim().min(1).max(160),
           businessEmail: z.string().trim().email().max(320),
+          phone: z.string().trim().max(40).optional(),
           jobTitle: z.string().trim().min(1).max(160),
           workLocation: z.string().trim().min(1).max(160),
           accountIdentifier: z.string().trim().max(160).optional(),
@@ -323,6 +336,9 @@ export const appRouter = router({
             const databaseCode = (error as { code?: unknown } | null)?.code;
             if (databaseCode === "ER_NO_SUCH_TABLE" || databaseCode === "ER_BAD_FIELD_ERROR") {
               throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "De medewerkersdatabase is nog niet volledig beschikbaar." });
+            }
+            if (error instanceof Error && error.message.includes("al aan een ander account")) {
+              throw new TRPCError({ code: "CONFLICT", message: error.message });
             }
             console.error("[Portal] Failed to save staff member:", error);
             throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Medewerker kon niet worden opgeslagen. Probeer het opnieuw." });
@@ -343,6 +359,9 @@ export const appRouter = router({
           if (input.role === "portal_admin" && !isPortalOwnerAdmin(ctx.user)) {
             throw new TRPCError({ code: "FORBIDDEN", message: "Alleen de hoofdbeheerder kan beheerdersrechten toekennen" });
           }
+          if (await isProtectedPortalAdminUser(input.userId)) {
+            throw new TRPCError({ code: "BAD_REQUEST", message: "De hoofdbeheerder kan niet worden geblokkeerd of gedegradeerd." });
+          }
           await upsertPortalAccessAdmin(input.userId, input.status, input.role, ctx.user.id);
           await createPortalAuditLog({ actorUserId: ctx.user.id, action: input.status === "suspended" ? "access.revoked" : input.role === "portal_admin" ? "role.changed" : "access.changed", targetType: "user", targetId: input.userId, detail: `Status: ${input.status}; rol: ${input.role}` });
           return { success: true } as const;
@@ -360,10 +379,19 @@ export const appRouter = router({
           return { success: true } as const;
         }),
 
+      revokeEmployeeInvitation: portalAdminProcedure
+        .input(z.object({ userId: z.number().int().positive() }))
+        .mutation(async ({ input, ctx }) => {
+          try { await revokeEmployeeInvitation(input.userId); }
+          catch (error) { throw new TRPCError({ code: "BAD_REQUEST", message: error instanceof Error ? error.message : "De uitnodiging kon niet worden ingetrokken." }); }
+          await createPortalAuditLog({ actorUserId: ctx.user.id, action: "staff.invitation_revoked", targetType: "staff", targetId: input.userId, detail: "Openstaande uitnodiging ingetrokken" });
+          return { success: true } as const;
+        }),
+
       offboardEmployee: portalAdminProcedure
         .input(z.object({ userId: z.number().int().positive() }))
         .mutation(async ({ input, ctx }) => {
-          if (input.userId === ctx.user.id) throw new TRPCError({ code: "BAD_REQUEST", message: "U kunt uw eigen beheerdersaccount niet uit dienst zetten." });
+          if (input.userId === ctx.user.id || await isProtectedPortalAdminUser(input.userId)) throw new TRPCError({ code: "BAD_REQUEST", message: "De hoofdbeheerder kan niet worden geblokkeerd of uit dienst gezet." });
           await offboardPortalEmployee(input.userId);
           await createPortalAuditLog({ actorUserId: ctx.user.id, action: "staff.offboarded", targetType: "staff", targetId: input.userId, detail: "Medewerker uit dienst: toegang geblokkeerd" });
           return { success: true } as const;
@@ -372,7 +400,7 @@ export const appRouter = router({
       deleteEmployee: portalAdminProcedure
         .input(z.object({ userId: z.number().int().positive() }))
         .mutation(async ({ input, ctx }) => {
-          if (input.userId === ctx.user.id) throw new TRPCError({ code: "BAD_REQUEST", message: "U kunt uw eigen beheerdersaccount niet verwijderen." });
+          if (input.userId === ctx.user.id || await isProtectedPortalAdminUser(input.userId)) throw new TRPCError({ code: "BAD_REQUEST", message: "De hoofdbeheerder kan niet worden verwijderd." });
           await deletePortalEmployeeAdmin(input.userId);
           await createPortalAuditLog({ actorUserId: ctx.user.id, action: "staff.deleted", targetType: "staff", targetId: input.userId, detail: "Medewerkersaccount definitief verwijderd" });
           return { success: true } as const;

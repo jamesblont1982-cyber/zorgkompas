@@ -17,6 +17,13 @@ import { ENV } from "./_core/env";
 import { getSessionCookieOptions } from "./_core/cookies";
 
 export const EMPLOYEE_SESSION_COOKIE = "zorgkompas_employee_session";
+export class DuplicateEmployeeEmailError extends Error {
+  constructor() {
+    super("Dit zakelijke e-mailadres is al aan een medewerker of account gekoppeld.");
+    this.name = "DuplicateEmployeeEmailError";
+  }
+}
+
 const deriveKey = (password: string, salt: string, options: { N: number; r: number; p: number }) =>
   new Promise<Buffer>((resolve, reject) => scryptCallback(password, salt, 64, options, (error, derived) => error ? reject(error) : resolve(derived as Buffer)));
 const INVITATION_TTL_MS = 48 * 60 * 60 * 1000;
@@ -94,7 +101,7 @@ export async function acceptInvitation(token: string, password: string) {
     .from(employeeInvitations)
     .innerJoin(employeeAccounts, eq(employeeInvitations.accountId, employeeAccounts.id))
     .innerJoin(users, eq(employeeAccounts.userId, users.id))
-    .where(and(eq(employeeInvitations.tokenHash, digest(token)), isNull(employeeInvitations.usedAt), gt(employeeInvitations.expiresAt, new Date()), eq(employeeAccounts.status, "invited")))
+    .where(and(eq(employeeInvitations.tokenHash, digest(token)), isNull(employeeInvitations.usedAt), isNull(employeeInvitations.revokedAt), gt(employeeInvitations.expiresAt, new Date()), eq(employeeAccounts.status, "invited")))
     .limit(1);
   const row = rows[0];
   if (!row) throw new Error("Deze uitnodiging is ongeldig, verlopen of al gebruikt.");
@@ -171,21 +178,27 @@ export async function resetEmployeePassword(token: string, password: string) {
   return row.user;
 }
 
-export async function createEmployeeInvitation(input: { email: string; firstName: string; lastName: string; jobTitle: string; workLocation: string; createdByUserId: number; origin: string }) {
+export async function createEmployeeInvitation(input: { email: string; firstName: string; lastName: string; jobTitle: string; workLocation: string; phone?: string | null; role?: "employee" | "portal_admin"; createdByUserId: number; origin: string }) {
   const db = await getDb();
   if (!db) throw new Error("Database is niet beschikbaar.");
   const email = normalizeEmail(input.email);
   const openId = `employee:${randomBytes(24).toString("hex")}`;
-  await db.insert(users).values({ openId, name: `${input.firstName} ${input.lastName}`, email, loginMethod: "employee-password", role: "user" });
-  const user = (await db.select().from(users).where(eq(users.openId, openId)).limit(1))[0];
-  if (!user) throw new Error("Medewerkersaccount kon niet worden aangemaakt.");
-  await db.insert(employeeAccounts).values({ userId: user.id, email, createdByUserId: input.createdByUserId });
-  const account = (await db.select().from(employeeAccounts).where(eq(employeeAccounts.userId, user.id)).limit(1))[0];
-  if (!account) throw new Error("Medewerkersaccount kon niet worden aangemaakt.");
-  await db.insert(portalAccess).values({ userId: user.id, status: "pending", role: "employee", approvedByUserId: input.createdByUserId, approvedAt: new Date() });
-  await db.insert(portalStaff).values({ userId: user.id, firstName: input.firstName, lastName: input.lastName, businessEmail: email, jobTitle: input.jobTitle, workLocation: input.workLocation, status: "active", createdByUserId: input.createdByUserId });
+  const [existingAccount] = await db.select({ id: employeeAccounts.id }).from(employeeAccounts).where(eq(employeeAccounts.email, email)).limit(1);
+  const [existingStaff] = await db.select({ id: portalStaff.id }).from(portalStaff).where(eq(portalStaff.businessEmail, email)).limit(1);
+  if (existingAccount || existingStaff) throw new DuplicateEmployeeEmailError();
   const rawToken = randomBytes(32).toString("base64url");
-  await db.insert(employeeInvitations).values({ accountId: account.id, tokenHash: digest(rawToken), expiresAt: new Date(Date.now() + INVITATION_TTL_MS), createdByUserId: input.createdByUserId });
+  const user = await db.transaction(async tx => {
+    await tx.insert(users).values({ openId, name: `${input.firstName} ${input.lastName}`, email, loginMethod: "employee-password", role: "user" });
+    const [createdUser] = await tx.select().from(users).where(eq(users.openId, openId)).limit(1);
+    if (!createdUser) throw new Error("Medewerkersaccount kon niet worden aangemaakt.");
+    await tx.insert(employeeAccounts).values({ userId: createdUser.id, email, createdByUserId: input.createdByUserId });
+    const [account] = await tx.select().from(employeeAccounts).where(eq(employeeAccounts.userId, createdUser.id)).limit(1);
+    if (!account) throw new Error("Medewerkersaccount kon niet worden aangemaakt.");
+    await tx.insert(portalAccess).values({ userId: createdUser.id, status: "pending", role: input.role ?? "employee", approvedByUserId: input.createdByUserId, approvedAt: new Date() });
+    await tx.insert(portalStaff).values({ userId: createdUser.id, firstName: input.firstName, lastName: input.lastName, businessEmail: email, phone: input.phone ?? null, jobTitle: input.jobTitle, workLocation: input.workLocation, status: "active", createdByUserId: input.createdByUserId });
+    await tx.insert(employeeInvitations).values({ accountId: account.id, tokenHash: digest(rawToken), expiresAt: new Date(Date.now() + INVITATION_TTL_MS), createdByUserId: input.createdByUserId });
+    return createdUser;
+  });
   const link = `${input.origin}/medewerkers/uitnodiging/${rawToken}`;
   await sendEmail(email, "Uitnodiging voor het Zorgkompas-medewerkersportaal", `<p>Beste ${input.firstName},</p><p>Stel via onderstaande eenmalige link uw wachtwoord in:</p><p><a href="${link}">${link}</a></p><p>De link is 48 uur geldig.</p>`);
   return { userId: user.id };
@@ -204,11 +217,19 @@ export async function resendEmployeeInvitation(input: { userId: number; createdB
   if (!row || row.account.status !== "invited") throw new Error("Alleen een nog niet geactiveerde uitnodiging kan opnieuw worden verstuurd.");
   const rawToken = randomBytes(32).toString("base64url");
   await db.transaction(async tx => {
-    await tx.update(employeeInvitations).set({ usedAt: new Date() }).where(and(eq(employeeInvitations.accountId, row.account.id), isNull(employeeInvitations.usedAt)));
+    await tx.update(employeeInvitations).set({ revokedAt: new Date() }).where(and(eq(employeeInvitations.accountId, row.account.id), isNull(employeeInvitations.usedAt), isNull(employeeInvitations.revokedAt)));
     await tx.insert(employeeInvitations).values({ accountId: row.account.id, tokenHash: digest(rawToken), expiresAt: new Date(Date.now() + INVITATION_TTL_MS), createdByUserId: input.createdByUserId });
   });
   const link = `${input.origin}/medewerkers/uitnodiging/${rawToken}`;
   await sendEmail(row.account.email, "Nieuwe uitnodiging voor het Zorgkompas-medewerkersportaal", `<p>Beste ${row.staff.firstName},</p><p>Hieronder staat uw nieuwe eenmalige activatielink:</p><p><a href="${link}">Wachtwoord instellen</a></p><p>De link is 48 uur geldig.</p>`);
+}
+
+export async function revokeEmployeeInvitation(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database is niet beschikbaar.");
+  const [account] = await db.select({ id: employeeAccounts.id }).from(employeeAccounts).where(eq(employeeAccounts.userId, userId)).limit(1);
+  if (!account) throw new Error("Medewerkersaccount niet gevonden.");
+  await db.update(employeeInvitations).set({ revokedAt: new Date() }).where(and(eq(employeeInvitations.accountId, account.id), isNull(employeeInvitations.usedAt), isNull(employeeInvitations.revokedAt)));
 }
 
 async function sendEmail(to: string, subject: string, html: string) {

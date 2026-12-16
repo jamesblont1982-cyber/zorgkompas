@@ -61,6 +61,7 @@ export const portalStaff = mysqlTable("portal_staff", {
   firstName: varchar("firstName", { length: 160 }).notNull(),
   lastName: varchar("lastName", { length: 160 }).notNull(),
   businessEmail: varchar("businessEmail", { length: 320 }).notNull(),
+  phone: varchar("phone", { length: 40 }),
   jobTitle: varchar("jobTitle", { length: 160 }).notNull(),
   workLocation: varchar("workLocation", { length: 160 }).notNull(),
   accountIdentifier: varchar("accountIdentifier", { length: 160 }),
@@ -211,6 +212,7 @@ export const employeeInvitations = mysqlTable("employee_invitations", {
   tokenHash: varchar("tokenHash", { length: 128 }).notNull().unique(),
   expiresAt: timestamp("expiresAt").notNull(),
   usedAt: timestamp("usedAt"),
+  revokedAt: timestamp("revokedAt"),
   createdByUserId: int("createdByUserId").references(() => users.id, { onDelete: "set null" }),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
