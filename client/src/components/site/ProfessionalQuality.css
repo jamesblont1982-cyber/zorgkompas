@@ -869,7 +869,7 @@
 }
 .zk-referrer-contact-method:hover { border-color: var(--teal-dark); background: #fff; transform: translateY(-2px); }
 .zk-referrer-contact-method:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
-.zk-referrer-contact-method span { color: var(--teal-dark); font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+.zk-referrer-contact-method span { color: var(--navy); font-size: 12px; font-weight: 700; letter-spacing: .02em; }
 .zk-referrer-contact-method strong { overflow-wrap: anywhere; font-size: 13px; line-height: 1.35; }
 .zk-referrer-contact-method[href^="mailto:"] strong { white-space: nowrap; }
 .zk-referrer-contact-actions { margin-top: 0; align-items: stretch; }
