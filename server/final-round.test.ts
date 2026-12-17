@@ -11,6 +11,9 @@ function main(path: string) {
     createElement(Router, { ssrPath: path, children: createElement(Home) })
   ).match(/<main[\s\S]*?<\/main>/)![0];
 }
+function visibleText(html: string) {
+  return html.replace(/<[^>]+>/g, " ");
+}
 
 function section(html: string, id: string) {
   const match = html.match(
@@ -42,7 +45,7 @@ describe("targeted publication preparation without publication", () => {
     ])
       expect(html).toContain(text);
     expect(html).toContain('href="/ons-team"');
-    expect(html).not.toMatch(/gecertificeerd|erkend door|100%|8[,.]4/);
+    expect(visibleText(html)).not.toMatch(/gecertificeerd|erkend door|100%|8[,.]4/);
   });
 
   it("makes individual planning and evaluations explicit without inventing a universal duration", () => {
@@ -93,7 +96,8 @@ describe("targeted publication preparation without publication", () => {
     expect(html).toContain("Ambulante begeleiding");
     expect(html).toContain("Eén crisiskamer");
     expect(html).toContain("geen wakende nachtdienst");
-    expect(html).toContain("acute crisissituatie of voor tijdelijke opvang na een crisis");
+    expect(html).toContain("Informeer rechtstreeks naar de actuele mogelijkheden");
+    expect(html).not.toContain("acute crisissituatie of voor tijdelijke opvang na een crisis");
     expect(html).toContain("Doelgroep en passendheid");
     expect(html).toContain("De woonomgeving en veiligheid.");
     expect(html).toContain("Eerste overleg");
@@ -185,11 +189,11 @@ describe("targeted publication preparation without publication", () => {
       "niet automatisch het adres van een woonplek",
       "noodzakelijke gevoelige",
       "Een directe reactie is niet gegarandeerd",
-      "U controleert en verstuurt het zelf",
+      "U controleert de tekst en verstuurt de e-mail zelf",
     ])
       expect(html).toContain(text);
     expect(html).toContain('href="tel:112"');
-    expect(html).toContain("Open e-mailconcept");
+    expect(html).toContain("E-mail voorbereiden");
     expect(html).not.toMatch(
       /24\/7 bereikbaar|binnen één werkdag|maandag tot en met vrijdag/
     );

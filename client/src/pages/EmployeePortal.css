@@ -3965,3 +3965,118 @@
     max-width: 11ch;
   }
 }
+
+
+/* Beheerdersonderdelen: echte compacte tegels op elk schermformaat. */
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: start;
+  min-width: 0;
+  min-height: 126px;
+  padding: 14px;
+  text-align: left;
+  border: 1px solid rgba(125, 190, 181, .32);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #effaf7 0%, #ffffff 100%);
+}
+
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile > .employee-portal-admin-management-icon {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile > span:nth-of-type(2) {
+  display: block;
+  min-width: 0;
+}
+
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile strong {
+  display: block;
+  color: var(--navy);
+  font-size: 14px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile small {
+  display: -webkit-box;
+  margin-top: 6px;
+  color: #315d67;
+  font-size: 11px;
+  line-height: 1.35;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile > svg {
+  align-self: end;
+  color: #16857e;
+}
+
+@media (max-width: 900px) {
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile {
+    grid-template-columns: 30px minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 8px;
+    min-height: 132px;
+    padding: 12px 10px;
+    border-radius: 13px;
+  }
+
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile > .employee-portal-admin-management-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+  }
+
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile > .employee-portal-admin-management-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile strong {
+    font-size: 12px;
+  }
+
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile small {
+    margin-top: 5px;
+    font-size: 10px;
+    line-height: 1.3;
+    -webkit-line-clamp: 3;
+  }
+
+  .employee-portal-shell[data-portal-role="admin"] .employee-portal-admin-management-tile > svg {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: end;
+    margin-top: 8px;
+    width: 16px;
+    height: 16px;
+  }
+}

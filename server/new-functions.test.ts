@@ -6,7 +6,7 @@ import { execFileSync } from "node:child_process";
 import { renderToString } from "react-dom/server";
 import { Router } from "wouter";
 import { search, index } from "../client/src/lib/site-search";
-import { pages, publicPaths } from "../client/src/content/site";
+import { pages, publicPaths, site } from "../client/src/content/site";
 import { downloads } from "../client/src/content/downloads";
 import { contactChannels } from "../client/src/content/contact-channels";
 import {
@@ -149,8 +149,12 @@ describe("nieuwe gratis websitefuncties", () => {
       expect(page.status).toBe(200);
       expect(page.body.match(/<h1[ >]/g)).toHaveLength(1);
       expect(page.head).toContain('content="noindex, nofollow"');
-      expect(page.head).toContain(`https://www.zorgkompasgroep.nl${route}`);
-      expect(page.body).toContain("Leesstand");
+      expect(page.head).toContain(`${site.origin}${route}`);
+      expect(page.body).toContain(
+        route === "/18-jaar-en-dan"
+          ? 'id="eighteen-hero-title"'
+          : 'id="subpage-hero-title"'
+      );
     }
   );
   it("behoudt directe mailacties zonder fictieve ontvangst of agenda", () => {

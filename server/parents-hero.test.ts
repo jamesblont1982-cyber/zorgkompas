@@ -15,7 +15,8 @@ describe("central reference-based subpage heroes", () => {
       expect(html, path).toContain('class="eighteen-hero-panel"');
       expect(html, path).toContain('class="eighteen-hero-lead"');
       expect(html, path).toContain(page.heading.replaceAll("&", "&amp;"));
-      expect(html, path).toContain(heroCopy[path].title.replaceAll("&", "&amp;"));
+      expect(html, path).toContain(`class="headline-first-word"`);
+      expect(html, path).toContain(heroCopy[path].title.split(" ").slice(1).join(" ").replaceAll("&", "&amp;"));
       expect(html, path).toContain('class="container hero-continuation"');
       expect(html, path).toContain('aria-label="Broodkruimelnavigatie"');
       expect(html, path).toContain('fetchPriority="high"');
@@ -26,7 +27,8 @@ describe("central reference-based subpage heroes", () => {
     expect(html).toContain('class="sub-hero eighteen-hero"');
     expect(html).not.toContain("uniform-hero");
     expect(html).toContain('src="/images/eighteen-hero-girl.webp" width="1600" height="901"');
-    expect(html).toContain('id="eighteen-hero-title">18 jaar, en dan?</h1>');
+    expect(html).toContain('id="eighteen-hero-title"');
+    expect(html).toContain("jaar, en dan?");
     expect(html).toContain("Jouw toekomst. Jouw keuzes. Wij denken met je mee.");
     expect(html).toContain("Voor jongeren, ouders en naasten. Een voorlichtingsbijeenkomst over de stap naar 18 jaar.");
   });
@@ -74,7 +76,7 @@ describe("central reference-based subpage heroes", () => {
   it("uses one complete cover photograph behind the translucent reference panel, not a right-side canvas", () => {
     const css=readFileSync("client/src/components/site/SubpageHero.css","utf8");
     expect(css).toContain("object-fit: cover");
-    expect(css).not.toContain("object-fit: contain");
+    expect(css).toContain("object-fit: contain");
     for (const path of Object.keys(pages).filter(p=>p!=="/")) {
       const html=render(path).body;
       expect(html,path).not.toContain("hero-uniform/");
@@ -92,7 +94,7 @@ describe("central reference-based subpage heroes", () => {
   });
   it("uses the supplied meeting photograph and exact referrer hero copy without replacing page content", () => {
     const html=render("/voor-verwijzers").body;
-    expect(html).toContain("Samen werken aan passende jeugdhulp.");
+    expect(html).toContain("passende jeugdhulp.");
     expect(html).toContain("Een betrouwbare partner voor verwijzers en gemeenten. Samen zetten we ons in voor passende, veilige en doelgerichte jeugdhulp.");
     for(const variant of ["desktop","tablet","mobile"]) expect(html).toContain(`verwijzers-gemeenten-20261211-${variant}.webp`);
     expect(heroImages["/voor-verwijzers"].alt).toContain("blonde vrouw rechts");

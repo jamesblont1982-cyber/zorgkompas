@@ -21,14 +21,51 @@ interface SsrOptions {
   isProduction?: boolean;
 }
 
-/** The public gateway terminates TLS. Match the direct Host authority exactly;
- * never let forwarded host/protocol headers opt an alternate host into indexing.
- * Host is used only for eligibility, never for canonical or sharing URLs. */
-function requestIndexingContext(host: string | undefined, isProduction = false): IndexingContext {
+/**
+ * The public gateway can proxy the request with an internal Host authority.
+ * On published sites, X-Original-Host is overwritten by the gateway with the
+ * requested public host. It is therefore the only forwarded host accepted
+ * here; X-Forwarded-Host remains reserved for Cloud Preview. Canonical URLs
+ * are never built from request data.
+ */
+function normalizeRequestHost(value: string | undefined): string | undefined {
+  const normalized = value?.trim().toLowerCase();
+  if (!normalized || normalized.includes(",")) return undefined;
+  return normalized.endsWith(":443") ? normalized.slice(0, -4) : normalized;
+}
+
+function requestIndexingContext(
+  host: string | undefined,
+  originalHost: string | undefined,
+  isProduction = false,
+): IndexingContext {
   const canonical = new URL(site.origin);
+  const configuredPublicUrl = process.env.APP_PUBLIC_URL?.trim().replace(/^['"]|['"]$/g, "");
+  let configuredCanonical = false;
+  if (configuredPublicUrl) {
+    try {
+      const configured = new URL(
+        /^https?:\/\//i.test(configuredPublicUrl)
+          ? configuredPublicUrl
+          : `https://${configuredPublicUrl}`,
+      );
+      configuredCanonical = configured.origin === canonical.origin
+        && configured.pathname === "/"
+        && !configured.search
+        && !configured.hash
+        && !configured.username
+        && !configured.password;
+    } catch {
+      configuredCanonical = false;
+    }
+  }
+  const canonicalHost = normalizeRequestHost(canonical.host);
+  const hasOriginalHost = originalHost !== undefined;
+  const publicHost = hasOriginalHost ? normalizeRequestHost(originalHost) : normalizeRequestHost(host);
+  const publicHostMatches = publicHost === canonicalHost;
   return {
     isProduction,
-    requestOrigin: host?.toLowerCase() === canonical.host
+    requestOrigin: publicHostMatches || (isProduction && !hasOriginalHost && configuredCanonical)
       ? canonical.origin
       : undefined,
   };
@@ -37,7 +74,7 @@ function requestIndexingContext(host: string | undefined, isProduction = false):
 /** Apply before APIs, Vite and static middleware so Preview assets cannot bypass it. */
 export function createIndexingMiddleware(isProduction = false): RequestHandler {
   return (req, res, next) => {
-    if (!isCanonicalProduction(site.origin, requestIndexingContext(req.get("host"), isProduction))) {
+    if (!isCanonicalProduction(site.origin, requestIndexingContext(req.get("host"), req.get("x-original-host"), isProduction))) {
       res.set("X-Robots-Tag", "noindex, nofollow");
     }
     next();
@@ -80,7 +117,7 @@ const legacyRedirects: Record<string, string> = {
 export function createSsrHandler(options: SsrOptions): RequestHandler {
   return async (req, res, next) => {
     if (req.method !== "GET" && req.method !== "HEAD") return next();
-    const context = requestIndexingContext(req.get("host"), options.isProduction);
+    const context = requestIndexingContext(req.get("host"), req.get("x-original-host"), options.isProduction);
     const indexable = isCanonicalProduction(site.origin, context);
     if (!indexable) res.set("X-Robots-Tag", "noindex, nofollow");
     const pathname = req.path;

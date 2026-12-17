@@ -40,7 +40,7 @@ describe("contact form fail-closed fallback", () => {
       /<noscript>[\s\S]*JavaScript[\s\S]*Er is niets verstuurd\.[\s\S]*<\/noscript>/
     );
     expect(html).toContain('href="mailto:info@zorgkompasgroep.nl"');
-    expect(html).toContain("Open e-mailconcept");
+    expect(html).toContain("E-mail voorbereiden");
     expect(html).toContain("geen dossier, BSN of medische informatie");
   });
 

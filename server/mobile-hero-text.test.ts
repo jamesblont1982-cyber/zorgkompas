@@ -14,7 +14,7 @@ describe("mobile hero text refinement", () => {
     for (const path of ["/voor-jongeren", "/voor-verwijzers"]) {
       const html = hero(path);
       expect(html).toContain('data-hero-title-length="long"');
-      expect(html).toContain(heroCopy[path].title);
+      expect(html).toContain(heroCopy[path].title.split(" ").slice(1).join(" "));
       expect(html).toContain(heroCopy[path].subtitle);
       expect(html).toContain(heroImages[path].src);
       expect(html).toContain(heroImages[path].mobileSrc);
@@ -33,7 +33,7 @@ describe("mobile hero text refinement", () => {
       heroCopy[path] = { ...original, title: "Samen op weg naar jouw volgende stap" };
       const html = hero(path);
       expect(html).toContain('data-hero-title-length="long"');
-      expect(html).toContain("Samen op weg naar jouw volgende stap</h1>");
+      expect(html).toContain("op weg naar jouw volgende stap");
       expect(html).toContain(original.subtitle);
       expect(html).toContain(heroImages[path].src);
     } finally {
@@ -44,7 +44,8 @@ describe("mobile hero text refinement", () => {
   it("keeps the reference copy and confines new CSS to phone text, without clipping", () => {
     const reference = hero("/18-jaar-en-dan");
     expect(reference).toContain('src="/images/eighteen-hero-girl.webp"');
-    expect(reference).toContain('id="eighteen-hero-title">18 jaar, en dan?</h1>');
+    expect(reference).toContain('id="eighteen-hero-title"');
+    expect(reference).toContain("jaar, en dan?");
     expect(reference).toContain("Jouw toekomst. Jouw keuzes. Wij denken met je mee.");
     const css = readFileSync("client/src/components/site/SubpageHero.css", "utf8");
     const mobile = css.slice(css.indexOf("/* Text-only phone refinements."));

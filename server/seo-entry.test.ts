@@ -28,8 +28,30 @@ describe("public route SSR metadata", () => {
     expect(result.head).toContain(`content="${escapeHtml(pages[pathname].description)}"`);
     expect(result.head).toContain(`href="${site.origin}${pathname}"`);
     expect(result.head).toContain(`property="og:url" content="${site.origin}${pathname}"`);
-    expect(result.head).toContain(`name="twitter:image" content="${site.origin}/official/zorgkompas-groep-logo.jpg"`);
+    expect(result.head).toContain("name=\"twitter:image\" content=\"https://");
+    expect(result.head).toContain("name=\"twitter:image:alt\" content=\"");
     expect(result.head).not.toContain("noindex");
+  });
+
+  it.each([
+    ["/", "/images/zorgkompas-home-hero-1600.webp"],
+    ["/24-uursbegeleiding", "/images/heroes/24-uursbegeleiding-hero.png"],
+    ["/ambulante-begeleiding", "/images/heroes/ambulante-begeleiding-hero.png"],
+    ["/voor-jongeren", "/images/youth/jongeren-20261211-desktop.webp"],
+    ["/voor-ouders", "/images/parents/ouders-naasten-20261211-desktop.webp"],
+    ["/voor-verwijzers", "/images/referrers/verwijzers-gemeenten-20261211-desktop.webp"],
+    ["/locaties/de-linde", "/images/locations/de-linde/01-buitenaanzicht.webp"],
+  ])("uses a route-specific social image for %s", (pathname, imagePath) => {
+    const result = render(pathname, production);
+    expect(result.head).toContain(`property="og:image" content="${site.origin}${imagePath}"`);
+    expect(result.head).toContain(`name="twitter:image" content="${site.origin}${imagePath}"`);
+    expect(result.head).not.toContain(`property="og:image" content="${site.origin}/official/zorgkompas-groep-logo.jpg"`);
+  });
+
+  it.each(["/medewerkers", "/404", "/unknown-route"])("keeps the neutral logo fallback for %s", pathname => {
+    const result = render(pathname, production);
+    expect(result.head).toContain(`property="og:image" content="${site.origin}/official/zorgkompas-groep-logo.jpg"`);
+    expect(result.head).toContain(`name="twitter:image" content="${site.origin}/official/zorgkompas-groep-logo.jpg"`);
   });
 
   it.each(publicPaths)("blocks Preview SSR by default without changing metadata or content for %s", pathname => {

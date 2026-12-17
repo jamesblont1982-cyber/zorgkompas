@@ -210,10 +210,19 @@ export function AdmissionRoute() {
       </ol>
       <div className="zk-admission-next">
         <p>{admissionRoute.boundary}</p>
-        <Link href="/contact" className="button button-dark">
-          {admissionRoute.contactLabel}
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </Link>
+        <div>
+          <Link href="/contact" className="button button-dark">
+            {admissionRoute.contactLabel}
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </Link>
+          <Link
+            href="/informatie-documenten#zorgkompas-documenten"
+            className="text-link"
+          >
+            Bekijk de aanmeldfactsheet en documenten
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
   );

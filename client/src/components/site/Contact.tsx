@@ -160,8 +160,8 @@ export function ContactContent() {
           <section aria-labelledby="contact-emergency-title">
             <h3 id="contact-emergency-title">Bereikbaarheid en spoed</h3>
             <p>
-              Een directe reactie is niet gegarandeerd. Gebruik het
-              e-mailconcept, e-mail of WhatsApp niet bij spoed.
+              Een directe reactie is niet gegarandeerd. Gebruik
+              e-mail of WhatsApp niet bij spoed.
             </p>
             <p>
               Ontvangt u al begeleiding? Volg de bereikbaarheids- en
@@ -179,16 +179,16 @@ export function ContactContent() {
           tabIndex={-1}
           onSubmit={handleSubmit}
         >
-          <h2>Maak een e-mailconcept</h2>
+          <h2>Stel uw vraag per e-mail</h2>
           <p>
-            De knop opent een e-mailconcept in uw eigen mailapp. U controleert
-            en verstuurt het zelf. Druk daar nog op verzenden; de website
+            De knop opent uw eigen mailprogramma met een voorbereid bericht. U
+            controleert de tekst en verstuurt de e-mail zelf. De website
             verstuurt of registreert geen aanvraag.
           </p>
           <noscript>
             <p className="small-note">
-              Dit formulier heeft JavaScript nodig om een e-mailconcept te
-              maken. De velden zijn daarom uitgeschakeld. Gebruik{" "}
+              Dit formulier heeft JavaScript nodig om een e-mail voor te
+              bereiden. De velden zijn daarom uitgeschakeld. Gebruik{" "}
               <a href={`mailto:${site.email}`}>{site.email}</a> of de
               contactmogelijkheden hierboven. Er is niets verstuurd.
             </p>
@@ -267,7 +267,7 @@ export function ContactContent() {
             className="button button-dark"
             disabled={!contactReady}
           >
-            Open e-mailconcept
+            E-mail voorbereiden
             <ArrowUpRight size={17} aria-hidden="true" />
           </button>
           <p className="small-note">

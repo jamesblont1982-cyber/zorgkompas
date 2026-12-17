@@ -106,9 +106,9 @@ describe("eenduidige contactmogelijkheden", () => {
     expect(
       form.match(/<(?:input|select|textarea|button)\b[^>]*disabled=""/g)
     ).toHaveLength(6);
-    expect(form).toContain("Druk daar nog op verzenden");
-    expect(form).toContain("de website verstuurt of registreert geen aanvraag");
-    expect(form).toContain("Open e-mailconcept");
+    expect(form).toContain("De knop opent uw eigen mailprogramma");
+    expect(form).toContain("De website verstuurt of registreert geen aanvraag.");
+    expect(form).toContain("E-mail voorbereiden");
   });
   it("bouwt een veilig gecodeerd concept met vaste ontvanger en het eigen onderwerp", () => {
     const url = new URL(createContactDraft(example));
@@ -191,8 +191,9 @@ describe("eenduidige contactmogelijkheden", () => {
     const section = main("/voor-verwijzers")
       .split('id="professionals-contact"')[1]
       .split("</aside>")[0];
-    for (const c of contactChannels)
-      expect(section).toContain(`href="${c.href}"`);
+    expect(section).toContain(`href="${site.tel}"`);
+    expect(section).toContain(`href="mailto:${site.email}"`);
+    expect(section).not.toContain(`href="${site.whatsapp}"`);
     expect(section.match(/href="mailto:/g)).toHaveLength(1);
     expect(section).not.toContain("Bel direct");
   });

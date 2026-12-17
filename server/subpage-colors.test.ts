@@ -36,20 +36,19 @@ describe("consistent mint subpage headers", () => {
 
   it("retains one shared header on every subpage and none on the homepage", () => {
     expect(markup("/")).not.toContain('class="sub-hero"');
-    for (const path of publicPaths.filter(p => p !== "/")) {
+    for (const path of publicPaths.filter(
+      p => p !== "/" && p !== "/18-jaar-en-dan"
+    )) {
       const html = markup(path);
-      expect((html.match(/class="sub-hero"/g) || []).length).toBe(1);
+      expect((html.match(/class="sub-hero eighteen-hero uniform-hero"/g) || []).length).toBe(1);
       expect(html).toContain('aria-label="Broodkruimelnavigatie"');
     }
   });
 
   it("keeps the existing care24 actions but removes the light-on-dark link variant from the now light header", () => {
-    const hero =
-      markup("/24-uursbegeleiding").match(
-        /<section class="sub-hero">([\s\S]*?)<\/section>/
-      )?.[1] || "";
-    expect(hero).toContain("Bespreek of deze woonvorm past");
-    expect(hero).toContain("Zo werkt aanmelden");
-    expect(hero).not.toContain("text-link-light");
+    const html = markup("/24-uursbegeleiding");
+    expect(html).toContain("Bespreek of deze woonvorm past");
+    expect(html).toContain("Zo werkt aanmelden");
+    expect(html).not.toContain("text-link-light");
   });
 });

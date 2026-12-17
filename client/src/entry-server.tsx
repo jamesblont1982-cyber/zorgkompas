@@ -68,6 +68,51 @@ function absoluteUrl(pathname: string): string {
   return new URL(pathname, site.origin).href;
 }
 
+type SocialImage = { path: string; alt: string };
+
+const defaultSocialImage: SocialImage = {
+  path: "/official/zorgkompas-groep-logo.jpg",
+  alt: "Zorgkompas Groep",
+};
+
+// Use only committed, public images that accurately represent the route; private and
+// authenticated portal pages intentionally retain the neutral organization fallback.
+const socialImages: Record<string, SocialImage> = {
+  "/": { path: "/images/zorgkompas-home-hero-1600.webp", alt: "Zorgkompas Groep" },
+  "/zorg-en-begeleiding": { path: "/images/heroes/zorg-en-begeleiding-hero.png", alt: "Wonen en ambulante begeleiding bij Zorgkompas" },
+  "/24-uursbegeleiding": { path: "/images/heroes/24-uursbegeleiding-hero.png", alt: "Wonen met begeleiding voor jongeren" },
+  "/ambulante-begeleiding": { path: "/images/heroes/ambulante-begeleiding-hero.png", alt: "Ambulante begeleiding voor jongeren" },
+  "/wonen-en-studios": { path: "/images/heroes/kamers-studios-hero.png", alt: "Kamers en studio's binnen het woonaanbod" },
+  "/over-ons": { path: "/images/heroes/over-zorgkompas-20261213.png", alt: "Over Zorgkompas Groep" },
+  "/werkwijze": { path: "/images/heroes/over-zorgkompas-20261213.png", alt: "De werkwijze van Zorgkompas Groep" },
+  "/voor-jongeren": { path: "/images/youth/jongeren-20261211-desktop.webp", alt: "Informatie voor jongeren" },
+  "/voor-ouders": { path: "/images/parents/ouders-naasten-20261211-desktop.webp", alt: "Informatie voor ouders en naasten" },
+  "/voor-verwijzers": { path: "/images/referrers/verwijzers-gemeenten-20261211-desktop.webp", alt: "Informatie voor verwijzers en gemeenten" },
+  "/aanmelden": { path: "/images/heroes/aanmelden-20261213.jpeg", alt: "Aanmelden en eerste contact bij Zorgkompas" },
+  "/locaties": { path: "/images/locations/de-linde/01-buitenaanzicht.webp", alt: "Woonlocatie De Linde in Babberich" },
+  "/locaties/de-linde": { path: "/images/locations/de-linde/01-buitenaanzicht.webp", alt: "Woonlocatie De Linde in Babberich" },
+  "/werken-bij": { path: "/images/heroes/vacatures-20261213.jpeg", alt: "Werken bij Zorgkompas Groep" },
+  "/contact": { path: "/images/heroes/contact-20261213.jpeg", alt: "Contact met Zorgkompas Groep" },
+  "/klachten": { path: "/images/heroes/klachten-20261213.jpeg", alt: "Vragen en klachten" },
+  "/18-jaar-en-dan": { path: "/images/eighteen-hero-girl.webp", alt: "Ondersteuning rond 18 jaar" },
+  "/kennisplein": { path: "/images/heroes/kennisplein-20261213.jpeg", alt: "Kennisplein van Zorgkompas Groep" },
+  "/informatie-documenten": { path: "/images/heroes/kennisplein-20261213.jpeg", alt: "Informatie en documenten" },
+  "/een-dag-bij-zorgkompas": { path: "/images/heroes/een-dag-bij-zorgkompas-hero-no-table.png", alt: "Een dag bij Zorgkompas" },
+  "/ons-team": { path: "/images/heroes/ons-team-20261213.jpeg", alt: "Het team van Zorgkompas Groep" },
+  "/kennisplein/categorie-1": { path: "/images/heroes/kennisplein/categorie-1-20261213.jpeg", alt: "Kennisplein categorie 1" },
+  "/kennisplein/categorie-2": { path: "/images/heroes/kennisplein/categorie-2-20261213.jpeg", alt: "Kennisplein categorie 2" },
+  "/kennisplein/categorie-3": { path: "/images/heroes/kennisplein/categorie-3-20261213.jpeg", alt: "Kennisplein categorie 3" },
+  "/kennisplein/categorie-4": { path: "/images/heroes/kennisplein/categorie-4-20261213.jpeg", alt: "Kennisplein categorie 4" },
+  "/kennisplein/categorie-5": { path: "/images/heroes/kennisplein/categorie-5-20261213.jpeg", alt: "Kennisplein categorie 5" },
+  "/kennisplein/categorie-6": { path: "/images/heroes/kennisplein/categorie-6-20261213.jpeg", alt: "Kennisplein categorie 6" },
+  "/kennisplein/categorie-7": { path: "/images/heroes/kennisplein/categorie-7-20261213.jpeg", alt: "Kennisplein categorie 7" },
+  "/kennisplein/categorie-8": { path: "/images/heroes/kennisplein/categorie-8-20261213.jpeg", alt: "Kennisplein categorie 8" },
+};
+
+function socialImageFor(pathname: string): SocialImage {
+  return socialImages[pathname] ?? defaultSocialImage;
+}
+
 function organization() {
   return {
     "@context": "https://schema.org",
@@ -106,7 +151,8 @@ export function render(
   const keywords = isEmployeePortal ? undefined : pages[resolvedPath].keywords;
 
   const canonical = absoluteUrl(resolvedPath);
-  const image = absoluteUrl("/official/zorgkompas-groep-logo.jpg");
+  const socialImage = isEmployeePortal ? defaultSocialImage : socialImageFor(resolvedPath);
+  const image = absoluteUrl(socialImage.path);
   const robots = isEmployeePortal
     ? "noindex, nofollow"
     : robotsDirectives(site.origin, context, status);
@@ -125,12 +171,12 @@ export function render(
     `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
     `<meta property="og:url" content="${escapeHtml(canonical)}" />`,
     `<meta property="og:image" content="${escapeHtml(image)}" />`,
-    `<meta property="og:image:alt" content="${escapeHtml(site.name)}" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(socialImage.alt)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
     `<meta name="twitter:image" content="${escapeHtml(image)}" />`,
-    `<meta name="twitter:image:alt" content="${escapeHtml(site.name)}" />`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(socialImage.alt)}" />`,
     `<script type="application/ld+json" data-seo="organization">${jsonForHtml(organization())}</script>`,
     ...(status === 200 && !isEmployeePortal
       ? [

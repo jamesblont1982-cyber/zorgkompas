@@ -8,7 +8,7 @@ export const KNOWLEDGE_LAST_VERIFIED = "2026-12-07";
  * Gecontroleerde kennisbank van Zorgkompas Groep.
  *
  * Belangrijke principes:
- * 1. Uitsluitend gebaseerd op gecontroleerde webpagina's en de officiële Aanmeldfactsheet (v1.0, 5 december 2026).
+ * 1. Uitsluitend gebaseerd op gecontroleerde webpagina's en de officiële Aanmeldfactsheet (v1.1, 11 december 2026).
  * 2. Geen verzonnen tarieven, beschikbaarheid, wachtlijsten, diagnoses, indicaties of extra registraties.
  * 3. Officiële Nederlandse functietitels en zorgtermen (zoals GZ-psycholoog, BIG, SKJ,
  *    Jeugdzorgwerker C/D, Gentle Teaching, Presentiebenadering, Jeugdwet, Wmo, JeugdStem)
@@ -1293,8 +1293,8 @@ export const knowledgeEntries: readonly KnowledgeEntry[] = [
       tr: "Bilgi Merkezi (Kennisplein) ve Başvuru Bilgi Föyü (PDF)",
     },
     answer: {
-      nl: "Op het **Kennisplein** vind je overzichtelijke uitleg over wonen met begeleiding, ambulante begeleiding, een dag bij Zorgkompas, ons team, Gentle Teaching & presentie, 18 jaar worden en samenwerken met ouders en verwijzers.\n\nDaarnaast kun je daar onze officiële **Aanmeldfactsheet (PDF, 2 pagina's, versie 1.0 van 5 december 2026)** downloaden met een compact overzicht van onze visie, woonlocaties, aanmeldstappen en contactgegevens.",
-      en: "Our **Knowledge Hub (Kennisplein)** brings together clear explanations about residential guidance, ambulant guidance, a day at Zorgkompas, our team, Gentle Teaching & presence, turning 18, and working with parents and referrers.\n\nYou can also download our official Dutch **Aanmeldfactsheet (PDF, 2 pages, version 1.0, 5 December 2026)** summarizing our vision, locations, referral steps and contact details.",
+      nl: "Op het **Kennisplein** vind je overzichtelijke uitleg over wonen met begeleiding, ambulante begeleiding, een dag bij Zorgkompas, ons team, Gentle Teaching & presentie, 18 jaar worden en samenwerken met ouders en verwijzers.\n\nDaarnaast kun je daar onze officiële **Aanmeldfactsheet (PDF, 2 pagina's, versie 1.1 van 11 december 2026)** downloaden met een compact overzicht van onze visie, woonlocaties, aanmeldstappen en contactgegevens.",
+      en: "Our **Knowledge Hub (Kennisplein)** brings together clear explanations about residential guidance, ambulant guidance, a day at Zorgkompas, our team, Gentle Teaching & presence, turning 18, and working with parents and referrers.\n\nYou can also download our official Dutch **Aanmeldfactsheet (PDF, 2 pages, version 1.1, 11 December 2026)** summarizing our vision, locations, referral steps and contact details.",
       ar: "يضم **مركز المعرفة (Kennisplein)** شروحات واضحة حول السكن والإرشاد المتنقل ويوم في Zorgkompas وفريق العمل وبلوغ 18 عاماً والتعاون مع الأهل والبلديات.\n\nكما يمكنك تحميل نشرة التسجيل الرسمية **Aanmeldfactsheet (PDF)** بصفحتين.",
       tr: "**Bilgi Merkezi (Kennisplein)**, yatılı ve ayaktan rehberlik, Zorgkompas'ta bir gün, ekibimiz, Gentle Teaching, 18 yaş geçişi ve aile/yönlendiren iş birliği hakkında anlaşılır açıklamalar sunar.\n\nAyrıca 2 sayfalık resmi **Aanmeldfactsheet (PDF)** belgemizi oradan indirebilirsiniz.",
     },
@@ -1999,7 +1999,7 @@ export const verifiedSourceInventory: readonly VerifiedSourceRecord[] = [
   },
   {
     path: "/downloads/zorgkompas-aanmeldfactsheet.pdf",
-    label: "Aanmeldfactsheet Zorgkompas Groep (v1.0, 5 december 2026)",
+    label: "Aanmeldfactsheet Zorgkompas Groep (v1.1, 11 december 2026)",
     type: "document",
     checkedAt: KNOWLEDGE_LAST_VERIFIED,
     status: "gecontroleerd-actueel",
