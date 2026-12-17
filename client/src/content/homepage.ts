@@ -92,21 +92,21 @@ export const homeAudiences = [
     label: "Jongeren",
     subtitle: "12 tot 23 jaar: wonen & begeleiding",
     href: "/voor-jongeren",
-    ariaLabel: "Jongeren — 12 tot 23 jaar: wonen en begeleiding",
+    ariaLabel: "Jongeren — 12 tot 23 jaar: wonen & begeleiding",
   },
   {
     id: "ouders",
     label: "Ouders & naasten",
     subtitle: "ouders, verzorgers, pleegouders & voogden",
     href: "/voor-ouders",
-    ariaLabel: "Ouders en naasten — ouders, verzorgers, pleegouders en voogden",
+    ariaLabel: "Ouders & naasten — ouders, verzorgers, pleegouders & voogden",
   },
   {
     id: "verwijzers",
     label: "Verwijzers & gemeenten",
     subtitle: "consulenten, GI's & professionals",
     href: "/voor-verwijzers",
-    ariaLabel: "Verwijzers en gemeenten — consulenten, GI's en professionals",
+    ariaLabel: "Verwijzers & gemeenten — consulenten, GI's & professionals",
   },
 ] as const;
 

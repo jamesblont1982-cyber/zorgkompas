@@ -750,7 +750,7 @@ export function Footer() {
               href={site.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Zorgkompas Groep op LinkedIn — externe website"
+              aria-label="Volg ons op LinkedIn — externe website"
             >
               <Linkedin size={18} aria-hidden="true" />
               <span>Volg ons op LinkedIn</span>
