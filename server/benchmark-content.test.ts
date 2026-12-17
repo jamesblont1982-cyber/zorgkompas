@@ -146,11 +146,11 @@ describe("approved benchmark content refinements", () => {
 
   it("describes contact honestly as a self-sent mail draft without emergency promises", () => {
     expect(pages["/contact"].description).toContain(
-      "algemene vraag of overleg"
+      "algemene vraag, overleg of aanmelding"
     );
     expect(pages["/contact"].description).toContain("Bel, WhatsApp of mail");
     expect(pages["/contact"].description).toContain(
-      "mailconcept dat u zelf verstuurt"
+      "e-mailconcept voor"
     );
     expect(pages["/contact"].heading).toBe(
       "Neem contact op met Zorgkompas Groep"

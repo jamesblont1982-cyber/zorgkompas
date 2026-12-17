@@ -136,8 +136,8 @@ describe("mobile-first refinements without losing care information", () => {
     const form = html.match(/<form[^>]*>/)![0];
     expect(form).toContain('method="post"');
     expect(form).toContain('action="/contact"');
-    expect(html).toContain("Open e-mailconcept");
-    expect(html).toContain("U controleert en verstuurt het zelf.");
+    expect(html).toContain("E-mail voorbereiden");
+    expect(html).toContain("U controleert de tekst en verstuurt de e-mail zelf.");
     expect(html).toContain('href="tel:112"');
     expect(html).toContain(firstContactNote);
     expect(html).toContain(safeContactNote);

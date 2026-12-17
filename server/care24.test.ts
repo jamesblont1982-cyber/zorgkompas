@@ -20,7 +20,7 @@ describe("confirmed 24-hour residential care", () => {
     expect(page.heading).toBe(
       "24-uursbegeleiding voor jongeren van 12 tot 23 jaar"
     );
-    expect(html).toContain(`<h1>${page.heading}</h1>`);
+    expect(html).toContain(`<h2>${page.heading}</h2>`);
     expect(page.heading).toContain("jongeren van 12 tot 23 jaar");
     expect(page.description).toContain("jongeren van 12 tot 23 jaar");
     expect(page.intro).toContain("De Linde in Babberich");
@@ -108,15 +108,15 @@ describe("confirmed 24-hour residential care", () => {
 
   it("offers separate contact and enrolment links in the hero before the body", () => {
     const html = markup();
-    const hero = html.match(
-      /<section class="sub-hero">([\s\S]*?)<\/section>/
+    const continuation = html.match(
+      /<div class="container hero-continuation">([\s\S]*?)<\/div>\s*<div class="container sub-content">/
     )![1];
-    expect(hero).toContain('href="/contact"');
-    expect(hero).toContain("Bespreek of deze woonvorm past");
-    expect(hero).toContain('href="/aanmelden"');
-    expect(hero).toContain("Zo werkt aanmelden");
-    expect(html.indexOf("care24-hero-actions")).toBeLessThan(
-      html.indexOf("body-intro")
+    expect(continuation).toContain('href="/contact"');
+    expect(continuation).toContain("Bespreek of deze woonvorm past");
+    expect(continuation).toContain('href="/aanmelden"');
+    expect(continuation).toContain("Zo werkt aanmelden");
+    expect(html.indexOf("hero-continuation")).toBeLessThan(
+      html.indexOf("sub-content")
     );
   });
 

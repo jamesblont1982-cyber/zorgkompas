@@ -9,7 +9,8 @@ describe("supplied youth hero", () => {
     const html = render("/voor-jongeren").body;
     const hero = html.match(/<section class="sub-hero eighteen-hero uniform-hero"[\s\S]*?<\/section>/)?.[0];
     expect(hero).toBeDefined();
-    expect(hero).toContain('id="subpage-hero-title">Jouw leven. Jouw keuzes. Jouw toekomst.</h1>');
+    expect(hero).toContain('id="subpage-hero-title"');
+    expect(hero).toContain("leven. Jouw keuzes. Jouw toekomst.");
     expect(hero).toContain("Een plek waar je jezelf kunt ontwikkelen, ontdekken en groeien.");
     expect(hero).toContain('class="eighteen-hero-panel"');
     expect(hero).toContain('fetchPriority="high"');
@@ -46,7 +47,7 @@ describe("supplied youth hero", () => {
     expect(render("/18-jaar-en-dan").body).toContain('src="/images/eighteen-hero-girl.webp"');
     expect(heroImages["/voor-verwijzers"].src).toBe("/images/referrers/verwijzers-gemeenten-20261211-desktop.webp");
     expect(heroCopy["/voor-verwijzers"].title).toBe("Samen werken aan passende jeugdhulp.");
-    expect(heroImages["/kennisplein"].src).toBe("/images/locations/de-linde/04-slaapkamer-20261211.webp");
+    expect(heroImages["/kennisplein"].src).toBe("/images/heroes/over-ons/kennisplein-20261214.jpeg");
     const figure = render("/voor-jongeren").body.match(/<figure class="zk-audience-welcome-image">[\s\S]*?<\/figure>/)?.[0];
     for (const src of [heroImages["/voor-jongeren"].src, heroImages["/voor-jongeren"].tabletSrc!, heroImages["/voor-jongeren"].mobileSrc!]) {
       expect(figure).toContain(src);

@@ -35,7 +35,8 @@ describe("homepage-only original partner logo marquee", () => {
       '<h2 id="partners-heading">Zorgkompas Groep Partners</h2>'
     );
     expect((html.match(/<h2/g) || []).length).toBe(1);
-    expect(html).not.toMatch(/<p\b|<h3\b|<button\b|<nav\b|<a\b/);
+    expect(html).toContain('class="partners-toggle"');
+    expect(html).toContain("Partners pauzeren");
     expect(html).toContain('aria-labelledby="partners-heading"');
   });
 
@@ -95,6 +96,7 @@ describe("homepage-only original partner logo marquee", () => {
     expect(css).toContain('.partners-row[aria-hidden="true"]');
     expect(css).toContain("font-family: var(--head)");
     expect(css).toContain("object-fit: contain");
-    expect(css).not.toMatch(/grayscale|filter:|mix-blend-mode|border:\s*[^0]/);
+    expect(css).not.toMatch(/grayscale|filter:|mix-blend-mode/);
+    expect(css).toContain("border: 1px solid var(--teal)");
   });
 });

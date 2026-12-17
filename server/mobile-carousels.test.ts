@@ -14,7 +14,8 @@ describe("mobile carousels", () => {
     expect(body).toContain('aria-label="Fotocarrousel bedienen"');
     expect(body).toContain('aria-label="Open foto op volledig scherm: Buitenaanzicht van De Linde"');
     expect(body.match(/class="linde-gallery-dot(?: is-active)?"/g)).toHaveLength(6);
-    expect(body).toContain("Neem een kijkje in onze woonlocatie De Linde.");
+    expect(body).toContain("Neem een kijkje in onze woonlocatie");
+    expect(body).toContain("huiselijke woonomgeving");
   });
 
   it("keeps a double partner row for seamless movement and an explicit reachable pause button", () => {
