@@ -33,6 +33,14 @@ export function pageSchema(pathname: string) {
 
   if (pathname === "/") {
     graph.push({
+      "@type": "WebSite",
+      "@id": `${absolute("/")}#website`,
+      url: absolute("/"),
+      name: site.name,
+      inLanguage: "nl-NL",
+      publisher: { "@id": `${absolute("/")}#organization` },
+    });
+    graph.push({
       "@type": "Service",
       name: "Jeugdzorg en begeleiding voor jongeren",
       serviceType: "Jeugdhulp",

@@ -117,6 +117,7 @@ describe("public route SSR metadata", () => {
         { "@type": "PropertyValue", propertyID: "KvK", value: "95320938" },
         { "@type": "PropertyValue", propertyID: "AGB", value: "98108646" },
       ]);
+      expect(organization.sameAs).toEqual([site.linkedin]);
       expect(organization).not.toHaveProperty("openingHours");
       expect(organization).not.toHaveProperty("openingHoursSpecification");
       expect(organization).not.toHaveProperty("hasCredential");
@@ -124,6 +125,19 @@ describe("public route SSR metadata", () => {
     } finally {
       site.name = originalName;
     }
+  });
+
+  it("publishes a homepage WebSite entity linked to the Organization", () => {
+    const head = render("/", production).head;
+    const json = head.match(/data-seo="page">([\s\S]*?)<\/script>/)?.[1];
+    expect(json).toBeTruthy();
+    const pageSchema = JSON.parse(json!);
+    expect(pageSchema["@graph"]).toContainEqual(expect.objectContaining({
+      "@type": "WebSite",
+      "@id": `${site.origin}/#website`,
+      url: `${site.origin}/`,
+      publisher: { "@id": `${site.origin}/#organization` },
+    }));
   });
 
   it("lists exactly the actual public routes in the sitemap and excludes 404", () => {

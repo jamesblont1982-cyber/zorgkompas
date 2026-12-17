@@ -127,6 +127,7 @@ function organization() {
     "@id": `${absoluteUrl("/")}#organization`,
     name: site.name,
     url: absoluteUrl("/"),
+    sameAs: [site.linkedin],
     logo: absoluteUrl("/official/zorgkompas-groep-logo.jpg"),
     telephone: site.phone,
     email: site.email,
