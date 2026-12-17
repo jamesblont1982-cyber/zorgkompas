@@ -72,7 +72,7 @@ export function HomeLocations() {
         <div className="location-section-heading">
           <div>
             <span className="eyebrow">Babberich & Arnhem</span>
-            <h2 id="home-locations-title">Twee locaties. Een eigen plek.</h2>
+            <h2 id="home-locations-title">Waar persoonlijke aandacht en ontwikkeling samenkomen.</h2>
           </div>
           <Link className="text-link" href="/locaties">
             Vergelijk onze woonlocaties

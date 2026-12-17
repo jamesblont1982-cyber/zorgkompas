@@ -307,7 +307,9 @@ describe("compact homepage", () => {
   it("presents two equal visual locations before method content, with exact current room facts and separate detail links", () => {
     const html = main(markup());
     const living = section(html, "home-places");
-    expect(living).toContain("Twee locaties. Een eigen plek.");
+    expect(living).toContain(
+      "Waar persoonlijke aandacht en ontwikkeling samenkomen."
+    );
     expect(living.match(/<article class="home-place /g)).toHaveLength(2);
     for (const location of woonlocaties) {
       const place = living.match(
