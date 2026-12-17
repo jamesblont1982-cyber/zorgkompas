@@ -57,6 +57,19 @@ describe("employee portal route and authorization", () => {
     expect(result.body).not.toContain("cliënt");
   });
 
+  it("serves the password-reset request route through the noindex portal shell", () => {
+    const result = render("/medewerkers/wachtwoord-vergeten", {
+      isProduction: true,
+      requestOrigin: "https://www.zorgkompasgroep.nl",
+    });
+
+    expect(result.status).toBe(200);
+    expect(result.path).toBe("/medewerkers/wachtwoord-vergeten");
+    expect(result.head).toContain('name="robots" content="noindex, nofollow"');
+    expect(result.body).toContain("Toegang controleren");
+    expect(portalSource).toContain('window.location.pathname === "/medewerkers/wachtwoord-vergeten"');
+  });
+
   it("does not add the internal route to the public sitemap", () => {
     expect(renderSitemap()).not.toContain("/medewerkers");
   });

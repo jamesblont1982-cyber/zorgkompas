@@ -34,7 +34,10 @@ const application = (
 // during this short step, so route splitting does not create a white flash.
 void import(
   window.location.pathname === "/medewerkers" ||
-    window.location.pathname.startsWith("/medewerkers/onderdelen/")
+    window.location.pathname.startsWith("/medewerkers/onderdelen/") ||
+    window.location.pathname === "/medewerkers/wachtwoord-vergeten" ||
+    window.location.pathname.startsWith("/medewerkers/wachtwoord-reset/") ||
+    window.location.pathname.startsWith("/medewerkers/uitnodiging/")
     ? "./pages/EmployeePortal"
     : "./pages/Home"
 ).then(() => {

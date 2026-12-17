@@ -671,7 +671,7 @@ export function QualitySection() {
               href={logo.href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${logo.name} — externe website openen`}
+              aria-label={`${logo.name} — ${logo.label} — externe website openen`}
             >
               <div className="quality-image">
                 <img
@@ -789,7 +789,7 @@ export function Footer() {
                 href={site.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${site.address}, ${site.postalCode} ${site.city} openen in Google Maps`}
+                aria-label={`${site.address}, ${site.postalCode} ${site.city} — openen in Google Maps`}
               >
                 <MapPin size={18} aria-hidden="true" />
                 <span>

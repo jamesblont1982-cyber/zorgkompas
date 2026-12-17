@@ -26,6 +26,13 @@ const EMPLOYEE_PORTAL_PART_PATHS = new Set([
   "/medewerkers/onderdelen/mededelingen",
   "/medewerkers/onderdelen/contacten",
 ]);
+function isEmployeePortalPath(pathname: string): boolean {
+  return pathname === EMPLOYEE_PORTAL_PATH
+    || EMPLOYEE_PORTAL_PART_PATHS.has(pathname)
+    || pathname === "/medewerkers/wachtwoord-vergeten"
+    || pathname.startsWith("/medewerkers/wachtwoord-reset/")
+    || pathname.startsWith("/medewerkers/uitnodiging/");
+}
 const employeePortalMeta: Pick<Page, "title" | "description"> = {
   title: "Medewerkersportaal | Zorgkompas Groep",
   description: "Beveiligde toegang tot het medewerkersportaal van Zorgkompas Groep.",
@@ -142,7 +149,7 @@ export function render(
   context: IndexingContext = {}
 ): RenderResult {
   const pathname = requestPath.split(/[?#]/, 1)[0] || "/";
-  const isEmployeePortal = pathname === EMPLOYEE_PORTAL_PATH || EMPLOYEE_PORTAL_PART_PATHS.has(pathname);
+  const isEmployeePortal = isEmployeePortalPath(pathname);
   const known = Object.prototype.hasOwnProperty.call(pages, pathname);
   const resolvedPath = isEmployeePortal ? pathname : known ? pathname : "/404";
   const status = resolvedPath === "/404" ? 404 : 200;
