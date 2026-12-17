@@ -232,6 +232,8 @@ export function serveStatic(app: Express) {
       const normalizedPath = filePath.replaceAll(path.sep, "/");
       if (normalizedPath.includes("/assets/")) {
         res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      } else if (normalizedPath.includes("/fonts/")) {
+        res.setHeader("Cache-Control", "public, max-age=86400");
       } else if (normalizedPath.includes("/images/") || normalizedPath.includes("/official/")) {
         res.setHeader("Cache-Control", "public, max-age=86400");
       }

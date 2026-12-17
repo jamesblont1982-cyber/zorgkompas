@@ -132,13 +132,13 @@ export const homeLocationPhotos = {
 
 export const homeLocationLogos = {
   "de-linde": {
-    src: "/images/locations/de-linde-logo.jpeg",
+    src: "/images/locations/de-linde-logo.webp",
     width: 1254,
     height: 1254,
     alt: "Logo van De Linde in Babberich met een lindeboom en twee jongeren in gesprek",
   },
   "de-eik": {
-    src: "/images/locations/de-eik-logo.jpeg",
+    src: "/images/locations/de-eik-logo.webp",
     width: 1254,
     height: 1254,
     alt: "Logo van De Eik in Arnhem met een eikenboom en een wandelende jongere met rugzak",
