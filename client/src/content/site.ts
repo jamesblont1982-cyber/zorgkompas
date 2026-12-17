@@ -110,7 +110,7 @@ export const pages: Record<string, Page> = {
   "/": {
     title: "Jeugdzorg Gelderland voor jongeren | Zorgkompas",
     description:
-      "Jeugdzorg in Gelderland voor jongeren van 12 tot 23 jaar: wonen met begeleiding in Babberich of Arnhem en ambulante begeleiding thuis of in de wijk.",
+      "Jeugdzorg in Gelderland voor jongeren van 12 tot 23 jaar. Begeleid wonen in Babberich en Arnhem of ambulante jeugdhulp thuis en in de wijk.",
     keywords: [
       "jeugdzorg Gelderland",
       "jeugdhulp jongeren",
