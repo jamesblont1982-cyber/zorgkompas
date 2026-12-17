@@ -2,7 +2,7 @@ import { babberichEnvironment } from "./babberich";
 import { arnhemEnvironment } from "./arnhem";
 
 export const homepageCopy = {
-  heading: "Geen vaste route. Wel een kompas dat met je meebeweegt.",
+  heading: "Kleinschalige jeugdzorg in Gelderland voor jongeren van 12 tot 23 jaar",
   intro:
     "Kleinschalig wonen in Babberich of Arnhem, of begeleiding thuis en in de wijk voor jongeren van 12 tot 23 jaar. Samen kijken we wat jij nodig hebt voor meer houvast in het dagelijks leven en een volgende stap die bij jou past.",
   offerHeading: "Waar kunnen we bij helpen?",
