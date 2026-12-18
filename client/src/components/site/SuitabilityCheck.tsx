@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, RotateCcw, Printer } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, Check, CircleX, RotateCcw, Printer } from "lucide-react";
 import { Link } from "wouter";
 
 type AnswerValue = string;
@@ -188,18 +188,18 @@ export function evaluateSuitability(answers: SuitabilityAnswers): SuitabilityRes
 
 const resultContent: Record<SuitabilityResult, { label: string; title: string; text: string }> = {
   green: {
-    label: "GROEN · Mogelijk passend",
-    title: "De antwoorden geven aanleiding om verder te praten.",
-    text: "De antwoorden geven op hoofdlijnen aanleiding om een aanmelding of casusoverleg te bespreken. Dit is geen toelatingsbesluit; Zorgkompas beoordeelt de situatie altijd definitief.",
+    label: "UITKOMST VAN DE PASSENDHEIDSCHECK",
+    title: "Mogelijk passend",
+    text: "De antwoorden geven aanleiding om de hulpvraag met Zorgkompas te bespreken.",
   },
   orange: {
-    label: "ORANJE · Eerst overleg nodig",
-    title: "Er zijn aandachtspunten om samen te bespreken.",
+    label: "UITKOMST VAN DE PASSENDHEIDSCHECK",
+    title: "Eerst overleg nodig",
     text: "Er ontbreken gegevens of er zijn omstandigheden die eerst met Zorgkompas en eventueel betrokken behandelaren, gemeente of verwijzer besproken moeten worden.",
   },
   red: {
-    label: "ROOD · Waarschijnlijk niet passend",
-    title: "Een of meer antwoorden sluiten aan bij een exclusiecriterium.",
+    label: "UITKOMST VAN DE PASSENDHEIDSCHECK",
+    title: "Waarschijnlijk niet passend",
     text: "De uitkomst sluit aan bij situaties die in het huidige in- en exclusiebeleid als mogelijk niet passend zijn beschreven. Dit is geen automatische afwijzing; de definitieve beoordeling blijft bij Zorgkompas.",
   },
 };
@@ -232,14 +232,23 @@ export function SuitabilityCheck() {
 
   if (complete && result) {
     const content = resultContent[result];
+    const ResultIcon = result === "green" ? Check : result === "orange" ? AlertTriangle : CircleX;
     return (
       <section className={`zk-suitability-check is-${result}`} aria-labelledby="suitability-check-heading">
         <div className="zk-suitability-result" role="status" aria-live="polite">
-          <span className="zk-pq-eyebrow">Uitkomst van de eerste indicatie</span>
-          <p className="zk-suitability-result-label">{content.label}</p>
-          <h2 id="suitability-check-heading">{content.title}</h2>
-          <p>{content.text}</p>
-          <p className="zk-pq-note">De check is geen formele toelatingsbeoordeling. Voer geen namen, diagnoses, BSN’s of andere persoonsgegevens in.</p>
+          <div className="zk-suitability-result-hero">
+            <span className="zk-suitability-result-icon" aria-hidden="true"><ResultIcon size={32} strokeWidth={2.5} /></span>
+            <div>
+              <span className="zk-suitability-result-label">{content.label}</span>
+              <h2 id="suitability-check-heading">{content.title}</h2>
+              <p>{content.text}</p>
+            </div>
+          </div>
+          <div className="zk-suitability-result-info">
+            <strong>Dit is een eerste indicatie en geen formeel toelatingsbesluit.</strong>
+            <span>De definitieve beoordeling blijft bij Zorgkompas.</span>
+          </div>
+          <p className="zk-pq-note">Voer geen namen, diagnoses, BSN’s of andere persoonsgegevens in.</p>
           <div className="zk-suitability-actions">
             <Link href="/contact#contact-vraag" className="button button-teal">
               Bespreek de uitkomst <ArrowRight size={17} aria-hidden="true" />
