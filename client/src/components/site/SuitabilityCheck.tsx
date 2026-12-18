@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { AlertTriangle, ArrowLeft, ArrowRight, Check, CircleX, RotateCcw, Printer } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, Check, CircleX, ClipboardCheck, RotateCcw, Printer } from "lucide-react";
 import { Link } from "wouter";
 
 type AnswerValue = string;
@@ -268,7 +268,16 @@ export function SuitabilityCheck() {
   return (
     <section className="zk-suitability-check" aria-labelledby="suitability-check-heading">
       <div className="zk-suitability-header">
-        <span className="zk-pq-eyebrow">Interactieve eerste indicatie</span>
+        <div className="zk-suitability-intro">
+          <span className="zk-suitability-intro-icon" aria-hidden="true">
+            <ClipboardCheck size={30} strokeWidth={2} />
+          </span>
+          <div className="zk-suitability-intro-copy">
+            <span className="zk-suitability-intro-label">INTERACTIEVE EERSTE INDICATIE</span>
+            <span className="zk-suitability-intro-audience">Voor gemeenten en verwijzers</span>
+            <p>Ontdek in 13 korte vragen of de ondersteuningsvraag mogelijk aansluit bij ons zorgaanbod.</p>
+          </div>
+        </div>
         <h2 id="suitability-check-heading">Is Zorgkompas passend voor deze jongere?</h2>
         <p>Beantwoord de vragen op hoofdlijnen. Deel geen persoonsgegevens. De antwoorden blijven alleen tijdens deze browsersessie in deze pagina en worden niet opgeslagen of verstuurd.</p>
       </div>
