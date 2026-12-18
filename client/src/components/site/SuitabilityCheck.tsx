@@ -29,8 +29,8 @@ export const suitabilityQuestions: readonly Question[] = [
   },
   {
     id: "indication",
-    title: "Is er een geldige Jeugdwet-indicatie?",
-    help: "Een geldige indicatie is een voorwaarde voor plaatsing.",
+    title: "Past de hulpvraag bij de doelgroep van Zorgkompas en is er een geldige Jeugdwet-indicatie?",
+    help: "De doelgroep omvat verstandelijke, psychische en/of sociale problematiek, waaronder psychiatrische, gedrags- en psychosociale problemen. Een geldige indicatie is een voorwaarde voor plaatsing.",
     options: [
       { value: "yes", label: "Ja" },
       { value: "no", label: "Nee" },
@@ -120,11 +120,12 @@ export const suitabilityQuestions: readonly Question[] = [
   },
   {
     id: "intensity",
-    title: "Past de benodigde begeleidingsintensiteit binnen de reguliere mogelijkheden van Zorgkompas?",
-    help: "24-uurszorg of zeer intensieve individuele begeleiding kan de reguliere mogelijkheden overstijgen.",
+    title: "Past de benodigde zorgvorm en begeleidingsintensiteit bij de mogelijkheden van Zorgkompas?",
+    help: "Ambulante begeleiding is bedoeld wanneer ondersteuning in de eigen omgeving passend is; beschermd wonen is aan de orde wanneer ambulante hulp niet afdoende is. 24-uurszorg of zeer intensieve individuele begeleiding boven de reguliere mogelijkheden past niet.",
     options: [
-      { value: "yes", label: "Ja" },
-      { value: "no", label: "Nee" },
+      { value: "ambulant", label: "Ambulante begeleiding lijkt passend" },
+      { value: "protected", label: "Beschermd wonen lijkt nodig en past binnen de reguliere mogelijkheden" },
+      { value: "no", label: "Nee, zeer intensieve individuele begeleiding of 24-uurszorg is nodig" },
       { value: "unknown", label: "Onbekend" },
     ],
   },

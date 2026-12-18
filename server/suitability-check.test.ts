@@ -21,7 +21,7 @@ const baseAnswers: SuitabilityAnswers = {
   safety: "yes",
   addiction: "yes",
   nursing: "yes",
-  intensity: "yes",
+  intensity: "protected",
   crisis: "yes",
   "debt-support": "yes",
 };
@@ -83,6 +83,20 @@ describe("suitability check", () => {
     expect(evaluateSuitability(withAnswer("motivation", "coercive"))).toBe("green");
   });
 
+  it("supports ambulant care when protected living is not needed", () => {
+    expect(evaluateSuitability(withAnswer("intensity", "ambulant"))).toBe("green");
+  });
+
+  it("keeps multiple unknown answers in consultation rather than rejection", () => {
+    expect(evaluateSuitability({
+      ...baseAnswers,
+      age: "unknown",
+      treatment: "unknown",
+      intensity: "unknown",
+      safety: "unknown",
+    })).toBe("orange");
+  });
+
   it("does not treat age above 23 as an automatic exclusion", () => {
     expect(evaluateSuitability(withAnswer("age", "over"))).toBe("orange");
   });
@@ -109,6 +123,13 @@ describe("suitability check", () => {
       "intensity",
       "crisis",
       "debt-support",
+    ]);
+    expect(suitabilityQuestions[1].help).toContain("verstandelijke, psychische en/of sociale problematiek");
+    expect(suitabilityQuestions[10].options.map(option => option.value)).toEqual([
+      "ambulant",
+      "protected",
+      "no",
+      "unknown",
     ]);
   });
 
