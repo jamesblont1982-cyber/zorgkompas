@@ -79,6 +79,12 @@
   text-wrap: balance;
 }
 
+.subpage .uniform-hero[data-hero-page="referrers"] h1 .headline-first-word {
+  display: inline;
+  padding-bottom: 0;
+  white-space: normal;
+}
+
 .subpage .uniform-hero[data-hero-page="referrers"] .eighteen-hero-lead {
   max-width: min(100%, 46ch);
   margin-top: 13px;

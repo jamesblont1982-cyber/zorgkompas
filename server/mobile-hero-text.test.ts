@@ -51,6 +51,8 @@ describe("mobile hero text refinement", () => {
     expect(referrer).toContain("overflow: hidden");
     expect(referrer).toContain("max-width: min(100%, 22ch)");
     expect(referrer).toContain("max-width: 100%");
+    expect(referrer).toContain("h1 .headline-first-word");
+    expect(referrer).toContain("white-space: normal");
   });
 
   it("keeps the reference copy and confines new CSS to phone text, without clipping", () => {
