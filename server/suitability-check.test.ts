@@ -190,6 +190,9 @@ describe("suitability check", () => {
     const faq = html.match(/<section class="zk-pq-section zk-referrer-section zk-referrer-faq"[\s\S]*?<\/section>/)?.[0];
     expect(faq).toBeDefined();
     expect(faq?.match(/<details>/g)).toHaveLength(12);
+    expect(html.match(/<section class="faq-section"/g) ?? []).toHaveLength(0);
+    expect(html).not.toContain("Veeg of gebruik de pijlen");
+    expect(html).not.toContain("1 / 0");
   });
 
   it("renders the official separate inclusion and exclusion policy disclosures", () => {

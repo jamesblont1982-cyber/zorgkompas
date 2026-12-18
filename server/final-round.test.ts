@@ -116,12 +116,11 @@ describe("targeted publication preparation without publication", () => {
     expect(html).toContain("Deel cliëntdossiers, BSN-nummers en medische gegevens niet");
     expect(html).not.toContain("crisisafdeling");
     expect(html).not.toContain("directe beschikbaarheid");
-    expect(html.match(/class="faq-section"/g) || []).toHaveLength(1);
-    expect(pages["/voor-verwijzers"].faq).toHaveLength(3);
-    for (const item of pages["/voor-verwijzers"].faq!) {
-      expect(html).toContain(item.question);
-      expect(html).toContain(item.answer);
-    }
+    expect(html.match(/class="faq-section"/g) || []).toHaveLength(0);
+    expect(html).toContain("Vragen van gemeenten en verwijzers");
+    const faq = html.match(/<section class="zk-pq-section zk-referrer-section zk-referrer-faq"[\s\S]*?<\/section>/)?.[0];
+    expect(faq).toBeDefined();
+    expect(faq?.match(/<details>/g)).toHaveLength(12);
     expect(html).not.toContain('class="topic-grid"');
   });
 

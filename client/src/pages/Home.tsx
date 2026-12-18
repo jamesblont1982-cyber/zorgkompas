@@ -381,7 +381,6 @@ function Subpage({ page, path, knowledgeCategoryId }: { page: Page; path: string
         ) : path === "/voor-verwijzers" ? (
           <>
             <ProfessionalsContent />
-            {page.faq && <Faq items={page.faq} formal />}
             <SourceLinks sources={page.sources} formal />
           </>
         ) : path === "/voor-jongeren" ? (
