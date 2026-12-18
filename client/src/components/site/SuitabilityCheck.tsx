@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from "react";
-import { AlertTriangle, ArrowLeft, ArrowRight, ArrowUpRight, Check, CircleX, RotateCcw, Printer } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, Check, CircleX, RotateCcw, Printer } from "lucide-react";
 import { Link } from "wouter";
-import { professionalsContent } from "../../content/professional-quality";
 
 type AnswerValue = string;
 export type SuitabilityAnswers = Record<string, AnswerValue>;
@@ -205,24 +204,6 @@ const resultContent: Record<SuitabilityResult, { label: string; title: string; t
   },
 };
 
-function SuitabilityOverviewNavigation() {
-  return (
-    <nav className="zk-pq-overview zk-pq-overview--referrer" aria-label={professionalsContent.overviewLabel}>
-      <span>{professionalsContent.overviewLabel}</span>
-      <ul>
-        {professionalsContent.overview.map(item => (
-          <li className="zk-referrer-overview-item" key={item.id}>
-            <a href={`#${item.id}`}>
-              <span>{item.label}</span>
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
-
 export function SuitabilityCheck() {
   const [answers, setAnswers] = useState<SuitabilityAnswers>({});
   const [step, setStep] = useState(0);
@@ -254,7 +235,6 @@ export function SuitabilityCheck() {
     const ResultIcon = result === "green" ? Check : result === "orange" ? AlertTriangle : CircleX;
     return (
       <section className={`zk-suitability-check is-${result}`} aria-labelledby="suitability-check-heading">
-        <SuitabilityOverviewNavigation />
         <div className="zk-suitability-result" role="status" aria-live="polite">
           <div className="zk-suitability-result-hero">
             <span className="zk-suitability-result-icon" aria-hidden="true"><ResultIcon size={32} strokeWidth={2.5} /></span>
@@ -287,7 +267,6 @@ export function SuitabilityCheck() {
 
   return (
     <section className="zk-suitability-check" aria-labelledby="suitability-check-heading">
-      <SuitabilityOverviewNavigation />
       <div className="zk-suitability-header">
         <span className="zk-pq-eyebrow">Interactieve eerste indicatie</span>
         <h2 id="suitability-check-heading">Is Zorgkompas passend voor deze jongere?</h2>
