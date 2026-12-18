@@ -2,6 +2,20 @@
 .home-renewal .hero {
   padding-block: 44px 18px;
 }
+.home-renewal.home-motion-ready .hero-copy > *,
+.home-renewal.home-motion-ready .home-hero-photo {
+  opacity: 0;
+  animation: home-hero-fade-up 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.home-renewal.home-motion-ready .hero-copy > :nth-child(1) { animation-delay: 40ms; }
+.home-renewal.home-motion-ready .hero-copy > :nth-child(2) { animation-delay: 120ms; }
+.home-renewal.home-motion-ready .hero-copy > :nth-child(3) { animation-delay: 230ms; }
+.home-renewal.home-motion-ready .hero-copy > :nth-child(4) { animation-delay: 330ms; }
+.home-renewal.home-motion-ready .home-hero-photo {
+  animation-name: home-hero-photo-in;
+  animation-duration: 700ms;
+  animation-delay: 20ms;
+}
 .home-renewal .hero-layout {
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: 44px;
@@ -174,6 +188,26 @@
   transform: translateY(-2px);
   box-shadow: 0 12px 26px rgba(18, 59, 99, 0.08);
 }
+@media (hover: hover) and (pointer: fine) {
+  .home-renewal .home-place {
+    transition: transform 220ms ease, box-shadow 220ms ease;
+  }
+  .home-renewal .home-place:hover,
+  .home-renewal .home-place:focus-within {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(18, 59, 99, 0.08);
+  }
+  .home-renewal .home-place .text-link svg,
+  .home-renewal .care-link svg {
+    transition: transform 180ms ease;
+  }
+  .home-renewal .home-place:hover .text-link svg,
+  .home-renewal .home-place:focus-within .text-link svg,
+  .home-renewal .care-card:hover .care-link svg,
+  .home-renewal .care-card:focus-within .care-link svg {
+    transform: translateX(3px);
+  }
+}
 .home-renewal .home-care-grid .care-link {
   min-height: 44px;
 }
@@ -192,6 +226,13 @@
 }
 .home-renewal .home-chapter {
   padding-block: 48px;
+}
+.home-renewal.home-motion-ready .home-chapter:not(.is-visible) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.home-renewal.home-motion-ready .home-chapter.is-visible {
+  animation: home-hero-fade-up 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .home-renewal .home-chapter-heading {
   margin-bottom: 28px;
@@ -352,13 +393,29 @@
   margin: 0;
 }
 .home-renewal .home-principles {
+  position: relative;
   display: flex;
   gap: 22px;
   list-style: none;
   margin: 0;
   padding: 0;
 }
+.home-renewal .home-principles::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 36px;
+  left: 9%;
+  right: 9%;
+  height: 1px;
+  background: var(--teal);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
 .home-renewal .home-principles li {
+  position: relative;
+  z-index: 1;
   flex: 1;
   min-width: 0;
   padding: 22px 22px 24px;
@@ -368,6 +425,19 @@
   border-radius: 10px;
   box-shadow: 0 6px 18px rgba(18, 59, 99, 0.05);
 }
+.home-renewal.home-motion-ready .home-method[data-method-visible="false"] .home-principles li {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.home-renewal .home-method[data-method-visible="true"] .home-principles::before {
+  transform: scaleX(1);
+}
+.home-renewal .home-method[data-method-visible="true"] .home-principles li {
+  animation: home-hero-fade-up 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.home-renewal .home-method[data-method-visible="true"] .home-principles li:nth-child(1) { animation-delay: 80ms; }
+.home-renewal .home-method[data-method-visible="true"] .home-principles li:nth-child(2) { animation-delay: 190ms; }
+.home-renewal .home-method[data-method-visible="true"] .home-principles li:nth-child(3) { animation-delay: 300ms; }
 .home-renewal .home-principle-number {
   display: inline-flex;
   align-items: center;
@@ -951,6 +1021,24 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .home-renewal.home-motion-ready .hero-copy > *,
+  .home-renewal.home-motion-ready .home-hero-photo,
+  .home-renewal.home-motion-ready .home-chapter:not(.is-visible),
+  .home-renewal .home-method[data-method-visible="false"] .home-principles li {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+  .home-renewal .home-principles::before {
+    transform: none;
+    transition: none;
+  }
+  .home-renewal .home-method[data-method-visible="true"] .home-principles li {
+    animation: none;
+  }
+  .home-renewal.home-motion-ready .home-chapter.is-visible {
+    animation: none;
+  }
   .home-renewal .zk-help-state {
     animation: none;
   }

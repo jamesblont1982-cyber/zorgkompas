@@ -5,6 +5,13 @@
   border-radius: 7px;
   padding-inline: 13px;
 }
+@keyframes brand-homepage-intro {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.site-header .brand--homepage-intro {
+  animation: brand-homepage-intro 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 
 .site-header .nav-portal-link {
   min-height: 44px;
@@ -235,6 +242,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .site-header .brand--homepage-intro {
+    animation: none;
+  }
   .emergency-contact-button,
   .emergency-contact-popover {
     animation: none;

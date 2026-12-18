@@ -31,7 +31,7 @@ const preloadHome = () => {
   void import("../../pages/Home").catch(() => undefined);
 };
 
-export function Logo() {
+export function Logo({ animateOnHome = false }: { animateOnHome?: boolean }) {
   const [location, navigate] = useLocation();
   const [isCompassActive, setIsCompassActive] = useState(false);
   const navigationTimer = useRef<number | null>(null);
@@ -79,7 +79,7 @@ export function Logo() {
   return (
     <Link
       href="/"
-      className={`brand${isCompassActive ? " brand--compass-active" : ""}`}
+      className={`brand${animateOnHome ? " brand--homepage-intro" : ""}${isCompassActive ? " brand--compass-active" : ""}`}
       aria-label="Zorgkompas Groep — naar de homepage"
       onClick={handleLogoClick}
       onMouseEnter={location !== "/" ? preloadHome : undefined}
@@ -404,7 +404,7 @@ export function Header() {
         Ga naar de inhoud
       </a>
       <div className="container header-inner">
-        <Logo />
+        <Logo animateOnHome={location === "/"} />
         <button
           id="menu-toggle"
           className="menu-toggle"
