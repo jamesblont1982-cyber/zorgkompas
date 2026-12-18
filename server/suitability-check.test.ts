@@ -93,14 +93,14 @@ describe("suitability check", () => {
     expect(html).toContain('id="professionals-aanmelden"');
   });
 
-  it("adds the same five clickable topic blocks above the suitability check", () => {
+  it("keeps one set of five clickable topic blocks above the suitability check", () => {
     const html = markup();
     const navigations = [...html.matchAll(/<nav class="zk-pq-overview zk-pq-overview--referrer"[\s\S]*?<\/nav>/g)];
-    expect(navigations).toHaveLength(2);
+    expect(navigations).toHaveLength(1);
     const suitabilityIndex = html.indexOf('class="zk-suitability-check"');
-    const secondNavigation = navigations[1][0];
-    expect(html.indexOf(secondNavigation)).toBeLessThan(suitabilityIndex + 500);
-    expect(secondNavigation.match(/<li class="zk-referrer-overview-item">/g)).toHaveLength(5);
+    const navigation = navigations[0][0];
+    expect(html.indexOf(navigation)).toBeLessThan(suitabilityIndex);
+    expect(navigation.match(/<li class="zk-referrer-overview-item">/g)).toHaveLength(5);
     for (const [id, label] of [
       ["professionals-aanbod", "Zorgaanbod"],
       ["professionals-passendheid", "Doelgroep &amp; passendheid"],
@@ -108,8 +108,8 @@ describe("suitability check", () => {
       ["professionals-financiering", "Financiering &amp; kwaliteit"],
       ["professionals-contact", "Contact"],
     ]) {
-      expect(secondNavigation).toContain(`href="#${id}"`);
-      expect(secondNavigation).toContain(label);
+      expect(navigation).toContain(`href="#${id}"`);
+      expect(navigation).toContain(label);
     }
   });
 
