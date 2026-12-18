@@ -178,6 +178,8 @@ function SliderDots({
 }
 
 export function HomeRenewal() {
+  const [methodVisible, setMethodVisible] = useState(false);
+  const methodSectionRef = useRef<HTMLElement | null>(null);
   const [firstWord, ...remainingWords] = pages["/"].heading.split(" ");
   const [offerFirstWord, ...offerRemainingWords] =
     homepageCopy.offerTitleLine1.split(" ");
@@ -186,6 +188,26 @@ export function HomeRenewal() {
   const locationsCarousel = useCarousel(woonlocaties.length);
   const methodCarousel = useCarousel<HTMLOListElement>(homePrinciples.length);
   const contactCarousel = useCarousel<HTMLOListElement>(4);
+
+  useEffect(() => {
+    const section = methodSectionRef.current;
+    if (!section || typeof IntersectionObserver === "undefined") {
+      setMethodVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          setMethodVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.18 }
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <main id="main-content" className="home-page home-renewal" tabIndex={-1}>
       <section className="hero">
@@ -499,7 +521,9 @@ export function HomeRenewal() {
       </section>
 
       <section
+        ref={methodSectionRef}
         className="home-method home-chapter"
+        data-method-visible={methodVisible ? "true" : "false"}
         aria-labelledby="method-title"
       >
         <div className="container">

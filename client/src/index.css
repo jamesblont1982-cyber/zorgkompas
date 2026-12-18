@@ -86,6 +86,14 @@ body {
     transform: rotate(360deg);
   }
 }
+@keyframes home-compass-route-drift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 34px 18px, -24px 12px; }
+}
+@keyframes home-compass-route-draw {
+  from { transform: scaleX(0); opacity: 0.25; }
+  to { transform: scaleX(1); opacity: 0.8; }
+}
 @media (prefers-reduced-motion: reduce) {
   .route-loading-mark {
     animation: none;

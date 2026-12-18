@@ -969,3 +969,129 @@
     transform: none;
   }
 }
+
+.home-renewal .hero,
+.home-renewal .home-method,
+.home-renewal .zk-help-guide,
+.home-renewal .home-contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.home-renewal .hero::before,
+.home-renewal .home-method::before,
+.home-renewal .zk-help-guide::before,
+.home-renewal .home-contact::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.48;
+  background-image:
+    linear-gradient(116deg, transparent 0 43%, rgba(38, 182, 174, 0.18) 43.2% 43.35%, transparent 43.55% 100%),
+    radial-gradient(circle at 78% 28%, transparent 0 54px, rgba(38, 182, 174, 0.14) 55px 56px, transparent 57px);
+  background-size: 260px 180px, 240px 180px;
+  animation: home-compass-route-drift 24s linear infinite alternate;
+}
+
+.home-renewal .hero::after,
+.home-renewal .home-method::after,
+.home-renewal .zk-help-guide::after,
+.home-renewal .home-contact::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 160px;
+  height: 160px;
+  right: -55px;
+  bottom: -78px;
+  border: 1px solid rgba(38, 182, 174, 0.2);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.home-renewal .hero-layout,
+.home-renewal .home-method > .container,
+.home-renewal .home-contact > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.home-renewal .home-principles {
+  position: relative;
+}
+
+.home-renewal .home-principles::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 36px;
+  left: 9%;
+  right: 9%;
+  height: 1px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0.8;
+}
+
+.home-renewal .home-method[data-method-visible="true"] .home-principles::before {
+  animation: home-compass-route-draw 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.home-renewal .home-principles li {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-renewal .zk-help-choice,
+  .home-renewal .home-place,
+  .home-renewal .home-care-grid .care-card,
+  .home-renewal .button {
+    position: relative;
+  }
+
+  .home-renewal .zk-help-choice::after,
+  .home-renewal .home-place::after,
+  .home-renewal .home-care-grid .care-card::after,
+  .home-renewal .button::after {
+    content: "↗";
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    color: var(--teal-dark);
+    font-size: 11px;
+    opacity: 0;
+    transform: translate(-2px, 2px);
+    transition: opacity 180ms ease, transform 180ms ease;
+    pointer-events: none;
+  }
+
+  .home-renewal .zk-help-choice:hover::after,
+  .home-renewal .home-place:hover::after,
+  .home-renewal .home-care-grid .care-card:hover::after,
+  .home-renewal .button:hover::after,
+  .home-renewal .zk-help-choice:focus-visible::after,
+  .home-renewal .home-place:focus-within::after,
+  .home-renewal .home-care-grid .care-card:focus-within::after,
+  .home-renewal .button:focus-visible::after {
+    opacity: 0.8;
+    transform: translate(0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-renewal .hero::before,
+  .home-renewal .home-method::before,
+  .home-renewal .zk-help-guide::before,
+  .home-renewal .home-contact::before,
+  .home-renewal .home-method[data-method-visible="true"] .home-principles::before {
+    animation: none;
+  }
+  .home-renewal .home-principles::before {
+    transform: scaleX(1);
+  }
+}
