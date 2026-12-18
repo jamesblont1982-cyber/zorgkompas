@@ -18,12 +18,13 @@ export type SuitabilityResult = "green" | "orange" | "red";
 export const suitabilityQuestions: readonly Question[] = [
   {
     id: "age",
-    title: "Valt de jongere binnen de belangrijkste doelgroep van 12 tot 23 jaar?",
-    help: "Het beleid richt zich voornamelijk op jongeren van 12 tot 23 jaar.",
+    title: "Valt de jongere binnen de belangrijkste doelgroep van 12 tot en met 23 jaar?",
+    help: "Het beleid richt zich voornamelijk op jongeren van 12 tot en met 23 jaar.",
     options: [
-      { value: "within", label: "Ja, 12 tot 23 jaar" },
+      { value: "within", label: "Ja, 12 tot en met 23 jaar" },
       { value: "under", label: "Nee, jonger dan 12 jaar" },
-      { value: "over-or-unknown", label: "Ouder dan 23 jaar of onbekend" },
+      { value: "over", label: "Ouder dan 23 jaar" },
+      { value: "unknown", label: "Leeftijd is nog niet bekend" },
     ],
   },
   {
@@ -159,17 +160,17 @@ export function evaluateSuitability(answers: SuitabilityAnswers): SuitabilityRes
     answers.nursing === "no" ||
     answers.intensity === "no" ||
     answers.crisis === "no" ||
-    answers["debt-support"] === "no" ||
-    answers["day-activity"] === "no"
+    answers["debt-support"] === "no"
   ) {
     return "red";
   }
 
   if (
-    answers.age === "over-or-unknown" ||
+    answers.age === "over" ||
+    answers.age === "unknown" ||
     answers.indication !== "yes" ||
     answers.reindication !== "yes" ||
-    answers["day-activity"] === "unknown" ||
+    answers["day-activity"] !== "yes" ||
     answers.motivation === "unknown" ||
     answers.treatment !== "yes" ||
     answers["acute-psychiatry"] === "unknown" ||
@@ -186,21 +187,24 @@ export function evaluateSuitability(answers: SuitabilityAnswers): SuitabilityRes
   return "green";
 }
 
-const resultContent: Record<SuitabilityResult, { label: string; title: string; text: string }> = {
+export const resultContent: Record<SuitabilityResult, { label: string; title: string; text: string; nextStep: string }> = {
   green: {
     label: "UITKOMST VAN DE PASSENDHEIDSCHECK",
     title: "Mogelijk passend",
     text: "De antwoorden geven aanleiding om de hulpvraag met Zorgkompas te bespreken.",
+    nextStep: "Bespreek de hulpvraag en deze eerste indicatie met Zorgkompas.",
   },
   orange: {
     label: "UITKOMST VAN DE PASSENDHEIDSCHECK",
     title: "Eerst overleg nodig",
     text: "Er ontbreken gegevens of er zijn omstandigheden die eerst met Zorgkompas en eventueel betrokken behandelaren, gemeente of verwijzer besproken moeten worden.",
+    nextStep: "Bespreek de ontbrekende informatie en de omstandigheden voordat u vervolgstappen zet.",
   },
   red: {
     label: "UITKOMST VAN DE PASSENDHEIDSCHECK",
     title: "Waarschijnlijk niet passend",
     text: "De uitkomst sluit aan bij situaties die in het huidige in- en exclusiebeleid als mogelijk niet passend zijn beschreven. Dit is geen automatische afwijzing; de definitieve beoordeling blijft bij Zorgkompas.",
+    nextStep: "Bespreek de uitkomst met de verwijzer en betrokken behandelaren; bij acute onveiligheid of crisis is passende directe hulp nodig.",
   },
 };
 
@@ -246,8 +250,9 @@ export function SuitabilityCheck() {
           </div>
           <div className="zk-suitability-result-info">
             <strong>Dit is een eerste indicatie en geen formeel toelatingsbesluit.</strong>
-            <span>De definitieve beoordeling blijft bij Zorgkompas.</span>
+            <span>De definitieve beoordeling blijft bij Zorgkompas en de uitkomst garandeert geen plaatsing.</span>
           </div>
+          <p className="zk-suitability-result-next-step"><strong>Vervolgstap.</strong> {content.nextStep}</p>
           <p className="zk-pq-note">Voer geen namen, diagnoses, BSN’s of andere persoonsgegevens in.</p>
           <div className="zk-suitability-actions">
             <Link href="/contact#contact-vraag" className="button button-teal">

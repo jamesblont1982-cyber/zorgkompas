@@ -1348,6 +1348,14 @@
 }
 .zk-suitability-result-info strong { font-size: 15px; }
 .zk-suitability-result-info span { color: var(--muted); font-size: 14px; }
+.zk-suitability-result-next-step {
+  max-width: 760px;
+  margin: 18px 0 0;
+  color: var(--navy);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.zk-suitability-result-next-step strong { font-weight: 700; }
 .zk-suitability-check.is-green { background: #eaf7ef; border-top-color: #23844e; }
 .zk-suitability-check.is-orange { background: #fff7e6; border-top-color: #b77a18; }
 .zk-suitability-check.is-orange .zk-suitability-result-icon { background: #b77a18; box-shadow: 0 8px 18px rgba(183, 122, 24, .2); }

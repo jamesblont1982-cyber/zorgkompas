@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import Home from "../client/src/pages/Home";
 import {
   evaluateSuitability,
+  resultContent,
   suitabilityQuestions,
   type SuitabilityAnswers,
 } from "../client/src/components/site/SuitabilityCheck";
@@ -42,7 +43,8 @@ describe("suitability check", () => {
 
   it("returns orange for incomplete or uncertain information", () => {
     for (const [id, value] of [
-      ["age", "over-or-unknown"],
+      ["age", "over"],
+      ["age", "unknown"],
       ["indication", "unknown"],
       ["reindication", "unknown"],
       ["day-activity", "unknown"],
@@ -55,6 +57,7 @@ describe("suitability check", () => {
       ["intensity", "unknown"],
       ["crisis", "unknown"],
       ["debt-support", "unknown"],
+      ["day-activity", "no"],
     ]) {
       expect(evaluateSuitability(withAnswer(id, value)), `${id}=${value}`).toBe("orange");
     }
@@ -71,7 +74,6 @@ describe("suitability check", () => {
       ["intensity", "no"],
       ["crisis", "no"],
       ["debt-support", "no"],
-      ["day-activity", "no"],
     ]) {
       expect(evaluateSuitability(withAnswer(id, value)), `${id}=${value}`).toBe("red");
     }
@@ -81,15 +83,56 @@ describe("suitability check", () => {
     expect(evaluateSuitability(withAnswer("motivation", "coercive"))).toBe("green");
   });
 
+  it("does not treat age above 23 as an automatic exclusion", () => {
+    expect(evaluateSuitability(withAnswer("age", "over"))).toBe("orange");
+  });
+
+  it("keeps exactly thirteen policy-relevant questions and splits the age answers", () => {
+    expect(suitabilityQuestions).toHaveLength(13);
+    expect(suitabilityQuestions[0].options.map(option => option.label)).toEqual([
+      "Ja, 12 tot en met 23 jaar",
+      "Nee, jonger dan 12 jaar",
+      "Ouder dan 23 jaar",
+      "Leeftijd is nog niet bekend",
+    ]);
+    expect(suitabilityQuestions.map(question => question.id)).toEqual([
+      "age",
+      "indication",
+      "reindication",
+      "day-activity",
+      "motivation",
+      "treatment",
+      "acute-psychiatry",
+      "safety",
+      "addiction",
+      "nursing",
+      "intensity",
+      "crisis",
+      "debt-support",
+    ]);
+  });
+
+  it("provides a clear non-admission disclaimer and next step for every result", () => {
+    for (const result of Object.values(resultContent)) {
+      expect(result.text).toBeTruthy();
+      expect(result.nextStep).toBeTruthy();
+    }
+    expect(resultContent.red.text).toContain("geen automatische afwijzing");
+    expect(resultContent.orange.title).toBe("Eerst overleg nodig");
+    expect(resultContent.green.title).toBe("Mogelijk passend");
+  });
+
   it("renders the title, first question, progress indicator and privacy wording in SSR", () => {
     const html = markup();
     expect(html).toContain("Is Zorgkompas passend voor deze jongere?");
     expect(html).toContain("Samen werken aan passende jeugdhulp.");
     expect(html).not.toContain("S amen werken aan passende jeugdhulp");
     expect(html).toContain("Vraag 1 van 13");
-    expect(html).toContain("Valt de jongere binnen de belangrijkste doelgroep van 12 tot 23 jaar?");
+    expect(html).toContain("Valt de jongere binnen de belangrijkste doelgroep van 12 tot en met 23 jaar?");
     expect(html).toContain("worden niet opgeslagen of verstuurd");
     expect(html).toContain("Deel geen persoonsgegevens");
+    expect(html).toContain("Vorige");
+    expect(html).toContain("Volgende vraag");
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
     expect(html).toContain('id="professionals-passendheid"');
     expect(html).toContain('id="professionals-aanmelden"');
