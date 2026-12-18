@@ -9,6 +9,7 @@ import {
 } from "../../content/professional-quality";
 import { FactsheetLink } from "./Downloads";
 import { ResponsiveRail } from "./ResponsiveRail";
+import { SuitabilityCheck } from "./SuitabilityCheck";
 import "./ProfessionalQuality.css";
 
 type OverviewItem = { readonly id: string; readonly label: string };
@@ -193,6 +194,8 @@ export function ProfessionalsContent() {
           </div>
         </div>
       </section>
+
+      <SuitabilityCheck />
 
       <section
         className="zk-pq-section zk-referrer-section"
