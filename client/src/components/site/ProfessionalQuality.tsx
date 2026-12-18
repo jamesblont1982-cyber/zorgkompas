@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, ClipboardCheck } from "lucide-react";
 import { Link } from "wouter";
 import { site, woonlocaties } from "../../content/site";
 import {
@@ -12,7 +12,11 @@ import { ResponsiveRail } from "./ResponsiveRail";
 import { SuitabilityCheck } from "./SuitabilityCheck";
 import "./ProfessionalQuality.css";
 
-type OverviewItem = { readonly id: string; readonly label: string };
+type OverviewItem = {
+  readonly id: string;
+  readonly label: string;
+  readonly icon?: "clipboard-check";
+};
 
 function PageOverview({
   label,
@@ -37,7 +41,7 @@ function PageOverview({
           >
             <a href={`#${item.id}`}>
               <span>{item.label}</span>
-              {variant && <ArrowUpRight size={16} aria-hidden="true" />}
+              {variant && (item.icon === "clipboard-check" ? <ClipboardCheck size={16} aria-hidden="true" /> : <ArrowUpRight size={16} aria-hidden="true" />)}
             </a>
           </li>
         ))}
@@ -174,6 +178,27 @@ export function ProfessionalsContent() {
       </section>
 
       <section
+        className="zk-pq-section zk-referrer-section zk-referrer-availability"
+        id="professionals-beschikbaarheid"
+        aria-labelledby="professionals-beschikbaarheid-heading"
+      >
+        <div className="zk-pq-section-head">
+          <span className="zk-pq-eyebrow">{professional.availability.eyebrow}</span>
+          <h2 id="professionals-beschikbaarheid-heading">{professional.availability.heading}</h2>
+          <p>{professional.availability.intro}</p>
+        </div>
+        <div className="zk-referrer-availability-grid">
+          {professional.availability.items.map(item => (
+            <article className="zk-referrer-availability-card" key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+              <strong>{professional.availability.status}</strong>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section
         className="zk-pq-section zk-referrer-section"
         id="professionals-passendheid"
         aria-labelledby="professionals-passendheid-heading"
@@ -216,6 +241,14 @@ export function ProfessionalsContent() {
             </li>
           ))}
         </ol>
+        <div className="zk-referrer-admission-details">
+          {professional.admission.details.map(detail => (
+            <article key={detail.title}>
+              <h3>{detail.title}</h3>
+              <p>{detail.text}</p>
+            </article>
+          ))}
+        </div>
         <div className="zk-referrer-note-row">
           <p><strong>Handig bij het eerste overleg.</strong> {professional.admission.useful}</p>
           <p className="zk-pq-note">{professional.admission.note}</p>
@@ -249,6 +282,26 @@ export function ProfessionalsContent() {
               <TextLink href="/werkwijze">Werkwijze en kwaliteit</TextLink>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section
+        className="zk-pq-section zk-referrer-section zk-referrer-faq"
+        id="professionals-faq"
+        aria-labelledby="professionals-faq-heading"
+      >
+        <div className="zk-pq-section-head">
+          <span className="zk-pq-eyebrow">{professional.faq.eyebrow}</span>
+          <h2 id="professionals-faq-heading">{professional.faq.heading}</h2>
+          <p>{professional.faq.intro}</p>
+        </div>
+        <div className="zk-referrer-faq-list">
+          {professional.faq.items.map(item => (
+            <details key={item.question}>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
         </div>
       </section>
 

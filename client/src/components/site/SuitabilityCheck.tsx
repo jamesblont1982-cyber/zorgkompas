@@ -234,7 +234,7 @@ export function SuitabilityCheck() {
     const content = resultContent[result];
     const ResultIcon = result === "green" ? Check : result === "orange" ? AlertTriangle : CircleX;
     return (
-      <section className={`zk-suitability-check is-${result}`} aria-labelledby="suitability-check-heading">
+      <section id="suitability-check" className={`zk-suitability-check is-${result}`} aria-labelledby="suitability-check-heading">
         <div className="zk-suitability-result" role="status" aria-live="polite">
           <div className="zk-suitability-result-hero">
             <span className="zk-suitability-result-icon" aria-hidden="true"><ResultIcon size={32} strokeWidth={2.5} /></span>
@@ -266,7 +266,7 @@ export function SuitabilityCheck() {
   }
 
   return (
-    <section className="zk-suitability-check" aria-labelledby="suitability-check-heading">
+    <section id="suitability-check" className="zk-suitability-check" aria-labelledby="suitability-check-heading">
       <div className="zk-suitability-header">
         <span className="zk-pq-eyebrow">Interactieve eerste indicatie</span>
         <h2 id="suitability-check-heading">Is Zorgkompas passend voor deze jongere?</h2>

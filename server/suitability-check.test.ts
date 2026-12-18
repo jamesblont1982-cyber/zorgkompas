@@ -84,6 +84,8 @@ describe("suitability check", () => {
   it("renders the title, first question, progress indicator and privacy wording in SSR", () => {
     const html = markup();
     expect(html).toContain("Is Zorgkompas passend voor deze jongere?");
+    expect(html).toContain("Samen werken aan passende jeugdhulp.");
+    expect(html).not.toContain("S amen werken aan passende jeugdhulp");
     expect(html).toContain("Vraag 1 van 13");
     expect(html).toContain("Valt de jongere binnen de belangrijkste doelgroep van 12 tot 23 jaar?");
     expect(html).toContain("worden niet opgeslagen of verstuurd");
@@ -93,24 +95,46 @@ describe("suitability check", () => {
     expect(html).toContain('id="professionals-aanmelden"');
   });
 
-  it("keeps one set of five clickable topic blocks above the suitability check", () => {
+  it("keeps one set of six clickable topic blocks above the suitability check", () => {
     const html = markup();
     const navigations = [...html.matchAll(/<nav class="zk-pq-overview zk-pq-overview--referrer"[\s\S]*?<\/nav>/g)];
     expect(navigations).toHaveLength(1);
     const suitabilityIndex = html.indexOf('class="zk-suitability-check"');
     const navigation = navigations[0][0];
     expect(html.indexOf(navigation)).toBeLessThan(suitabilityIndex);
-    expect(navigation.match(/<li class="zk-referrer-overview-item">/g)).toHaveLength(5);
+    expect(navigation.match(/<li class="zk-referrer-overview-item">/g)).toHaveLength(6);
     for (const [id, label] of [
       ["professionals-aanbod", "Zorgaanbod"],
       ["professionals-passendheid", "Doelgroep &amp; passendheid"],
       ["professionals-aanmelden", "Aanmelden &amp; samenwerken"],
       ["professionals-financiering", "Financiering &amp; kwaliteit"],
       ["professionals-contact", "Contact"],
+      ["suitability-check", "Interactieve eerste indicatie"],
     ]) {
       expect(navigation).toContain(`href="#${id}"`);
       expect(navigation).toContain(label);
     }
+    expect(html).toContain('id="suitability-check"');
+  });
+
+  it("renders verified availability, admission details and at least ten referrer FAQs", () => {
+    const html = markup();
+    expect(html).toContain("Actuele beschikbaarheid: op aanvraag.");
+    expect(html).toContain("Beoordeling");
+    expect(html).toContain("Vervolgafspraken");
+    expect(html).toContain("Mogelijke plaatsing");
+    const faq = html.match(/<section class="zk-pq-section zk-referrer-section zk-referrer-faq"[\s\S]*?<\/section>/)?.[0];
+    expect(faq).toBeDefined();
+    expect(faq?.match(/<details>/g)).toHaveLength(12);
+  });
+
+  it("keeps the application route free of dossier uploads", () => {
+    const admissionHtml = markup("/aanmelden");
+    const contactHtml = markup("/contact");
+    expect(admissionHtml).not.toContain('type="file"');
+    expect(contactHtml).not.toContain('type="file"');
+    expect(contactHtml).toContain("Deel geen dossier, BSN");
+    expect(contactHtml).toContain("eigen mailprogramma");
   });
 
   it("does not add browser storage, network calls or a public API route", () => {
