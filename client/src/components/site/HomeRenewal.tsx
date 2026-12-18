@@ -178,9 +178,6 @@ function SliderDots({
 }
 
 export function HomeRenewal() {
-  const [motionReady, setMotionReady] = useState(false);
-  const [methodVisible, setMethodVisible] = useState(false);
-  const methodSectionRef = useRef<HTMLElement | null>(null);
   const [firstWord, ...remainingWords] = pages["/"].heading.split(" ");
   const [offerFirstWord, ...offerRemainingWords] =
     homepageCopy.offerTitleLine1.split(" ");
@@ -189,37 +186,8 @@ export function HomeRenewal() {
   const locationsCarousel = useCarousel(woonlocaties.length);
   const methodCarousel = useCarousel<HTMLOListElement>(homePrinciples.length);
   const contactCarousel = useCarousel<HTMLOListElement>(4);
-
-  useEffect(() => {
-    setMotionReady(true);
-    const section = methodSectionRef.current;
-    if (!section || typeof IntersectionObserver === "undefined") {
-      setMethodVisible(true);
-      return;
-    }
-    const revealObserver = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          if (entry.target === section) setMethodVisible(true);
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.12 }
-    );
-    document
-      .querySelectorAll<HTMLElement>(".home-renewal .home-chapter")
-      .forEach(chapter => revealObserver.observe(chapter));
-    return () => revealObserver.disconnect();
-  }, []);
-
   return (
-    <main
-      id="main-content"
-      className={`home-page home-renewal${motionReady ? " home-motion-ready" : ""}`}
-      tabIndex={-1}
-    >
+    <main id="main-content" className="home-page home-renewal" tabIndex={-1}>
       <section className="hero">
         <div className="container hero-layout">
           <div className="hero-copy">
@@ -531,9 +499,7 @@ export function HomeRenewal() {
       </section>
 
       <section
-        ref={methodSectionRef}
         className="home-method home-chapter"
-        data-method-visible={methodVisible ? "true" : "false"}
         aria-labelledby="method-title"
       >
         <div className="container">

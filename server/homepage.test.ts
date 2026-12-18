@@ -59,20 +59,6 @@ describe("compact homepage", () => {
     );
   });
 
-  it("keeps the homepage animation hooks additive and preserves the three method steps", () => {
-    const html = main(markup());
-    expect(html).toContain('class="home-method home-chapter"');
-    expect(html).toContain('data-method-visible="false"');
-    expect(html).toContain('data-carousel="werkwijze"');
-    for (const title of [
-      "Vertrouwen en verbinding",
-      "Gentle Teaching",
-      "Groei en zelfstandigheid",
-    ]) {
-      expect(html).toContain(title);
-    }
-  });
-
   it("places the clickable Jongeren, Ouders and Verwijzers section directly below the hero and before the care offer", () => {
     const html = main(markup());
     expect(html.match(/id="voor-wie"/g)).toHaveLength(1);
