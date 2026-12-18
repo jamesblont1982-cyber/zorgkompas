@@ -93,6 +93,26 @@ describe("suitability check", () => {
     expect(html).toContain('id="professionals-aanmelden"');
   });
 
+  it("adds the same five clickable topic blocks above the suitability check", () => {
+    const html = markup();
+    const navigations = [...html.matchAll(/<nav class="zk-pq-overview zk-pq-overview--referrer"[\s\S]*?<\/nav>/g)];
+    expect(navigations).toHaveLength(2);
+    const suitabilityIndex = html.indexOf('class="zk-suitability-check"');
+    const secondNavigation = navigations[1][0];
+    expect(html.indexOf(secondNavigation)).toBeLessThan(suitabilityIndex + 500);
+    expect(secondNavigation.match(/<li class="zk-referrer-overview-item">/g)).toHaveLength(5);
+    for (const [id, label] of [
+      ["professionals-aanbod", "Zorgaanbod"],
+      ["professionals-passendheid", "Doelgroep &amp; passendheid"],
+      ["professionals-aanmelden", "Aanmelden &amp; samenwerken"],
+      ["professionals-financiering", "Financiering &amp; kwaliteit"],
+      ["professionals-contact", "Contact"],
+    ]) {
+      expect(secondNavigation).toContain(`href="#${id}"`);
+      expect(secondNavigation).toContain(label);
+    }
+  });
+
   it("does not add browser storage, network calls or a public API route", () => {
     const html = markup();
     expect(html).not.toContain("localStorage");
