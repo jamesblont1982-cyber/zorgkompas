@@ -1260,6 +1260,10 @@
   .zk-suitability-navigation .button { width: 100%; justify-content: space-between; }
   .zk-suitability-back { order: 2; }
   .zk-suitability-actions > * { width: 100%; justify-content: center; }
+  .zk-suitability-actions .zk-suitability-reset {
+    width: auto;
+    justify-content: flex-start;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
