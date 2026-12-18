@@ -61,13 +61,17 @@
 /* De verwijzerscopy blijft binnen het tekstpaneel zonder de foto of andere
    Hero-elementen te raken. */
 .subpage .uniform-hero[data-hero-page="referrers"] .eighteen-hero-panel {
+  box-sizing: border-box;
   width: min(50%, 620px);
+  min-width: 0;
+  overflow: hidden;
   padding: 24px clamp(24px, 3.5vw, 48px);
+  background: rgba(247, 238, 226, 0.94);
 }
 
 .subpage .uniform-hero[data-hero-page="referrers"] h1 {
-  max-width: 17ch;
-  font-size: clamp(34px, 3.45vw, 48px);
+  max-width: min(100%, 22ch);
+  font-size: clamp(34px, 3.2vw, 44px);
   line-height: 1.06;
   overflow-wrap: normal;
   word-break: normal;
@@ -76,9 +80,9 @@
 }
 
 .subpage .uniform-hero[data-hero-page="referrers"] .eighteen-hero-lead {
-  max-width: 40ch;
+  max-width: min(100%, 46ch);
   margin-top: 13px;
-  font-size: clamp(16px, 1.55vw, 20px);
+  font-size: clamp(16px, 1.45vw, 19px);
   line-height: 1.35;
   overflow-wrap: normal;
   word-break: normal;
@@ -233,17 +237,19 @@
   }
 
   .subpage .uniform-hero[data-hero-page="referrers"] .eighteen-hero-panel {
+    box-sizing: border-box;
     width: min(72%, 620px);
+    min-width: 0;
     padding: 24px 22px;
   }
 
   .subpage .uniform-hero[data-hero-page="referrers"] h1 {
-    max-width: 18ch;
+    max-width: min(100%, 22ch);
     font-size: clamp(32px, 6.2vw, 44px);
   }
 
   .subpage .uniform-hero[data-hero-page="referrers"] .eighteen-hero-lead {
-    max-width: 36ch;
+    max-width: min(100%, 44ch);
     font-size: clamp(16px, 2.6vw, 18px);
   }
 }
@@ -265,7 +271,7 @@
   }
 
   .subpage .uniform-hero[data-hero-page="referrers"] h1 {
-    max-width: 15ch;
+    max-width: 100%;
     font-size: clamp(28px, 7.6vw, 36px);
     line-height: 1.1;
   }
