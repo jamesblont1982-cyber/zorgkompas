@@ -831,6 +831,32 @@
   background: var(--teal-dark);
 }
 
+.zk-referrer-policy .zk-pq-section-head p { max-width: 86ch; }
+.zk-referrer-policy-disclosures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+.zk-referrer-policy-disclosures details {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(248, 250, 247, .78);
+}
+.zk-referrer-policy-disclosures summary {
+  min-height: 56px;
+  padding: 16px 18px;
+  color: var(--navy);
+  cursor: pointer;
+  font: 600 20px/1.35 var(--head);
+}
+.zk-referrer-policy-disclosures details[open] summary { border-bottom: 1px solid var(--line); }
+.zk-referrer-policy-content { padding: 18px; }
+.zk-referrer-policy-content h3 { margin-top: 24px; font-size: 18px; }
+.zk-referrer-policy-content .zk-referrer-bullet-list { gap: 10px; }
+.zk-referrer-policy-content .zk-referrer-bullet-list li { font-size: 15px; }
+
 .zk-referrer-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -955,6 +981,7 @@
   .zk-referrer-offer-grid,
   .zk-referrer-availability-grid,
   .zk-referrer-admission-details,
+  .zk-referrer-policy-disclosures,
   .zk-referrer-two-column,
   .zk-referrer-steps,
   .zk-referrer-note-row,

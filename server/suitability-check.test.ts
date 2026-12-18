@@ -128,6 +128,21 @@ describe("suitability check", () => {
     expect(faq?.match(/<details>/g)).toHaveLength(12);
   });
 
+  it("renders the official separate inclusion and exclusion policy disclosures", () => {
+    const html = markup();
+    const policy = html.match(/<section class="zk-pq-section zk-referrer-section zk-referrer-policy"[\s\S]*?<\/section>/)?.[0];
+    expect(policy).toBeDefined();
+    expect(policy).toContain("In- en exclusiebeleid Jeugdwet");
+    expect(policy?.match(/<details>/g)).toHaveLength(2);
+    expect(policy).toContain("Inclusiecriteria");
+    expect(policy).toContain("Exclusiecriteria");
+    expect(policy).toContain("geldige Jeugdwet-indicatie");
+    expect(policy).toContain("jonger dan 12 jaar");
+    expect(policy).toContain("acute ontregeling");
+    expect(policy).toContain("actief suïcidaal gedrag");
+    expect(policy).toContain("schuldhulpverlening");
+  });
+
   it("keeps the application route free of dossier uploads", () => {
     const admissionHtml = markup("/aanmelden");
     const contactHtml = markup("/contact");

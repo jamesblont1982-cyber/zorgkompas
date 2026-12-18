@@ -220,6 +220,42 @@ export function ProfessionalsContent() {
         </div>
       </section>
 
+      <section
+        className="zk-pq-section zk-referrer-section zk-referrer-policy"
+        id="professionals-beleid"
+        aria-labelledby="professionals-beleid-heading"
+      >
+        <div className="zk-pq-section-head">
+          <span className="zk-pq-eyebrow">{professional.policy.eyebrow}</span>
+          <h2 id="professionals-beleid-heading">{professional.policy.heading}</h2>
+          <p>{professional.policy.intro}</p>
+          <p>{professional.policy.doelgroep}</p>
+          <p>{professional.policy.context}</p>
+        </div>
+        <div className="zk-referrer-policy-disclosures">
+          <details>
+            <summary>{professional.policy.inclusion.title}</summary>
+            <div className="zk-referrer-policy-content">
+              <p>{professional.policy.inclusion.intro}</p>
+              <ul className="zk-referrer-bullet-list">
+                {professional.policy.inclusion.items.map(item => <li key={item}>{item}</li>)}
+              </ul>
+              <h3>{professional.policy.inclusion.conditionLabel}</h3>
+              <p>{professional.policy.inclusion.condition}</p>
+            </div>
+          </details>
+          <details>
+            <summary>{professional.policy.exclusion.title}</summary>
+            <div className="zk-referrer-policy-content">
+              <p>{professional.policy.exclusion.intro}</p>
+              <ul className="zk-referrer-bullet-list">
+                {professional.policy.exclusion.items.map(item => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
       <SuitabilityCheck />
 
       <section

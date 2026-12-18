@@ -84,6 +84,46 @@ export const professionalsContent = {
     note:
       "Leeftijd en aanbod zijn het vertrekpunt. Een eerste overleg is geen toelatingsbesluit en bevat geen toezegging over plaatsing.",
   },
+  policy: {
+    eyebrow: "Officieel beleid vanuit de Jeugdwet",
+    heading: "In- en exclusiebeleid Jeugdwet",
+    intro:
+      "Zorgkompas hanteert in- en exclusiecriteria voor de zorg die vanuit de Jeugdwet wordt geleverd. Op basis van deze criteria bespreken we of wij de benodigde zorg en begeleiding kunnen bieden.",
+    doelgroep:
+      "Zorgkompas is er voor jongeren met verstandelijke, psychische en/of sociale problematiek die baat hebben bij individuele begeleiding en beschermd wonen. Het vergroten van zelfstandigheid, zelfontplooiing en eigen regie staat centraal. Passende dagbesteding is noodzakelijk. De doelgroep is voornamelijk 12 tot 23 jaar.",
+    context:
+      "Zorgkompas biedt geen behandeling, maar werkt nauw samen met behandelaars. Bij psychiatrische problematiek is een succesvol doorlopen behandeltraject belangrijk, of behandelaars moeten beschermd wonen met ambulante behandeling haalbaar achten. De locatie heeft een open en vrijwillig karakter; motivatie is daarom noodzakelijk. Bij verminderde motivatie kan een dwingend kader, zoals (jeugd)reclassering, plaatsing alsnog bespreekbaar maken. Voor iedere jongere wordt een individueel begeleidingstraject opgesteld.",
+    inclusion: {
+      title: "Inclusiecriteria",
+      intro: "Zorgkompas kan zorg bieden aan jongeren vanaf 12 jaar met:",
+      items: [
+        "Psychische en/of psychiatrische problemen",
+        "Zwakbegaafdheid of een licht verstandelijke beperking",
+        "Gedragsproblemen",
+        "(Psycho)sociale problemen",
+        "Jeugdreclassering",
+      ],
+      conditionLabel: "Voorwaarde voor plaatsing",
+      condition:
+        "Een geldige Jeugdwet-indicatie, waarbij de datum van herindicatie niet binnen zes maanden na plaatsing ligt.",
+    },
+    exclusion: {
+      title: "Exclusiecriteria",
+      intro: "Zorgkompas kan geen zorg bieden aan:",
+      items: [
+        "Jongeren jonger dan 12 jaar.",
+        "Jongeren met structureel onvoldoende motivatie voor begeleiding, waardoor begeleiding niet uitvoerbaar is.",
+        "Jongeren met ernstige psychiatrische problematiek, waarbij sprake is van acute ontregeling of een noodzaak tot klinische behandeling binnen de GGZ.",
+        "Jongeren met ernstige agressieproblematiek en/of seksueel grensoverschrijdend gedrag waarbij de veiligheid van medebewoners of begeleiding niet kan worden gewaarborgd.",
+        "Jongeren met ernstige verslavingsproblematiek waarbij middelengebruik leidend is in het dagelijks functioneren.",
+        "Jongeren met ernstige lichamelijke beperkingen waarvoor intensieve persoonlijke verzorging of verpleegkundige handelingen noodzakelijk zijn.",
+        "Jongeren met structureel crimineel gedrag of een netwerk dat aantoonbaar overlast of onveiligheid veroorzaakt op of rond de woonlocatie.",
+        "Jongeren met een behoefte aan 24-uurs of zeer intensieve individuele begeleiding die de reguliere begeleidingsmogelijkheden van Zorgkompas overstijgt.",
+        "Jongeren met actief suïcidaal gedrag en/of ernstige automutilatie waarbij crisisinterventie of intensieve monitoring noodzakelijk is.",
+        "Jongeren met problematische schulden die geen hulp accepteren in de vorm van budgetbeheer, bewindvoering of schuldhulpverlening.",
+      ],
+    },
+  },
   admission: {
     eyebrow: "Aanmelden en samenwerken",
     heading: "In drie stappen naar een vervolggesprek",
