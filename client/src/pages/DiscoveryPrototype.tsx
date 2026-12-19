@@ -7,6 +7,7 @@ import "../components/site/DiscoveryPrototype.css";
 
 const videoSource = "/manus-storage/public/de-linde-promotional-video_a10b59a2.mp4";
 const videoPoster = "/images/locations/de-linde/01-buitenaanzicht.webp";
+const heroImage = "/images/locations/de-linde/de-linde-hero-aangeleverd.png";
 
 const chapters = [
   { number: "01", label: "Woonlocaties", id: "discovery-locations" },
@@ -127,6 +128,7 @@ export default function DiscoveryPrototype() {
   const [galleryIndex, setGalleryIndex] = useState(0);
   const [guidanceIndex, setGuidanceIndex] = useState(0);
   const [dayIndex, setDayIndex] = useState(0);
+  const [heroMedia, setHeroMedia] = useState<"photo" | "video">("photo");
 
   useEffect(() => {
     document.title = "Ontdek Zorgkompas | Een plek waar ontwikkeling begint";
@@ -180,23 +182,35 @@ export default function DiscoveryPrototype() {
               </div>
             </div>
             <div className="discovery-hero-media">
-              <div className="discovery-media-label"><span>01</span> De Linde · Babberich</div>
-              <div className="discovery-video-frame discovery-video-frame--hero">
-                <video
-                  controls
-                  playsInline
-                  preload="metadata"
-                  poster={videoPoster}
-                  width={1920}
-                  height={1080}
-                  aria-label="Cinematografische video van woonlocatie De Linde in Babberich"
-                >
-                  <source src={videoSource} type="video/mp4" />
-                  Je browser ondersteunt geen HTML5-video.
-                </video>
-                <span className="discovery-video-hint"><Play size={14} fill="currentColor" aria-hidden="true" /> Bekijk met eigen bediening</span>
+              <div className="discovery-media-topline">
+                <div className="discovery-media-label"><span>01</span> De Linde · Babberich</div>
+                <div className="discovery-media-switch" role="group" aria-label="Kies het hero-beeld">
+                  <button type="button" className={heroMedia === "photo" ? "is-selected" : ""} aria-pressed={heroMedia === "photo"} onClick={() => setHeroMedia("photo")}>Foto</button>
+                  <button type="button" className={heroMedia === "video" ? "is-selected" : ""} aria-pressed={heroMedia === "video"} onClick={() => setHeroMedia("video")}>Video</button>
+                </div>
               </div>
-              <p className="discovery-media-caption">Echte beelden van De Linde. Rustig kijken, zelf het tempo bepalen.</p>
+              <div className="discovery-hero-visual">
+                {heroMedia === "photo" ? (
+                  <img src={heroImage} width={1672} height={941} alt="Buitenaanzicht van woonlocatie De Linde in Babberich" loading="eager" />
+                ) : (
+                  <div className="discovery-video-frame discovery-video-frame--hero">
+                    <video
+                      controls
+                      playsInline
+                      preload="metadata"
+                      poster={videoPoster}
+                      width={1920}
+                      height={1080}
+                      aria-label="Cinematografische video van woonlocatie De Linde in Babberich"
+                    >
+                      <source src={videoSource} type="video/mp4" />
+                      Je browser ondersteunt geen HTML5-video.
+                    </video>
+                    <span className="discovery-video-hint"><Play size={14} fill="currentColor" aria-hidden="true" /> Bekijk met eigen bediening</span>
+                  </div>
+                )}
+              </div>
+              <p className="discovery-media-caption">{heroMedia === "photo" ? "Een echte foto van De Linde. Bekijk rustig de woonomgeving." : "Echte beelden van De Linde. Rustig kijken, zelf het tempo bepalen."}</p>
             </div>
           </div>
         </section>
