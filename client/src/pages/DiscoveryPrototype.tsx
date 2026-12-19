@@ -167,12 +167,17 @@ export default function DiscoveryPrototype() {
           <div className="discovery-container discovery-hero-grid">
             <div className="discovery-hero-copy">
               <p className="discovery-overline"><Compass size={17} aria-hidden="true" /> Ontdek Zorgkompas</p>
-              <h1 id="discovery-title">Ontdek een plek waar ontwikkeling begint.</h1>
-              <p className="discovery-hero-intro">Persoonlijke begeleiding. Een eigen woonomgeving. Ruimte om te groeien.</p>
+              <h1 id="discovery-title">Een plek om jezelf te ontwikkelen.</h1>
+              <p className="discovery-hero-intro">Met persoonlijke begeleiding, ruimte om te groeien en aandacht voor wie jij bent.</p>
               <p className="discovery-hero-tagline">Een plek ontdekken. Een verhaal beleven. Een toekomst zien groeien.</p>
-              <PrototypeButton variant="light" onClick={() => scrollTo("discovery-chapters", "01")}>
-                Start de ontdekking <ArrowDown size={17} aria-hidden="true" />
-              </PrototypeButton>
+              <div className="discovery-hero-actions">
+                <PrototypeButton variant="light" onClick={() => scrollTo("discovery-locations", "01")}>
+                  Ontdek onze woonlocaties <ArrowDown size={17} aria-hidden="true" />
+                </PrototypeButton>
+                <Link href="/contact" className="discovery-button discovery-button--hero-outline">
+                  Maak kennis met Zorgkompas <ArrowRight size={17} aria-hidden="true" />
+                </Link>
+              </div>
             </div>
             <div className="discovery-hero-media">
               <div className="discovery-media-label"><span>01</span> De Linde · Babberich</div>
@@ -289,9 +294,8 @@ export default function DiscoveryPrototype() {
                 <div className="discovery-pending-mark"><Compass size={31} aria-hidden="true" /></div>
                 <div>
                   <p className="discovery-overline">De Eik · Arnhem</p>
-                  <h3>Fotografie volgt binnenkort.</h3>
+                  <h3>Foto&apos;s volgen binnenkort.</h3>
                   <p>De beelden van deze locatie worden binnenkort toegevoegd.</p>
-                  <ContentNotice>Video volgt binnenkort. We werken aan een persoonlijke kennismaking met deze locatie en onze begeleiding.</ContentNotice>
                   <Link href="/locaties/de-eik" className="discovery-inline-link">Bekijk de bestaande De Eik-pagina <ExternalLink size={16} aria-hidden="true" /></Link>
                 </div>
               </div>
@@ -321,7 +325,6 @@ export default function DiscoveryPrototype() {
                 <p className="discovery-overline">{selectedGuidance.number} / 04</p>
                 <h3>{selectedGuidance.label}</h3>
                 <p>{selectedGuidance.text}</p>
-                <ContentNotice>Video volgt binnenkort. We werken aan een persoonlijke kennismaking met deze begeleiding.</ContentNotice>
               </div>
             </div>
           </div>

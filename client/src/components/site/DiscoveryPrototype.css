@@ -117,6 +117,25 @@
   background: #e9f8f5;
 }
 
+.discovery-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.discovery-button--hero-outline {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.discovery-button--hero-outline:hover {
+  color: var(--discovery-deep);
+  border-color: #fff;
+  background: #fff;
+}
+
 .discovery-button--dark {
   color: #fff;
   background: var(--discovery-deep);
@@ -1176,6 +1195,15 @@
 
   .discovery-hero-intro {
     font-size: 18px;
+  }
+
+  .discovery-hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .discovery-hero-actions .discovery-button {
+    width: 100%;
   }
 
   .discovery-video-frame {
