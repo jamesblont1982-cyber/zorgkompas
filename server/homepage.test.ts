@@ -304,6 +304,19 @@ describe("compact homepage", () => {
     expect(section(html, "zk-help-guide")).not.toMatch(/\b(?:je|jij|jouw)\b/i);
   });
 
+  it("adds the mobile route cue and existing admission route without changing audience links", () => {
+    const html = main(markup());
+    const audience = section(html, "zk-help-guide");
+    const contact = section(html, "home-contact");
+    expect(audience).toContain("Kies uw route");
+    expect(audience).toContain('href="/voor-jongeren"');
+    expect(audience).toContain('href="/voor-ouders"');
+    expect(audience).toContain('href="/voor-verwijzers"');
+    expect(contact).toContain('class="home-contact-primary"');
+    expect(contact).toContain('href="/aanmelden"');
+    expect(contact).toContain("Start met aanmelden");
+  });
+
   it("presents two equal visual locations before method content, with exact current room facts and separate detail links", () => {
     const html = main(markup());
     const living = section(html, "home-places");

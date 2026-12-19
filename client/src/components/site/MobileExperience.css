@@ -229,6 +229,14 @@
     margin-bottom: 22px;
   }
 
+  .home-renewal .home-route-kicker {
+    display: inline-flex;
+  }
+
+  .home-renewal .home-contact-primary {
+    display: inline-flex;
+  }
+
   .home-renewal .zk-journey-heading h2,
   .home-renewal .home-contact h2,
   .home-renewal .home-offer-heading h2,

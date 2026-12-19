@@ -265,6 +265,10 @@ export function HomeRenewal() {
         <div className="container">
           <div className="zk-journey-heading">
             <div>
+              <span className="home-route-kicker">
+                <Compass size={15} aria-hidden="true" />
+                Kies uw route
+              </span>
               <span className="eyebrow">{homepageCopy.audienceEyebrow}</span>
               <h2 id="help-guide-title">{homepageCopy.audienceHeading}</h2>
             </div>
@@ -312,8 +316,14 @@ export function HomeRenewal() {
 
           <div className="home-contact-path" aria-labelledby="home-contact-path-title">
             <div className="home-contact-path-heading">
-              <h3 id="home-contact-path-title">Hoe werkt een eerste contact?</h3>
-              <p>U hoeft nog geen dossier te sturen. We beginnen met de hoofdlijnen.</p>
+              <div>
+                <h3 id="home-contact-path-title">Hoe werkt een eerste contact?</h3>
+                <p>U hoeft nog geen dossier te sturen. We beginnen met de hoofdlijnen.</p>
+              </div>
+              <Link href="/aanmelden" className="home-contact-primary">
+                Start met aanmelden
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
             </div>
             <ol
               className="home-contact-steps"
