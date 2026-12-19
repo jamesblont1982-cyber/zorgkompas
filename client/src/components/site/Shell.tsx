@@ -440,11 +440,10 @@ export function Header() {
               );
             }
             const expanded = activeGroup === item.id;
-            const primary = item.id === "contact";
             return (
               <div
                 key={item.id}
-                className={`nav-item${primary ? " nav-contact" : ""}${expanded ? " is-open" : ""}`}
+                className={`nav-item${expanded ? " is-open" : ""}`}
                 onPointerEnter={event => {
                   if (event.pointerType === "mouse") {
                     if (headerRef.current) {
@@ -484,7 +483,7 @@ export function Header() {
                 <button
                   id={`nav-trigger-${item.id}`}
                   type="button"
-                  className={`nav-link nav-trigger${primary ? " nav-trigger-primary" : ""}${active ? " is-active" : ""}`}
+                  className={`nav-link nav-trigger${active ? " is-active" : ""}`}
                   aria-expanded={expanded}
                   aria-controls={`nav-submenu-${item.id}`}
                   onClick={() => {
@@ -508,14 +507,6 @@ export function Header() {
                   }}
                 >
                   <span>{item.label}</span>
-                  {item.id === "locaties" && (
-                    <span
-                      className="nav-location-count"
-                      aria-label={`${woonlocaties.length} woonlocaties`}
-                    >
-                      {woonlocaties.length}
-                    </span>
-                  )}
                   <ChevronDown size={14} aria-hidden="true" />
                 </button>
                 <ul

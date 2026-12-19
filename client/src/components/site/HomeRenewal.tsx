@@ -299,6 +299,17 @@ export function HomeRenewal() {
             </div>
             <p className="zk-help-privacy">{homepageCopy.audiencePrivacy}</p>
           </div>
+          <aside className="home-discovery-link" aria-labelledby="home-discovery-title">
+            <Compass size={24} aria-hidden="true" />
+            <div>
+              <span className="home-route-kicker">Ontdek Zorgkompas</span>
+              <h3 id="home-discovery-title">Bekijk Zorgkompas in je eigen tempo.</h3>
+              <p>Maak kennis met onze locaties, begeleiding en een dag bij Zorgkompas.</p>
+              <Link href="/ontdek-zorgkompas" className="text-link">
+                Start de ontdekking <ArrowUpRight size={17} aria-hidden="true" />
+              </Link>
+            </div>
+          </aside>
         </div>
       </section>
 
@@ -479,7 +490,7 @@ export function HomeRenewal() {
         <div className="container">
           <div className="home-chapter-heading">
             <span className="eyebrow">Woonlocaties in Gelderland</span>
-            <h2 id="home-locations-title">Waar persoonlijke aandacht en ontwikkeling samenkomen.</h2>
+            <h2 id="home-locations-title" aria-label="Waar persoonlijke aandacht en ontwikkeling samenkomen."><span className="home-heading-accent">Waar</span> persoonlijke aandacht en ontwikkeling samenkomen.</h2>
           </div>
           <div
             className="home-visual-grid"

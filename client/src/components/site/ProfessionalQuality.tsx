@@ -112,6 +112,11 @@ function MailAction({
 
 /** Pagina-inhoud binnen de bestaande Subpage-container; geen eigen H1/main. */
 export function ProfessionalsContent() {
+  const [showAllFaq, setShowAllFaq] = React.useState(false);
+  const faqItems = showAllFaq
+    ? professional.faq.items
+    : professional.faq.items.slice(0, 4);
+
   return (
     <div className="zk-pq zk-pq--professional zk-referrer-page">
       <PageOverview
@@ -332,13 +337,27 @@ export function ProfessionalsContent() {
           <p>{professional.faq.intro}</p>
         </div>
         <div className="zk-referrer-faq-list">
-          {professional.faq.items.map(item => (
+          {faqItems.map(item => (
             <details key={item.question}>
-              <summary>{item.question}</summary>
+              <summary>
+                <span>{item.question}</span>
+                <span className="zk-referrer-faq-indicator" aria-hidden="true">+</span>
+              </summary>
               <p>{item.answer}</p>
             </details>
           ))}
         </div>
+        {professional.faq.items.length > 4 && (
+          <button
+            type="button"
+            className="zk-referrer-faq-toggle"
+            aria-expanded={showAllFaq}
+            onClick={() => setShowAllFaq(current => !current)}
+          >
+            <span>{showAllFaq ? "Verberg overige vragen" : "Bekijk alle veelgestelde vragen"}</span>
+            <span aria-hidden="true">{showAllFaq ? "−" : "+"}</span>
+          </button>
+        )}
       </section>
 
       <section

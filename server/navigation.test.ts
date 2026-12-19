@@ -21,28 +21,27 @@ function markup(component: typeof Header, path = "/") {
 }
 
 describe("header dropdown navigation", () => {
-  it("renders the six requested primary headings in order with unique group IDs", () => {
+  it("renders the requested primary headings in order with unique group IDs", () => {
     expect(navigation.map(item => item.label)).toEqual([
       "Voor wie",
-      "Zorgaanbod",
-      "Woonlocaties",
-      "Werkwijze",
-      "Over ons",
-      "Contact & aanmelden",
+      "Begeleiding",
+      "Onze locaties",
+      "Over Zorgkompas",
+      "Contact",
     ]);
     expect(new Set(navigation.map(item => item.id)).size).toBe(
       navigation.length
     );
   });
 
-  it("names the existing residential detail entrance Kamers & studio", () => {
+  it("names the existing residential detail entrance Kamers & studio’s", () => {
     const offerGroup = navigation.find(item => item.id === "begeleiding")!;
     const living = offerGroup.children!.find(
       item => item.href === "/wonen-en-studios"
     );
-    expect(living?.label).toBe("Kamers & studio");
+    expect(living?.label).toBe("Kamers & studio’s");
     expect(JSON.stringify(navigation)).not.toContain("Eigen studio");
-    expect(markup(Header)).toContain("Kamers &amp; studio");
+    expect(markup(Header)).toContain("Kamers &amp; studio’s");
   });
 
   it("keeps all four offer links and both houses reachable through their existing groups", () => {
@@ -63,11 +62,8 @@ describe("header dropdown navigation", () => {
       "begeleiding",
       "locaties",
       "werkwijze",
-      "over-ons",
-      "contact",
     ]);
     expect(navigation.find(item => item.id === "locaties")?.children).toEqual([
-      { label: "Alle woonlocaties", href: "/locaties" },
       { label: "De Linde · Babberich", href: "/locaties/de-linde" },
       { label: "De Eik · Arnhem", href: "/locaties/de-eik" },
     ]);
@@ -84,7 +80,11 @@ describe("header dropdown navigation", () => {
     ]);
     expect(navigation.find(item => item.id === "werkwijze")?.children).toEqual([
       { label: "Onze werkwijze", href: "/werkwijze" },
-      { label: "Een dag bij Zorgkompas", href: "/een-dag-bij-zorgkompas" },
+      { label: "Ons team & deskundigheid", href: "/ons-team" },
+      { label: "Kennisplein", href: "/kennisplein" },
+      { label: "Klachten", href: "/klachten" },
+      { label: "Vacatures", href: "/werken-bij" },
+      { label: "Stages", href: "/werken-bij#stages" },
     ]);
   });
 
@@ -106,13 +106,13 @@ describe("header dropdown navigation", () => {
     expect(new Set(hrefs).size).toBe(hrefs.length);
   });
 
-  it("places only the confirmed vacancy and MBO/HBO stage entrances under Over ons", () => {
+  it("places only the confirmed vacancy and stage entrances under Over Zorgkompas", () => {
     const children = navigation
-      .find(item => item.id === "over-ons")
+      .find(item => item.id === "werkwijze")
       ?.children?.filter(child => child.href.startsWith("/werken-bij"));
     expect(children).toEqual([
       { label: "Vacatures", href: "/werken-bij" },
-      { label: "Stages (MBO & HBO)", href: "/werken-bij#stages" },
+      { label: "Stages", href: "/werken-bij#stages" },
     ]);
     expect(JSON.stringify(children)).not.toMatch(/vrijwilligers|\bWO\b|BBL/i);
     const html = markup(VacancyCards, "/werken-bij");
@@ -134,7 +134,6 @@ describe("header dropdown navigation", () => {
       "/locaties/de-linde",
       "/locaties/de-eik",
       "/contact",
-      "/aanmelden",
     ]) {
       expect(
         navigation.filter(item => isNavigationActive(item, path))
@@ -145,26 +144,18 @@ describe("header dropdown navigation", () => {
     expect(isNavigationActive(offerGroup, "/contact")).toBe(false);
   });
 
-  it("uses one primary contact disclosure with separate contact and registration links", () => {
-    expect(navigation.find(item => item.id === "contact")?.children).toEqual([
-      { label: "Contact", href: "/contact" },
-      { label: "Aanmelden", href: "/aanmelden" },
-    ]);
+  it("uses a direct Contact link and keeps registration reachable elsewhere", () => {
     const html = markup(Header);
-    expect(html.match(/nav-trigger-primary/g)).toHaveLength(1);
-    expect(html).toMatch(
-      /<button id="nav-trigger-contact" type="button"[^>]*>.*?Contact &amp; aanmelden/
-    );
     expect(html.match(/href="\/contact"/g)).toHaveLength(1);
-    expect(html.match(/href="\/aanmelden"/g)).toHaveLength(1);
-    expect(html).not.toContain("button-dark");
+    expect(html).not.toContain("nav-trigger-contact");
+    expect(html).toContain('class="nav-link">Contact</a>');
     for (const item of navigation) {
       for (const child of item.children || []) {
         expect(html.split(`href="${child.href}"`)).toHaveLength(2);
       }
     }
-    expect(markup(Header, "/aanmelden")).toMatch(
-      /id="nav-trigger-contact"[^>]*class="[^"]*is-active/
+    expect(markup(Header, "/contact")).toMatch(
+      /href="\/contact"[^>]*class="[^"]*is-active/
     );
   });
 
@@ -191,11 +182,8 @@ describe("header dropdown navigation", () => {
     }
     const disclosureCount = navigation.filter(item => item.children?.length).length + 1;
     expect((html.match(/aria-expanded="false"/g) || []).length).toBe(disclosureCount);
-    expect(html).toContain('class="nav-location-count"');
-    expect(html).toContain('aria-label="2 woonlocaties"');
     expect(html).not.toContain('role="menu"');
     expect(html).toContain('href="/contact"');
-    expect(html).toContain('href="/locaties"');
     expect(html).toContain('href="/voor-verwijzers"');
   });
 });

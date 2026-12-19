@@ -17,3 +17,9 @@ Privacyinformatie onderscheidt de lokale variant, de vrijwillige AI-verwerking, 
 ## Mobile Experience 2.0
 
 De mobiele homepage en publieke subpagina's hergebruiken bestaande React-markup, content-contracten, hero-afbeeldingen, carrousels en contactlinks. `MobileExperience.css` levert de afgebakende app-achtige compositie: premium hero, compacte routekaart met rolkeuze, swipebare horizontale rails, scanbare locatiekaarten, sticky header, veilige vaste ondernavigatie en reduced-motion-regels. De routekaart maakt bestaande doelgroep-, aanmeld-, contact- en locatieroutes sneller vindbaar zonder nieuwe zorgclaims of URL's toe te voegen. Vanaf 641px blijft de bestaande desktop-CSS leidend. De bottom navigation wordt in `Home.tsx` naast de bestaande `Header`, `Footer`, accessibility-tools, assistent en cookiebanner gemonteerd, zodat alleen publieke routes deze mobiele bediening tonen.
+
+## Afzonderlijk prototype: Ontdek Zorgkompas
+
+`/ontdek-zorgkompas` wordt bewust naast de bestaande `Home`-route gerenderd via een eigen `DiscoveryPrototype`-pagina en een gescopeerd stylesheet. De bestaande Shell, navigatieconfiguratie en reguliere pagina-rendering worden hergebruikt maar niet inhoudelijk aangepast. De route is server-side bekend, staat in `manus-routes.json` en blijft `noindex, nofollow` totdat het prototype is goedgekeurd.
+
+De interactieve ervaring bestaat uit vier hoofdstukken met lokale React-state: locatiekeuze en De Linde-fototour, begeleidingsthema’s, een voorbeeld-dagindeling en drie kennismakingsroutes. Echte De Linde-media komen uit de bestaande publieke assets. Niet-bevestigde beelden of video’s worden niet gesimuleerd; de interface toont daarvoor een expliciete contentstatus.

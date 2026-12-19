@@ -619,3 +619,123 @@
     right: 9px;
   }
 }
+
+.linde-video {
+  margin: 6px 0 42px;
+  padding: 34px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.linde-video-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px 30px;
+  margin-bottom: 16px;
+}
+
+.linde-video-heading .eyebrow {
+  margin-bottom: 10px;
+}
+
+.linde-video-heading h2 {
+  margin: 0;
+  max-width: 700px;
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -0.04em;
+}
+
+.linde-video-intro {
+  max-width: 850px;
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.linde-video-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #d7dfda;
+  border-radius: 8px 8px 28px 8px;
+  background: #eef1ec;
+  box-shadow: 0 16px 36px rgba(20, 50, 55, 0.08);
+}
+
+.linde-video-player {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #182f34;
+  object-fit: cover;
+}
+
+.linde-video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 68px;
+  height: 68px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--navy);
+  box-shadow: 0 10px 28px rgba(20, 50, 55, 0.2);
+  transform: translate(-50%, -50%);
+  transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.linde-video-play:hover,
+.linde-video-play:focus-visible {
+  background: #287671;
+  color: #fff;
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.linde-video-play:focus-visible {
+  outline: 3px solid #e39b42;
+  outline-offset: 4px;
+}
+
+.linde-video-frame.is-playing .linde-video-play {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .linde-video {
+    margin: 0 0 32px;
+    padding-top: 28px;
+  }
+
+  .linde-video-heading {
+    margin-bottom: 14px;
+  }
+
+  .linde-video-heading h2 {
+    font-size: clamp(27px, 8vw, 34px);
+  }
+
+  .linde-video-intro {
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .linde-video-frame {
+    border-radius: 6px 6px 22px 6px;
+  }
+
+  .linde-video-play {
+    width: 58px;
+    height: 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linde-video-play {
+    transition: none;
+  }
+}

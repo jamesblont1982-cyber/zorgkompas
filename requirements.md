@@ -43,3 +43,11 @@ Bouw en controleer de echte service met één kleine live integratieaanroep. Her
 De publieke website krijgt een afzonderlijke mobile-first presentatielaag voor schermen tot en met 640px. De mobiele homepage behoudt de bestaande inhoud, officiële fotografie, URL's, contactgegevens, zorginformatie, formulieren, SEO, privacy- en kwaliteitsinformatie, maar presenteert deze als een rustige, premium en interactief bedienbare route met swipebare kaarten, compacte secties, duidelijke CTA's en een vaste navigatiebalk met Home, Begeleiding, Locaties en Contact.
 
 De mobiele navigatie en styling mogen de desktopweergave vanaf 641px niet wijzigen. De bestaande header, het uitklapmenu, de logo-animatie en alle publieke subpagina's blijven beschikbaar. De onderbalk houdt rekening met veilige iPhone-schermruimte en mag geen inhoud of bedieningsvlak afdekken. Touch-targets blijven minimaal 44px, horizontale overflow wordt beperkt tot bewust swipebare kaartbanen en `prefers-reduced-motion` schakelt niet-essentiële beweging uit. Er worden geen nieuwe diensten, claims, tarieven, wachttijden, beschikbaarheden of zorgcriteria toegevoegd.
+
+## Afzonderlijk prototype: Ontdek Zorgkompas
+
+De route `/ontdek-zorgkompas` is een afzonderlijke prototypepagina binnen de bestaande website. De bestaande pagina’s, navigatie, teksten, huisstijl en functionaliteiten blijven ongewijzigd totdat het prototype expliciet is goedgekeurd.
+
+Het prototype gebruikt uitsluitend bevestigde Zorgkompas-content. De originele De Linde-foto’s en de bestaande cinematografische De Linde-video mogen worden gebruikt. Boulevard Heuvelink en specifieke video’s voor begeleiding en dagindeling worden niet ingevuld zolang daarvoor geen bevestigde broncontent beschikbaar is. De ontbrekende onderdelen worden transparant als prototypecontent in voorbereiding gemarkeerd.
+
+De prototypepagina is toegankelijk, responsive, noindex en zonder autoplay met geluid. Video’s gebruiken native bediening, posterafbeeldingen en metadata-preload. De pagina vraagt geen persoonsgegevens en slaat geen bezoekersantwoorden op.
