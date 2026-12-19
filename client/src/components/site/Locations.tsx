@@ -7,6 +7,7 @@ import { locationPresentation } from "../../content/location-gallery";
 import { BabberichEnvironment } from "./BabberichEnvironment";
 import { ArnhemEnvironment } from "./ArnhemEnvironment";
 import { LindeGallery } from "./LindeGallery";
+import { LindeVideo } from "./LindeVideo";
 import { ResponsiveRail } from "./ResponsiveRail";
 import "./LocationGallery.css";
 
@@ -136,6 +137,7 @@ export function LocationDetail({ location }: { location: Location }) {
   return (
     <>
       <LindeGallery location={location} />
+      {location.id === "de-linde" && <LindeVideo />}
       <section className="location-guidance" aria-labelledby={guidanceId}>
         <div className="location-guidance-heading">
           <div>
