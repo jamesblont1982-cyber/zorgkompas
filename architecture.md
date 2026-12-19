@@ -1,6 +1,6 @@
 # Architectuur Zorgkompas Groep
 
-De bestaande website gebruikt React, TypeScript, Vite, wouter, Express met serverrendering, tRPC en een beheerde MySQL-database. Publieke inhoud staat in `client/src/content/site.ts`. Alle subpagina’s gebruiken de bestaande centrale fotohero. Het bestaande visuele ontwerp blijft de norm; er worden geen nieuwe kleuren, lettertypen, hero’s of navigatiepatronen toegevoegd.
+De bestaande website gebruikt React, TypeScript, Vite, wouter, Express met serverrendering, tRPC en een beheerde MySQL-database. Publieke inhoud staat in `client/src/content/site.ts`. Alle subpagina’s gebruiken de bestaande centrale fotohero. Het bestaande visuele ontwerp blijft de norm op desktop; de mobile-only presentatielaag staat geïsoleerd in `client/src/components/site/MobileExperience.css` en wordt uitsluitend onder 640px actief. De gedeelde `MobileBottomNav` gebruikt bestaande publieke routes en voegt geen nieuwe informatie-architectuur toe.
 
 ## Assistent
 
@@ -13,3 +13,7 @@ Een gedeeld contract in `shared/assistant-ai.ts` bevat privacyversie, verzoek-/a
 Een afzonderlijke, additieve SQL-migratie en module bewaren uitsluitend technische quotatellers in `zorgkompas_ai_quota`. De tellers zijn transactioneel en projectbreed; zonder werkende database of voorbereiding valt de assistent lokaal terug. De bestaande Drizzle-migraties voor andere werkzaamheden worden niet uitgevoerd. Herhaalde tests gebruiken testdubbels. Echte SQL-tests gebruiken een geïsoleerde MySQL-compatibele testdatabase wanneer die beschikbaar is, of een eigen testnamespace binnen één volledig teruggedraaide transactie. Het controleprogramma `scripts/check-assistant-quota-rollback.ts` commit geen testtellers.
 
 Privacyinformatie onderscheidt de lokale variant, de vrijwillige AI-verwerking, tijdelijke gesprekscontext en technische quota-/platformverwerking. Deze opdracht verandert geen beveiligde contact- of aanmeldprocedure.
+
+## Mobile Experience 2.0
+
+De mobiele homepage en publieke subpagina's hergebruiken bestaande React-markup, content-contracten, hero-afbeeldingen, carrousels en contactlinks. `MobileExperience.css` levert de afgebakende app-achtige compositie: premium hero, compacte kaarten, swipebare horizontale rails, sticky header, veilige vaste ondernavigatie en reduced-motion-regels. Vanaf 641px blijft de bestaande desktop-CSS leidend. De bottom navigation wordt in `Home.tsx` naast de bestaande `Header`, `Footer`, accessibility-tools, assistent en cookiebanner gemonteerd, zodat alleen publieke routes deze mobiele bediening tonen.

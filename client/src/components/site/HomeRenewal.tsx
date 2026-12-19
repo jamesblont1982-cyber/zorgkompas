@@ -217,6 +217,9 @@ export function HomeRenewal() {
               Voor jongeren van {careAudience.minAge} tot {careAudience.maxAge}{" "}
               jaar
             </span>
+            <p className="home-mobile-tagline">
+              Een plek om te groeien. Een kompas voor de toekomst.
+            </p>
             <h1 className="home-headline">
               <span className="headline-first-word">
                 <span className="headline-initial">{firstWord.charAt(0)}</span>

@@ -20,6 +20,7 @@ import { DayContent, TeamContent } from "../components/site/Experience";
 import { AdmissionRoute } from "../components/site/UserJourney";
 import { AudienceGuideContent } from "../components/site/AudienceGuide";
 import { ProfessionalsContent } from "../components/site/ProfessionalQuality";
+import { MobileBottomNav } from "../components/site/MobileBottomNav";
 import { ResponsiveRail } from "../components/site/ResponsiveRail";
 import { SubpageHero } from "../components/site/SubpageHero";
 import "../components/site/Refinement.css";
@@ -479,6 +480,7 @@ export default function Home() {
         <Subpage key={path} page={page} path={path} knowledgeCategoryId={category?.id} />
       )}
       <Footer />
+      <MobileBottomNav />
       <DeferredAssistant />
       <CookieBanner />
     </div>
