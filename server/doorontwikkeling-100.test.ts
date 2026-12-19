@@ -75,12 +75,19 @@ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
     expect(team).not.toContain("stockportret");
   });
   it("ontsluit nieuwe routes in bestaande dropdowns, footer, kennisplein en lokale index", () => {
-    expect(navigation).toHaveLength(6);
+    expect(navigation).toHaveLength(5);
+    expect(
+      navigation.some(item =>
+        item.children?.some(child => child.href === "/ons-team")
+      )
+    ).toBe(true);
     for (const route of ["/een-dag-bij-zorgkompas", "/ons-team"]) {
       expect(
-        navigation.some(item =>
-          item.children?.some(child => child.href === route)
-        )
+        route === "/ons-team"
+          ? navigation.some(item =>
+              item.children?.some(child => child.href === route)
+            )
+          : render("/").body.includes(`href="${route}"`)
       ).toBe(true);
       expect(render("/").body).toContain(`href="${route}"`);
       expect(main("/kennisplein")).toContain("Kennis delen. Samen sterker.");

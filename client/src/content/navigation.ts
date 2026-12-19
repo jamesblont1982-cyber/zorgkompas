@@ -24,21 +24,20 @@ export const navigation: NavigationItem[] = [
   },
   {
     id: "begeleiding",
-    label: "Zorgaanbod",
+    label: "Begeleiding",
     href: "/zorg-en-begeleiding",
     children: [
-      { label: "Wonen & begeleiding", href: "/zorg-en-begeleiding" },
+      { label: "Wonen met begeleiding", href: "/zorg-en-begeleiding" },
       { label: "24-uursbegeleiding", href: "/24-uursbegeleiding" },
       { label: "Ambulante begeleiding", href: "/ambulante-begeleiding" },
-      { label: "Kamers & studio", href: "/wonen-en-studios" },
+      { label: "Kamers & studio’s", href: "/wonen-en-studios" },
     ],
   },
   {
     id: "locaties",
-    label: "Woonlocaties",
+    label: "Onze locaties",
     href: "/locaties",
     children: [
-      { label: "Alle woonlocaties", href: "/locaties" },
       ...woonlocaties.map(location => ({
         label: `${location.name} · ${location.city}`,
         href: location.href,
@@ -47,34 +46,21 @@ export const navigation: NavigationItem[] = [
   },
   {
     id: "werkwijze",
-    label: "Werkwijze",
-    href: "/werkwijze",
-    children: [
-      { label: "Onze werkwijze", href: "/werkwijze" },
-      { label: "Een dag bij Zorgkompas", href: "/een-dag-bij-zorgkompas" },
-    ],
-  },
-  {
-    id: "over-ons",
-    label: "Over ons",
+    label: "Over Zorgkompas",
     href: "/over-ons",
     children: [
-      { label: "Over Zorgkompas", href: "/over-ons" },
+      { label: "Onze werkwijze", href: "/werkwijze" },
       { label: "Ons team & deskundigheid", href: "/ons-team" },
       { label: "Kennisplein", href: "/kennisplein" },
       { label: "Klachten", href: "/klachten" },
       { label: "Vacatures", href: "/werken-bij" },
-      { label: "Stages (MBO & HBO)", href: "/werken-bij#stages" },
+      { label: "Stages", href: "/werken-bij#stages" },
     ],
   },
   {
     id: "contact",
-    label: "Contact & aanmelden",
+    label: "Contact",
     href: "/contact",
-    children: [
-      { label: "Contact", href: "/contact" },
-      { label: "Aanmelden", href: "/aanmelden" },
-    ],
   },
 ];
 
