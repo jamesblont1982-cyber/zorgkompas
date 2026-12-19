@@ -3,6 +3,7 @@ import { renderToString } from "react-dom/server";
 import { Router } from "wouter";
 import Home from "./pages/Home";
 import EmployeePortal from "./pages/EmployeePortal";
+import DiscoveryPrototype from "./pages/DiscoveryPrototype";
 import { pages, publicPaths, site, type Page } from "./content/site";
 import { pageSchema } from "./content/page-schema";
 import {
@@ -36,6 +37,11 @@ function isEmployeePortalPath(pathname: string): boolean {
 const employeePortalMeta: Pick<Page, "title" | "description"> = {
   title: "Medewerkersportaal | Zorgkompas Groep",
   description: "Beveiligde toegang tot het medewerkersportaal van Zorgkompas Groep.",
+};
+const discoveryPrototypeMeta: Pick<Page, "title" | "description"> = {
+  title: "Ontdek Zorgkompas | Een plek waar ontwikkeling begint",
+  description:
+    "Een interactieve kennismaking met de woonomgeving, begeleiding en routes van Zorgkompas Groep.",
 };
 
 function RouteLoading() {
@@ -151,17 +157,22 @@ export function render(
 ): RenderResult {
   const pathname = requestPath.split(/[?#]/, 1)[0] || "/";
   const isEmployeePortal = isEmployeePortalPath(pathname);
-  const known = Object.prototype.hasOwnProperty.call(pages, pathname);
+  const isDiscoveryPrototype = pathname === "/ontdek-zorgkompas";
+  const known = Object.prototype.hasOwnProperty.call(pages, pathname) || isDiscoveryPrototype;
   const resolvedPath = isEmployeePortal ? pathname : known ? pathname : "/404";
   const status = resolvedPath === "/404" ? 404 : 200;
-  const meta = isEmployeePortal ? employeePortalMeta : pages[resolvedPath];
+  const meta = isEmployeePortal
+    ? employeePortalMeta
+    : isDiscoveryPrototype
+      ? discoveryPrototypeMeta
+      : pages[resolvedPath];
   if (!meta) throw new Error("The content contract must contain a /404 page");
-  const keywords = isEmployeePortal ? undefined : pages[resolvedPath].keywords;
+  const keywords = isEmployeePortal || isDiscoveryPrototype ? undefined : pages[resolvedPath].keywords;
 
   const canonical = absoluteUrl(resolvedPath);
   const socialImage = isEmployeePortal ? defaultSocialImage : socialImageFor(resolvedPath);
   const image = absoluteUrl(socialImage.path);
-  const robots = isEmployeePortal
+  const robots = isEmployeePortal || isDiscoveryPrototype
     ? "noindex, nofollow"
     : robotsDirectives(site.origin, context, status);
   const head = [
@@ -186,7 +197,7 @@ export function render(
     `<meta name="twitter:image" content="${escapeHtml(image)}" />`,
     `<meta name="twitter:image:alt" content="${escapeHtml(socialImage.alt)}" />`,
     `<script type="application/ld+json" data-seo="organization">${jsonForHtml(organization())}</script>`,
-    ...(status === 200 && !isEmployeePortal
+    ...(status === 200 && !isEmployeePortal && !isDiscoveryPrototype
       ? [
           `<script type="application/ld+json" data-seo="page">${jsonForHtml(pageSchema(resolvedPath))}</script>`,
         ]
@@ -196,7 +207,7 @@ export function render(
   const body = renderToString(
     <Router ssrPath={resolvedPath}>
       <Suspense fallback={<RouteLoading />}>
-        {isEmployeePortal ? <EmployeePortal /> : <Home />}
+        {isEmployeePortal ? <EmployeePortal /> : isDiscoveryPrototype ? <DiscoveryPrototype /> : <Home />}
       </Suspense>
     </Router>
   );

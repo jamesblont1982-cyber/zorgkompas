@@ -4,6 +4,7 @@ import { Header } from "./components/site/Shell";
 
 const Home = lazy(() => import("./pages/Home"));
 const EmployeePortal = lazy(() => import("./pages/EmployeePortal"));
+const DiscoveryPrototype = lazy(() => import("./pages/DiscoveryPrototype"));
 
 function RouteLoading() {
   return (
@@ -26,10 +27,11 @@ export default function App() {
   const [location] = useLocation();
   const isEmployeePortal =
     location === "/medewerkers" || location.startsWith("/medewerkers/onderdelen/");
+  const isDiscoveryPrototype = location === "/ontdek-zorgkompas";
 
   return (
     <Suspense fallback={<RouteLoading />}>
-      {isEmployeePortal ? <EmployeePortal /> : <Home />}
+      {isDiscoveryPrototype ? <DiscoveryPrototype /> : isEmployeePortal ? <EmployeePortal /> : <Home />}
     </Suspense>
   );
 }
