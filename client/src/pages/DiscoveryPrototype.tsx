@@ -239,7 +239,7 @@ export default function DiscoveryPrototype() {
                 <span>01</span><strong>De Linde</strong><small>Babberich</small>
               </button>
               <button type="button" role="tab" aria-selected={selectedLocation === "boulevard"} className={selectedLocation === "boulevard" ? "is-selected" : ""} onClick={() => setSelectedLocation("boulevard")}>
-                <span>02</span><strong>De Eik</strong><small>Boulevard Heuvelink · content in voorbereiding</small>
+                <span>02</span><strong>De Eik</strong><small>Arnhem</small>
               </button>
             </div>
             {selectedLocation === "linde" ? (
@@ -285,12 +285,13 @@ export default function DiscoveryPrototype() {
                 </div>
               </div>
             ) : (
-              <div className="discovery-location-pending" role="tabpanel" aria-label="De Eik aan Boulevard Heuvelink">
+              <div className="discovery-location-pending" role="tabpanel" aria-label="De Eik in Arnhem">
                 <div className="discovery-pending-mark"><Compass size={31} aria-hidden="true" /></div>
                 <div>
-                  <p className="discovery-overline">De Eik · Boulevard Heuvelink</p>
-                  <h3>Deze locatie wordt toegevoegd zodra de broncontent is bevestigd.</h3>
-                  <p>Voor deze prototypepagina zijn nog geen originele foto’s, video’s of goedgekeurde locatie-informatie beschikbaar. Daarom tonen we hier bewust geen onbevestigde inhoud.</p>
+                  <p className="discovery-overline">De Eik · Arnhem</p>
+                  <h3>Fotografie volgt binnenkort.</h3>
+                  <p>De beelden van deze locatie worden binnenkort toegevoegd.</p>
+                  <ContentNotice>Video volgt binnenkort. We werken aan een persoonlijke kennismaking met deze locatie en onze begeleiding.</ContentNotice>
                   <Link href="/locaties/de-eik" className="discovery-inline-link">Bekijk de bestaande De Eik-pagina <ExternalLink size={16} aria-hidden="true" /></Link>
                 </div>
               </div>
@@ -320,7 +321,7 @@ export default function DiscoveryPrototype() {
                 <p className="discovery-overline">{selectedGuidance.number} / 04</p>
                 <h3>{selectedGuidance.label}</h3>
                 <p>{selectedGuidance.text}</p>
-                <ContentNotice>Een inhoudelijke video per begeleidingsthema wordt toegevoegd na bevestiging van de broncontent. De tekst hierboven is de prototype-inhoudelijke structuur.</ContentNotice>
+                <ContentNotice>Video volgt binnenkort. We werken aan een persoonlijke kennismaking met deze begeleiding.</ContentNotice>
               </div>
             </div>
           </div>
