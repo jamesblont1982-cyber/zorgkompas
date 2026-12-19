@@ -9,6 +9,7 @@ import {
   suitabilityQuestions,
   type SuitabilityAnswers,
 } from "../client/src/components/site/SuitabilityCheck";
+import { professionalsContent } from "../client/src/content/professional-quality";
 
 const baseAnswers: SuitabilityAnswers = {
   age: "within",
@@ -189,7 +190,20 @@ describe("suitability check", () => {
     expect(html).toContain("Mogelijke plaatsing");
     const faq = html.match(/<section class="zk-pq-section zk-referrer-section zk-referrer-faq"[\s\S]*?<\/section>/)?.[0];
     expect(faq).toBeDefined();
-    expect(faq?.match(/<details>/g)).toHaveLength(12);
+    expect(faq?.match(/<details>/g)).toHaveLength(4);
+    expect(faq).toContain("Bekijk alle veelgestelde vragen");
+    expect(faq).toContain('aria-expanded="false"');
+    const visibleFaqDetails = faq?.match(/<details>[\s\S]*?<\/details>/g) ?? [];
+    expect(visibleFaqDetails).toHaveLength(4);
+    for (const detail of visibleFaqDetails) {
+      expect(detail).toMatch(/<summary>[\s\S]*<\/summary>/);
+      expect(detail).toMatch(/<p>[\s\S]*<\/p>/);
+    }
+    for (const item of professionalsContent.faq.items) {
+      expect(item.question.length).toBeGreaterThan(0);
+      expect(item.answer.length).toBeGreaterThan(0);
+    }
+    expect(professionalsContent.faq.items).toHaveLength(12);
     expect(html.match(/<section class="faq-section"/g) ?? []).toHaveLength(0);
     expect(html).not.toContain("Veeg of gebruik de pijlen");
     expect(html).not.toContain("1 / 0");

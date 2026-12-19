@@ -206,6 +206,9 @@
   letter-spacing: -0.035em;
   margin-bottom: 0;
 }
+.home-renewal .home-places .home-chapter-heading h2::after {
+  display: none;
+}
 .home-renewal .home-visual-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

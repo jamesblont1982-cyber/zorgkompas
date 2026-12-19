@@ -479,7 +479,7 @@ export function HomeRenewal() {
         <div className="container">
           <div className="home-chapter-heading">
             <span className="eyebrow">Woonlocaties in Gelderland</span>
-            <h2 id="home-locations-title">Waar persoonlijke aandacht en ontwikkeling samenkomen.</h2>
+            <h2 id="home-locations-title" aria-label="Waar persoonlijke aandacht en ontwikkeling samenkomen."><span className="home-heading-accent">Waar</span> persoonlijke aandacht en ontwikkeling samenkomen.</h2>
           </div>
           <div
             className="home-visual-grid"

@@ -906,11 +906,32 @@
 }
 
 .zk-referrer-faq-list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   min-height: 50px;
   padding: 14px 18px;
   color: var(--navy);
   cursor: pointer;
   font-weight: 700;
+}
+
+.zk-referrer-faq-list summary > span:first-child {
+  min-width: 0;
+}
+
+.zk-referrer-faq-indicator {
+  flex: 0 0 auto;
+  color: var(--teal-dark);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 180ms ease;
+}
+
+.zk-referrer-faq-list details[open] .zk-referrer-faq-indicator {
+  transform: rotate(45deg);
 }
 
 .zk-referrer-faq-list details[open] summary {
@@ -921,6 +942,43 @@
   margin: 0;
   padding: 14px 18px 18px;
   font-size: 15px;
+}
+
+.zk-referrer-faq-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 10px 16px;
+  border: 1px solid rgba(40, 118, 113, .35);
+  border-radius: 8px;
+  color: var(--navy);
+  background: #f2faf7;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.zk-referrer-faq-toggle:hover,
+.zk-referrer-faq-toggle:focus-visible {
+  border-color: var(--teal-dark);
+  background: #e6f4ef;
+}
+
+.zk-referrer-faq-toggle:focus-visible {
+  outline: 3px solid rgba(40, 118, 113, .22);
+  outline-offset: 2px;
+}
+
+.zk-referrer-faq-toggle > span:last-child {
+  color: var(--teal-dark);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1;
 }
 
 .zk-referrer-funding h3 { font-size: 20px; }
