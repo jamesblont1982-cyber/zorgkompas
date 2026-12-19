@@ -74,6 +74,7 @@ function LocationCarousel({
   const touchStartX = useRef<number | null>(null);
 
   const goTo = (nextIndex: number) => {
+    if (images.length === 0) return;
     setActiveIndex((nextIndex + images.length) % images.length);
   };
 
@@ -97,6 +98,10 @@ function LocationCarousel({
       goTo(activeIndex + (event.key === "ArrowRight" ? 1 : -1));
     }
   };
+
+  if (images.length === 0) {
+    return <p className="location-gallery-empty">Er zijn momenteel geen foto’s beschikbaar.</p>;
+  }
 
   return (
     <div className="location-carousel">

@@ -42,12 +42,12 @@ describe("compact homepage", () => {
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
     const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1];
     expect(text(heading)).toBe(
-      "Kleinschalige jeugdzorg in Gelderland voor jongeren van 12 tot 23 jaar"
+      "Geen vaste route. Wel een kompas dat met je meebeweegt."
     );
     expect(pages["/"].heading).toBe(
-      "Kleinschalige jeugdzorg in Gelderland voor jongeren van 12 tot 23 jaar"
+      "Geen vaste route. Wel een kompas dat met je meebeweegt."
     );
-    expect(heading).toContain('<span class="headline-initial">K</span>leinschalige');
+    expect(heading).toContain('<span class="headline-initial">G</span>een');
     expect(heading).not.toContain("<br");
     expect(pages["/"].intro).toBe(
       "Kleinschalig wonen in Babberich of Arnhem, of begeleiding thuis en in de wijk voor jongeren van 12 tot 23 jaar. Samen kijken we wat jij nodig hebt voor meer houvast in het dagelijks leven en een volgende stap die bij jou past."

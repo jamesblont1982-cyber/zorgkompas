@@ -58,6 +58,43 @@
   object-position: center center;
 }
 
+/* De verwijzerscopy blijft binnen het tekstpaneel zonder de foto of andere
+   Hero-elementen te raken. */
+.subpage .uniform-hero[data-hero-page="referrers"] .eighteen-hero-panel {
+  box-sizing: border-box;
+  width: min(50%, 620px);
+  min-width: 0;
+  overflow: hidden;
+  padding: 24px clamp(24px, 3.5vw, 48px);
+  background: rgba(247, 238, 226, 0.94);
+}
+
+.subpage .uniform-hero[data-hero-page="referrers"] h1 {
+  max-width: min(100%, 22ch);
+  font-size: clamp(34px, 3.2vw, 44px);
+  line-height: 1.06;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: balance;
+}
+
+.subpage .uniform-hero[data-hero-page="referrers"] h1 .headline-first-word {
+  display: inline;
+  padding-bottom: 0;
+  white-space: normal;
+}
+
+.subpage .uniform-hero[data-hero-page="referrers"] .eighteen-hero-lead {
+  max-width: min(100%, 46ch);
+  margin-top: 13px;
+  font-size: clamp(16px, 1.45vw, 19px);
+  line-height: 1.35;
+  overflow-wrap: normal;
+  word-break: normal;
+  text-wrap: pretty;
+}
+
 /* Match Contact/Aanmelden: show the supplied block photos calmly and without
    additional zoom, so the complete wooden-block composition remains visible. */
 .subpage .uniform-hero[data-hero-page="blocks"] .eighteen-hero-image {
@@ -204,6 +241,23 @@
     width: 50%;
     padding-inline: 16px;
   }
+
+  .subpage .uniform-hero[data-hero-page="referrers"] .eighteen-hero-panel {
+    box-sizing: border-box;
+    width: min(72%, 620px);
+    min-width: 0;
+    padding: 24px 22px;
+  }
+
+  .subpage .uniform-hero[data-hero-page="referrers"] h1 {
+    max-width: min(100%, 22ch);
+    font-size: clamp(32px, 6.2vw, 44px);
+  }
+
+  .subpage .uniform-hero[data-hero-page="referrers"] .eighteen-hero-lead {
+    max-width: min(100%, 44ch);
+    font-size: clamp(16px, 2.6vw, 18px);
+  }
 }
 
 @media (max-width: 640px) {
@@ -217,11 +271,21 @@
 }
 
 @media (max-width: 640px) {
+  .subpage .uniform-hero[data-hero-page="referrers"] .eighteen-hero-panel {
+    width: 88%;
+    padding: 22px 20px;
+  }
+
   .subpage .uniform-hero[data-hero-page="referrers"] h1 {
-    font-size: clamp(30px, 8vw, 50px);
+    max-width: 100%;
+    font-size: clamp(28px, 7.6vw, 36px);
+    line-height: 1.1;
   }
   .subpage .uniform-hero[data-hero-page="referrers"] .eighteen-hero-lead {
-    font-size: 17px;
+    max-width: 100%;
+    margin-top: 11px;
+    font-size: clamp(15px, 4vw, 17px);
+    line-height: 1.35;
   }
 }
 

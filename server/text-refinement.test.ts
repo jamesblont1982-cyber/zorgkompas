@@ -81,11 +81,15 @@ describe("concise, provider-specific care copy", () => {
     expect(audience).toContain("Stel uw vraag");
     expect(audience).not.toContain('class="faq-intro"');
 
-    for (const path of ["/voor-verwijzers", "/aanmelden"]) {
-      const html = main(path);
-      const intro = html.match(/<div class="faq-intro">([\s\S]*?)<\/div>/)![1];
-      expect(intro).toContain("Stel uw vraag");
-      expect(intro).not.toContain("Stel je vraag");
+    const professional = main("/voor-verwijzers");
+    expect(professional).not.toContain('class="faq-intro"');
+    expect(professional).toContain("Vragen van gemeenten en verwijzers");
+
+    const admission = main("/aanmelden");
+    const intro = admission.match(/<div class="faq-intro">([\s\S]*?)<\/div>/)![1];
+    expect(intro).toContain("Stel uw vraag");
+    expect(intro).not.toContain("Stel je vraag");
+    for (const html of [professional, admission]) {
       const source = html.match(/<p class="source-note">([\s\S]*?)<\/p>/)![1];
       expect(source).toContain(
         "Bespreek uw zorgroute met uw gemeente of verwijzer."

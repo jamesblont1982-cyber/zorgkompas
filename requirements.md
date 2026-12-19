@@ -37,3 +37,9 @@ Gebruik het door de eigenaar aangeleverde turquoise-donkerblauwe beeld met kompa
 ## Oplevering
 
 Bouw en controleer de echte service met één kleine live integratieaanroep. Herhaalde fout-, privacy-, limiet- en browsertests gebruiken testdubbels of geïsoleerde databaseprocessen, niet persoonlijke gegevens of productiegesprekken. Schone TypeScript-check en productiebuild moeten slagen. Sla uitsluitend deze opdrachtbestanden als afzonderlijke versie op. Publiceer deze AI-wijziging niet zonder een nieuwe expliciete publicatieopdracht.
+
+## Mobile Experience 2.0
+
+De publieke website krijgt een afzonderlijke mobile-first presentatielaag voor schermen tot en met 640px. De mobiele homepage behoudt de bestaande inhoud, officiële fotografie, URL's, contactgegevens, zorginformatie, formulieren, SEO, privacy- en kwaliteitsinformatie, maar presenteert deze als een rustige, premium en interactief bedienbare route met swipebare kaarten, compacte secties, duidelijke CTA's en een vaste navigatiebalk met Home, Begeleiding, Locaties en Contact.
+
+De mobiele navigatie en styling mogen de desktopweergave vanaf 641px niet wijzigen. De bestaande header, het uitklapmenu, de logo-animatie en alle publieke subpagina's blijven beschikbaar. De onderbalk houdt rekening met veilige iPhone-schermruimte en mag geen inhoud of bedieningsvlak afdekken. Touch-targets blijven minimaal 44px, horizontale overflow wordt beperkt tot bewust swipebare kaartbanen en `prefers-reduced-motion` schakelt niet-essentiële beweging uit. Er worden geen nieuwe diensten, claims, tarieven, wachttijden, beschikbaarheden of zorgcriteria toegevoegd.

@@ -38,6 +38,7 @@ export const professionalsContent = {
     { id: "professionals-aanmelden", label: "Aanmelden & samenwerken" },
     { id: "professionals-financiering", label: "Financiering & kwaliteit" },
     { id: "professionals-contact", label: "Contact" },
+    { id: "suitability-check", label: "Interactieve eerste indicatie", icon: "clipboard-check" },
   ],
   offer: {
     heading: "Ons zorgaanbod",
@@ -83,6 +84,46 @@ export const professionalsContent = {
     note:
       "Leeftijd en aanbod zijn het vertrekpunt. Een eerste overleg is geen toelatingsbesluit en bevat geen toezegging over plaatsing.",
   },
+  policy: {
+    eyebrow: "Officieel beleid vanuit de Jeugdwet",
+    heading: "In- en exclusiebeleid Jeugdwet",
+    intro:
+      "Zorgkompas hanteert in- en exclusiecriteria voor de zorg die vanuit de Jeugdwet wordt geleverd. Op basis van deze criteria bespreken we of wij de benodigde zorg en begeleiding kunnen bieden.",
+    doelgroep:
+      "Zorgkompas is er voor jongeren met verstandelijke, psychische en/of sociale problematiek die baat hebben bij individuele begeleiding en beschermd wonen. Het vergroten van zelfstandigheid, zelfontplooiing en eigen regie staat centraal. Passende dagbesteding is noodzakelijk. De doelgroep is voornamelijk 12 tot 23 jaar.",
+    context:
+      "Zorgkompas biedt geen behandeling, maar werkt nauw samen met behandelaars. Bij psychiatrische problematiek is een succesvol doorlopen behandeltraject belangrijk, of behandelaars moeten beschermd wonen met ambulante behandeling haalbaar achten. De locatie heeft een open en vrijwillig karakter; motivatie is daarom noodzakelijk. Bij verminderde motivatie kan een dwingend kader, zoals (jeugd)reclassering, plaatsing alsnog bespreekbaar maken. Voor iedere jongere wordt een individueel begeleidingstraject opgesteld.",
+    inclusion: {
+      title: "Inclusiecriteria",
+      intro: "Zorgkompas kan zorg bieden aan jongeren vanaf 12 jaar met:",
+      items: [
+        "Psychische en/of psychiatrische problemen",
+        "Zwakbegaafdheid of een licht verstandelijke beperking",
+        "Gedragsproblemen",
+        "(Psycho)sociale problemen",
+        "Jeugdreclassering",
+      ],
+      conditionLabel: "Voorwaarde voor plaatsing",
+      condition:
+        "Een geldige Jeugdwet-indicatie, waarbij de datum van herindicatie niet binnen zes maanden na plaatsing ligt.",
+    },
+    exclusion: {
+      title: "Exclusiecriteria",
+      intro: "Zorgkompas kan geen zorg bieden aan:",
+      items: [
+        "Jongeren jonger dan 12 jaar.",
+        "Jongeren met structureel onvoldoende motivatie voor begeleiding, waardoor begeleiding niet uitvoerbaar is.",
+        "Jongeren met ernstige psychiatrische problematiek, waarbij sprake is van acute ontregeling of een noodzaak tot klinische behandeling binnen de GGZ.",
+        "Jongeren met ernstige agressieproblematiek en/of seksueel grensoverschrijdend gedrag waarbij de veiligheid van medebewoners of begeleiding niet kan worden gewaarborgd.",
+        "Jongeren met ernstige verslavingsproblematiek waarbij middelengebruik leidend is in het dagelijks functioneren.",
+        "Jongeren met ernstige lichamelijke beperkingen waarvoor intensieve persoonlijke verzorging of verpleegkundige handelingen noodzakelijk zijn.",
+        "Jongeren met structureel crimineel gedrag of een netwerk dat aantoonbaar overlast of onveiligheid veroorzaakt op of rond de woonlocatie.",
+        "Jongeren met een behoefte aan 24-uurs of zeer intensieve individuele begeleiding die de reguliere begeleidingsmogelijkheden van Zorgkompas overstijgt.",
+        "Jongeren met actief suïcidaal gedrag en/of ernstige automutilatie waarbij crisisinterventie of intensieve monitoring noodzakelijk is.",
+        "Jongeren met problematische schulden die geen hulp accepteren in de vorm van budgetbeheer, bewindvoering of schuldhulpverlening.",
+      ],
+    },
+  },
   admission: {
     eyebrow: "Aanmelden en samenwerken",
     heading: "In drie stappen naar een vervolggesprek",
@@ -104,8 +145,35 @@ export const professionalsContent = {
     ],
     useful:
       "Voor een eerste overleg zijn de leeftijdsgroep, woonplaats, ondersteuningsvraag en reeds betrokken hulpverlening nuttig.",
+    details: [
+      {
+        title: "Beoordeling",
+        text: "In het eerste overleg bespreken we de hulpvraag, de benodigde begeleiding, de woonomgeving en veiligheid, daginvulling en de wensen van de jongere en betrokkenen.",
+      },
+      {
+        title: "Vervolgafspraken",
+        text: "Als de hulpvraag mogelijk aansluit, stemmen we samen af welke informatie nog nodig is en welke vervolgstappen passend zijn. Benodigde documenten en de financieringsroute worden vooraf besproken.",
+      },
+      {
+        title: "Mogelijke plaatsing",
+        text: "Een mogelijke plaatsing is afhankelijk van de hulpvraag, passendheid, financieringsroute en actuele beschikbaarheid. Een eerste gesprek geeft geen garantie op plaatsing.",
+      },
+    ],
     note:
       "Een eerste gesprek geeft geen garantie op plaatsing of financiering. Deel nog geen dossier, BSN of medische gegevens via gewone e-mail of WhatsApp.",
+  },
+  availability: {
+    eyebrow: "Beschikbaarheid",
+    heading: "Actuele mogelijkheden op aanvraag",
+    intro:
+      "De actuele beschikbaarheid wordt rechtstreeks per hulpvraag nagevraagd en afgestemd. Op deze pagina publiceren we geen aantallen, wachttijden of plaatsingstoezeggingen.",
+    items: [
+      { title: "De Linde", detail: "Babberich · wonen met 24-uursbegeleiding" },
+      { title: "De Eik", detail: "Arnhem · wonen met begeleiding" },
+      { title: "Ambulante begeleiding", detail: "Arnhem, Zevenaar en omgeving" },
+      { title: "Crisiskamer", detail: "Één crisiskamer op De Linde" },
+    ],
+    status: "Actuele beschikbaarheid: op aanvraag.",
   },
   fundingQuality: {
     eyebrow: "Financiering en kwaliteit",
@@ -134,6 +202,62 @@ export const professionalsContent = {
     crisisLabel: "Informeer naar mogelijke plaatsing of crisisplaatsing",
     safety:
       "Deel cliëntdossiers, BSN-nummers en medische gegevens niet via gewone e-mail of WhatsApp. Bespreek eerst welke informatie nodig is en hoe die veilig kan worden gedeeld.",
+  },
+  faq: {
+    eyebrow: "Veelgestelde vragen",
+    heading: "Vragen van gemeenten en verwijzers",
+    intro:
+      "Hier vindt u praktische antwoorden over doelgroep, passendheid, aanmelden en het vervolg. Voor actuele mogelijkheden kunt u rechtstreeks contact opnemen.",
+    items: [
+      {
+        question: "Voor welke leeftijdsgroep is Zorgkompas bedoeld?",
+        answer: "Het aanbod richt zich op jongeren van 12 tot 23 jaar.",
+      },
+      {
+        question: "Welke vormen van ondersteuning zijn er?",
+        answer: "Zorgkompas biedt kleinschalige woonbegeleiding op De Linde in Babberich en De Eik in Arnhem, ambulante begeleiding in Arnhem, Zevenaar en omgeving en één crisiskamer op De Linde.",
+      },
+      {
+        question: "Hoe wordt de passendheid beoordeeld?",
+        answer: "In een eerste overleg bespreken we de hulpvraag, benodigde begeleidingsintensiteit, woonomgeving en veiligheid, daginvulling, persoonlijke ontwikkeling en de wensen van de jongere en betrokkenen.",
+      },
+      {
+        question: "Is de interactieve passendheidscheck een toelatingsbesluit?",
+        answer: "Nee. De check geeft alleen een eerste indicatie. De definitieve beoordeling blijft bij Zorgkompas en de uitkomst geeft geen garantie op plaatsing.",
+      },
+      {
+        question: "Hoe start een aanmelding?",
+        answer: "Begin met een eerste overleg over de hulpvraag en de gewenste ondersteuning. Daarna bespreekt u samen de passendheid en eventuele vervolgafspraken.",
+      },
+      {
+        question: "Welke informatie is nuttig bij het eerste overleg?",
+        answer: "De leeftijdsgroep, woonplaats, ondersteuningsvraag en reeds betrokken hulpverlening zijn nuttig. Deel geen dossier, BSN of medische gegevens via gewone e-mail of WhatsApp.",
+      },
+      {
+        question: "Wat gebeurt er na het eerste overleg?",
+        answer: "Als de hulpvraag mogelijk aansluit, stemmen we af welke informatie nog nodig is, welke begeleiding passend is en welke vervolgstappen kunnen worden besproken.",
+      },
+      {
+        question: "Kan een plaatsing worden gegarandeerd?",
+        answer: "Nee. Een mogelijke plaatsing hangt af van de hulpvraag, passendheid, financieringsroute en actuele beschikbaarheid.",
+      },
+      {
+        question: "Hoe vraag ik de actuele beschikbaarheid op?",
+        answer: "Neem rechtstreeks contact op met Zorgkompas. Actuele beschikbaarheid van De Linde, De Eik, ambulante begeleiding en de crisiskamer wordt uitsluitend op aanvraag afgestemd.",
+      },
+      {
+        question: "Is er een crisiskamer beschikbaar?",
+        answer: "Zorgkompas Groep beschikt over precies één afzonderlijke crisiskamer op De Linde. Informeer rechtstreeks naar de actuele mogelijkheden; plaatsing is niet automatisch gegarandeerd.",
+      },
+      {
+        question: "Hoe wordt de financiering besproken?",
+        answer: "De financieringsroute wordt vooraf besproken. Zorgkompas heeft momenteel geen gemeentelijke contracten; PGB-aanvragen worden individueel beoordeeld.",
+      },
+      {
+        question: "Waar kan ik gevoelige cliëntinformatie veilig delen?",
+        answer: "Gebruik gewone e-mail of WhatsApp niet voor dossiers, BSN-nummers of medische gegevens. Bespreek eerst met Zorgkompas welke informatie nodig is en hoe die veilig kan worden gedeeld.",
+      },
+    ],
   },
 } as const;
 

@@ -41,6 +41,20 @@ describe("mobile hero text refinement", () => {
     }
   });
 
+  it("keeps the referrer hero copy inside its panel at every breakpoint", () => {
+    const css = readFileSync("client/src/components/site/SubpageHero.css", "utf8");
+    const referrer = css.slice(
+      css.indexOf('.subpage .uniform-hero[data-hero-page="referrers"]')
+    );
+    expect(referrer).toContain("box-sizing: border-box");
+    expect(referrer).toContain("min-width: 0");
+    expect(referrer).toContain("overflow: hidden");
+    expect(referrer).toContain("max-width: min(100%, 22ch)");
+    expect(referrer).toContain("max-width: 100%");
+    expect(referrer).toContain("h1 .headline-first-word");
+    expect(referrer).toContain("white-space: normal");
+  });
+
   it("keeps the reference copy and confines new CSS to phone text, without clipping", () => {
     const reference = hero("/18-jaar-en-dan");
     expect(reference).toContain('src="/images/eighteen-hero-girl.webp"');

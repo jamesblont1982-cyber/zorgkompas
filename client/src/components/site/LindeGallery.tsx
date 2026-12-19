@@ -20,9 +20,12 @@ export function LindeGallery({ location }: { location: Woonlocatie }) {
   const wasFullscreenRef = useRef(false);
   const autoplayAllowed = !isReducedMotion;
   const isPaused = isManuallyPaused || isInteractionPaused || !autoplayAllowed;
+  const images = gallery?.images ?? [];
+  const imageCount = images.length;
 
   const goTo = (index: number) => {
-    setActiveIndex((index + gallery.images.length) % gallery.images.length);
+    if (imageCount === 0) return;
+    setActiveIndex((index + imageCount) % imageCount);
   };
 
   const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
@@ -55,12 +58,12 @@ export function LindeGallery({ location }: { location: Woonlocatie }) {
   }, []);
 
   useEffect(() => {
-    if (!autoplayAllowed || fullscreenIndex !== null || isPaused) return;
+    if (!autoplayAllowed || fullscreenIndex !== null || isPaused || imageCount === 0) return;
     const timer = window.setInterval(() => {
-      setActiveIndex(index => (index + 1) % gallery.images.length);
+      setActiveIndex(index => (index + 1) % imageCount);
     }, 2000);
     return () => window.clearInterval(timer);
-  }, [autoplayAllowed, fullscreenIndex, isPaused]);
+  }, [autoplayAllowed, fullscreenIndex, imageCount, isPaused]);
 
   useEffect(() => {
     if (fullscreenIndex === null) return;
@@ -75,12 +78,12 @@ export function LindeGallery({ location }: { location: Woonlocatie }) {
       }
       if (event.key === "ArrowLeft") {
         event.preventDefault();
-        setFullscreenIndex(index => index === null ? null : (index - 1 + gallery.images.length) % gallery.images.length);
+        setFullscreenIndex(index => index === null || imageCount === 0 ? null : (index - 1 + imageCount) % imageCount);
         return;
       }
       if (event.key === "ArrowRight") {
         event.preventDefault();
-        setFullscreenIndex(index => index === null ? null : (index + 1) % gallery.images.length);
+        setFullscreenIndex(index => index === null || imageCount === 0 ? null : (index + 1) % imageCount);
         return;
       }
       if (event.key !== "Tab" || !lightboxRef.current) return;
@@ -115,7 +118,15 @@ export function LindeGallery({ location }: { location: Woonlocatie }) {
   }, [fullscreenIndex]);
 
   const closeFullscreen = () => setFullscreenIndex(null);
-  const activeImage = gallery.images[activeIndex];
+  if (!gallery || imageCount === 0) {
+    return (
+      <section className="linde-gallery" aria-labelledby={`${location.id}-gallery-title`}>
+        <h2 id={`${location.id}-gallery-title`}>Fotopresentatie bij {location.name}</h2>
+        <p>Er zijn momenteel geen foto’s beschikbaar.</p>
+      </section>
+    );
+  }
+  const activeImage = images[activeIndex % imageCount];
 
   return (
     <section className="linde-gallery" aria-labelledby="de-linde-gallery-title">
@@ -178,7 +189,7 @@ export function LindeGallery({ location }: { location: Woonlocatie }) {
             <span className="linde-gallery-fullscreen-hint" aria-hidden="true"><Maximize2 size={18} /></span>
           </button>
           <div className="linde-gallery-caption">
-            <span>{activeImage.caption} ({activeIndex + 1} van {gallery.images.length})</span>
+            <span>{activeImage.caption} ({activeIndex + 1} van {imageCount})</span>
             <small>Foto: {activeImage.author}</small>
           </div>
         </div>
@@ -201,7 +212,7 @@ export function LindeGallery({ location }: { location: Woonlocatie }) {
         </div>
       </div>
       <div className="linde-gallery-dots" aria-label={`Foto’s van ${location.name}`}>
-        {gallery.images.map((image, index) => (
+        {images.map((image, index) => (
           <button key={image.id} className={`linde-gallery-dot${index === activeIndex ? " is-active" : ""}`} type="button" aria-current={index === activeIndex ? "true" : undefined} aria-label={`Foto ${index + 1} van ${gallery.images.length} van ${location.name}: ${image.caption}`} onClick={() => goTo(index)} />
         ))}
       </div>
@@ -215,8 +226,8 @@ export function LindeGallery({ location }: { location: Woonlocatie }) {
           onClick={event => { if (event.target === event.currentTarget) closeFullscreen(); }}
         >
           <button ref={closeRef} className="linde-gallery-lightbox-close" type="button" onClick={closeFullscreen} aria-label="Sluit fullscreen-weergave"><X size={25} aria-hidden="true" /></button>
-          <img src={gallery.images[fullscreenIndex].src} width={gallery.images[fullscreenIndex].width} height={gallery.images[fullscreenIndex].height} alt={gallery.images[fullscreenIndex].alt} />
-          <p id="linde-gallery-lightbox-title">{gallery.images[fullscreenIndex].caption} · {fullscreenIndex + 1} van {gallery.images.length}</p>
+          <img src={images[fullscreenIndex].src} width={images[fullscreenIndex].width} height={images[fullscreenIndex].height} alt={images[fullscreenIndex].alt} />
+          <p id="linde-gallery-lightbox-title">{images[fullscreenIndex].caption} · {fullscreenIndex + 1} van {imageCount}</p>
         </div>
       )}
     </section>

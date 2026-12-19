@@ -13,15 +13,19 @@ type Props = {
   actions?: React.ReactNode;
 };
 
-function HeroTitle({ id, title }: { id: string; title: string }) {
+function HeroTitle({ id, title, plain = false }: { id: string; title: string; plain?: boolean }) {
   const [firstWord, ...remainingWords] = title.split(" ");
   return (
     <h1 id={id}>
+      {plain ? <span className="headline-first-word">{title}</span> : (
+        <>
       <span className="headline-first-word">
         <span className="headline-initial">{firstWord.charAt(0)}</span>
         {firstWord.slice(1)}
       </span>
       {remainingWords.length > 0 ? ` ${remainingWords.join(" ")}` : null}
+        </>
+      )}
     </h1>
   );
 }
@@ -86,7 +90,7 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
               </picture>
               <div className="eighteen-hero-panel">
                 <span className="eighteen-hero-kicker">VOORLICHTING · ZORGKOMPAS GROEP</span>
-                <HeroTitle id="subpage-hero-title" title={copy.title} />
+                <HeroTitle id="subpage-hero-title" title={copy.title} plain={path === "/voor-verwijzers"} />
                 <p className="eighteen-hero-lead">{copy.subtitle}</p>
               </div>
             </>

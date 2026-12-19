@@ -106,7 +106,7 @@ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
   it("behoudt oorspronkelijke huisstijl, homepagekop, beelden en partneronderdeel", () => {
     const html = render("/").body;
     expect(pages["/"].heading).toBe(
-      "Kleinschalige jeugdzorg in Gelderland voor jongeren van 12 tot 23 jaar"
+      "Geen vaste route. Wel een kompas dat met je meebeweegt."
     );
     expect(html).toContain("zorgkompas-home-hero-1600.webp");
     expect(html).toContain("home-care-grid");

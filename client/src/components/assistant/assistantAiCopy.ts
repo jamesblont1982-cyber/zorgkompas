@@ -58,7 +58,7 @@ export const assistantAiCopy: Record<AssistantLanguage, AssistantAiCopy> = {
     stayLocal: "Blijf lokaal",
     aiIntro:
       "AI helpt met algemene website-informatie, niet met diagnoses, persoonlijk zorgadvies of aanmeldingen. AI kan fouten maken. Controleer de bronlinks. Bij ontbrekende informatie kunt u een medewerker benaderen.",
-    loading: "AI-verzoek wordt verwerkt…",
+    loading: "Zorgkompas typt…",
     remaining: count => `${count} van 10 AI-verzoeken over in dit gesprek`,
     error:
       "AI is nu niet beschikbaar. Uw vraag blijft zichtbaar. Hieronder staat een lokaal antwoord; probeer alleen opnieuw als u dat wilt of ga lokaal verder.",
@@ -102,7 +102,7 @@ export const assistantAiCopy: Record<AssistantLanguage, AssistantAiCopy> = {
     stayLocal: "Stay local",
     aiIntro:
       "AI helps with general website information, not diagnoses, personal care advice or registrations. AI can make mistakes. Check the source links. Contact a staff member if information is missing.",
-    loading: "AI request is being processed…",
+    loading: "Zorgkompas is typing…",
     remaining: count =>
       `${count} of 10 AI requests remaining in this conversation`,
     error:
@@ -147,7 +147,7 @@ export const assistantAiCopy: Record<AssistantLanguage, AssistantAiCopy> = {
     stayLocal: "البقاء محلياً",
     aiIntro:
       "يساعد الذكاء الاصطناعي في معلومات الموقع العامة، وليس في التشخيص أو النصائح العلاجية الشخصية أو التسجيل. قد يخطئ الذكاء الاصطناعي. تحقق من روابط المصادر وتواصل مع موظف عند نقص المعلومات.",
-    loading: "جارٍ معالجة طلب الذكاء الاصطناعي…",
+    loading: "زوكومباس يكتب الآن…",
     remaining: count =>
       `المتبقي ${count} من 10 طلبات ذكاء اصطناعي في هذه المحادثة`,
     error:
@@ -192,7 +192,7 @@ export const assistantAiCopy: Record<AssistantLanguage, AssistantAiCopy> = {
     stayLocal: "Yerel kal",
     aiIntro:
       "Yapay zekâ genel web sitesi bilgileri için yardımcıdır; tanı, kişisel bakım tavsiyesi veya kayıt için değildir. Yapay zekâ hata yapabilir. Kaynak bağlantılarını kontrol edin; eksik bilgi için bir çalışanla iletişime geçin.",
-    loading: "Yapay zekâ isteği işleniyor…",
+    loading: "Zorgkompas yazıyor…",
     remaining: count => `Bu sohbette 10 yapay zekâ isteğinden ${count} kaldı`,
     error:
       "Yapay zekâ şu anda kullanılamıyor. Sorunuz görünür kalır ve aşağıda yerel bir yanıt gösterilir. Yalnızca isterseniz tekrar deneyin veya yerel devam edin.",
