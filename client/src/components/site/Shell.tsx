@@ -798,6 +798,7 @@ export function Footer() {
             <Link href="/zorg-en-begeleiding">Onze begeleiding</Link>
             <Link href="/werkwijze">Onze werkwijze</Link>
             <Link href="/een-dag-bij-zorgkompas">Een dag bij Zorgkompas</Link>
+            <Link href="/mijn-verhaal">Mijn verhaal</Link>
             <Link href="/over-ons">Over ons</Link>
             <Link href="/ons-team">Ons team & deskundigheid</Link>
             <Link href="/locaties">Onze woonlocaties</Link>
