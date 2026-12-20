@@ -1827,8 +1827,20 @@ main:focus {
   margin-bottom: 9px;
 }
 .quality-heading h2 {
+  position: relative;
+  display: inline-block;
   font-size: 27px;
   margin: 0;
+  padding-bottom: 10px;
+}
+.quality-heading h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 23px;
+  height: 2px;
+  background: var(--teal);
 }
 .quality-heading .text-link {
   font-size: 12px;
