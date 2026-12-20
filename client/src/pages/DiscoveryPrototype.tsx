@@ -224,11 +224,6 @@ export default function DiscoveryPrototype() {
         </div>
 
         <nav id="discovery-chapters" className="discovery-container discovery-chapter-nav" aria-label="Ontdek de hoofdstukken">
-          <div className="discovery-section-intro discovery-section-intro--nav">
-            <p className="discovery-overline">De route begint hier</p>
-            <h2>Volg wat bij jou past.</h2>
-            <p>Vier hoofdstukken om Zorgkompas in je eigen tempo te leren kennen.</p>
-          </div>
           <div className="discovery-chapter-grid">
             {chapters.map(chapter => (
               <button
