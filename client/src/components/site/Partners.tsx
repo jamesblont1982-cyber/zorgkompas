@@ -17,7 +17,9 @@ export function PartnersSection() {
   return (
     <section className="partners-section" aria-labelledby="partners-heading" data-paused={isPaused || undefined}>
       <div className="container">
-        <h2 id="partners-heading">Zorgkompas Groep Partners</h2>
+        <h2 id="partners-heading">
+          <span className="partners-heading-accent">Zorgkompas</span> Groep Partners
+        </h2>
         <div className="partners-controls">
           <button
             type="button"

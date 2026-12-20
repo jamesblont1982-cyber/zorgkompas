@@ -23,6 +23,26 @@
   text-align: center;
 }
 
+.partners-section h2::after {
+  display: none;
+}
+
+.partners-heading-accent {
+  position: relative;
+  display: inline-block;
+}
+
+.partners-heading-accent::after {
+  content: "";
+  position: absolute;
+  left: 0.5em;
+  top: calc(100% + 0.12em);
+  width: 1.3em;
+  height: 0.055em;
+  background: var(--teal);
+  pointer-events: none;
+}
+
 .partners-marquee {
   width: 100%;
   overflow: hidden;
