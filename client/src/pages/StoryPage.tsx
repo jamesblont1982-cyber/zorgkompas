@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
 import { pages } from "../content/site";
 import { Footer, Header } from "../components/site/Shell";
@@ -44,6 +44,12 @@ const chapters = [
   },
 ] as const;
 
+const developmentSteps = [
+  { number: "01", title: "Vertrouwen opbouwen", text: "Ruimte krijgen om te wennen, te luisteren en jezelf te laten zien." },
+  { number: "02", title: "Eigen mogelijkheden ontdekken", text: "Leren opkomen voor jezelf en herkennen welke kleine stappen al lukken." },
+  { number: "03", title: "Groeien naar zelfstandigheid", text: "Werken aan zelfvertrouwen en aan een stabiele toekomst die bij je past." },
+] as const;
+
 export default function StoryPage() {
   return (
     <div className="site-shell story-shell">
@@ -52,30 +58,51 @@ export default function StoryPage() {
         <SubpageHero
           page={storyPage}
           path="/mijn-verhaal"
-          kicker="ZORGKOMPAS GROEP | ERVARINGSVERHALEN"
+          kicker="ERVARINGSVERHAAL | ZORGKOMPAS GROEP"
           showContinuation={false}
         />
 
         <section className="story-intro" aria-labelledby="story-intro-title">
-          <div className="story-article">
-            <p className="story-kicker">Een eigen stem</p>
-            <h2 id="story-intro-title">Ontwikkeling begint wanneer je jezelf weer ruimte geeft.</h2>
-            <blockquote className="story-quote">“Ik heb geleerd dat ik niet altijd mezelf de schuld hoef te geven.”</blockquote>
+          <div className="story-wide story-intro-grid">
+            <div className="story-intro-index" aria-hidden="true">01<span>/05</span></div>
+            <div className="story-intro-copy">
+              <p className="story-kicker">Een persoonlijk portret</p>
+              <h2 id="story-intro-title">Ontwikkeling begint wanneer je jezelf weer ruimte geeft.</h2>
+              <blockquote className="story-quote">“Ik heb geleerd dat ik niet altijd mezelf de schuld hoef te geven.”</blockquote>
+            </div>
           </div>
         </section>
 
         <section className="story-content" aria-labelledby="story-content-title">
-          <div className="story-article">
-            <div className="story-section-heading">
-              <p className="story-kicker">Het verhaal</p>
-              <h2 id="story-content-title">Kleine stappen die betekenis krijgen.</h2>
-            </div>
-            <div className="story-chapters">
-              {chapters.map((chapter) => (
-                <article className="story-chapter" key={chapter.number}>
-                  <p className="story-chapter-number">Hoofdstuk {chapter.number}</p>
+          <div className="story-wide story-content-head">
+            <p className="story-kicker">Het verhaal</p>
+            <h2 id="story-content-title">Kleine stappen die betekenis krijgen.</h2>
+          </div>
+          <div className="story-chapters">
+            {chapters.map((chapter) => (
+              <article className="story-chapter" key={chapter.number}>
+                <p className="story-chapter-number">{chapter.number}</p>
+                <div className="story-chapter-copy">
                   <h3>{chapter.title}</h3>
                   {chapter.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="story-development" aria-labelledby="story-development-title">
+          <div className="story-wide story-development-layout">
+            <div className="story-development-intro">
+              <p className="story-kicker">Persoonlijke ontwikkeling</p>
+              <h2 id="story-development-title">Een route die stap voor stap ontstaat.</h2>
+            </div>
+            <div className="story-development-steps">
+              {developmentSteps.map((step) => (
+                <article className="story-development-step" key={step.number}>
+                  <p className="story-step-number">{step.number}</p>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
                 </article>
               ))}
             </div>
@@ -83,20 +110,26 @@ export default function StoryPage() {
         </section>
 
         <section className="story-quote-section" aria-label="Afsluitende uitspraak">
-          <div className="story-article">
-            <blockquote className="story-quote story-quote--closing">“Dat je niet iedereen moet vertrouwen.”</blockquote>
+          <div className="story-wide story-quote-layout">
+            <span className="story-quote-mark" aria-hidden="true">“</span>
+            <blockquote className="story-quote story-quote--closing">Dat je niet iedereen moet vertrouwen.</blockquote>
           </div>
         </section>
 
         <section className="story-closing" aria-labelledby="story-closing-title">
-          <div className="story-article">
+          <div className="story-wide story-closing-inner">
             <p className="story-kicker">Tot slot</p>
-            <h2 id="story-closing-title">Iedere jongere heeft een eigen verhaal.</h2>
-            <p>Iedere stap vooruit verdient aandacht.</p>
-            <p className="story-signoff">Zorgkompas Groep.</p>
-            <Link href="/contact" className="story-button">Neem contact op <ArrowRight size={17} aria-hidden="true" /></Link>
+            <h2 id="story-closing-title">Iedere jongere heeft een eigen verhaal. Wij helpen bouwen aan een toekomst waarin mogelijkheden centraal staan.</h2>
+            <Link href="/contact" className="story-contact-link">Neem contact op <ArrowUpRight size={17} aria-hidden="true" /></Link>
           </div>
         </section>
+
+        <footer className="story-privacy">
+          <div className="story-wide story-privacy-inner">
+            <p className="story-privacy-label">ERVARINGSVERHAAL | ZORGKOMPAS GROEP</p>
+            <p>Dit ervaringsverhaal geeft een inkijkje in de persoonlijke ontwikkeling van een jongere binnen Zorgkompas Groep. Om de privacy te beschermen, zijn persoonsgegevens en herkenbare details weggelaten.</p>
+          </div>
+        </footer>
       </main>
       <Footer />
     </div>
