@@ -4,6 +4,7 @@ import { Router } from "wouter";
 import Home from "./pages/Home";
 import EmployeePortal from "./pages/EmployeePortal";
 import DiscoveryPrototype from "./pages/DiscoveryPrototype";
+import StoryPage from "./pages/StoryPage";
 import { pages, publicPaths, site, type Page } from "./content/site";
 import { pageSchema } from "./content/page-schema";
 import {
@@ -158,7 +159,8 @@ export function render(
   const pathname = requestPath.split(/[?#]/, 1)[0] || "/";
   const isEmployeePortal = isEmployeePortalPath(pathname);
   const isDiscoveryPrototype = pathname === "/ontdek-zorgkompas";
-  const known = Object.prototype.hasOwnProperty.call(pages, pathname) || isDiscoveryPrototype;
+  const isStoryPage = pathname === "/mijn-verhaal";
+  const known = Object.prototype.hasOwnProperty.call(pages, pathname) || isDiscoveryPrototype || isStoryPage;
   const resolvedPath = isEmployeePortal ? pathname : known ? pathname : "/404";
   const status = resolvedPath === "/404" ? 404 : 200;
   const meta = isEmployeePortal
@@ -207,7 +209,7 @@ export function render(
   const body = renderToString(
     <Router ssrPath={resolvedPath}>
       <Suspense fallback={<RouteLoading />}>
-        {isEmployeePortal ? <EmployeePortal /> : isDiscoveryPrototype ? <DiscoveryPrototype /> : <Home />}
+        {isEmployeePortal ? <EmployeePortal /> : isDiscoveryPrototype ? <DiscoveryPrototype /> : isStoryPage ? <StoryPage /> : <Home />}
       </Suspense>
     </Router>
   );
