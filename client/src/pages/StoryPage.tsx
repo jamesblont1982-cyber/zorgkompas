@@ -119,7 +119,10 @@ export default function StoryPage() {
         <section className="story-closing" aria-labelledby="story-closing-title">
           <div className="story-wide story-closing-inner">
             <p className="story-kicker">Tot slot</p>
-            <h2 id="story-closing-title">Iedere jongere heeft een eigen verhaal. Wij helpen bouwen aan een toekomst waarin mogelijkheden centraal staan.</h2>
+            <h2 id="story-closing-title">
+              <span className="story-closing-lead">Iedere jongere heeft een eigen verhaal.</span>
+              <span className="story-closing-support">Wij helpen bouwen aan een toekomst waarin mogelijkheden centraal staan.</span>
+            </h2>
             <Link href="/contact" className="story-contact-link">Neem contact op <ArrowUpRight size={17} aria-hidden="true" /></Link>
           </div>
         </section>
