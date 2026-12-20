@@ -971,6 +971,16 @@ export const pages: Record<string, Page> = {
   },
 };
 
+pages["/mijn-verhaal"] = {
+  title: "Mijn verhaal, mijn ontwikkeling, mijn toekomst | Zorgkompas",
+  description:
+    "Een geanonimiseerd ervaringsverhaal over vertrouwen, persoonlijke aandacht, ontwikkeling en stap voor stap groeien.",
+  keywords: ["ervaringsverhaal jeugdzorg", "persoonlijke ontwikkeling", "begeleiding jongeren"],
+  eyebrow: "Ervaringsverhaal",
+  heading: "Mijn verhaal. Mijn ontwikkeling. Mijn toekomst.",
+  intro: "Een geanonimiseerd verhaal over ruimte krijgen, kleine stappen zetten en opnieuw leren vertrouwen op jezelf.",
+};
+
 for (const category of knowledgeDirectoryCategories) {
   const categoryTitle = category.id === "categorie-8"
     ? "Scholing en professionele ontwikkeling | Zorgkompas"
