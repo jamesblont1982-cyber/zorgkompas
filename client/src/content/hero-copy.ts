@@ -22,6 +22,7 @@ export const heroCopy: Record<string, HeroCopy> = {
   "/informatie-documenten": { title: "Kennis & uitleg", subtitle: "Informatie en documenten. Helder bij elkaar." },
   "/zoeken": { title: "Vind je weg", subtitle: "Zoek een onderwerp. Lees wat bij je vraag past." },
   "/een-dag-bij-zorgkompas": { title: "Een gewone dag", subtitle: "Wonen, oefenen en rust. Stap voor stap." },
+  "/mijn-verhaal": { title: "Mijn verhaal. Mijn ontwikkeling. Mijn toekomst.", subtitle: "Iedere jongere heeft een eigen verhaal. Ontdek wat vertrouwen, persoonlijke aandacht en begeleiding kunnen betekenen." },
   "/ons-team": { title: "Ons team", subtitle: "Betrokken mensen. Begeleiding met aandacht." },
   "/404": { title: "Even de weg kwijt?", subtitle: "Deze pagina is er niet. We helpen je verder." },
   "/kennisplein/categorie-1": { title: "Opgroeien", subtitle: "Opvoeding en ontwikkeling. Betrouwbare uitleg." },

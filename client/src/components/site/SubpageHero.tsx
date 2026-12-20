@@ -11,6 +11,8 @@ type Props = {
   path: string;
   locationBreadcrumb?: boolean;
   actions?: React.ReactNode;
+  kicker?: string;
+  showContinuation?: boolean;
 };
 
 function HeroTitle({ id, title, plain = false }: { id: string; title: string; plain?: boolean }) {
@@ -19,18 +21,25 @@ function HeroTitle({ id, title, plain = false }: { id: string; title: string; pl
     <h1 id={id}>
       {plain ? <span className="headline-first-word">{title}</span> : (
         <>
-      <span className="headline-first-word">
-        <span className="headline-initial">{firstWord.charAt(0)}</span>
-        {firstWord.slice(1)}
-      </span>
-      {remainingWords.length > 0 ? ` ${remainingWords.join(" ")}` : null}
+          <span className="headline-first-word">
+            <span className="headline-initial">{firstWord.charAt(0)}</span>
+            {firstWord.slice(1)}
+          </span>
+          {remainingWords.length > 0 ? ` ${remainingWords.join(" ")}` : null}
         </>
       )}
     </h1>
   );
 }
 
-export function SubpageHero({ page, path, locationBreadcrumb = false, actions }: Props) {
+export function SubpageHero({
+  page,
+  path,
+  locationBreadcrumb = false,
+  actions,
+  kicker = "VOORLICHTING · ZORGKOMPAS GROEP",
+  showContinuation = true,
+}: Props) {
   const reference = path === "/18-jaar-en-dan";
   const image = heroImages[path] || heroImages["/over-ons"];
   const copy = heroCopy[path] || heroCopy["/over-ons"];
@@ -62,7 +71,7 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
                 decoding="async"
               />
               <div className="eighteen-hero-panel">
-                <span className="eighteen-hero-kicker">VOORLICHTING · ZORGKOMPAS GROEP</span>
+                <span className="eighteen-hero-kicker">{kicker}</span>
                 <HeroTitle id="eighteen-hero-title" title="18 jaar, en dan?" />
                 <p className="eighteen-hero-lead">Jouw toekomst. Jouw keuzes. Wij denken met je mee.</p>
                 <p className="eighteen-hero-note">
@@ -89,7 +98,7 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
                 />
               </picture>
               <div className="eighteen-hero-panel">
-                <span className="eighteen-hero-kicker">VOORLICHTING · ZORGKOMPAS GROEP</span>
+                <span className="eighteen-hero-kicker">{kicker}</span>
                 <HeroTitle id="subpage-hero-title" title={copy.title} plain={path === "/voor-verwijzers"} />
                 <p className="eighteen-hero-lead">{copy.subtitle}</p>
               </div>
@@ -97,7 +106,7 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
           )}
         </div>
       </section>
-      {!reference && (
+      {!reference && showContinuation && (
         <div className="container hero-continuation">
           <nav className="breadcrumbs" aria-label="Broodkruimelnavigatie">
             <Link href="/">Home</Link>
