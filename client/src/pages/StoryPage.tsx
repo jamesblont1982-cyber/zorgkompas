@@ -42,6 +42,12 @@ export default function StoryPage() {
       <Header />
       <main id="main-content" className="story-page" tabIndex={-1}>
         <section className="story-hero" aria-labelledby="story-title">
+          <div className="story-hero-media">
+            <img
+              src="/images/heroes/mijn-verhaal-hero.png"
+              alt="Jongere met rugzak op weg door een groen landschap"
+            />
+          </div>
           <div className="story-hero-route" aria-hidden="true" />
           <div className="story-container story-hero-grid">
             <div>
