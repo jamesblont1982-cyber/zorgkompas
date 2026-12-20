@@ -2,6 +2,7 @@ import { ArrowUpRight, Flag, ShieldCheck, Sprout } from "lucide-react";
 import { Link } from "wouter";
 import { pages } from "../content/site";
 import { Footer, Header } from "../components/site/Shell";
+import { AccessibilityTools } from "../components/accessibility/AccessibilityTools";
 import { SubpageHero } from "../components/site/SubpageHero";
 import "../components/site/StoryPage.css";
 
@@ -12,7 +13,7 @@ const chapters = [
     number: "01",
     title: "Waar het begon",
     paragraphs: [
-      "Soms begint een nieuwe toekomst met een moeilijke keuze. Voor mijn start bij de begeleiding ging ik door een moeilijke periode. Ik voelde mij vaak onzeker en had het idee dat ik er alleen voor stond. De stap naar een nieuwe omgeving vond ik spannend. Ik wist niet goed wat ik kon verwachten. Achteraf ben ik blij dat ik die stap heb gezet. Ik heb uiteindelijk meer voor mezelf leren kiezen.",
+      "Soms begint een nieuwe toekomst met een moeilijke keuze. In de periode voordat ik bij Zorgkompas Groep kwam, ging ik door een moeilijke tijd. Ik voelde mij vaak onzeker en had het idee dat ik er alleen voor stond. De stap naar een nieuwe omgeving vond ik spannend. Ik wist niet goed wat ik kon verwachten. Achteraf ben ik blij dat ik die stap heb gezet. Ik heb uiteindelijk meer voor mezelf leren kiezen.",
     ],
   },
   {
@@ -56,6 +57,7 @@ export default function StoryPage() {
   return (
     <div className="site-shell story-shell">
       <Header />
+      <AccessibilityTools path="/mijn-verhaal" />
       <main id="main-content" className="story-page subpage" tabIndex={-1}>
         <SubpageHero
           page={storyPage}
