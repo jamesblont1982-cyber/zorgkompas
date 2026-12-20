@@ -175,6 +175,9 @@ export function render(
       : []),
     `<meta name="robots" content="${robots}" />`,
     `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
+    ...(isStoryPage
+      ? ['<link rel="preload" as="image" href="/images/heroes/mijn-verhaal-hero.webp" type="image/webp" fetchpriority="high" />']
+      : []),
     `<meta property="og:type" content="website" />`,
     `<meta property="og:locale" content="nl_NL" />`,
     `<meta property="og:site_name" content="${escapeHtml(site.name)}" />`,

@@ -44,8 +44,13 @@ export default function StoryPage() {
         <section className="story-hero" aria-labelledby="story-title">
           <div className="story-hero-media">
             <img
-              src="/images/heroes/mijn-verhaal-hero.png"
+              src="/images/heroes/mijn-verhaal-hero.webp"
               alt="Jongere met rugzak op weg door een groen landschap"
+              width="1672"
+              height="941"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
             />
           </div>
           <div className="story-hero-route" aria-hidden="true" />
