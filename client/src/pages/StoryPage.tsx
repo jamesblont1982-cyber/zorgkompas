@@ -125,7 +125,7 @@ export default function StoryPage() {
 
         <section className="story-final-quote" aria-label="Afsluitende uitspraak">
           <div className="story-wide">
-            <blockquote>Dat je niet iedereen moet vertrouwen.</blockquote>
+            <blockquote>“Ik heb geleerd om niet iedereen te vertrouwen.”</blockquote>
           </div>
         </section>
 
