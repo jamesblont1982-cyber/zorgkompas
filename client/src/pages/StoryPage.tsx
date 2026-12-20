@@ -1,4 +1,5 @@
-import { ArrowUpRight, Flag, ShieldCheck, Sprout } from "lucide-react";
+import { ArrowUpRight, BookOpen, Flag, ShieldCheck, Sprout } from "lucide-react";
+import { useState } from "react";
 import { Link } from "wouter";
 import { pages } from "../content/site";
 import { Footer, Header } from "../components/site/Shell";
@@ -51,9 +52,26 @@ const developmentSteps = [
   { number: "03", title: "Groeien naar zelfstandigheid", text: "Werken aan zelfvertrouwen en aan een stabiele toekomst die bij je past.", icon: Flag },
 ] as const;
 
-const [firstChapter, ...remainingChapters] = chapters;
+const storyOptions = [
+  {
+    id: "mijn-weg",
+    title: "Mijn weg",
+    label: "Ervaringsverhaal",
+    quote: "Ik heb geleerd dat ik niet altijd mezelf de schuld hoef te geven.",
+    available: true,
+    icon: BookOpen,
+    chapters,
+  },
+  { id: "mijn-ontwikkeling", title: "Mijn ontwikkeling", label: "Binnenkort beschikbaar", available: false, icon: BookOpen },
+  { id: "een-nieuwe-start", title: "Een nieuwe start", label: "Binnenkort beschikbaar", available: false, icon: BookOpen },
+  { id: "mijn-toekomst", title: "Mijn toekomst", label: "Binnenkort beschikbaar", available: false, icon: BookOpen },
+] as const;
 
 export default function StoryPage() {
+  const [selectedStoryId, setSelectedStoryId] = useState("mijn-weg");
+  const selectedStory = storyOptions.find((story) => story.id === selectedStoryId) ?? storyOptions[0];
+  const [firstChapter, ...remainingChapters] = selectedStory.available ? selectedStory.chapters : [];
+
   return (
     <div className="site-shell story-shell">
       <Header />
@@ -66,40 +84,86 @@ export default function StoryPage() {
           showContinuation={false}
         />
 
-        <section className="story-portrait" aria-labelledby="story-portrait-title">
-          <div className="story-wide story-portrait-grid">
-            <aside className="story-feature-quote">
-              <span className="story-quote-mark" aria-hidden="true">“</span>
-              <blockquote>Ik heb geleerd dat ik niet altijd mezelf de schuld hoef te geven.</blockquote>
-              <span className="story-accent-line" aria-hidden="true" />
-            </aside>
-            <div className="story-portrait-copy">
-              <p className="story-kicker">Een persoonlijk verhaal</p>
-              <h2 id="story-portrait-title">Mijn weg</h2>
-              <p className="story-story-label">Waar het begon</p>
-              {firstChapter.paragraphs.map((paragraph) => <p className="story-body story-body--lead" key={paragraph}>{paragraph}</p>)}
+        <section className="story-library" aria-labelledby="story-library-title">
+          <div className="story-wide">
+            <div className="story-library-heading">
+              <div>
+                <p className="story-kicker">Persoonlijke verhalen</p>
+                <h2 id="story-library-title">Verhalen die richting geven.</h2>
+              </div>
+              <p>Iedere jongere bewandelt een eigen route. Lees het verhaal dat vandaag beschikbaar is en ontdek hoe kleine stappen verschil maken.</p>
+            </div>
+            <div className="story-tabs-wrap">
+              <div className="story-tabs" role="tablist" aria-label="Kies een ervaringsverhaal">
+                {storyOptions.map((story) => {
+                  const Icon = story.icon;
+                  const isSelected = selectedStory.id === story.id;
+                  return (
+                    <button
+                      className={`story-tab${isSelected ? " is-selected" : ""}${!story.available ? " is-pending" : ""}`}
+                      key={story.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      aria-controls="selected-story"
+                      onClick={() => setSelectedStoryId(story.id)}
+                    >
+                      <span className="story-tab-icon"><Icon size={19} strokeWidth={1.7} aria-hidden="true" /></span>
+                      <span className="story-tab-copy"><strong>{story.title}</strong><small>{story.label}</small></span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </section>
 
-        <section className="story-chapters-section" aria-labelledby="story-chapters-title">
-          <div className="story-wide story-section-intro">
-            <p className="story-kicker">Het verhaal gaat verder</p>
-            <h2 id="story-chapters-title">Ruimte om jezelf te worden.</h2>
-          </div>
-          <div className="story-wide story-chapters-list">
-            {remainingChapters.map((chapter) => (
-              <article className="story-chapter" key={chapter.number}>
-                <div className="story-chapter-index" aria-hidden="true">{chapter.number}</div>
-                <div className="story-chapter-copy">
-                  <p className="story-chapter-label">Hoofdstuk</p>
-                  <h3>{chapter.title}</h3>
-                  {chapter.paragraphs.map((paragraph, index) => <p className={index === 0 ? "story-body story-body--lead" : "story-body"} key={paragraph}>{paragraph}</p>)}
+        {selectedStory.available && firstChapter ? (
+          <>
+            <section className="story-portrait" id="selected-story" role="tabpanel" aria-labelledby="story-library-title">
+              <div className="story-wide story-portrait-grid">
+                <aside className="story-feature-quote">
+                  <span className="story-quote-mark" aria-hidden="true">“</span>
+                  <blockquote>{selectedStory.quote}</blockquote>
+                  <span className="story-accent-line" aria-hidden="true" />
+                </aside>
+                <div className="story-portrait-copy">
+                  <p className="story-kicker">{selectedStory.label}</p>
+                  <h2 id="story-portrait-title">{selectedStory.title}</h2>
+                  <p className="story-story-label">{firstChapter.title}</p>
+                  {firstChapter.paragraphs.map((paragraph) => <p className="story-body story-body--lead" key={paragraph}>{paragraph}</p>)}
                 </div>
-              </article>
-            ))}
-          </div>
-        </section>
+              </div>
+            </section>
+
+            <section className="story-chapters-section" aria-labelledby="story-chapters-title">
+              <div className="story-wide story-section-intro">
+                <p className="story-kicker">Het verhaal gaat verder</p>
+                <h2 id="story-chapters-title">Ruimte om jezelf te worden.</h2>
+              </div>
+              <div className="story-wide story-chapters-list">
+                {remainingChapters.map((chapter) => (
+                  <article className="story-chapter" key={chapter.number}>
+                    <div className="story-chapter-index" aria-hidden="true">{chapter.number}</div>
+                    <div className="story-chapter-copy">
+                      <p className="story-chapter-label">Hoofdstuk</p>
+                      <h3>{chapter.title}</h3>
+                      {chapter.paragraphs.map((paragraph, index) => <p className={index === 0 ? "story-body story-body--lead" : "story-body"} key={paragraph}>{paragraph}</p>)}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </>
+        ) : (
+          <section className="story-empty" id="selected-story" role="tabpanel" aria-labelledby="story-library-title">
+            <div className="story-wide">
+              <p className="story-kicker">{selectedStory.label}</p>
+              <h2>{selectedStory.title}</h2>
+              <p>Dit ervaringsverhaal wordt later toegevoegd. Tot die tijd kun je het beschikbare verhaal hierboven lezen.</p>
+            </div>
+          </section>
+        )}
 
         <section className="story-development" aria-labelledby="story-development-title">
           <div className="story-wide story-development-head">
