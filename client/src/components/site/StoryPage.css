@@ -103,6 +103,7 @@
   .story-library { padding-top: 52px; }
   .story-library-heading { grid-template-columns: 1fr; gap: 20px; margin-bottom: 28px; }
   .story-library-heading > p { max-width: 520px; }
+  .story-tabs-wrap { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
   .story-tabs { display: flex; width: max-content; min-width: 0; }
 .story-tab { width: 190px; flex: 0 0 190px; padding-top: 16px; padding-bottom: 16px; }
   .story-empty { padding: 62px 0 70px; }
