@@ -16,16 +16,32 @@ type Props = {
 };
 
 function HeroTitle({ id, title, plain = false }: { id: string; title: string; plain?: boolean }) {
-  const [firstWord, ...remainingWords] = title.split(" ");
+  const words = title.split(" ");
+  const zorgkompasIndex = words.findIndex(
+    word => word.replace(/[.,!?]/g, "").toLowerCase() === "zorgkompas"
+  );
+  const lineIndex = zorgkompasIndex >= 0 ? zorgkompasIndex : 0;
   return (
     <h1 id={id}>
       {plain ? <span className="headline-first-word">{title}</span> : (
         <>
-          <span className="headline-first-word">
-            <span className="headline-initial">{firstWord.charAt(0)}</span>
-            {firstWord.slice(1)}
-          </span>
-          {remainingWords.length > 0 ? ` ${remainingWords.join(" ")}` : null}
+          {words.map((word, index) => {
+            const isFirstWord = index === 0;
+            const isLineWord = index === lineIndex;
+            return (
+              <React.Fragment key={`${word}-${index}`}>
+                {index > 0 ? " " : ""}
+                <span className={isFirstWord ? "headline-first-word" : isLineWord ? "headline-marker-word" : undefined}>
+                  {isFirstWord || isLineWord ? (
+                    <span className={`headline-initial${isLineWord ? " headline-marker-initial" : ""}`}>
+                      {word.charAt(0)}
+                    </span>
+                  ) : null}
+                  {isFirstWord || isLineWord ? word.slice(1) : word}
+                </span>
+              </React.Fragment>
+            );
+          })}
         </>
       )}
     </h1>

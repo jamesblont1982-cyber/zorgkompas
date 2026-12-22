@@ -472,6 +472,12 @@ main:focus {
   background: var(--teal);
   pointer-events: none;
 }
+.subpage .sub-hero .headline-initial::after {
+  display: none;
+}
+.subpage .sub-hero .headline-marker-initial::after {
+  display: block;
+}
 .hero-copy > p {
   max-width: 510px;
   font-size: 16px;
