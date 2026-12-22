@@ -455,6 +455,9 @@ main:focus {
   padding-bottom: 0.28em;
   white-space: nowrap;
 }
+.headline-teal-word {
+  color: var(--teal);
+}
 .headline-initial {
   position: relative;
   display: inline-block;

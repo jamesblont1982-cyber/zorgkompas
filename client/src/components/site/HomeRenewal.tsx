@@ -225,7 +225,20 @@ export function HomeRenewal() {
                 <span className="headline-initial">{firstWord.charAt(0)}</span>
                 {firstWord.slice(1)}
               </span>{" "}
-              {remainingWords.join(" ")}
+              {remainingWords.map((word, index) => (
+                <React.Fragment key={`${word}-${index}`}>
+                  {index > 0 ? " " : ""}
+                  <span
+                    className={
+                      word === "kompas" || word === "meebeweegt."
+                        ? "headline-teal-word"
+                        : undefined
+                    }
+                  >
+                    {word}
+                  </span>
+                </React.Fragment>
+              ))}
             </h1>
             <p>{pages["/"].intro}</p>
             <div className="hero-actions">
