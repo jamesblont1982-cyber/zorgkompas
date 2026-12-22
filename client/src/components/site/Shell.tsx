@@ -6,6 +6,7 @@ import {
   MapPin,
   MessageCircle,
   Menu,
+  Phone,
   X,
 } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
@@ -210,7 +211,6 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
       className={`emergency-contact-control${className ? ` ${className}` : ""}${available ? "" : " is-pending"}`}
       data-emergency-contact={available ? "active" : "pending"}
       aria-hidden={!available}
-      style={{ display: "none" }}
     >
       {available && (
         <>
@@ -222,13 +222,7 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
             aria-controls={panelId}
             onClick={() => setOpen(value => !value)}
           >
-            <img
-              src="/official/zorgkompas-groep-logo-transparent.webp"
-              width="32"
-              height="32"
-              alt=""
-              aria-hidden="true"
-            />
+            <Phone size={20} strokeWidth={1.8} aria-hidden="true" />
           </button>
           {open && (
             <section
