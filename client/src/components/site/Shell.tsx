@@ -180,7 +180,6 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
   const [available, setAvailable] = useState(false);
   const [open, setOpen] = useState(false);
   const controlRef = useRef<HTMLDivElement>(null);
-  const referrerPhoneNumber = "+31648563529";
   const panelId = `emergency-contact-panel-${className.includes("tools") ? "tools" : "header"}`;
 
   useEffect(() => {
@@ -219,7 +218,7 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
           <button
             type="button"
             className="emergency-contact-button"
-            aria-label="Open informatie voor verwijzers"
+            aria-label="Open crisisinformatie"
             aria-expanded={open}
             aria-controls={panelId}
             onClick={() => setOpen(value => !value)}
@@ -231,7 +230,7 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
               id={panelId}
               className="emergency-contact-popover"
               role="dialog"
-              aria-label="Voor verwijzers"
+              aria-label="Crisis?"
               data-open="true"
             >
               <button
@@ -242,14 +241,11 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
               >
                 <X size={17} aria-hidden="true" />
               </button>
-              <h2>Voor verwijzers</h2>
-              <p className="emergency-contact-lead">Op zoek naar een passende plek?</p>
-              <p>Bent u werkzaam bij een gemeente, gecertificeerde instelling of andere verwijzende organisatie en zoekt u een passende woonplek voor een jongere? Zorgkompas Groep denkt graag met u mee. We bespreken samen de hulpvraag en de mogelijkheden voor plaatsing en begeleiding.</p>
-              <Link className="emergency-contact-call" href="/voor-verwijzers">
-                Bekijk de mogelijkheden
-              </Link>
-              <a className="emergency-contact-call" href={`tel:${referrerPhoneNumber}`}>
-                Neem telefonisch contact op
+              <h2>Crisis?</h2>
+              <p className="emergency-contact-lead">Met spoed een plek nodig voor een jongere?</p>
+              <p>Bent u verwijzer? Zorgkompas Groep denkt graag met u mee.</p>
+              <a className="emergency-contact-call" href="tel:+31648563529">
+                Bel direct: 06 48563529
               </a>
             </section>
           )}
