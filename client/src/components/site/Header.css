@@ -103,33 +103,112 @@
   top: calc(100% + 10px);
   left: 50%;
   z-index: 40;
-  width: min(340px, calc(100vw - 32px));
-  padding: 44px 22px 22px;
-  border: 1px solid var(--blue-light);
-  border-top: 4px solid var(--teal);
-  border-radius: 18px;
+  width: min(430px, calc(100vw - 32px));
+  padding: 68px 30px 82px;
+  border: 4px solid var(--navy);
+  border-top: 10px solid var(--teal);
+  border-radius: 26px;
   background: #fff;
   color: var(--ink);
-  box-shadow: 0 16px 32px rgba(18, 59, 99, 0.17);
+  box-shadow: 0 22px 42px rgba(18, 59, 99, 0.22);
+  overflow: visible;
   opacity: 0;
   transform: translate(-50%, -6px);
   animation: emergency-contact-popover-in 200ms ease forwards;
 }
 
-.emergency-contact-logo {
+.emergency-contact-popover::before,
+.emergency-contact-popover::after {
   position: absolute;
-  top: -34px;
+  right: -4px;
+  bottom: -4px;
+  left: -4px;
+  height: 42px;
+  border-radius: 0 0 22px 22px;
+  content: "";
+  pointer-events: none;
+}
+
+.emergency-contact-popover::before {
+  z-index: 0;
+  background: var(--teal);
+  clip-path: ellipse(70% 72% at 55% 100%);
+}
+
+.emergency-contact-popover::after {
+  z-index: 1;
+  background: var(--navy);
+  clip-path: ellipse(70% 58% at 30% 100%);
+}
+
+.emergency-contact-compass {
+  position: absolute;
+  top: -58px;
   left: 50%;
-  display: block;
-  width: 64px;
+  z-index: 3;
+  width: 132px;
   height: 64px;
-  padding: 7px;
-  border: 1px solid var(--blue-light);
-  border-radius: 50%;
+  border: 7px solid var(--navy);
+  border-bottom: 0;
+  border-radius: 72px 72px 0 0;
   background: #fff;
-  box-shadow: 0 8px 18px rgba(18, 59, 99, 0.16);
-  object-fit: contain;
   transform: translateX(-50%);
+  filter: drop-shadow(0 6px 8px rgba(18, 59, 99, 0.15));
+  overflow: hidden;
+}
+
+.emergency-contact-compass-ring {
+  position: absolute;
+  top: 17px;
+  left: 50%;
+  width: 78px;
+  height: 78px;
+  border: 4px solid var(--teal);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.emergency-contact-compass-needle {
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  width: 9px;
+  height: 36px;
+  background: linear-gradient(to bottom, var(--teal) 0 50%, var(--navy) 50% 100%);
+  clip-path: polygon(50% 0, 100% 100%, 50% 78%, 0 100%);
+  transform: translateX(-50%) rotate(38deg);
+  transform-origin: 50% 50%;
+}
+
+.emergency-contact-compass-direction {
+  position: absolute;
+  z-index: 2;
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.emergency-contact-compass-direction--north {
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.emergency-contact-compass-direction--east {
+  top: 38px;
+  right: 20px;
+}
+
+.emergency-contact-compass-direction--south {
+  top: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.emergency-contact-compass-direction--west {
+  top: 38px;
+  left: 20px;
 }
 
 .site-header .header-inner {
@@ -162,24 +241,28 @@
 }
 
 .emergency-contact-popover h2 {
-  margin: 0 32px 10px 0;
+  position: relative;
+  z-index: 2;
+  margin: 0 34px 14px 0;
   color: var(--navy);
-  font-size: 28px;
-  line-height: 1.1;
+  font-size: 38px;
+  line-height: 1;
 }
 
 .emergency-contact-popover p {
+  position: relative;
+  z-index: 2;
   margin: 0 0 14px;
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 17px;
+  line-height: 1.45;
 }
 
 .emergency-contact-popover .emergency-contact-lead {
-  margin-bottom: 8px;
+  margin-bottom: 16px;
   color: var(--navy);
-  font-size: 16px;
+  font-size: 21px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.25;
 }
 
 .emergency-contact-close {
@@ -204,17 +287,20 @@
 }
 
 .emergency-contact-call {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 18px;
   min-height: 48px;
   width: 100%;
-  padding: 10px 16px;
+  padding: 13px 18px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 16px;
   background: var(--navy);
   color: var(--cream);
-  font: 700 15px/1.3 var(--body);
+  font: 700 18px/1.3 var(--body);
   text-decoration: none;
   box-shadow: 0 6px 14px rgba(18, 59, 99, 0.16);
   transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
@@ -240,6 +326,17 @@
   }
 }
 
+@keyframes emergency-contact-popover-out {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+}
+
+.emergency-contact-popover.is-closing {
+  animation: emergency-contact-popover-out 180ms ease forwards;
+}
+
 @media (min-width: 1024px) {
   .emergency-contact-control--header {
     display: none !important;
@@ -262,7 +359,27 @@
 
   .emergency-contact-popover {
     left: 50%;
-    padding: 40px 18px 18px;
+    padding: 62px 22px 74px;
+  }
+}
+
+@media (max-width: 480px) {
+  .emergency-contact-popover {
+    width: min(390px, calc(100vw - 20px));
+    padding: 58px 18px 70px;
+    border-radius: 22px;
+  }
+
+  .emergency-contact-popover h2 {
+    font-size: 34px;
+  }
+
+  .emergency-contact-popover .emergency-contact-lead {
+    font-size: 18px;
+  }
+
+  .emergency-contact-popover p {
+    font-size: 15px;
   }
 }
 

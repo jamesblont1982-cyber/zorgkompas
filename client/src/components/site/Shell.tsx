@@ -179,8 +179,19 @@ function isOutsideOfficeHours(date = new Date()) {
 export function EmergencyContactButton({ className = "" }: { className?: string }) {
   const [available, setAvailable] = useState(false);
   const [open, setOpen] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
   const controlRef = useRef<HTMLDivElement>(null);
+  const closeTimerRef = useRef<number | null>(null);
   const panelId = `emergency-contact-panel-${className.includes("tools") ? "tools" : "header"}`;
+
+  const closePopover = () => {
+    if (!open || isClosing) return;
+    setIsClosing(true);
+    closeTimerRef.current = window.setTimeout(() => {
+      setOpen(false);
+      setIsClosing(false);
+    }, 180);
+  };
 
   useEffect(() => {
     const update = () => setAvailable(isOutsideOfficeHours());
@@ -190,12 +201,18 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
   }, []);
 
   useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
     const closeOnOutsidePointer = (event: PointerEvent) => {
-      if (!controlRef.current?.contains(event.target as Node)) setOpen(false);
+      if (!controlRef.current?.contains(event.target as Node)) closePopover();
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") closePopover();
     };
     document.addEventListener("pointerdown", closeOnOutsidePointer);
     document.addEventListener("keydown", closeOnEscape);
@@ -203,7 +220,7 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
       document.removeEventListener("pointerdown", closeOnOutsidePointer);
       document.removeEventListener("keydown", closeOnEscape);
     };
-  }, [open]);
+  }, [open, isClosing]);
 
   return (
     <div
@@ -220,30 +237,38 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
             aria-label="Open crisisinformatie"
             aria-expanded={open}
             aria-controls={panelId}
-            onClick={() => setOpen(value => !value)}
+            onClick={() => {
+              if (open) {
+                closePopover();
+              } else {
+                setIsClosing(false);
+                setOpen(true);
+              }
+            }}
           >
             <Phone size={20} strokeWidth={1.8} aria-hidden="true" />
           </button>
           {open && (
             <section
               id={panelId}
-              className="emergency-contact-popover"
+              className={`emergency-contact-popover${isClosing ? " is-closing" : ""}`}
               role="dialog"
               aria-label="Crisis?"
               data-open="true"
             >
-              <img
-                className="emergency-contact-logo"
-                src="/official/zorgkompas-groep-logo-transparent.webp"
-                width="76"
-                height="76"
-                alt="Zorgkompas Groep"
-              />
+              <div className="emergency-contact-compass" aria-hidden="true">
+                <span className="emergency-contact-compass-ring" />
+                <span className="emergency-contact-compass-needle" />
+                <span className="emergency-contact-compass-direction emergency-contact-compass-direction--north">N</span>
+                <span className="emergency-contact-compass-direction emergency-contact-compass-direction--east">O</span>
+                <span className="emergency-contact-compass-direction emergency-contact-compass-direction--south">Z</span>
+                <span className="emergency-contact-compass-direction emergency-contact-compass-direction--west">W</span>
+              </div>
               <button
                 type="button"
                 className="emergency-contact-close"
                 aria-label="Crisisvenster sluiten"
-                onClick={() => setOpen(false)}
+                onClick={closePopover}
               >
                 <X size={17} aria-hidden="true" />
               </button>
@@ -251,7 +276,8 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
               <p className="emergency-contact-lead">Met spoed een plek nodig voor een jongere?</p>
               <p>Bent u verwijzer? Zorgkompas Groep denkt graag met u mee.</p>
               <a className="emergency-contact-call" href="tel:+31648563529">
-                Bel direct
+                <Phone size={23} strokeWidth={2.4} aria-hidden="true" />
+                <span>Bel direct</span>
               </a>
             </section>
           )}
