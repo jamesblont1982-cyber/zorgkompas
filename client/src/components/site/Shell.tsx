@@ -6,7 +6,6 @@ import {
   MapPin,
   MessageCircle,
   Menu,
-  Phone,
   X,
 } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
@@ -223,7 +222,13 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
             aria-controls={panelId}
             onClick={() => setOpen(value => !value)}
           >
-            <Phone size={20} strokeWidth={1.8} aria-hidden="true" />
+            <img
+              src="/official/zorgkompas-groep-logo-transparent.webp"
+              width="32"
+              height="32"
+              alt=""
+              aria-hidden="true"
+            />
           </button>
           {open && (
             <section
@@ -233,10 +238,17 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
               aria-label="Crisis?"
               data-open="true"
             >
+              <img
+                className="emergency-contact-logo"
+                src="/official/zorgkompas-groep-logo-transparent.webp"
+                width="76"
+                height="76"
+                alt="Zorgkompas Groep"
+              />
               <button
                 type="button"
                 className="emergency-contact-close"
-                aria-label="Informatie voor verwijzers sluiten"
+                aria-label="Crisisvenster sluiten"
                 onClick={() => setOpen(false)}
               >
                 <X size={17} aria-hidden="true" />

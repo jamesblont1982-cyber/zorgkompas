@@ -87,6 +87,15 @@
     background-color 160ms ease;
 }
 
+.emergency-contact-button img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #fff;
+}
+
 .emergency-contact-button:hover,
 .emergency-contact-button:focus-visible {
   background: var(--mint);
@@ -103,16 +112,33 @@
   top: calc(100% + 10px);
   left: 50%;
   z-index: 40;
-  width: min(300px, calc(100vw - 32px));
-  padding: 20px;
+  width: min(400px, calc(100vw - 32px));
+  padding: 52px 28px 28px;
   border: 1px solid var(--blue-light);
-  border-radius: 12px;
-  background: var(--cream);
+  border-top: 4px solid var(--teal);
+  border-radius: 22px;
+  background: #fff;
   color: var(--ink);
-  box-shadow: 0 14px 30px rgba(18, 59, 99, 0.16);
+  box-shadow: 0 20px 44px rgba(18, 59, 99, 0.2);
   opacity: 0;
   transform: translate(-50%, -6px);
   animation: emergency-contact-popover-in 200ms ease forwards;
+}
+
+.emergency-contact-logo {
+  position: absolute;
+  top: -42px;
+  left: 50%;
+  display: block;
+  width: 76px;
+  height: 76px;
+  padding: 9px;
+  border: 1px solid var(--blue-light);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(18, 59, 99, 0.18);
+  object-fit: contain;
+  transform: translateX(-50%);
 }
 
 .site-header .header-inner {
@@ -145,21 +171,24 @@
 }
 
 .emergency-contact-popover h2 {
-  margin: 0 28px 6px 0;
-  font-size: 20px;
-  line-height: 1.25;
+  margin: 0 36px 12px 0;
+  color: var(--navy);
+  font-size: 32px;
+  line-height: 1.1;
 }
 
 .emergency-contact-popover p {
-  margin: 0 0 10px;
-  font-size: 13px;
-  line-height: 1.5;
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.55;
 }
 
 .emergency-contact-popover .emergency-contact-lead {
-  margin-bottom: 4px;
+  margin-bottom: 10px;
   color: var(--navy);
+  font-size: 18px;
   font-weight: 700;
+  line-height: 1.35;
 }
 
 .emergency-contact-close {
@@ -175,6 +204,7 @@
   border-radius: 50%;
   background: transparent;
   color: var(--navy);
+  cursor: pointer;
 }
 
 .emergency-contact-close:hover,
@@ -186,15 +216,25 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: 52px;
   width: 100%;
-  padding: 8px 12px;
+  padding: 12px 18px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 12px;
   background: var(--navy);
   color: var(--cream);
-  font: 600 13px/1.3 var(--body);
+  font: 700 16px/1.3 var(--body);
   text-decoration: none;
+  box-shadow: 0 8px 18px rgba(18, 59, 99, 0.18);
+  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.emergency-contact-call:hover,
+.emergency-contact-call:focus-visible {
+  background: var(--teal-dark);
+  box-shadow: 0 10px 22px rgba(18, 59, 99, 0.22);
+  color: #fff;
+  transform: translateY(-1px);
 }
 
 .emergency-contact-call:disabled {
@@ -231,6 +271,7 @@
 
   .emergency-contact-popover {
     left: 50%;
+    padding: 48px 22px 22px;
   }
 }
 
