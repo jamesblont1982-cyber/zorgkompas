@@ -180,7 +180,7 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
   const [available, setAvailable] = useState(false);
   const [open, setOpen] = useState(false);
   const controlRef = useRef<HTMLDivElement>(null);
-  const emergencyPhoneNumber: string | null = "+31600000000";
+  const referrerPhoneNumber = "+31648563529";
   const panelId = `emergency-contact-panel-${className.includes("tools") ? "tools" : "header"}`;
 
   useEffect(() => {
@@ -219,7 +219,7 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
           <button
             type="button"
             className="emergency-contact-button"
-            aria-label="Open spoedcontact buiten kantooruren"
+            aria-label="Open informatie voor verwijzers"
             aria-expanded={open}
             aria-controls={panelId}
             onClick={() => setOpen(value => !value)}
@@ -231,32 +231,26 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
               id={panelId}
               className="emergency-contact-popover"
               role="dialog"
-              aria-label="Spoedcontact"
+              aria-label="Voor verwijzers"
               data-open="true"
             >
               <button
                 type="button"
                 className="emergency-contact-close"
-                aria-label="Spoedcontactvenster sluiten"
+                aria-label="Informatie voor verwijzers sluiten"
                 onClick={() => setOpen(false)}
               >
                 <X size={17} aria-hidden="true" />
               </button>
-              <h2>Spoedcontact</h2>
-              <p className="emergency-contact-lead">Dringend contact nodig?</p>
-              <p>Buiten onze kantoortijden kun je ons bereiken voor spoedgevallen.</p>
-              {emergencyPhoneNumber ? (
-                <a
-                  className="emergency-contact-call"
-                  href={`tel:${emergencyPhoneNumber}`}
-                >
-                  Bel ons bij spoed
-                </a>
-              ) : (
-                <button type="button" className="emergency-contact-call" disabled>
-                  Bel ons bij spoed
-                </button>
-              )}
+              <h2>Voor verwijzers</h2>
+              <p className="emergency-contact-lead">Op zoek naar een passende plek?</p>
+              <p>Bent u werkzaam bij een gemeente, gecertificeerde instelling of andere verwijzende organisatie en zoekt u een passende woonplek voor een jongere? Zorgkompas Groep denkt graag met u mee. We bespreken samen de hulpvraag en de mogelijkheden voor plaatsing en begeleiding.</p>
+              <Link className="emergency-contact-call" href="/voor-verwijzers">
+                Bekijk de mogelijkheden
+              </Link>
+              <a className="emergency-contact-call" href={`tel:${referrerPhoneNumber}`}>
+                Neem telefonisch contact op
+              </a>
             </section>
           )}
         </>

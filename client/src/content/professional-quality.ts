@@ -65,7 +65,7 @@ export const professionalsContent = {
         text: "Zorgkompas Groep beschikt over precies één afzonderlijke crisiskamer op locatie De Linde. Informeer rechtstreeks naar de actuele mogelijkheden.",
         note: "Gemeenten en verwijzers kunnen rechtstreeks contact opnemen. Plaatsing is afhankelijk van de hulpvraag, passendheid en actuele beschikbaarheid.",
         href: "/contact#contact-vraag",
-        linkLabel: "Informeer naar crisisplaatsing",
+        linkLabel: "Informeer naar een mogelijke plaatsing",
       },
     ],
   },
@@ -199,7 +199,7 @@ export const professionalsContent = {
     text:
       "Na het eerste overleg bespreken we samen de passendheid, benodigde begeleiding, financieringsroute en vervolgstappen. Afspraken worden vooraf helder afgestemd.",
     questionLabel: "Bespreek een hulpvraag",
-    crisisLabel: "Informeer naar mogelijke plaatsing of crisisplaatsing",
+    crisisLabel: "Informeer naar een mogelijke plaatsing",
     safety:
       "Deel cliëntdossiers, BSN-nummers en medische gegevens niet via gewone e-mail of WhatsApp. Bespreek eerst welke informatie nodig is en hoe die veilig kan worden gedeeld.",
   },
