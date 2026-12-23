@@ -87,7 +87,6 @@ export function SeasonalHolidayPopup() {
             height="83"
             alt=""
           />
-          <span className="seasonal-holiday-hat" />
         </div>
         <h2 id="seasonal-holiday-title">Fijne feestdagen</h2>
         <p id="seasonal-holiday-message">We wensen je warme dagen.</p>

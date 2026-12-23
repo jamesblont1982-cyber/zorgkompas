@@ -87,42 +87,6 @@
   object-fit: contain;
 }
 
-.seasonal-holiday-hat {
-  position: absolute;
-  top: -5px;
-  left: 63%;
-  width: 34px;
-  height: 29px;
-  border-radius: 5px 22px 2px 2px;
-  background: var(--teal);
-  box-shadow: inset -5px -4px 0 rgba(18, 59, 99, 0.12);
-  transform: rotate(15deg);
-}
-
-.seasonal-holiday-hat::before {
-  position: absolute;
-  right: -4px;
-  top: -7px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--cream, #fffdf8);
-  box-shadow: 0 1px 0 rgba(18, 59, 99, 0.12);
-  content: "";
-}
-
-.seasonal-holiday-hat::after {
-  position: absolute;
-  bottom: -4px;
-  left: -5px;
-  width: 43px;
-  height: 9px;
-  border-radius: 99px;
-  background: #fff;
-  box-shadow: 0 1px 0 rgba(18, 59, 99, 0.1);
-  content: "";
-}
-
 .seasonal-holiday-card h2 {
   margin: 0 0 8px;
   color: var(--navy);

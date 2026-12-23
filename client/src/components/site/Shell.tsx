@@ -31,6 +31,8 @@ const preloadHome = () => {
   void import("../../pages/Home").catch(() => undefined);
 };
 
+const showSeasonalHeaderHat = Date.now() < new Date("2026-12-26T00:00:00+01:00").getTime();
+
 export function Logo() {
   const [location, navigate] = useLocation();
   const [isCompassActive, setIsCompassActive] = useState(false);
@@ -97,6 +99,7 @@ export function Logo() {
           <span className="brand-compass__light" />
         </span>
       )}
+      {showSeasonalHeaderHat && <span className="seasonal-header-hat" aria-hidden="true" />}
       <picture>
         <source
           srcSet="/official/zorgkompas-groep-logo-transparent.webp"

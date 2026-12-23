@@ -46,6 +46,48 @@
   transform: rotate(180deg);
 }
 
+.site-header .brand {
+  position: relative;
+}
+
+.seasonal-header-hat {
+  position: absolute;
+  top: -7px;
+  left: 61%;
+  z-index: 4;
+  width: 31px;
+  height: 27px;
+  border-radius: 5px 21px 2px 2px;
+  background: #c93535;
+  box-shadow: inset -5px -4px 0 rgba(119, 22, 33, 0.18);
+  pointer-events: none;
+  transform: rotate(15deg);
+}
+
+.seasonal-header-hat::before {
+  position: absolute;
+  top: -7px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(18, 59, 99, 0.12);
+  content: "";
+}
+
+.seasonal-header-hat::after {
+  position: absolute;
+  bottom: -4px;
+  left: -5px;
+  width: 40px;
+  height: 9px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(18, 59, 99, 0.1);
+  content: "";
+}
+
 .emergency-contact-control {
   display: none;
   position: relative;
