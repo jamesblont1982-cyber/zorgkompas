@@ -52,16 +52,16 @@
 
 .seasonal-header-hat {
   position: absolute;
-  top: -7px;
-  left: 61%;
+  top: -5px;
+  left: 52%;
   z-index: 4;
-  width: 31px;
-  height: 27px;
-  border-radius: 5px 21px 2px 2px;
+  width: 47px;
+  height: 28px;
+  border-radius: 5px 28px 2px 2px;
   background: #c93535;
   box-shadow: inset -5px -4px 0 rgba(119, 22, 33, 0.18);
   pointer-events: none;
-  transform: rotate(15deg);
+  transform: translateX(-50%) rotate(7deg);
 }
 
 .seasonal-header-hat::before {
@@ -80,7 +80,7 @@
   position: absolute;
   bottom: -4px;
   left: -5px;
-  width: 40px;
+  width: 56px;
   height: 9px;
   border-radius: 99px;
   background: #fff;

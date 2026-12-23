@@ -89,7 +89,9 @@ export function SeasonalHolidayPopup() {
           />
         </div>
         <h2 id="seasonal-holiday-title">Fijne feestdagen</h2>
-        <p id="seasonal-holiday-message">We wensen je warme dagen.</p>
+        <p id="seasonal-holiday-message">
+          We wensen je fijne feestdagen en een mooie koers naar het nieuwe jaar.
+        </p>
         <button
           type="button"
           className="seasonal-holiday-continue"
