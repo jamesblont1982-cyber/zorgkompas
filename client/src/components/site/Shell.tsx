@@ -256,15 +256,6 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
               aria-label="Crisis?"
               data-open="true"
             >
-              <div className="emergency-contact-compass" aria-hidden="true">
-                <span className="emergency-contact-compass-ring" />
-                <span className="emergency-contact-compass-needle" />
-                <span className="emergency-contact-compass-center" />
-                <span className="emergency-contact-compass-direction emergency-contact-compass-direction--north">N</span>
-                <span className="emergency-contact-compass-direction emergency-contact-compass-direction--east">O</span>
-                <span className="emergency-contact-compass-direction emergency-contact-compass-direction--south">Z</span>
-                <span className="emergency-contact-compass-direction emergency-contact-compass-direction--west">W</span>
-              </div>
               <button
                 type="button"
                 className="emergency-contact-close"
@@ -273,7 +264,14 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
               >
                 <X size={17} aria-hidden="true" />
               </button>
-              <h2>Crisis?</h2>
+              <h2>
+                <span className="emergency-contact-mini-compass" aria-hidden="true">
+                  <span className="emergency-contact-mini-compass-ring" />
+                  <span className="emergency-contact-mini-compass-needle" />
+                  <span className="emergency-contact-mini-compass-center" />
+                </span>
+                <span>Crisis?</span>
+              </h2>
               <p className="emergency-contact-lead">Met spoed een plek nodig voor een jongere?</p>
               <p>Bent u verwijzer? Zorgkompas Groep denkt graag met u mee.</p>
               <a className="emergency-contact-call" href="tel:0600000000">
