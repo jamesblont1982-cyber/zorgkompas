@@ -52,39 +52,43 @@
 
 .seasonal-header-hat {
   position: absolute;
-  top: -5px;
-  left: 52%;
+  top: -4px;
+  left: 51%;
   z-index: 4;
-  width: 47px;
-  height: 28px;
-  border-radius: 5px 28px 2px 2px;
-  background: #c93535;
-  box-shadow: inset -5px -4px 0 rgba(119, 22, 33, 0.18);
+  width: 39px;
+  height: 25px;
+  border-radius: 6px 22px 2px 2px;
+  background: linear-gradient(108deg, #a91f32 0%, #cf3540 52%, #e34b4a 100%);
+  box-shadow:
+    inset -4px -3px 0 rgba(119, 22, 33, 0.16),
+    0 2px 3px rgba(18, 59, 99, 0.14);
   pointer-events: none;
-  transform: translateX(-50%) rotate(7deg);
+  transform: translateX(-50%) rotate(6deg) skewX(-4deg);
 }
 
 .seasonal-header-hat::before {
   position: absolute;
-  top: -7px;
-  right: -4px;
-  width: 10px;
-  height: 10px;
+  top: -6px;
+  right: -7px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 0 rgba(18, 59, 99, 0.12);
+  background: radial-gradient(circle at 35% 30%, #fff 0 28%, #e9edf0 72%, #cfd8dc 100%);
+  box-shadow: 0 1px 2px rgba(18, 59, 99, 0.18);
   content: "";
 }
 
 .seasonal-header-hat::after {
   position: absolute;
   bottom: -4px;
-  left: -5px;
-  width: 56px;
-  height: 9px;
-  border-radius: 99px;
-  background: #fff;
-  box-shadow: 0 1px 0 rgba(18, 59, 99, 0.1);
+  left: -3px;
+  width: 45px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff 0%, #f0f3f4 100%);
+  box-shadow:
+    0 1px 0 rgba(18, 59, 99, 0.12),
+    0 2px 2px rgba(18, 59, 99, 0.08);
   content: "";
 }
 
