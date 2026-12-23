@@ -259,6 +259,7 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
               <div className="emergency-contact-compass" aria-hidden="true">
                 <span className="emergency-contact-compass-ring" />
                 <span className="emergency-contact-compass-needle" />
+                <span className="emergency-contact-compass-center" />
                 <span className="emergency-contact-compass-direction emergency-contact-compass-direction--north">N</span>
                 <span className="emergency-contact-compass-direction emergency-contact-compass-direction--east">O</span>
                 <span className="emergency-contact-compass-direction emergency-contact-compass-direction--south">Z</span>
