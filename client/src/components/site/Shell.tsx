@@ -276,7 +276,7 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
               <h2>Crisis?</h2>
               <p className="emergency-contact-lead">Met spoed een plek nodig voor een jongere?</p>
               <p>Bent u verwijzer? Zorgkompas Groep denkt graag met u mee.</p>
-              <a className="emergency-contact-call" href="tel:+31648563529">
+              <a className="emergency-contact-call" href="tel:0600000000">
                 <Phone size={23} strokeWidth={2.4} aria-hidden="true" />
                 <span>Bel direct</span>
               </a>
