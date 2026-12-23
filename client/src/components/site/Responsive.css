@@ -2,7 +2,7 @@
 .site-header .emergency-contact-button,
 .site-tools .emergency-contact-button,
 .site-header .emergency-contact-control.is-pending { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
-.emergency-contact-popover { max-height: calc(100dvh - 110px); overflow-y: auto; }
+.emergency-contact-popover { max-height: none; overflow: visible; }
 .emergency-contact-popover .emergency-contact-close { width: 44px; height: 44px; top: 4px; right: 4px; }
 .emergency-contact-popover .emergency-contact-call { min-height: 44px; }
 .navigation-search .navigation-search__form { min-height: 44px; }
@@ -30,6 +30,13 @@
 .employee-portal-admin input:not([type="checkbox"]),
 .employee-portal-admin select,
 .employee-portal-admin button { min-height: 44px; }
+
+@media (max-width: 1023px) and (max-height: 560px) {
+  .emergency-contact-popover {
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+  }
+}
 
 /* Tablet navigation is a menu until all desktop headings have real space. */
 @media (max-width: 1180px) {
