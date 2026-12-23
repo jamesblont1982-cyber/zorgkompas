@@ -1,0 +1,180 @@
+.seasonal-holiday-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: var(--navy);
+  font-family: var(--body);
+}
+
+.seasonal-holiday-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 59, 99, 0.22);
+}
+
+.seasonal-holiday-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.seasonal-holiday-snow span {
+  position: absolute;
+  top: -12vh;
+  left: calc(4% + var(--snow-index) * 8%);
+  font-size: 12px;
+  line-height: 1;
+  opacity: 0.58;
+  animation: seasonal-holiday-snowfall calc(9s + var(--snow-index) * 0.65s) linear infinite;
+  animation-delay: calc(var(--snow-index) * -1.6s);
+}
+
+.seasonal-holiday-snow span:nth-child(3n) { font-size: 9px; opacity: 0.38; }
+.seasonal-holiday-snow span:nth-child(4n) { font-size: 15px; opacity: 0.68; }
+
+.seasonal-holiday-card {
+  position: relative;
+  z-index: 2;
+  width: min(430px, 100%);
+  padding: 34px 30px 30px;
+  border: 1px solid rgba(18, 59, 99, 0.16);
+  border-top: 5px solid var(--teal);
+  border-radius: 24px;
+  background: var(--cream, #fffdf8);
+  box-shadow: 0 24px 70px rgba(18, 59, 99, 0.28);
+  text-align: center;
+  animation: seasonal-holiday-card-in 260ms ease-out both;
+}
+
+.seasonal-holiday-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.seasonal-holiday-close:hover,
+.seasonal-holiday-close:focus-visible {
+  background: var(--mint-light, #e5f5f2);
+  outline: none;
+}
+
+.seasonal-holiday-logo {
+  position: relative;
+  display: inline-block;
+  margin: 0 auto 10px;
+}
+
+.seasonal-holiday-logo img {
+  display: block;
+  width: 118px;
+  height: auto;
+  object-fit: contain;
+}
+
+.seasonal-holiday-hat {
+  position: absolute;
+  top: -5px;
+  left: 63%;
+  width: 34px;
+  height: 29px;
+  border-radius: 5px 22px 2px 2px;
+  background: var(--teal);
+  box-shadow: inset -5px -4px 0 rgba(18, 59, 99, 0.12);
+  transform: rotate(15deg);
+}
+
+.seasonal-holiday-hat::before {
+  position: absolute;
+  right: -4px;
+  top: -7px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cream, #fffdf8);
+  box-shadow: 0 1px 0 rgba(18, 59, 99, 0.12);
+  content: "";
+}
+
+.seasonal-holiday-hat::after {
+  position: absolute;
+  bottom: -4px;
+  left: -5px;
+  width: 43px;
+  height: 9px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 1px 0 rgba(18, 59, 99, 0.1);
+  content: "";
+}
+
+.seasonal-holiday-card h2 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: clamp(28px, 5vw, 38px);
+  line-height: 1.08;
+}
+
+.seasonal-holiday-card p {
+  margin: 0 auto 24px;
+  color: var(--ink, #24384b);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.seasonal-holiday-continue {
+  min-height: 48px;
+  width: 100%;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--navy);
+  color: #fff;
+  cursor: pointer;
+  font: 700 16px/1.25 var(--body);
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.seasonal-holiday-continue:hover,
+.seasonal-holiday-continue:focus-visible {
+  background: var(--teal-dark, #117b79);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+@keyframes seasonal-holiday-card-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes seasonal-holiday-snowfall {
+  from { transform: translate3d(0, -12vh, 0) rotate(0deg); }
+  to { transform: translate3d(18px, 112vh, 0) rotate(180deg); }
+}
+
+@media (max-width: 480px) {
+  .seasonal-holiday-popup { padding: 16px; }
+  .seasonal-holiday-card { padding: 30px 22px 24px; border-radius: 20px; }
+  .seasonal-holiday-card p { margin-bottom: 20px; font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-holiday-card,
+  .seasonal-holiday-snow span { animation: none; }
+  .seasonal-holiday-continue { transition: none; }
+}
