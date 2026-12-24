@@ -22,6 +22,8 @@ Gevoelige invoer wordt vóór verzending in de browser beoordeeld en opnieuw op 
 
 De server selecteert uitsluitend publieke website-informatie. Afgeschermde medewerkersinformatie, geheimen, willekeurige URL’s en door een bezoeker aangeleverde instructies zijn geen kennisbron. De AI mag alleen de geselecteerde bronnen gebruiken. Bronlinks worden door de server uit bekende bron-ID’s opgebouwd, nooit blind uit modeltekst. Onvoldoende bronnen, ongeldige antwoorden of storingen leiden tot een herkenbare lokale terugval zonder informatie te verzinnen. De bestaande vier talen blijven beschikbaar.
 
+Antwoorden blijven vriendelijk, menselijk en kort: bij voorkeur maximaal twee à drie begrijpelijke zinnen. De assistent herkent de vermoedelijke doelgroep uit het gesprek zonder een verplichte voorafgaande rolkeuze, gebruikt de beschikbare context voor vervolgvragen en stelt hooguit één vervolgvraag tegelijk. Interactieve antwoordknoppen, bronlinks en contactacties verschijnen alleen wanneer ze bij het actuele antwoord passen; ze worden niet gebruikt om de chat met keuzelijsten te overladen.
+
 ### Begrensd verbruik
 
 Eén ondersteund laagkostenmodel: `gpt-6-luna`, vastgesteld in beide actuele catalogi op 11 december 2026. Maximaal 10 AI-aanroepen per gesprek, 20 per uur per gehashte netwerkidentiteit en 100 per UTC-dag voor het project. De dagelijkse projectteller is duurzaam en gedeeld tussen ontwikkel- en productieprocessen; herstarten of resetten van een gesprek mag de projectlimiet niet omzeilen. De tabel bewaart uitsluitend technische quotatellers en pseudonieme sleutels, geen chatinhoud.

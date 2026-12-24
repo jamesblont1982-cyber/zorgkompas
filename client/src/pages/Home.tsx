@@ -139,12 +139,25 @@ function scheduleNonCriticalLoad(load: () => void) {
     cancelIdleCallback?: (handle: number) => void;
   };
   const idleWindow = window as IdleCapableWindow;
+  let completed = false;
+  const run = () => {
+    if (completed) return;
+    completed = true;
+    load();
+  };
+  const fallback = window.setTimeout(run, 1200);
   if (idleWindow.requestIdleCallback) {
-    const handle = idleWindow.requestIdleCallback(load, { timeout: 2500 });
-    return () => idleWindow.cancelIdleCallback?.(handle);
+    const handle = idleWindow.requestIdleCallback(run, { timeout: 1000 });
+    return () => {
+      completed = true;
+      window.clearTimeout(fallback);
+      idleWindow.cancelIdleCallback?.(handle);
+    };
   }
-  const timer = window.setTimeout(load, 1200);
-  return () => window.clearTimeout(timer);
+  return () => {
+    completed = true;
+    window.clearTimeout(fallback);
+  };
 }
 
 function DeferredAccessibilityTools({ path }: { path: string }) {

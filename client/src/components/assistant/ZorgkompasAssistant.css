@@ -398,6 +398,10 @@
   align-self: flex-start;
 }
 
+.zk-assistant-msg--bot:not(.zk-assistant-typing) {
+  animation: zk-assistant-answer-in 180ms ease-out both;
+}
+
 .zk-assistant-msg--user {
   align-self: flex-end;
 }
@@ -453,6 +457,17 @@
 
 .zk-assistant-typing-dots span:nth-child(3) {
   animation-delay: 280ms;
+}
+
+@keyframes zk-assistant-answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes zk-assistant-typing {
@@ -846,11 +861,13 @@
   .zk-assistant-root {
     right: 16px;
     bottom: 16px;
+    z-index: 80;
   }
 
   .zk-assistant-panel {
     right: 16px;
     bottom: 80px;
+    z-index: 82;
     width: min(392px, calc(100vw - 32px));
     height: min(610px, calc(100dvh - 100px));
   }
@@ -859,7 +876,7 @@
 @media (max-width: 640px) {
   .zk-assistant-root {
     right: 14px;
-    bottom: 14px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
   }
 
   .zk-assistant-launcher {
@@ -878,13 +895,14 @@
     display: block;
     position: fixed;
     inset: 0;
-    z-index: 61;
+    z-index: 81;
     background: rgba(18, 59, 99, 0.36);
     backdrop-filter: blur(2px);
   }
 
   .zk-assistant-panel {
     inset: 10px;
+    z-index: 82;
     width: auto;
     height: auto;
     max-height: none;
@@ -912,6 +930,7 @@
 @media (prefers-reduced-motion: reduce) {
   .zk-assistant-panel,
   .zk-assistant-launcher,
+  .zk-assistant-msg--bot,
   .zk-assistant-choice-btn,
   .zk-assistant-link-chip,
   .zk-assistant-guide-card {

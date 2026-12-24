@@ -27,16 +27,16 @@
 .seasonal-holiday-snow span {
   position: absolute;
   top: -12vh;
-  left: calc(4% + var(--snow-index) * 8%);
-  font-size: 12px;
+  left: calc(3% + var(--snow-index) * 5.5%);
+  font-size: 13px;
   line-height: 1;
-  opacity: 0.58;
+  opacity: 0.64;
   animation: seasonal-holiday-snowfall calc(9s + var(--snow-index) * 0.65s) linear infinite;
   animation-delay: calc(var(--snow-index) * -1.6s);
 }
 
-.seasonal-holiday-snow span:nth-child(3n) { font-size: 9px; opacity: 0.38; }
-.seasonal-holiday-snow span:nth-child(4n) { font-size: 15px; opacity: 0.68; }
+.seasonal-holiday-snow span:nth-child(3n) { font-size: 10px; opacity: 0.42; }
+.seasonal-holiday-snow span:nth-child(4n) { font-size: 16px; opacity: 0.72; }
 
 .seasonal-holiday-card {
   position: relative;

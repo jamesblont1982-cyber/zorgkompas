@@ -4,7 +4,10 @@ import "./SeasonalHolidayPopup.css";
 
 const SESSION_KEY = "zorgkompas-holiday-popup-2026-seen";
 const END_TIME = new Date("2026-12-26T00:00:00+01:00").getTime();
-const snowflakes = ["·", "•", "·", "•", "·", "•", "·", "•", "·", "•", "·", "•"];
+const snowflakes = [
+  "·", "•", "·", "•", "·", "•", "·", "•", "·",
+  "•", "·", "•", "·", "•", "·", "•", "·", "•",
+];
 
 function hasBeenShownThisSession() {
   try {
