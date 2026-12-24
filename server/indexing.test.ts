@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isCanonicalProduction, robotsDirectives } from "../shared/indexing";
 
-const canonical = "https://www.zorgkompasgroep.nl";
+const canonical = "https://zorgkompasgroep.nl";
 
 describe("shared fail-closed indexing policy", () => {
   it("blocks missing context and requires an explicit production runtime", () => {
@@ -14,11 +14,11 @@ describe("shared fail-closed indexing policy", () => {
   it.each([
     "https://8328-i32vl2rsy3pc0h6tly0zy-e40a6c5b.us5.manus.computer",
     "http://localhost:3000", "http://127.0.0.1:3000",
-    "https://zorgkompasgroep.nl", "http://www.zorgkompasgroep.nl",
-    "https://www.zorgkompasgroep.nl:8443", "https://preview.zorgkompasgroep.nl",
-    "https://www.zorgkompasgroep.nl.evil.example", "https://www.zorgkompasgroep.nl@evil.example",
-    "https://user:password@www.zorgkompasgroep.nl", "https://www.zorgkompasgroep.nl/contact",
-    "https://www.zorgkompasgroep.nl?public=true", "https://www.zorgkompasgroep.nl#public",
+    "https://www.zorgkompasgroep.nl", "http://zorgkompasgroep.nl",
+    "https://zorgkompasgroep.nl:8443", "https://preview.zorgkompasgroep.nl",
+    "https://zorgkompasgroep.nl.evil.example", "https://zorgkompasgroep.nl@evil.example",
+    "https://user:password@zorgkompasgroep.nl", "https://zorgkompasgroep.nl/contact",
+    "https://zorgkompasgroep.nl?public=true", "https://zorgkompasgroep.nl#public",
     "null", "", "not a URL",
   ])("blocks the non-canonical or malformed origin %s even in production", requestOrigin => {
     expect(isCanonicalProduction(canonical, { isProduction: true, requestOrigin })).toBe(false);

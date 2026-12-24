@@ -8,8 +8,7 @@ export { woonlocaties };
 
 export const site = {
   name: "Zorgkompas Groep",
-  // Tijdelijk canonical zolang www.zorgkompasgroep.nl nog niet aan dit project is gekoppeld.
-  origin: "https://zorgkompas-mxufjvte.manus.space",
+  origin: "https://zorgkompasgroep.nl",
   phone: "+31 6 14262385",
   tel: "tel:+31614262385",
   whatsapp: "https://wa.me/31614262385",

@@ -66,7 +66,7 @@ describe("public route SSR metadata", () => {
   it.each([
     { isProduction: false, requestOrigin: site.origin },
     { isProduction: true, requestOrigin: "https://preview.manus.computer" },
-    { isProduction: true, requestOrigin: "https://zorgkompasgroep.nl" },
+    { isProduction: true, requestOrigin: "https://www.zorgkompasgroep.nl" },
   ])("blocks development and alternate host contexts: %j", context => {
     expect(render("/contact", context).head).toContain('content="noindex, nofollow"');
     expect(renderRobots(context)).toBe("User-agent: *\nDisallow: /\n");
