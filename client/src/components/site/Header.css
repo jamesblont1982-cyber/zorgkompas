@@ -64,6 +64,8 @@
     0 2px 3px rgba(18, 59, 99, 0.14);
   pointer-events: none;
   transform: translateX(-50%) rotate(6deg) skewX(-4deg);
+  transform-origin: 50% 100%;
+  animation: seasonal-header-hat-sway 4.8s ease-in-out infinite;
 }
 
 .seasonal-header-hat::before {
@@ -90,6 +92,17 @@
     0 1px 0 rgba(18, 59, 99, 0.12),
     0 2px 2px rgba(18, 59, 99, 0.08);
   content: "";
+}
+
+@keyframes seasonal-header-hat-sway {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(6deg) skewX(-4deg);
+  }
+
+  50% {
+    transform: translateX(-50%) rotate(4deg) skewX(-4deg) translateY(-1px);
+  }
 }
 
 .emergency-contact-control {
@@ -407,6 +420,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .seasonal-header-hat,
   .emergency-contact-button,
   .emergency-contact-popover {
     animation: none;
