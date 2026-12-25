@@ -1054,6 +1054,30 @@ main:focus {
 .environment-photo figcaption > span {
   display: block;
 }
+.regional-service-callout {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-top: 34px;
+  padding: 28px;
+  background: var(--mint);
+  border-radius: 10px 10px 32px 10px;
+}
+.regional-service-callout h2 {
+  margin: 8px 0 10px;
+  font-size: clamp(24px, 2.4vw, 32px);
+}
+.regional-service-callout p {
+  max-width: 700px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.regional-service-callout .text-link {
+  flex: none;
+  min-height: 44px;
+}
 .environment-photo a,
 .environment-local-links a,
 .environment-bus-link {
@@ -1128,6 +1152,16 @@ main:focus {
   .environment-transit {
     padding: 22px;
     margin-top: 24px;
+  }
+  .regional-service-callout {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px;
+    border-radius: 8px 8px 24px 8px;
+  }
+  .regional-service-callout h2 {
+    font-size: 25px;
   }
   .environment-transit h3 {
     font-size: 22px;
