@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import "./CookieBanner.css";
 
-export const COOKIE_BANNER_STORAGE_KEY = "zorgkompas-cookie-notice-v1";
+export const COOKIE_CONSENT_STORAGE_KEY = "zorgkompas-cookie-consent-v2";
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
@@ -11,25 +11,17 @@ export function CookieBanner() {
 
   useEffect(() => {
     try {
-      const storedConsent = window.localStorage.getItem(COOKIE_BANNER_STORAGE_KEY);
-      const sessionConsent = window.sessionStorage.getItem(COOKIE_BANNER_STORAGE_KEY);
-
-      // Bewaar ook een eerder gegeven keuze uit de oude sessie-opslag blijvend.
-      if (storedConsent !== "understood" && sessionConsent === "understood") {
-        window.localStorage.setItem(COOKIE_BANNER_STORAGE_KEY, "understood");
-      }
-
-      setVisible(storedConsent !== "understood" && sessionConsent !== "understood");
+      setVisible(!window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY));
     } catch {
       // Toon de informatie alsnog wanneer opslag niet beschikbaar is.
       setVisible(true);
     }
   }, []);
 
-  const dismiss = () => {
+  const dismiss = (consent: "accepted" | "declined") => {
     if (isDismissing) return;
     try {
-      window.localStorage.setItem(COOKIE_BANNER_STORAGE_KEY, "understood");
+      window.localStorage.setItem(COOKIE_CONSENT_STORAGE_KEY, consent);
     } catch {
       // De banner mag ook zonder opslag sluiten.
     }
@@ -51,23 +43,32 @@ export function CookieBanner() {
         <div className="zk-cookie-banner__copy">
           <strong>Privacy en cookies</strong>
           <p>
-            Deze website gebruikt geen eigen marketingcookies. De lokale wegwijzer
-            kan tijdelijk een chatsessie in uw browser bewaren. Het
-            hostingplatform kan technische gegevens, foutmeldingen en
-            bezoekersstatistieken verwerken.
+            Met uw toestemming gebruiken we Google Analytics om bezoek op deze
+            website anoniem te meten. Zonder toestemming werkt de website gewoon
+            door en wordt Google Analytics niet geladen.
           </p>
           <Link className="zk-cookie-banner__link" href="/privacy">
             Lees onze privacyverklaring
           </Link>
         </div>
-        <button
-          className="zk-cookie-banner__button"
-          type="button"
-          onClick={dismiss}
-          disabled={isDismissing}
-        >
-          Begrepen
-        </button>
+        <div className="zk-cookie-banner__actions">
+          <button
+            className="zk-cookie-banner__button zk-cookie-banner__button--secondary"
+            type="button"
+            onClick={() => dismiss("declined")}
+            disabled={isDismissing}
+          >
+            Weigeren
+          </button>
+          <button
+            className="zk-cookie-banner__button"
+            type="button"
+            onClick={() => dismiss("accepted")}
+            disabled={isDismissing}
+          >
+            Accepteren
+          </button>
+        </div>
       </div>
     </aside>
   );

@@ -812,7 +812,7 @@ export const pages: Record<string, Page> = {
       },
       {
         title: "Gebruikt de website bezoekersstatistieken?",
-        text: "Het hostingplatform kan technische gegevens, technische foutmeldingen en bezoekersstatistieken verwerken. Deze platformverwerking staat los van de lokale verwerking door onze eigen zoek-, lees-, FAQ- en assistentfuncties. De precieze gegevens, grondslag, bewaartermijn en eventuele cookies of vergelijkbare technieken zijn afhankelijk van de actuele platformconfiguratie. Vraag ons via info@zorgkompasgroep.nl naar de actuele informatie. Gebruik dit adres ook voor een andere privacyvraag.",
+        text: "Na uw toestemming gebruikt deze website Google Analytics 4 om bezoeken en gebruik van pagina’s te meten. Google Analytics wordt niet geladen wanneer u toestemming weigert. We gebruiken de meting voor geanonimiseerde statistieken en schakelen Google-signalen en advertentiepersonalisatie uit. Het hostingplatform kan daarnaast technische gegevens, foutmeldingen en bezoekersstatistieken verwerken. Vraag ons via info@zorgkompasgroep.nl naar de actuele informatie of over uw privacyrechten.",
       },
       {
         title: "Wat gebeurt er bij externe links?",

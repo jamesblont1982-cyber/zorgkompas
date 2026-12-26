@@ -104,6 +104,22 @@
   transition: background 160ms ease, transform 160ms ease;
 }
 
+.zk-cookie-banner__actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.zk-cookie-banner__button--secondary {
+  border-color: rgba(18, 59, 99, 0.3);
+  background: transparent;
+  color: var(--navy);
+}
+
+.zk-cookie-banner__button--secondary:hover {
+  background: rgba(18, 59, 99, 0.06);
+}
+
 .zk-cookie-banner__button:hover {
   background: var(--navy-deep);
   transform: translateY(-1px);
@@ -170,6 +186,10 @@
     align-self: flex-start;
     min-height: 38px;
     padding-inline: 15px;
+  }
+
+  .zk-cookie-banner__actions {
+    align-self: flex-start;
   }
 }
 
