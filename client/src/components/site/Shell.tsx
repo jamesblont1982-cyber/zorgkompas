@@ -31,12 +31,17 @@ const preloadHome = () => {
   void import("../../pages/Home").catch(() => undefined);
 };
 
-const showSeasonalHeaderHat = Date.now() < new Date("2026-12-26T00:00:00+01:00").getTime();
+const SEASONAL_HEADER_END_TIME = new Date("2026-12-26T00:00:00+01:00").getTime();
 
 export function Logo() {
   const [location, navigate] = useLocation();
   const [isCompassActive, setIsCompassActive] = useState(false);
+  const [showSeasonalHeaderHat, setShowSeasonalHeaderHat] = useState(false);
   const navigationTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    setShowSeasonalHeaderHat(Date.now() < SEASONAL_HEADER_END_TIME);
+  }, []);
 
   useEffect(() => {
     return () => {
