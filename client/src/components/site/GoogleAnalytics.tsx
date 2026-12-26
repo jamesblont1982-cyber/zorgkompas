@@ -52,6 +52,14 @@ export function GoogleAnalytics() {
     } catch {
       setConsent("declined");
     }
+
+    const handleConsent = (event: Event) => {
+      const detail = (event as CustomEvent<string>).detail;
+      setConsent(detail);
+    };
+    window.addEventListener("zorgkompas-cookie-consent", handleConsent);
+    return () =>
+      window.removeEventListener("zorgkompas-cookie-consent", handleConsent);
   }, []);
 
   useEffect(() => {

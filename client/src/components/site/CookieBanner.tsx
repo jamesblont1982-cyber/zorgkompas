@@ -22,6 +22,9 @@ export function CookieBanner() {
     if (isDismissing) return;
     try {
       window.localStorage.setItem(COOKIE_CONSENT_STORAGE_KEY, consent);
+      window.dispatchEvent(
+        new CustomEvent("zorgkompas-cookie-consent", { detail: consent })
+      );
     } catch {
       // De banner mag ook zonder opslag sluiten.
     }
