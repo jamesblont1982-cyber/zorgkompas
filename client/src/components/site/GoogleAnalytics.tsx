@@ -36,9 +36,9 @@ function loadAnalytics(onReady: () => void) {
   script.id = SCRIPT_ID;
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`;
-  script.onload = onReady;
   script.onerror = () => undefined;
   document.head.appendChild(script);
+  onReady();
 }
 
 export function GoogleAnalytics() {
