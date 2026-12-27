@@ -4,6 +4,7 @@ import { Router } from "wouter";
 import Home from "./pages/Home";
 import EmployeePortal from "./pages/EmployeePortal";
 import StoryPage from "./pages/StoryPage";
+import { CookieBanner } from "./components/site/CookieBanner";
 import { pages, publicPaths, site, type Page } from "./content/site";
 import { pageSchema } from "./content/page-schema";
 import {
@@ -203,6 +204,7 @@ export function render(
     <Router ssrPath={resolvedPath}>
       <Suspense fallback={<RouteLoading />}>
         {isEmployeePortal ? <EmployeePortal /> : isStoryPage ? <StoryPage /> : <Home />}
+        <CookieBanner />
       </Suspense>
     </Router>
   );
