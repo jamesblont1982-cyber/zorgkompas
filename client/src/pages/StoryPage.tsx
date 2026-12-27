@@ -1,4 +1,5 @@
 import { ArrowUpRight, BookOpen, Flag, ShieldCheck, Sprout } from "lucide-react";
+import React from "react";
 import { useState } from "react";
 import { Link } from "wouter";
 import { pages } from "../content/site";

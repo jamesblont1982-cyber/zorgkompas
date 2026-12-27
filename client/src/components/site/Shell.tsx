@@ -16,6 +16,7 @@ import { site } from "../../content/site";
 import { safeContactNote } from "../../content/contact";
 import { contactChannels } from "../../content/contact-channels";
 import { contactIcons } from "./Contact";
+import { CookieSettingsLink } from "./CookieBanner";
 import { woonlocaties } from "../../content/locations";
 import { isNavigationActive, navigation } from "../../content/navigation";
 import "./Footer.css";
@@ -862,6 +863,7 @@ export function Footer() {
                 <Link href="/privacy">Privacyverklaring</Link>
                 <Link href="/klachten">Klachtenregeling</Link>
                 <Link href="/toegankelijkheid">Toegankelijkheid</Link>
+                <CookieSettingsLink />
               </nav>
             </div>
           </div>

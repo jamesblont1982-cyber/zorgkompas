@@ -17,7 +17,7 @@ const main = (route: string) =>
 
 describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
   it("behoudt alle publieke routes en neemt de Kennisplein-categorieën mee", () => {
-    expect(publicPaths).toHaveLength(33);
+    expect(publicPaths).toHaveLength(35);
     expect(publicPaths).toEqual(
       expect.arrayContaining([
         "/een-dag-bij-zorgkompas",

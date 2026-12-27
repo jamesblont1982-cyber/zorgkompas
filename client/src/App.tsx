@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { Header } from "./components/site/Shell";
 import { SeasonalHolidayPopup } from "./components/site/SeasonalHolidayPopup";
 import { GoogleAnalytics } from "./components/site/GoogleAnalytics";
+import { CookieBanner } from "./components/site/CookieBanner";
 
 const Home = lazy(() => import("./pages/Home"));
 const EmployeePortal = lazy(() => import("./pages/EmployeePortal"));
@@ -35,6 +36,7 @@ export default function App() {
     <Suspense fallback={<RouteLoading />}>
       {isStoryPage ? <StoryPage /> : isEmployeePortal ? <EmployeePortal /> : <Home />}
       {location === "/" && <SeasonalHolidayPopup />}
+      <CookieBanner />
       <GoogleAnalytics />
     </Suspense>
   );

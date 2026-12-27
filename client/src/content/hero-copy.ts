@@ -16,6 +16,7 @@ export const heroCopy: Record<string, HeroCopy> = {
   "/werken-bij": { title: "Werken bij ons", subtitle: "Jouw vak. Jouw ontwikkeling. Samen voor jongeren." },
   "/contact": { title: "Neem contact op", subtitle: "Een vraag of overleg? We denken met u mee." },
   "/privacy": { title: "Uw privacy", subtitle: "Zorgvuldig met informatie. Duidelijk over afspraken." },
+  "/cookiebeleid": { title: "Cookiebeleid", subtitle: "Duidelijk over cookies. Jij houdt de regie." },
   "/klachten": { title: "Vragen & zorgen", subtitle: "Laat weten wat er speelt. Lees welke route past." },
   "/toegankelijkheid": { title: "Voor iedereen", subtitle: "Informatie vinden. Begrijpen. Kunnen gebruiken." },
   "/kennisplein": { title: "Kennis delen", subtitle: "Betrouwbare bronnen. Samen wijzer." },

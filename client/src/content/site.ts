@@ -826,6 +826,15 @@ export const pages: Record<string, Page> = {
       },
     ],
   },
+  "/cookiebeleid": {
+    title: "Cookiebeleid | Zorgkompas Groep",
+    description:
+      "Lees welke noodzakelijke en analytische cookies Zorgkompas Groep gebruikt, waarvoor en hoe u uw keuze kunt wijzigen of intrekken.",
+    eyebrow: "Cookiebeleid",
+    heading: "Cookiebeleid",
+    intro:
+      "We gebruiken zo min mogelijk cookies en vergelijkbare technieken. Op deze pagina leggen we uit welke diensten actief zijn, waarvoor ze dienen en hoe u uw voorkeuren beheert.",
+  },
   "/klachten": {
     title: "Klachten en onafhankelijke steun | Zorgkompas Groep",
     description:

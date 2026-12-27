@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { robotsDirectives } from "@shared/indexing";
 import { Footer, Header } from "../components/site/Shell";
-import { CookieBanner } from "../components/site/CookieBanner";
+import { CookiePolicy } from "../components/site/CookiePolicy";
 import { useRouteFocus } from "../components/site/useRouteFocus";
 import { VacancyCards } from "../components/site/Vacancies";
 import { HomeRenewal } from "../components/site/HomeRenewal";
@@ -382,6 +382,8 @@ function Subpage({ page, path, knowledgeCategoryId }: { page: Page; path: string
               Bekijk ons zorgaanbod
             </ActionLink>
           </div>
+        ) : path === "/cookiebeleid" ? (
+          <CookiePolicy />
         ) : path === "/contact" ? (
           <ContactContent />
         ) : path === "/zoeken" ? (
@@ -419,6 +421,7 @@ function Subpage({ page, path, knowledgeCategoryId }: { page: Page; path: string
         "/werken-bij",
         "/404",
         "/privacy",
+        "/cookiebeleid",
         "/klachten",
         "/toegankelijkheid",
         "/zoeken",
@@ -495,7 +498,6 @@ export default function Home() {
       <Footer />
       <MobileBottomNav />
       <DeferredAssistant />
-      <CookieBanner />
     </div>
   );
 }
