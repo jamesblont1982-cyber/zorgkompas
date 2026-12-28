@@ -305,7 +305,7 @@
   .seasonal-holiday-brand { font-size: 9px; letter-spacing: 0.22em; }
   .seasonal-holiday-compass { width: 82px; height: 82px; }
   .seasonal-holiday-card h2 { font-size: clamp(30px, 10vw, 40px); }
-  .seasonal-holiday-lead { font-size: 16px; }
+  .seasonal-holiday-lead { font-size: 16px; white-space: normal; }
   .seasonal-holiday-message { font-size: 15px; }
   .seasonal-holiday-firework--left { left: -8%; }
   .seasonal-holiday-firework--right { right: -8%; }
