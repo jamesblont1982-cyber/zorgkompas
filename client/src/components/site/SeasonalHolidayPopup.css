@@ -87,6 +87,25 @@
   object-fit: contain;
 }
 
+.seasonal-holiday-new-year {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto 12px;
+  color: var(--teal-dark, #117b79);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  animation: seasonal-holiday-sparkle 2.8s ease-in-out infinite;
+}
+
+.seasonal-holiday-new-year strong {
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
 .seasonal-holiday-card h2 {
   margin: 0 0 8px;
   color: var(--navy);
@@ -131,6 +150,11 @@
   to { transform: translate3d(18px, 112vh, 0) rotate(180deg); }
 }
 
+@keyframes seasonal-holiday-sparkle {
+  0%, 100% { opacity: 0.62; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
 @media (max-width: 480px) {
   .seasonal-holiday-popup { padding: 16px; }
   .seasonal-holiday-card { padding: 30px 22px 24px; border-radius: 20px; }
@@ -138,7 +162,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .seasonal-holiday-card,
-  .seasonal-holiday-snow span { animation: none; }
+.seasonal-holiday-card,
+  .seasonal-holiday-snow span,
+  .seasonal-holiday-new-year { animation: none; }
   .seasonal-holiday-continue { transition: none; }
 }

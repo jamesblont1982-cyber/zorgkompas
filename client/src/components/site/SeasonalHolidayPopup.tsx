@@ -2,8 +2,9 @@ import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import "./SeasonalHolidayPopup.css";
 
-const SESSION_KEY = "zorgkompas-holiday-popup-2026-seen";
-const END_TIME = new Date("2026-12-26T00:00:00+01:00").getTime();
+const SESSION_KEY = "zorgkompas-new-year-popup-2026-seen";
+const START_TIME = new Date("2026-12-31T00:00:00+01:00").getTime();
+const END_TIME = new Date("2027-01-02T00:00:00+01:00").getTime();
 const snowflakes = [
   "·", "•", "·", "•", "·", "•", "·", "•", "·",
   "•", "·", "•", "·", "•", "·", "•", "·", "•",
@@ -30,14 +31,24 @@ export function SeasonalHolidayPopup() {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (Date.now() >= END_TIME || hasBeenShownThisSession()) return;
+    const openPopup = () => {
+      if (hasBeenShownThisSession()) return;
 
-    markAsShownThisSession();
-    setOpen(true);
+      markAsShownThisSession();
+      setOpen(true);
 
-    const remaining = END_TIME - Date.now();
-    const expiryTimer = window.setTimeout(() => setOpen(false), remaining);
-    return () => window.clearTimeout(expiryTimer);
+      const remaining = END_TIME - Date.now();
+      window.setTimeout(() => setOpen(false), Math.max(0, remaining));
+    };
+
+    const now = Date.now();
+    if (now >= END_TIME || hasBeenShownThisSession()) return;
+    if (now < START_TIME) {
+      const startTimer = window.setTimeout(openPopup, START_TIME - now);
+      return () => window.clearTimeout(startTimer);
+    }
+
+    openPopup();
   }, []);
 
   useEffect(() => {
@@ -78,7 +89,7 @@ export function SeasonalHolidayPopup() {
           ref={closeButtonRef}
           type="button"
           className="seasonal-holiday-close"
-          aria-label="Kerstbericht sluiten"
+          aria-label="Feestdagenbericht sluiten"
           onClick={() => setOpen(false)}
         >
           <X size={20} aria-hidden="true" />
@@ -91,9 +102,14 @@ export function SeasonalHolidayPopup() {
             alt=""
           />
         </div>
-        <h2 id="seasonal-holiday-title">Fijne feestdagen</h2>
+        <div className="seasonal-holiday-new-year" aria-hidden="true">
+          <span>✦</span>
+          <strong>2027</strong>
+          <span>✦</span>
+        </div>
+        <h2 id="seasonal-holiday-title">Een mooie jaarwisseling</h2>
         <p id="seasonal-holiday-message">
-          We wensen je fijne feestdagen en een mooie koers naar het nieuwe jaar.
+          We wensen je een fijne jaarwisseling en een goed begin van het nieuwe jaar.
         </p>
         <button
           type="button"
