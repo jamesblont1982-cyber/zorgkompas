@@ -42,15 +42,16 @@ describe("compact homepage", () => {
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1);
     const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)![1];
     expect(text(heading)).toBe(
-      "Geen vaste route. Wel een kompas dat met je meebeweegt."
+      "Jeugdzorg in Gelderland voor jongeren van 12 tot 23 jaar"
     );
     expect(pages["/"].heading).toBe(
-      "Geen vaste route. Wel een kompas dat met je meebeweegt."
+      "Jeugdzorg in Gelderland voor jongeren van 12 tot 23 jaar"
     );
-    expect(heading).toContain('<span class="headline-initial">G</span>een');
+    expect(heading).toContain('<span class="headline-initial">J</span>eugdzorg');
+    expect(heading).toContain('<span class="headline-teal-word">Gelderland</span>');
     expect(heading).not.toContain("<br");
     expect(pages["/"].intro).toBe(
-      "Kleinschalig wonen in Babberich of Arnhem, of begeleiding thuis en in de wijk voor jongeren van 12 tot 23 jaar. Samen kijken we wat jij nodig hebt voor meer houvast in het dagelijks leven en een volgende stap die bij jou past."
+      "Iedere jongere heeft een eigen verhaal en een eigen weg. Bij Zorgkompas kijken we naar wat jou verder helpt. Vanuit vertrouwen en persoonlijke aandacht ontdek je je mogelijkheden en leer je steeds meer je eigen koers te bepalen."
     );
     expect(main(html)).toContain("12 tot 23 jaar");
     expect(html).toContain(pages["/"].intro);

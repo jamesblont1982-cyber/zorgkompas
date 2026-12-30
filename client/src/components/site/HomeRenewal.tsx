@@ -230,7 +230,7 @@ export function HomeRenewal() {
                   {index > 0 ? " " : ""}
                   <span
                     className={
-                      word === "kompas" || word === "meebeweegt."
+                      word === "Gelderland"
                         ? "headline-teal-word"
                         : undefined
                     }

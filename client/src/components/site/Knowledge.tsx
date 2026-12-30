@@ -28,6 +28,10 @@ import {
   knowledgeSources,
 } from "../../content/knowledge";
 import {
+  knowledgeArticleByPath,
+  knowledgeArticleDetails,
+} from "../../content/knowledge-articles";
+import {
   eighteenStartRoutes,
 } from "../../content/findability";
 import {
@@ -443,6 +447,50 @@ export function EighteenContent() {
   );
 }
 
+export function KnowledgeArticleContent({ path }: { path: string }) {
+  const article = knowledgeArticleByPath.get(path);
+  if (!article) return null;
+  const related = article.relatedIds
+    .map(id => knowledgeArticles.find(item => item.id === id))
+    .filter((item): item is (typeof knowledgeArticles)[number] => Boolean(item));
+
+  return (
+    <article className="zk-knowledge zk-knowledge-article">
+      <Link className="zk-knowledge-directory-back" href="/kennisplein">
+        <ArrowRight size={16} aria-hidden="true" /> Terug naar het Kennisplein
+      </Link>
+      <nav className="zk-knowledge-toc" aria-label="Op deze pagina">
+        <div><span className="eyebrow">Op deze pagina</span><p>Ga direct naar een onderwerp.</p></div>
+        <ol>{article.sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ol>
+      </nav>
+      <div className="zk-knowledge-article-sections">
+        {article.sections.map(section => (
+          <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
+            <h2 id={`${section.id}-title`}>{section.title}</h2>
+            {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            {section.bullets && <ul>{section.bullets.map(bullet => <li key={bullet}>{bullet}</li>)}</ul>}
+          </section>
+        ))}
+      </div>
+      <section className="zk-knowledge-article-contact" aria-labelledby="knowledge-contact-title">
+        <span className="eyebrow">Een vraag over jouw situatie?</span>
+        <h2 id="knowledge-contact-title">Bespreek je volgende stap</h2>
+        <p>Zorgkompas begeleidt jongeren van 12 tot 23 jaar bij wonen in Babberich en Arnhem en bij ambulante begeleiding thuis of in de wijk. We denken mee over persoonlijke doelen. Neem contact op voor een eerste algemene vraag; een plek, zorg, financiering of beschikbaarheid kunnen we niet vooraf garanderen.</p>
+        <Link className="button button-teal" href="/contact">Neem contact op <ArrowRight size={17} aria-hidden="true" /></Link>
+      </section>
+      <section className="zk-knowledge-article-faq" aria-labelledby="knowledge-faq-title">
+        <h2 id="knowledge-faq-title">Veelgestelde vragen</h2>
+        {article.faq.map(item => <details key={item.question}><summary>{item.question}<span aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}
+      </section>
+      <section className="zk-knowledge-article-sources" aria-labelledby="knowledge-sources-title">
+        <h2 id="knowledge-sources-title">Bronnen</h2>
+        <ul>{article.sources.map(source => <li key={source.href}><a href={source.href} target="_blank" rel="noopener noreferrer">{source.label} <ArrowUpRight size={14} aria-hidden="true" /></a></li>)}</ul>
+      </section>
+      {related.length > 0 && <section className="zk-knowledge-related" aria-labelledby="knowledge-related-title"><h2 id="knowledge-related-title">Gerelateerde artikelen</h2><div>{related.map(item => <Link key={item.href} href={item.href}>{item.title} <ArrowRight size={15} aria-hidden="true" /></Link>)}</div></section>}
+    </article>
+  );
+}
+
 export function KnowledgeContent({
   categoryId,
 }: {
@@ -498,6 +546,17 @@ export function KnowledgeContent({
       return haystack.includes(normalizedQuery);
     });
   }, [audience, categoryById, query, selectedCategory]);
+
+  const visibleArticles = useMemo(() => {
+    const normalizedQuery = query.trim().toLocaleLowerCase("nl-NL");
+    if (!normalizedQuery) return knowledgeArticleDetails;
+    return knowledgeArticleDetails.filter(article =>
+      [article.title, article.description, article.category, ...article.keywords]
+        .join(" ")
+        .toLocaleLowerCase("nl-NL")
+        .includes(normalizedQuery)
+    );
+  }, [query]);
 
   const isCategoryPage = Boolean(categoryId);
   const hasFilters = Boolean(query.trim() || audience || selectedCategoryId);
@@ -613,6 +672,32 @@ export function KnowledgeContent({
           })}
         </div>
       </section>}
+
+      {!isCategoryPage && (
+        <section className="zk-knowledge-articles" aria-labelledby="knowledge-articles-title">
+          <div className="zk-knowledge-directory-section-heading">
+            <div>
+              <span className="eyebrow">Nieuw op het Kennisplein</span>
+              <h2 id="knowledge-articles-title">Alles over jeugdzorg en begeleiding</h2>
+            </div>
+            <p>Praktische informatie, duidelijke uitleg en antwoorden op vragen over jeugdhulp, begeleid wonen en ondersteuning voor jongeren van 12 tot 23 jaar.</p>
+          </div>
+          <div className="zk-knowledge-article-grid">
+            {visibleArticles.map(article => (
+              <Link className="zk-knowledge-article-card" key={article.id} href={article.href}>
+                <img src={article.image} alt={article.imageAlt} loading="lazy" />
+                <div className="zk-knowledge-article-card-body">
+                  <span className="zk-knowledge-organization-category">{article.category}</span>
+                  <h3>{article.title}</h3>
+                  <p>{article.description}</p>
+                  <span className="zk-knowledge-card-read-more">Lees meer</span>
+                </div>
+                <ArrowRight className="zk-knowledge-card-arrow" size={19} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {(isCategoryPage || hasFilters) && <section className="zk-knowledge-directory-results" aria-labelledby="knowledge-results-title" aria-live="polite">
         <div className="zk-knowledge-directory-results-heading">

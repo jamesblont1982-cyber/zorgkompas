@@ -1,5 +1,6 @@
 import type { Page } from "./site";
 import { knowledgeDirectorySearchText } from "./knowledge-directory";
+import { knowledgeArticleDetails } from "./knowledge-articles";
 
 export const knowledgeCheckedOn = "2026-12-05";
 export const knowledgeCheckedLabel = "5 december 2026";
@@ -155,7 +156,7 @@ export type KnowledgeArticle = {
 };
 
 /** Artikelingangen naar echte pagina's, geen afzonderlijke lege artikelroutes. */
-export const knowledgeArticles: KnowledgeArticle[] = [
+const coreKnowledgeArticles: KnowledgeArticle[] = [
   {
     id: "dag",
     title: "Een dag bij Zorgkompas",
@@ -235,30 +236,46 @@ export const knowledgeArticles: KnowledgeArticle[] = [
   },
 ];
 
+export const knowledgeArticles: KnowledgeArticle[] = [
+  ...coreKnowledgeArticles,
+  ...knowledgeArticleDetails.map(article => ({
+    id: article.id,
+    title: article.title,
+    description: article.description,
+    href: article.href,
+  })),
+];
+
 export const knowledgeSections = [
   {
     id: "volgende-stap",
     title: "Jouw volgende stap",
     description: "Vooruitkijken en oefenen met zelfstandigheid.",
-    articleIds: ["achttien", "zelfstandigheid"],
+    articleIds: ["achttien", "zelfstandigheid", "begeleiding-18-tot-23-jaar"],
   },
   {
     id: "wonen-en-begeleiding",
     title: "Wonen en begeleiding begrijpen",
     description: "Wat begeleiding inhoudt en hoe we werken.",
-    articleIds: ["wonen", "dag", "werkwijze"],
+    articleIds: [
+      "wonen",
+      "dag",
+      "werkwijze",
+      "begeleid-wonen-jongeren",
+      "wanneer-begeleiding-jongere",
+    ],
   },
   {
     id: "samen-rondom-jou",
     title: "Samen rondom de jongere",
     description: "Informatie voor naasten en professionals.",
-    articleIds: ["ouders", "team", "verwijzers"],
+    articleIds: ["ouders", "team", "verwijzers", "aanmelding-jeugdzorg"],
   },
   {
     id: "rechten-en-privacy",
     title: "Rechten en privacy",
     description: "Inspraak, veilig contact en omgaan met persoonsgegevens.",
-    articleIds: ["rechten", "privacy"],
+    articleIds: ["rechten", "privacy", "wat-is-jeugdzorg", "jeugdhulp-of-jeugdzorg"],
   },
   {
     id: "klachten-en-kwaliteit",
@@ -288,6 +305,29 @@ export const knowledgeLabels = {
   documentsContact: "Vraag naar een document",
   backToHub: "Terug naar het Kennisplein",
 } as const;
+
+const knowledgeArticlePages: Record<string, Page> = Object.fromEntries(
+  knowledgeArticleDetails.map(article => [
+    article.href,
+    {
+      title: `${article.seoTitle} | Zorgkompas Groep`,
+      description: article.description,
+      keywords: article.keywords,
+      eyebrow: article.category,
+      heading: article.h1,
+      intro: article.intro,
+      topicsTitle: "Op deze pagina",
+      topics: article.sections.map(section => ({
+        title: section.title,
+        text: section.paragraphs[0] || "Lees meer over dit onderwerp.",
+        href: `${article.href}#${section.id}`,
+        label: section.title,
+      })),
+      faq: article.faq,
+      sources: article.sources,
+    },
+  ])
+);
 
 export const knowledgePages: Record<string, Page> = {
   "/18-jaar-en-dan": {
@@ -323,6 +363,7 @@ export const knowledgePages: Record<string, Page> = {
       label: article.title,
     })),
   },
+  ...knowledgeArticlePages,
 };
 
 /** Aanvulling voor de gedeelde lokale zoekindex; bevat ook alle UI-redactietekst. */
@@ -363,4 +404,22 @@ export const extraKnowledgeSearchText: Record<string, string> = {
     ]),
     knowledgeDirectorySearchText,
   ].join(" "),
+  ...Object.fromEntries(
+    knowledgeArticleDetails.map(article => [
+      article.href,
+      [
+        article.title,
+        article.description,
+        article.category,
+        ...article.keywords,
+        article.intro,
+        ...article.sections.flatMap(section => [
+          section.title,
+          ...section.paragraphs,
+          ...(section.bullets ?? []),
+        ]),
+        ...article.faq.flatMap(item => [item.question, item.answer]),
+      ].join(" "),
+    ])
+  ),
 };

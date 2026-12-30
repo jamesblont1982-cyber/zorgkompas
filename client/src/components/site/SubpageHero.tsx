@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import type { Page } from "../../content/site";
 import { heroImages } from "../../content/hero-images";
 import { heroCopy } from "../../content/hero-copy";
+import { knowledgeArticleByPath } from "../../content/knowledge-articles";
 import "./SubpageHero.css";
 
 type Props = {
@@ -57,12 +58,21 @@ export function SubpageHero({
   showContinuation = true,
 }: Props) {
   const reference = path === "/18-jaar-en-dan";
-  const image = heroImages[path] || heroImages["/over-ons"];
-  const copy = heroCopy[path] || heroCopy["/over-ons"];
+  const knowledgeArticle = knowledgeArticleByPath.get(path);
+  const image = heroImages[path] || (knowledgeArticle ? {
+    src: knowledgeArticle.image,
+    width: 1672,
+    height: 941,
+    alt: knowledgeArticle.imageAlt,
+  } : heroImages["/over-ons"]);
+  const copy = heroCopy[path] || (knowledgeArticle ? {
+    title: knowledgeArticle.h1,
+    subtitle: knowledgeArticle.intro,
+  } : heroCopy["/over-ons"]);
   const blockHero = ["/over-ons", "/ons-team", "/kennisplein", "/werken-bij", "/klachten"].includes(path);
   const contactFlowHero = path === "/contact" || path === "/aanmelden";
   const knowledgeCategoryHero = path.startsWith("/kennisplein/categorie-");
-  const routeTransitionHero = blockHero || contactFlowHero || knowledgeCategoryHero;
+  const routeTransitionHero = blockHero || contactFlowHero || knowledgeCategoryHero || Boolean(knowledgeArticle);
   const titleLength = (reference ? "18 jaar, en dan?" : copy.title).length;
   const titleSize = titleLength > 24 ? "long" : titleLength > 18 ? "medium" : "short";
   return (
@@ -70,7 +80,7 @@ export function SubpageHero({
       <section
         className={`sub-hero eighteen-hero${reference ? "" : " uniform-hero"}`}
         aria-labelledby={reference ? "eighteen-hero-title" : "subpage-hero-title"}
-        data-hero-page={blockHero ? "blocks" : contactFlowHero ? "contact-flow" : knowledgeCategoryHero ? "knowledge-category" : path === "/voor-verwijzers" ? "referrers" : path === "/voor-jongeren" ? "youth" : undefined}
+          data-hero-page={blockHero ? "blocks" : contactFlowHero ? "contact-flow" : knowledgeCategoryHero ? "knowledge-category" : knowledgeArticle ? "knowledge-article" : path === "/voor-verwijzers" ? "referrers" : path === "/voor-jongeren" ? "youth" : undefined}
         data-hero-title-length={titleSize}
         data-hero-copy-length={!reference && copy.subtitle.length > 95 ? "long" : undefined}
       >

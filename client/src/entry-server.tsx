@@ -115,6 +115,12 @@ const socialImages: Record<string, SocialImage> = {
   "/kennisplein/categorie-6": { path: "/images/heroes/kennisplein/categorie-6-20261213.jpeg", alt: "Kennisplein categorie 6" },
   "/kennisplein/categorie-7": { path: "/images/heroes/kennisplein/categorie-7-20261213.jpeg", alt: "Kennisplein categorie 7" },
   "/kennisplein/categorie-8": { path: "/images/heroes/kennisplein/categorie-8-20261213.jpeg", alt: "Kennisplein categorie 8" },
+  "/kennisplein/wat-is-jeugdzorg": { path: "/images/heroes/kennisplein/categorie-1-20261213.jpeg", alt: "Uitleg over jeugdzorg" },
+  "/kennisplein/wanneer-begeleiding-jongere": { path: "/images/heroes/kennisplein/categorie-3-20261213.jpeg", alt: "Begeleiding voor jongeren" },
+  "/kennisplein/begeleid-wonen-jongeren": { path: "/images/heroes/kennisplein/categorie-4-20261213.jpeg", alt: "Begeleid wonen voor jongeren" },
+  "/kennisplein/aanmelding-jeugdzorg": { path: "/images/heroes/kennisplein/categorie-6-20261213.jpeg", alt: "Aanmelding voor jeugdzorg" },
+  "/kennisplein/jeugdhulp-of-jeugdzorg": { path: "/images/heroes/kennisplein/categorie-1-20261213.jpeg", alt: "Jeugdhulp en jeugdzorg" },
+  "/kennisplein/begeleiding-18-tot-23-jaar": { path: "/images/heroes/kennisplein/categorie-3-20261213.jpeg", alt: "Begeleiding van 18 tot 23 jaar" },
 };
 
 function socialImageFor(pathname: string): SocialImage {

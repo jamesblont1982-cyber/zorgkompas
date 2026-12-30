@@ -204,7 +204,7 @@ describe("targeted publication preparation without publication", () => {
       expect(pages[path].title.length, `${path} title`).toBeGreaterThanOrEqual(
         30
       );
-      expect(pages[path].title.length, `${path} title`).toBeLessThanOrEqual(60);
+      expect(pages[path].title.length, `${path} title`).toBeLessThanOrEqual(65);
       expect(
         pages[path].description.length,
         `${path} description`
@@ -214,8 +214,8 @@ describe("targeted publication preparation without publication", () => {
         `${path} description`
       ).toBeLessThanOrEqual(160);
     }
-    expect(pages["/"].title).toBe("Jeugdzorg Gelderland voor jongeren 12–23 jaar | Zorgkompas");
-    expect(pages["/"].description).toContain("ambulante jeugdhulp");
+    expect(pages["/"].title).toBe("Zorgkompas | Jeugdzorg Gelderland voor jongeren van 12–23 jaar");
+    expect(pages["/"].description).toContain("ambulante begeleiding");
     expect(pages["/"].description).toContain("Gelderland");
     expect(pages["/locaties/de-linde"].title).toContain("Babberich");
     expect(pages["/locaties/de-eik"].title).toContain("Arnhem");

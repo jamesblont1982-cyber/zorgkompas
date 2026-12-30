@@ -23,6 +23,7 @@ import {
   knowledgeDirectoryCategories,
   knowledgeDirectoryOrganizations,
 } from "../client/src/content/knowledge-directory";
+import { knowledgeArticleDetails } from "../client/src/content/knowledge-articles";
 
 function componentHtml(component: React.ReactNode, path = "/18-jaar-en-dan") {
   return renderToStaticMarkup(
@@ -49,10 +50,11 @@ function normalized(value: string) {
 
 describe("knowledge page data contract", () => {
   it("exports two meaningful distinct page metadata records and only a type import from site", () => {
-    expect(Object.keys(knowledgePages).sort()).toEqual([
+    expect(Object.keys(knowledgePages)).toEqual(expect.arrayContaining([
       "/18-jaar-en-dan",
       "/kennisplein",
-    ]);
+      ...knowledgeArticleDetails.map(article => article.href),
+    ]));
     for (const page of Object.values(knowledgePages)) {
       expect(page.title).toContain("Zorgkompas Groep");
       expect(page.description.length).toBeGreaterThan(90);
@@ -82,9 +84,9 @@ describe("knowledge page data contract", () => {
       "/privacy",
       "/klachten",
     ];
-    expect(knowledgeArticles).toHaveLength(11);
+    expect(knowledgeArticles).toHaveLength(17);
     expect(knowledgeArticles.map(article => article.href).sort()).toEqual(
-      existing.sort()
+      [...existing, ...knowledgeArticleDetails.map(article => article.href)].sort()
     );
     expect(knowledgeSections).toHaveLength(5);
     const articleIds = knowledgeSections.flatMap(section => section.articleIds);
@@ -106,7 +108,7 @@ describe("knowledge page data contract", () => {
     expect(
       knowledgeSections.find(section => section.id === "rechten-en-privacy")!
         .articleIds
-    ).toEqual(["rechten", "privacy"]);
+    ).toEqual(["rechten", "privacy", "wat-is-jeugdzorg", "jeugdhulp-of-jeugdzorg"]);
     expect(
       knowledgeSections.find(section => section.id === "klachten-en-kwaliteit")!
         .articleIds
