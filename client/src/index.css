@@ -455,6 +455,9 @@ main:focus {
   padding-bottom: 0.28em;
   white-space: nowrap;
 }
+.headline-teal-word {
+  color: var(--teal);
+}
 .headline-initial {
   position: relative;
   display: inline-block;
@@ -468,6 +471,12 @@ main:focus {
   height: 0.055em;
   background: var(--teal);
   pointer-events: none;
+}
+.subpage .sub-hero .headline-initial::after {
+  display: none;
+}
+.subpage .sub-hero .headline-marker-initial::after {
+  display: block;
 }
 .hero-copy > p {
   max-width: 510px;
@@ -1045,6 +1054,30 @@ main:focus {
 .environment-photo figcaption > span {
   display: block;
 }
+.regional-service-callout {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-top: 34px;
+  padding: 28px;
+  background: var(--mint);
+  border-radius: 10px 10px 32px 10px;
+}
+.regional-service-callout h2 {
+  margin: 8px 0 10px;
+  font-size: clamp(24px, 2.4vw, 32px);
+}
+.regional-service-callout p {
+  max-width: 700px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.regional-service-callout .text-link {
+  flex: none;
+  min-height: 44px;
+}
 .environment-photo a,
 .environment-local-links a,
 .environment-bus-link {
@@ -1119,6 +1152,16 @@ main:focus {
   .environment-transit {
     padding: 22px;
     margin-top: 24px;
+  }
+  .regional-service-callout {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px;
+    border-radius: 8px 8px 24px 8px;
+  }
+  .regional-service-callout h2 {
+    font-size: 25px;
   }
   .environment-transit h3 {
     font-size: 22px;
@@ -1827,8 +1870,20 @@ main:focus {
   margin-bottom: 9px;
 }
 .quality-heading h2 {
+  position: relative;
+  display: inline-block;
   font-size: 27px;
   margin: 0;
+  padding-bottom: 10px;
+}
+.quality-heading h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 23px;
+  height: 2px;
+  background: var(--teal);
 }
 .quality-heading .text-link {
   font-size: 12px;

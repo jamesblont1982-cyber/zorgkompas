@@ -97,6 +97,7 @@ describe("mobile footer disclosures", () => {
       ["/zorg-en-begeleiding", "Onze begeleiding"],
       ["/werkwijze", "Onze werkwijze"],
       ["/een-dag-bij-zorgkompas", "Een dag bij Zorgkompas"],
+      ["/mijn-verhaal", "Mijn verhaal"],
       ["/over-ons", "Over ons"],
       ["/ons-team", "Ons team & deskundigheid"],
       ["/locaties", "Onze woonlocaties"],
@@ -127,10 +128,11 @@ describe("mobile footer disclosures", () => {
       "/privacy",
       "/klachten",
       "/toegankelijkheid",
+      "/cookiebeleid#cookie-instellingen",
     ]);
     const hrefs = linkPairs(footer).map(([href]) => href);
-    expect(hrefs).toHaveLength(25);
-    expect(new Set(hrefs).size).toBe(25);
+    expect(hrefs).toHaveLength(27);
+    expect(new Set(hrefs).size).toBe(27);
   });
 
   it("keeps contact, address, safety, legal information and all original logos outside disclosures", () => {
@@ -158,6 +160,7 @@ describe("mobile footer disclosures", () => {
       "/privacy",
       "/klachten",
       "/toegankelijkheid",
+      "/cookiebeleid#cookie-instellingen",
     ]) {
       expect(outsideGroups).toContain(`href="${href}"`);
     }

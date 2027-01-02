@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 const target = process.argv[2];
 if (!target) throw new Error("Usage: node scripts/check-seo.mjs <origin> [--canonical-production]");
 const origin = new URL(target).origin;
-const canonicalOrigin = "https://www.zorgkompasgroep.nl";
+const canonicalOrigin = "https://zorgkompasgroep.nl";
 const indexable = process.argv.includes("--canonical-production");
 assert.ok(!indexable || origin === canonicalOrigin, "Only the canonical production domain may be tested as indexable");
 const agents = ["Mozilla/5.0", "Googlebot", "Twitterbot", "facebookexternalhit/1.1"];

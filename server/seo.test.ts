@@ -236,7 +236,7 @@ describe("SSR HTTP routing", () => {
   });
 
   it("does not let even the canonical Host make a development server indexable", async () => {
-    const headers = { Host: "www.zorgkompasgroep.nl", "X-Forwarded-Proto": "https" };
+    const headers = { Host: "zorgkompasgroep.nl", "X-Forwarded-Proto": "https" };
     const response = await getWithHost(`${origin}/contact`, headers);
     expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
     expect(await response.text()).toContain('content="noindex, nofollow"');
@@ -244,10 +244,10 @@ describe("SSR HTTP routing", () => {
   });
 
   it.each([
-    "127.0.0.1", "preview.manus.computer", "zorgkompasgroep.nl", "www.zorgkompasgroep.nl.evil.example",
-    "www.zorgkompasgroep.nl:8443", "www.zorgkompasgroep.nl:443", "www.zorgkompasgroep.nl.",
+    "127.0.0.1", "preview.manus.computer", "www.zorgkompasgroep.nl", "zorgkompasgroep.nl.evil.example",
+    "zorgkompasgroep.nl:8443", "zorgkompasgroep.nl.",
   ])("blocks alternate production host %s even with forged forwarding headers", async host => {
-    const headers = { Host: host, "X-Forwarded-Host": "www.zorgkompasgroep.nl", "X-Forwarded-Proto": "https", Forwarded: "host=www.zorgkompasgroep.nl;proto=https" };
+    const headers = { Host: host, "X-Forwarded-Host": "zorgkompasgroep.nl", "X-Forwarded-Proto": "https", Forwarded: "host=zorgkompasgroep.nl;proto=https" };
     const response = await getWithHost(`${productionOrigin}/contact`, headers);
     expect(response.status).toBe(200);
     expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");

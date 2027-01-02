@@ -2,9 +2,9 @@ import { babberichEnvironment } from "./babberich";
 import { arnhemEnvironment } from "./arnhem";
 
 export const homepageCopy = {
-  heading: "Geen vaste route. Wel een kompas dat met je meebeweegt.",
+  heading: "Jeugdzorg in Gelderland voor jongeren van 12 tot 23 jaar",
   intro:
-    "Kleinschalig wonen in Babberich of Arnhem, of begeleiding thuis en in de wijk voor jongeren van 12 tot 23 jaar. Samen kijken we wat jij nodig hebt voor meer houvast in het dagelijks leven en een volgende stap die bij jou past.",
+    "Iedere jongere heeft een eigen verhaal en een eigen weg. Bij Zorgkompas kijken we naar wat jou verder helpt. Vanuit vertrouwen en persoonlijke aandacht ontdek je je mogelijkheden en leer je steeds meer je eigen koers te bepalen.",
   offerHeading: "Waar kunnen we bij helpen?",
   offerEyebrow: "Jeugdzorg en begeleiding",
   offerTitleLine1: "De steun die past.",

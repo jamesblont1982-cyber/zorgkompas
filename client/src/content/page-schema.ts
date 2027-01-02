@@ -1,9 +1,14 @@
 import { pages, site } from "./site";
+import { knowledgeArticleByPath } from "./knowledge-articles";
 
 export function pageSchema(pathname: string) {
   const absolute = (path: string) => new URL(path, site.origin).href;
   const page = pages[pathname];
-  const parent = pathname.startsWith("/locaties/") ? "/locaties" : "/";
+  const parent = pathname.startsWith("/locaties/")
+    ? "/locaties"
+    : knowledgeArticleByPath.has(pathname)
+      ? "/kennisplein"
+      : "/";
   const trail =
     pathname === "/"
       ? ["/"]
@@ -49,6 +54,30 @@ export function pageSchema(pathname: string) {
         name: "Gelderland",
       },
       provider: { "@id": `${absolute("/")}#organization` },
+    });
+  }
+
+  const article = knowledgeArticleByPath.get(pathname);
+  if (article) {
+    graph.push({
+      "@type": "Article",
+      "@id": `${absolute(pathname)}#article`,
+      headline: article.h1,
+      description: article.description,
+      mainEntityOfPage: { "@id": `${absolute(pathname)}#webpage` },
+      image: absolute(article.image),
+      author: { "@id": `${absolute("/")}#organization` },
+      publisher: { "@id": `${absolute("/")}#organization` },
+      inLanguage: "nl-NL",
+    });
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${absolute(pathname)}#faq`,
+      mainEntity: article.faq.map(item => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
     });
   }
 

@@ -2,6 +2,14 @@ export const arnhemEnvironment = {
   heading: "Arnhem en de omgeving",
   intro:
     "De binnenstad ligt op korte afstand van het Statenkwartier. Een centrale, levendige woonomgeving aan de oostzijde van het centrum, met de mogelijkheden van Arnhem dichtbij.",
+  regionalGuidance: {
+    eyebrow: "Ambulante begeleiding in Arnhem",
+    heading: "Ondersteuning in de eigen omgeving",
+    text:
+      "Naast wonen met begeleiding op De Eik bieden we ambulante begeleiding in Arnhem, Zevenaar en omgeving. We stemmen de concrete mogelijkheden per hulpvraag en woonplaats af.",
+    linkLabel: "Lees over ambulante begeleiding",
+    href: "/ambulante-begeleiding",
+  },
   topics: [
     {
       title: "Winkels en stadsleven",

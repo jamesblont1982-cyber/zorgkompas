@@ -93,8 +93,8 @@ describe("two confirmed residential locations", () => {
   );
 
   it("retains all public routes, including locations and Kennisplein-categories, in manifest and sitemap", () => {
-    expect(publicPaths).toHaveLength(33);
-    expect(new Set(publicPaths).size).toBe(33);
+    expect(publicPaths).toHaveLength(35);
+    expect(new Set(publicPaths).size).toBe(35);
     for (const path of [
       "/locaties",
       "/wonen-en-studios",

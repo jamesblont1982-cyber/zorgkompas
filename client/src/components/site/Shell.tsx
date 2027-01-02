@@ -16,6 +16,7 @@ import { site } from "../../content/site";
 import { safeContactNote } from "../../content/contact";
 import { contactChannels } from "../../content/contact-channels";
 import { contactIcons } from "./Contact";
+import { CookieSettingsLink } from "./CookieBanner";
 import { woonlocaties } from "../../content/locations";
 import { isNavigationActive, navigation } from "../../content/navigation";
 import "./Footer.css";
@@ -31,10 +32,17 @@ const preloadHome = () => {
   void import("../../pages/Home").catch(() => undefined);
 };
 
+const SEASONAL_HEADER_END_TIME = new Date("2026-12-26T00:00:00+01:00").getTime();
+
 export function Logo() {
   const [location, navigate] = useLocation();
   const [isCompassActive, setIsCompassActive] = useState(false);
+  const [showSeasonalHeaderHat, setShowSeasonalHeaderHat] = useState(false);
   const navigationTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    setShowSeasonalHeaderHat(Date.now() < SEASONAL_HEADER_END_TIME);
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -97,6 +105,7 @@ export function Logo() {
           <span className="brand-compass__light" />
         </span>
       )}
+      {showSeasonalHeaderHat && <span className="seasonal-header-hat" aria-hidden="true" />}
       <picture>
         <source
           srcSet="/official/zorgkompas-groep-logo-transparent.webp"
@@ -179,9 +188,19 @@ function isOutsideOfficeHours(date = new Date()) {
 export function EmergencyContactButton({ className = "" }: { className?: string }) {
   const [available, setAvailable] = useState(false);
   const [open, setOpen] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
   const controlRef = useRef<HTMLDivElement>(null);
-  const emergencyPhoneNumber: string | null = "+31600000000";
+  const closeTimerRef = useRef<number | null>(null);
   const panelId = `emergency-contact-panel-${className.includes("tools") ? "tools" : "header"}`;
+
+  const closePopover = () => {
+    if (!open || isClosing) return;
+    setIsClosing(true);
+    closeTimerRef.current = window.setTimeout(() => {
+      setOpen(false);
+      setIsClosing(false);
+    }, 180);
+  };
 
   useEffect(() => {
     const update = () => setAvailable(isOutsideOfficeHours());
@@ -191,12 +210,18 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
   }, []);
 
   useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
     const closeOnOutsidePointer = (event: PointerEvent) => {
-      if (!controlRef.current?.contains(event.target as Node)) setOpen(false);
+      if (!controlRef.current?.contains(event.target as Node)) closePopover();
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") closePopover();
     };
     document.addEventListener("pointerdown", closeOnOutsidePointer);
     document.addEventListener("keydown", closeOnEscape);
@@ -204,7 +229,7 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
       document.removeEventListener("pointerdown", closeOnOutsidePointer);
       document.removeEventListener("keydown", closeOnEscape);
     };
-  }, [open]);
+  }, [open, isClosing]);
 
   return (
     <div
@@ -212,51 +237,56 @@ export function EmergencyContactButton({ className = "" }: { className?: string 
       className={`emergency-contact-control${className ? ` ${className}` : ""}${available ? "" : " is-pending"}`}
       data-emergency-contact={available ? "active" : "pending"}
       aria-hidden={!available}
-      style={{ display: "none" }}
     >
       {available && (
         <>
           <button
             type="button"
             className="emergency-contact-button"
-            aria-label="Open spoedcontact buiten kantooruren"
+            aria-label="Open crisisinformatie"
             aria-expanded={open}
             aria-controls={panelId}
-            onClick={() => setOpen(value => !value)}
+            onClick={() => {
+              if (open) {
+                closePopover();
+              } else {
+                setIsClosing(false);
+                setOpen(true);
+              }
+            }}
           >
             <Phone size={20} strokeWidth={1.8} aria-hidden="true" />
           </button>
           {open && (
             <section
               id={panelId}
-              className="emergency-contact-popover"
+              className={`emergency-contact-popover${isClosing ? " is-closing" : ""}`}
               role="dialog"
-              aria-label="Spoedcontact"
+              aria-label="Crisis?"
               data-open="true"
             >
               <button
                 type="button"
                 className="emergency-contact-close"
-                aria-label="Spoedcontactvenster sluiten"
-                onClick={() => setOpen(false)}
+                aria-label="Crisisvenster sluiten"
+                onClick={closePopover}
               >
                 <X size={17} aria-hidden="true" />
               </button>
-              <h2>Spoedcontact</h2>
-              <p className="emergency-contact-lead">Dringend contact nodig?</p>
-              <p>Buiten onze kantoortijden kun je ons bereiken voor spoedgevallen.</p>
-              {emergencyPhoneNumber ? (
-                <a
-                  className="emergency-contact-call"
-                  href={`tel:${emergencyPhoneNumber}`}
-                >
-                  Bel ons bij spoed
-                </a>
-              ) : (
-                <button type="button" className="emergency-contact-call" disabled>
-                  Bel ons bij spoed
-                </button>
-              )}
+              <h2>
+                <span className="emergency-contact-mini-compass" aria-hidden="true">
+                  <span className="emergency-contact-mini-compass-ring" />
+                  <span className="emergency-contact-mini-compass-needle" />
+                  <span className="emergency-contact-mini-compass-center" />
+                </span>
+                <span>Crisis?</span>
+              </h2>
+              <p className="emergency-contact-lead">Met spoed een plek nodig voor een jongere?</p>
+              <p>Bent u verwijzer? Zorgkompas Groep denkt graag met u mee.</p>
+              <a className="emergency-contact-call" href="tel:0600000000">
+                <Phone size={23} strokeWidth={2.4} aria-hidden="true" />
+                <span>Bel direct</span>
+              </a>
             </section>
           )}
         </>
@@ -833,6 +863,7 @@ export function Footer() {
                 <Link href="/privacy">Privacyverklaring</Link>
                 <Link href="/klachten">Klachtenregeling</Link>
                 <Link href="/toegankelijkheid">Toegankelijkheid</Link>
+                <CookieSettingsLink />
               </nav>
             </div>
           </div>

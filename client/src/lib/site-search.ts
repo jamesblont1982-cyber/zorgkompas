@@ -16,7 +16,10 @@ import { extraFindabilitySearchText } from "../content/findability";
 import { extraGuidanceSearchText } from "../content/guidance";
 import { extraExperienceSearchText } from "../content/experience";
 import { extraLocationSearchText } from "../content/location-gallery";
-import { extraProfessionalQualitySearchText } from "../content/professional-quality";
+import {
+  extraProfessionalQualitySearchText,
+  professionalsContent,
+} from "../content/professional-quality";
 import { extraJourneySearchText } from "../content/user-journey";
 import { extraContactSearchText } from "../content/contact-channels";
 import { extraHomepageSearchText } from "../content/homepage";
@@ -211,6 +214,23 @@ for (const href of publicPaths) {
     )
   );
 }
+
+// De uitgebreide FAQ voor gemeenten en verwijzers staat in een eigen
+// contentmodule. Voeg de bestaande vragen ook als afzonderlijke FAQ-hits toe,
+// zodat de filter "Vind een antwoord" dezelfde dekking heeft als de pagina.
+professionalsContent.faq.items.forEach((faq, position) =>
+  add(
+    {
+      id: `faq:/voor-verwijzers:professionals:${position + 1}`,
+      title: faq.question,
+      text: faq.answer,
+      href: "/voor-verwijzers",
+      kind: "faq",
+      audience: "verwijzers",
+    },
+    professionalsContent.faq.eyebrow
+  )
+);
 
 // Supports an approved location missing from pages without omitting it or
 // making up a new route, room fact or studio count.

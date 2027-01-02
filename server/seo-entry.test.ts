@@ -19,6 +19,14 @@ import { pages, publicPaths, site } from "../client/src/content/site";
 const production = { isProduction: true, requestOrigin: site.origin };
 
 describe("public route SSR metadata", () => {
+  it("includes the global cookie banner in the initial SSR markup", () => {
+    const result = render("/", production);
+    expect(result.body).toContain('class="zk-cookie-layer"');
+    expect(result.body).toContain("Alles accepteren");
+    expect(result.body).toContain("Voorkeuren instellen");
+    expect(result.body).toContain("Alleen noodzakelijke cookies");
+  });
+
   it.each(publicPaths)("uses the content contract and the server router for %s", pathname => {
     const result = render(pathname, production);
     expect(result.status).toBe(200);
@@ -66,7 +74,7 @@ describe("public route SSR metadata", () => {
   it.each([
     { isProduction: false, requestOrigin: site.origin },
     { isProduction: true, requestOrigin: "https://preview.manus.computer" },
-    { isProduction: true, requestOrigin: "https://zorgkompasgroep.nl" },
+    { isProduction: true, requestOrigin: "https://www.zorgkompasgroep.nl" },
   ])("blocks development and alternate host contexts: %j", context => {
     expect(render("/contact", context).head).toContain('content="noindex, nofollow"');
     expect(renderRobots(context)).toBe("User-agent: *\nDisallow: /\n");

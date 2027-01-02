@@ -51,6 +51,7 @@ export const navigation: NavigationItem[] = [
     children: [
       { label: "Onze werkwijze", href: "/werkwijze" },
       { label: "Ons team & deskundigheid", href: "/ons-team" },
+      { label: "Mijn verhaal", href: "/mijn-verhaal" },
       { label: "Kennisplein", href: "/kennisplein" },
       { label: "Klachten", href: "/klachten" },
       { label: "Vacatures", href: "/werken-bij" },

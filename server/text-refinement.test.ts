@@ -313,7 +313,7 @@ describe("concise, provider-specific care copy", () => {
   });
 
   it("does not import competitors' care offers or clinical criteria", () => {
-    expect(publicPaths).toHaveLength(33);
+    expect(publicPaths).toHaveLength(35);
     const actual = JSON.stringify(Object.values(pages));
     expect(actual).not.toMatch(
       /Pluryn|Pactum|Next Level|buitenhuizen|JeugdzorgPlus|Jeugdzorg Plus|zak- en kleedgeld/

@@ -3,13 +3,14 @@ import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { robotsDirectives } from "@shared/indexing";
 import { Footer, Header } from "../components/site/Shell";
-import { CookieBanner } from "../components/site/CookieBanner";
+import { CookiePolicy } from "../components/site/CookiePolicy";
 import { useRouteFocus } from "../components/site/useRouteFocus";
 import { VacancyCards } from "../components/site/Vacancies";
 import { HomeRenewal } from "../components/site/HomeRenewal";
 import { SiteSearch } from "../components/search/SiteSearch";
 import {
   EighteenContent,
+  KnowledgeArticleContent,
   KnowledgeContent,
 } from "../components/site/Knowledge";
 import { FactsheetLink } from "../components/site/Downloads";
@@ -139,12 +140,25 @@ function scheduleNonCriticalLoad(load: () => void) {
     cancelIdleCallback?: (handle: number) => void;
   };
   const idleWindow = window as IdleCapableWindow;
+  let completed = false;
+  const run = () => {
+    if (completed) return;
+    completed = true;
+    load();
+  };
+  const fallback = window.setTimeout(run, 1200);
   if (idleWindow.requestIdleCallback) {
-    const handle = idleWindow.requestIdleCallback(load, { timeout: 2500 });
-    return () => idleWindow.cancelIdleCallback?.(handle);
+    const handle = idleWindow.requestIdleCallback(run, { timeout: 1000 });
+    return () => {
+      completed = true;
+      window.clearTimeout(fallback);
+      idleWindow.cancelIdleCallback?.(handle);
+    };
   }
-  const timer = window.setTimeout(load, 1200);
-  return () => window.clearTimeout(timer);
+  return () => {
+    completed = true;
+    window.clearTimeout(fallback);
+  };
 }
 
 function DeferredAccessibilityTools({ path }: { path: string }) {
@@ -338,6 +352,7 @@ function Subpage({ page, path, knowledgeCategoryId }: { page: Page; path: string
   const isMissing = path === "/404";
   const isCare24 = path === "/24-uursbegeleiding";
   const isEighteen = path === "/18-jaar-en-dan";
+  const isKnowledgeArticle = path.startsWith("/kennisplein/") && !knowledgeCategoryId;
   const location = woonlocaties.find(item => item.href === path);
   return (
     <main
@@ -358,6 +373,7 @@ function Subpage({ page, path, knowledgeCategoryId }: { page: Page; path: string
             <ActionLink href="/aanmelden">Zo werkt aanmelden</ActionLink>
           </>
         ) : undefined}
+        showContinuation={!isKnowledgeArticle}
       />
       <div className="container sub-content">
         {isMissing ? (
@@ -369,12 +385,16 @@ function Subpage({ page, path, knowledgeCategoryId }: { page: Page; path: string
               Bekijk ons zorgaanbod
             </ActionLink>
           </div>
+        ) : path === "/cookiebeleid" ? (
+          <CookiePolicy />
         ) : path === "/contact" ? (
           <ContactContent />
         ) : path === "/zoeken" ? (
           <SiteSearch />
         ) : path === "/18-jaar-en-dan" ? (
           <EighteenContent />
+        ) : path.startsWith("/kennisplein/") && !knowledgeCategoryId ? (
+          <KnowledgeArticleContent path={path} />
         ) : path === "/kennisplein" || knowledgeCategoryId ? (
           <KnowledgeContent categoryId={knowledgeCategoryId} />
         ) : path === "/informatie-documenten" ? (
@@ -406,10 +426,19 @@ function Subpage({ page, path, knowledgeCategoryId }: { page: Page; path: string
         "/werken-bij",
         "/404",
         "/privacy",
+        "/cookiebeleid",
         "/klachten",
         "/toegankelijkheid",
         "/zoeken",
         "/kennisplein",
+        ...Array.from({ length: 6 }, (_, index) => [
+          "/kennisplein/wat-is-jeugdzorg",
+          "/kennisplein/wanneer-begeleiding-jongere",
+          "/kennisplein/begeleid-wonen-jongeren",
+          "/kennisplein/aanmelding-jeugdzorg",
+          "/kennisplein/jeugdhulp-of-jeugdzorg",
+          "/kennisplein/begeleiding-18-tot-23-jaar",
+        ][index]),
         "/voor-jongeren",
         "/voor-ouders",
         ...woonlocaties.map(item => item.href),
@@ -482,7 +511,6 @@ export default function Home() {
       <Footer />
       <MobileBottomNav />
       <DeferredAssistant />
-      <CookieBanner />
     </div>
   );
 }

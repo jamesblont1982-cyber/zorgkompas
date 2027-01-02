@@ -4,7 +4,7 @@
 
 De publieke website informeert jongeren, ouders/naasten, verwijzers/gemeenten en professionals over het bestaande aanbod. De bestaande inhoud, kleuren, typografie, foto’s, hero’s, navigatie, downloads, woonlocaties, zoekfunctie en mobiele slideshows blijven behouden. Nieuwe diensten, prijzen, beschikbaarheid, wachttijden, reactietermijnen of organisatorische toezeggingen mogen niet worden verzonnen. Persoonlijke zorggegevens, BSN, dossiers en wachtwoorden horen niet in gewone formulieren, e-mail of WhatsApp. Het medewerkersportaal en de 26 oudere ongerelateerde lokale wijzigingen vallen buiten deze opdracht.
 
-De Manus-host `https://zorgkompas-mxufjvte.manus.space` is tijdelijk de canonical origin voor robots, sitemap en metadata totdat `www.zorgkompasgroep.nl` aan dit project is gekoppeld. Zodra het officiële domein actief is gekoppeld, moet deze tijdelijke origin worden vervangen en opnieuw live worden gevalideerd.
+Het officiële apex-domein `https://zorgkompasgroep.nl` is de canonical origin voor robots, sitemap en metadata. `https://www.zorgkompasgroep.nl` blijft bereikbaar als alternatieve host en moet naar het apex-domein redirecten; de tijdelijke Manus-host is geen canonical origin.
 
 ## Digitale assistent
 
@@ -21,6 +21,8 @@ Gevoelige invoer wordt vóór verzending in de browser beoordeeld en opnieuw op 
 ### Antwoorden en bronnen
 
 De server selecteert uitsluitend publieke website-informatie. Afgeschermde medewerkersinformatie, geheimen, willekeurige URL’s en door een bezoeker aangeleverde instructies zijn geen kennisbron. De AI mag alleen de geselecteerde bronnen gebruiken. Bronlinks worden door de server uit bekende bron-ID’s opgebouwd, nooit blind uit modeltekst. Onvoldoende bronnen, ongeldige antwoorden of storingen leiden tot een herkenbare lokale terugval zonder informatie te verzinnen. De bestaande vier talen blijven beschikbaar.
+
+Antwoorden blijven vriendelijk, menselijk en kort: bij voorkeur maximaal twee à drie begrijpelijke zinnen. De assistent herkent de vermoedelijke doelgroep uit het gesprek zonder een verplichte voorafgaande rolkeuze, gebruikt de beschikbare context voor vervolgvragen en stelt hooguit één vervolgvraag tegelijk. Interactieve antwoordknoppen, bronlinks en contactacties verschijnen alleen wanneer ze bij het actuele antwoord passen; ze worden niet gebruikt om de chat met keuzelijsten te overladen.
 
 ### Begrensd verbruik
 

@@ -225,7 +225,20 @@ export function HomeRenewal() {
                 <span className="headline-initial">{firstWord.charAt(0)}</span>
                 {firstWord.slice(1)}
               </span>{" "}
-              {remainingWords.join(" ")}
+              {remainingWords.map((word, index) => (
+                <React.Fragment key={`${word}-${index}`}>
+                  {index > 0 ? " " : ""}
+                  <span
+                    className={
+                      word === "Gelderland"
+                        ? "headline-teal-word"
+                        : undefined
+                    }
+                  >
+                    {word}
+                  </span>
+                </React.Fragment>
+              ))}
             </h1>
             <p>{pages["/"].intro}</p>
             <div className="hero-actions">
@@ -299,17 +312,6 @@ export function HomeRenewal() {
             </div>
             <p className="zk-help-privacy">{homepageCopy.audiencePrivacy}</p>
           </div>
-          <aside className="home-discovery-link" aria-labelledby="home-discovery-title">
-            <Compass size={24} aria-hidden="true" />
-            <div>
-              <span className="home-route-kicker">Ontdek Zorgkompas</span>
-              <h3 id="home-discovery-title">Bekijk Zorgkompas in je eigen tempo.</h3>
-              <p>Maak kennis met onze locaties, begeleiding en een dag bij Zorgkompas.</p>
-              <Link href="/ontdek-zorgkompas" className="text-link">
-                Start de ontdekking <ArrowUpRight size={17} aria-hidden="true" />
-              </Link>
-            </div>
-          </aside>
         </div>
       </section>
 

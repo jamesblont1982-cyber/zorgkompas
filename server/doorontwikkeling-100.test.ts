@@ -17,7 +17,7 @@ const main = (route: string) =>
 
 describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
   it("behoudt alle publieke routes en neemt de Kennisplein-categorieën mee", () => {
-    expect(publicPaths).toHaveLength(33);
+    expect(publicPaths).toHaveLength(35);
     expect(publicPaths).toEqual(
       expect.arrayContaining([
         "/een-dag-bij-zorgkompas",
@@ -113,7 +113,7 @@ describe("daadwerkelijke doorontwikkeling na 100-aanbiederbenchmark", () => {
   it("behoudt oorspronkelijke huisstijl, homepagekop, beelden en partneronderdeel", () => {
     const html = render("/").body;
     expect(pages["/"].heading).toBe(
-      "Geen vaste route. Wel een kompas dat met je meebeweegt."
+      "Jeugdzorg in Gelderland voor jongeren van 12 tot 23 jaar"
     );
     expect(html).toContain("zorgkompas-home-hero-1600.webp");
     expect(html).toContain("home-care-grid");

@@ -74,7 +74,7 @@ describe("approved light footer variant B", () => {
   it("keeps all unique link destinations and uses the approved shorter labels", () => {
     const html = footer();
     const hrefs = [...html.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map(m => m[1]);
-    expect(hrefs).toHaveLength(25);
+    expect(hrefs).toHaveLength(27);
     expect(new Set(hrefs).size).toBe(hrefs.length);
     expect(hrefs).toEqual([
       "/",
@@ -86,6 +86,7 @@ describe("approved light footer variant B", () => {
       "/zorg-en-begeleiding",
       "/werkwijze",
       "/een-dag-bij-zorgkompas",
+      "/mijn-verhaal",
       "/over-ons",
       "/ons-team",
       "/locaties",
@@ -102,6 +103,7 @@ describe("approved light footer variant B", () => {
       "/privacy",
       "/klachten",
       "/toegankelijkheid",
+      "/cookiebeleid#cookie-instellingen",
     ]);
     for (const label of [
       "Een dag bij Zorgkompas",
@@ -129,6 +131,7 @@ describe("approved light footer variant B", () => {
     for (const href of ["/privacy", "/klachten", "/toegankelijkheid"]) {
       expect(bottom).toContain(`href="${href}"`);
     }
+    expect(bottom).toContain("Cookie-instellingen");
   });
 
   it("keeps partners and quality separate and above the footer", () => {
@@ -180,6 +183,11 @@ describe("approved light footer variant B", () => {
     expect(privacy.body).toContain("Autoriteit Persoonsgegevens");
     expect(privacy.body).toContain(site.kvk);
     expect(privacy.body).toContain(site.agb);
+
+    const cookiePolicy = render("/cookiebeleid");
+    expect(cookiePolicy.status).toBe(200);
+    expect(cookiePolicy.body).toContain("Cookiebeleid");
+    expect(cookiePolicy.body).toContain("G-52C320LNBE");
 
     const klachten = render("/klachten");
     expect(klachten.status).toBe(200);

@@ -7,6 +7,7 @@ import { renderToString } from "react-dom/server";
 import { Router } from "wouter";
 import { search, index } from "../client/src/lib/site-search";
 import { pages, publicPaths, site } from "../client/src/content/site";
+import { professionalsContent } from "../client/src/content/professional-quality";
 import { downloads } from "../client/src/content/downloads";
 import { contactChannels } from "../client/src/content/contact-channels";
 import {
@@ -105,6 +106,28 @@ describe("nieuwe gratis websitefuncties", () => {
     expect(search("plek beschikbaar", "ouders", "faq").length).toBeGreaterThan(
       0
     );
+  });
+  it("indexeert alle 12 verwijzers-FAQ's als originele FAQ-resultaten", () => {
+    const professionalFaqs = professionalsContent.faq.items;
+    const indexed = index.filter(
+      hit =>
+        hit.kind === "faq" &&
+        hit.href === "/voor-verwijzers" &&
+        hit.audience === "verwijzers"
+    );
+
+    expect(indexed).toHaveLength(
+      (pages["/voor-verwijzers"].faq ?? []).length + professionalFaqs.length
+    );
+    for (const faq of professionalFaqs) {
+      expect(
+        indexed.some(hit => hit.title === faq.question && hit.text === faq.answer)
+      ).toBe(true);
+      const hits = search(faq.question, "verwijzers", "faq");
+      expect(
+        hits.some(hit => hit.title === faq.question && hit.text === faq.answer)
+      ).toBe(true);
+    }
   });
   it("verwijst met de voormalige homepage-FAQ naar het volledige antwoord op zorg en begeleiding", () => {
     const hits = search("vrijblijvend overleggen", "all", "faq");

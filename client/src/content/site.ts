@@ -8,8 +8,7 @@ export { woonlocaties };
 
 export const site = {
   name: "Zorgkompas Groep",
-  // Tijdelijk canonical zolang www.zorgkompasgroep.nl nog niet aan dit project is gekoppeld.
-  origin: "https://zorgkompas-mxufjvte.manus.space",
+  origin: "https://zorgkompasgroep.nl",
   phone: "+31 6 14262385",
   tel: "tel:+31614262385",
   whatsapp: "https://wa.me/31614262385",
@@ -108,9 +107,9 @@ export const homeFaq = [
 
 export const pages: Record<string, Page> = {
   "/": {
-    title: "Jeugdzorg Gelderland voor jongeren 12–23 jaar | Zorgkompas",
+    title: "Zorgkompas | Jeugdzorg Gelderland voor jongeren van 12–23 jaar",
     description:
-      "Jeugdzorg in Gelderland voor jongeren van 12 tot 23 jaar. Begeleid wonen in Babberich en Arnhem of ambulante jeugdhulp thuis en in de wijk.",
+      "Jeugdzorg in Gelderland voor jongeren van 12 tot 23 jaar: wonen met begeleiding in Babberich en Arnhem of ambulante begeleiding thuis en in de wijk.",
     keywords: [
       "jeugdzorg Gelderland",
       "jeugdhulp jongeren",
@@ -813,7 +812,7 @@ export const pages: Record<string, Page> = {
       },
       {
         title: "Gebruikt de website bezoekersstatistieken?",
-        text: "Het hostingplatform kan technische gegevens, technische foutmeldingen en bezoekersstatistieken verwerken. Deze platformverwerking staat los van de lokale verwerking door onze eigen zoek-, lees-, FAQ- en assistentfuncties. De precieze gegevens, grondslag, bewaartermijn en eventuele cookies of vergelijkbare technieken zijn afhankelijk van de actuele platformconfiguratie. Vraag ons via info@zorgkompasgroep.nl naar de actuele informatie. Gebruik dit adres ook voor een andere privacyvraag.",
+        text: "Na uw toestemming gebruikt deze website Google Analytics 4 om bezoeken en gebruik van pagina’s te meten. Google Analytics wordt niet geladen wanneer u toestemming weigert. We gebruiken de meting voor geanonimiseerde statistieken en schakelen Google-signalen en advertentiepersonalisatie uit. Het hostingplatform kan daarnaast technische gegevens, foutmeldingen en bezoekersstatistieken verwerken. Vraag ons via info@zorgkompasgroep.nl naar de actuele informatie of over uw privacyrechten.",
       },
       {
         title: "Wat gebeurt er bij externe links?",
@@ -826,6 +825,15 @@ export const pages: Record<string, Page> = {
         href: "https://www.autoriteitpersoonsgegevens.nl/",
       },
     ],
+  },
+  "/cookiebeleid": {
+    title: "Cookiebeleid | Zorgkompas Groep",
+    description:
+      "Lees welke noodzakelijke en analytische cookies Zorgkompas Groep gebruikt, waarvoor en hoe u uw keuze kunt wijzigen of intrekken.",
+    eyebrow: "Cookiebeleid",
+    heading: "Cookiebeleid",
+    intro:
+      "We gebruiken zo min mogelijk cookies en vergelijkbare technieken. Op deze pagina leggen we uit welke diensten actief zijn, waarvoor ze dienen en hoe u uw voorkeuren beheert.",
   },
   "/klachten": {
     title: "Klachten en onafhankelijke steun | Zorgkompas Groep",

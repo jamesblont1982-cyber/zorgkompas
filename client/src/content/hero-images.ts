@@ -132,6 +132,14 @@ const dayAtCare: HeroImage = {
   focus: "72% 58%",
   mobileFocus: "78% 58%",
 };
+const story: HeroImage = {
+  src: "/images/heroes/mijn-verhaal-hero.webp",
+  width: 1672,
+  height: 941,
+  alt: "Jongere met rugzak op weg door een groen landschap",
+  focus: "70% 45%",
+  mobileFocus: "72% 42%",
+};
 const parents: HeroImage = {
   src: "/images/parents/ouders-naasten-20261211-desktop.webp",
   tabletSrc: "/images/parents/ouders-naasten-20261211-tablet.webp",
@@ -233,6 +241,7 @@ export const heroImages: Record<string, HeroImage> = {
   "/informatie-documenten": lindeRoom,
   "/zoeken": bedroom,
   "/een-dag-bij-zorgkompas": dayAtCare,
+  "/mijn-verhaal": story,
   "/ons-team": team,
   "/404": lindeOutside,
 };

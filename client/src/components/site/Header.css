@@ -46,6 +46,65 @@
   transform: rotate(180deg);
 }
 
+.site-header .brand {
+  position: relative;
+}
+
+.seasonal-header-hat {
+  position: absolute;
+  top: -4px;
+  left: 51%;
+  z-index: 4;
+  width: 39px;
+  height: 25px;
+  border-radius: 6px 22px 2px 2px;
+  background: linear-gradient(108deg, #a91f32 0%, #cf3540 52%, #e34b4a 100%);
+  box-shadow:
+    inset -4px -3px 0 rgba(119, 22, 33, 0.16),
+    0 2px 3px rgba(18, 59, 99, 0.14);
+  pointer-events: none;
+  transform: translateX(-50%) rotate(6deg) skewX(-4deg);
+  transform-origin: 50% 100%;
+  animation: seasonal-header-hat-sway 4.8s ease-in-out infinite;
+}
+
+.seasonal-header-hat::before {
+  position: absolute;
+  top: -6px;
+  right: -7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 28%, #e9edf0 72%, #cfd8dc 100%);
+  box-shadow: 0 1px 2px rgba(18, 59, 99, 0.18);
+  content: "";
+}
+
+.seasonal-header-hat::after {
+  position: absolute;
+  bottom: -4px;
+  left: -3px;
+  width: 45px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff 0%, #f0f3f4 100%);
+  box-shadow:
+    0 1px 0 rgba(18, 59, 99, 0.12),
+    0 2px 2px rgba(18, 59, 99, 0.08);
+  content: "";
+}
+
+@keyframes seasonal-header-hat-sway {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(6deg) skewX(-4deg);
+  }
+
+  50% {
+    transform: translateX(-50%) rotate(4deg) skewX(-4deg) translateY(-1px);
+  }
+}
+
 .emergency-contact-control {
   display: none;
   position: relative;
@@ -103,16 +162,87 @@
   top: calc(100% + 10px);
   left: 50%;
   z-index: 40;
-  width: min(300px, calc(100vw - 32px));
-  padding: 20px;
-  border: 1px solid var(--blue-light);
-  border-radius: 12px;
-  background: var(--cream);
+  width: min(360px, calc(100vw - 28px));
+  padding: 30px 24px 34px;
+  border: 3px solid var(--navy);
+  border-top: 6px solid var(--teal);
+  border-radius: 20px;
+  background: #fff;
   color: var(--ink);
-  box-shadow: 0 14px 30px rgba(18, 59, 99, 0.16);
+  box-shadow: 0 22px 42px rgba(18, 59, 99, 0.22);
+  overflow: visible;
   opacity: 0;
   transform: translate(-50%, -6px);
   animation: emergency-contact-popover-in 200ms ease forwards;
+}
+
+.emergency-contact-popover::before,
+.emergency-contact-popover::after {
+  position: absolute;
+  right: -4px;
+  bottom: -3px;
+  left: -3px;
+  height: 28px;
+  border-radius: 0 0 17px 17px;
+  content: "";
+  pointer-events: none;
+}
+
+.emergency-contact-popover::before {
+  z-index: 0;
+  background: var(--teal);
+  clip-path: ellipse(70% 72% at 55% 100%);
+}
+
+.emergency-contact-popover::after {
+  z-index: 1;
+  background: var(--navy);
+  clip-path: ellipse(70% 58% at 30% 100%);
+}
+
+.emergency-contact-mini-compass {
+  position: relative;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin-right: 9px;
+  border: 2px solid var(--navy);
+  border-radius: 50%;
+  vertical-align: -3px;
+}
+
+.emergency-contact-mini-compass-ring {
+  position: absolute;
+  inset: 3px;
+  border: 1px solid var(--teal);
+  border-radius: 50%;
+}
+
+/* Same two-colour diamond needle as the official header compass. */
+.emergency-contact-mini-compass-needle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 4px;
+  height: 15px;
+  border-radius: 99px;
+  background: linear-gradient(to bottom, var(--teal) 0 49%, var(--navy) 50% 100%);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transform: translate(-50%, -50%) rotate(-28deg);
+}
+
+.emergency-contact-mini-compass-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  width: 4px;
+  height: 4px;
+  border: 1px solid var(--navy);
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%);
 }
 
 .site-header .header-inner {
@@ -145,21 +275,30 @@
 }
 
 .emergency-contact-popover h2 {
-  margin: 0 28px 6px 0;
-  font-size: 20px;
-  line-height: 1.25;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  margin: 0 30px 12px 0;
+  color: var(--navy);
+  font-size: 30px;
+  line-height: 1;
 }
 
 .emergency-contact-popover p {
-  margin: 0 0 10px;
-  font-size: 13px;
-  line-height: 1.5;
+  position: relative;
+  z-index: 2;
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.4;
 }
 
 .emergency-contact-popover .emergency-contact-lead {
-  margin-bottom: 4px;
+  margin-bottom: 13px;
   color: var(--navy);
+  font-size: 18px;
   font-weight: 700;
+  line-height: 1.25;
 }
 
 .emergency-contact-close {
@@ -175,6 +314,7 @@
   border-radius: 50%;
   background: transparent;
   color: var(--navy);
+  cursor: pointer;
 }
 
 .emergency-contact-close:hover,
@@ -183,18 +323,31 @@
 }
 
 .emergency-contact-call {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  gap: 12px;
+  min-height: 48px;
   width: 100%;
-  padding: 8px 12px;
+  padding: 10px 14px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 13px;
   background: var(--navy);
   color: var(--cream);
-  font: 600 13px/1.3 var(--body);
+  font: 700 16px/1.3 var(--body);
   text-decoration: none;
+  box-shadow: 0 6px 14px rgba(18, 59, 99, 0.16);
+  transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.emergency-contact-call:hover,
+.emergency-contact-call:focus-visible {
+  background: var(--teal-dark);
+  box-shadow: 0 10px 22px rgba(18, 59, 99, 0.22);
+  color: #fff;
+  transform: translateY(-1px);
 }
 
 .emergency-contact-call:disabled {
@@ -207,6 +360,17 @@
     opacity: 1;
     transform: translate(-50%, 0);
   }
+}
+
+@keyframes emergency-contact-popover-out {
+  to {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+}
+
+.emergency-contact-popover.is-closing {
+  animation: emergency-contact-popover-out 180ms ease forwards;
 }
 
 @media (min-width: 1024px) {
@@ -231,10 +395,32 @@
 
   .emergency-contact-popover {
     left: 50%;
+    padding: 28px 22px 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .emergency-contact-popover {
+    width: min(360px, calc(100vw - 20px));
+    padding: 26px 18px 30px;
+    border-radius: 18px;
+  }
+
+  .emergency-contact-popover h2 {
+    font-size: 28px;
+  }
+
+  .emergency-contact-popover .emergency-contact-lead {
+    font-size: 18px;
+  }
+
+  .emergency-contact-popover p {
+    font-size: 15px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .seasonal-header-hat,
   .emergency-contact-button,
   .emergency-contact-popover {
     animation: none;

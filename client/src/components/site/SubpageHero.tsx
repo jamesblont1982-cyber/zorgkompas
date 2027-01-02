@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import type { Page } from "../../content/site";
 import { heroImages } from "../../content/hero-images";
 import { heroCopy } from "../../content/hero-copy";
+import { knowledgeArticleByPath } from "../../content/knowledge-articles";
 import "./SubpageHero.css";
 
 type Props = {
@@ -11,33 +12,67 @@ type Props = {
   path: string;
   locationBreadcrumb?: boolean;
   actions?: React.ReactNode;
+  kicker?: string;
+  showContinuation?: boolean;
 };
 
 function HeroTitle({ id, title, plain = false }: { id: string; title: string; plain?: boolean }) {
-  const [firstWord, ...remainingWords] = title.split(" ");
+  const words = title.split(" ");
+  const zorgkompasIndex = words.findIndex(
+    word => word.replace(/[.,!?]/g, "").toLowerCase() === "zorgkompas"
+  );
+  const lineIndex = zorgkompasIndex >= 0 ? zorgkompasIndex : 0;
   return (
     <h1 id={id}>
       {plain ? <span className="headline-first-word">{title}</span> : (
         <>
-      <span className="headline-first-word">
-        <span className="headline-initial">{firstWord.charAt(0)}</span>
-        {firstWord.slice(1)}
-      </span>
-      {remainingWords.length > 0 ? ` ${remainingWords.join(" ")}` : null}
+          {words.map((word, index) => {
+            const isFirstWord = index === 0;
+            const isLineWord = index === lineIndex;
+            return (
+              <React.Fragment key={`${word}-${index}`}>
+                {index > 0 ? " " : ""}
+                <span className={isFirstWord ? "headline-first-word" : isLineWord ? "headline-marker-word" : undefined}>
+                  {isFirstWord || isLineWord ? (
+                    <span className={`headline-initial${isLineWord ? " headline-marker-initial" : ""}`}>
+                      {word.charAt(0)}
+                    </span>
+                  ) : null}
+                  {isFirstWord || isLineWord ? word.slice(1) : word}
+                </span>
+              </React.Fragment>
+            );
+          })}
         </>
       )}
     </h1>
   );
 }
 
-export function SubpageHero({ page, path, locationBreadcrumb = false, actions }: Props) {
+export function SubpageHero({
+  page,
+  path,
+  locationBreadcrumb = false,
+  actions,
+  kicker = "VOORLICHTING · ZORGKOMPAS GROEP",
+  showContinuation = true,
+}: Props) {
   const reference = path === "/18-jaar-en-dan";
-  const image = heroImages[path] || heroImages["/over-ons"];
-  const copy = heroCopy[path] || heroCopy["/over-ons"];
+  const knowledgeArticle = knowledgeArticleByPath.get(path);
+  const image = heroImages[path] || (knowledgeArticle ? {
+    src: knowledgeArticle.image,
+    width: 1672,
+    height: 941,
+    alt: knowledgeArticle.imageAlt,
+  } : heroImages["/over-ons"]);
+  const copy = heroCopy[path] || (knowledgeArticle ? {
+    title: knowledgeArticle.h1,
+    subtitle: knowledgeArticle.intro,
+  } : heroCopy["/over-ons"]);
   const blockHero = ["/over-ons", "/ons-team", "/kennisplein", "/werken-bij", "/klachten"].includes(path);
   const contactFlowHero = path === "/contact" || path === "/aanmelden";
   const knowledgeCategoryHero = path.startsWith("/kennisplein/categorie-");
-  const routeTransitionHero = blockHero || contactFlowHero || knowledgeCategoryHero;
+  const routeTransitionHero = blockHero || contactFlowHero || knowledgeCategoryHero || Boolean(knowledgeArticle);
   const titleLength = (reference ? "18 jaar, en dan?" : copy.title).length;
   const titleSize = titleLength > 24 ? "long" : titleLength > 18 ? "medium" : "short";
   return (
@@ -45,7 +80,7 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
       <section
         className={`sub-hero eighteen-hero${reference ? "" : " uniform-hero"}`}
         aria-labelledby={reference ? "eighteen-hero-title" : "subpage-hero-title"}
-        data-hero-page={blockHero ? "blocks" : contactFlowHero ? "contact-flow" : knowledgeCategoryHero ? "knowledge-category" : path === "/voor-verwijzers" ? "referrers" : path === "/voor-jongeren" ? "youth" : undefined}
+          data-hero-page={blockHero ? "blocks" : contactFlowHero ? "contact-flow" : knowledgeCategoryHero ? "knowledge-category" : knowledgeArticle ? "knowledge-article" : path === "/voor-verwijzers" ? "referrers" : path === "/voor-jongeren" ? "youth" : undefined}
         data-hero-title-length={titleSize}
         data-hero-copy-length={!reference && copy.subtitle.length > 95 ? "long" : undefined}
       >
@@ -62,7 +97,7 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
                 decoding="async"
               />
               <div className="eighteen-hero-panel">
-                <span className="eighteen-hero-kicker">VOORLICHTING · ZORGKOMPAS GROEP</span>
+                <span className="eighteen-hero-kicker">{kicker}</span>
                 <HeroTitle id="eighteen-hero-title" title="18 jaar, en dan?" />
                 <p className="eighteen-hero-lead">Jouw toekomst. Jouw keuzes. Wij denken met je mee.</p>
                 <p className="eighteen-hero-note">
@@ -89,7 +124,7 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
                 />
               </picture>
               <div className="eighteen-hero-panel">
-                <span className="eighteen-hero-kicker">VOORLICHTING · ZORGKOMPAS GROEP</span>
+                <span className="eighteen-hero-kicker">{kicker}</span>
                 <HeroTitle id="subpage-hero-title" title={copy.title} plain={path === "/voor-verwijzers"} />
                 <p className="eighteen-hero-lead">{copy.subtitle}</p>
               </div>
@@ -97,7 +132,7 @@ export function SubpageHero({ page, path, locationBreadcrumb = false, actions }:
           )}
         </div>
       </section>
-      {!reference && (
+      {!reference && showContinuation && (
         <div className="container hero-continuation">
           <nav className="breadcrumbs" aria-label="Broodkruimelnavigatie">
             <Link href="/">Home</Link>

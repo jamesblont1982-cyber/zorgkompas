@@ -1,10 +1,12 @@
 import { lazy, Suspense } from "react";
 import { useLocation } from "wouter";
 import { Header } from "./components/site/Shell";
+import { SeasonalHolidayPopup } from "./components/site/SeasonalHolidayPopup";
+import { GoogleAnalytics } from "./components/site/GoogleAnalytics";
+import { CookieBanner } from "./components/site/CookieBanner";
 
 const Home = lazy(() => import("./pages/Home"));
 const EmployeePortal = lazy(() => import("./pages/EmployeePortal"));
-const DiscoveryPrototype = lazy(() => import("./pages/DiscoveryPrototype"));
 const StoryPage = lazy(() => import("./pages/StoryPage"));
 
 function RouteLoading() {
@@ -28,12 +30,14 @@ export default function App() {
   const [location] = useLocation();
   const isEmployeePortal =
     location === "/medewerkers" || location.startsWith("/medewerkers/onderdelen/");
-  const isDiscoveryPrototype = location === "/ontdek-zorgkompas";
   const isStoryPage = location === "/mijn-verhaal";
 
   return (
     <Suspense fallback={<RouteLoading />}>
-      {isDiscoveryPrototype ? <DiscoveryPrototype /> : isStoryPage ? <StoryPage /> : isEmployeePortal ? <EmployeePortal /> : <Home />}
+      {isStoryPage ? <StoryPage /> : isEmployeePortal ? <EmployeePortal /> : <Home />}
+      {location === "/" && <SeasonalHolidayPopup />}
+      <CookieBanner />
+      <GoogleAnalytics />
     </Suspense>
   );
 }

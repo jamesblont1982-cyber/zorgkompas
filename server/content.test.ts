@@ -62,7 +62,9 @@ describe("source-based care content", () => {
       "/locaties/de-eik",
       "/werken-bij",
       "/contact",
+      "/mijn-verhaal",
       "/privacy",
+      "/cookiebeleid",
       "/klachten",
       "/toegankelijkheid",
       "/18-jaar-en-dan",
@@ -78,11 +80,21 @@ describe("source-based care content", () => {
       "/kennisplein/categorie-7",
       "/kennisplein/categorie-8",
     ];
-    expect(retainedPaths).toHaveLength(31);
-    expect(publicPaths).toHaveLength(33);
-    expect(new Set(publicPaths).size).toBe(33);
+    expect(retainedPaths).toHaveLength(33);
+    expect(publicPaths).toHaveLength(41);
+    expect(new Set(publicPaths).size).toBe(41);
     expect([...publicPaths].sort()).toEqual(
-      [...retainedPaths, "/een-dag-bij-zorgkompas", "/ons-team"].sort()
+      [
+        ...retainedPaths,
+        "/een-dag-bij-zorgkompas",
+        "/ons-team",
+        "/kennisplein/wat-is-jeugdzorg",
+        "/kennisplein/wanneer-begeleiding-jongere",
+        "/kennisplein/begeleid-wonen-jongeren",
+        "/kennisplein/aanmelding-jeugdzorg",
+        "/kennisplein/jeugdhulp-of-jeugdzorg",
+        "/kennisplein/begeleiding-18-tot-23-jaar",
+      ].sort()
     );
     for (const path of publicPaths) expect(pages[path]).toBeDefined();
     expect(publicPaths).not.toContain("/404");
